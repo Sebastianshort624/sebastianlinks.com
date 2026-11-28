@@ -628,6 +628,13 @@ sideApply();
 <div id="ds-lead">
 <div id="ds-identity">
   <div class="cbar" id="cbar" style="display:none">
+    <!-- PNBIG_V1 -->
+    <div id="pnBig" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#0b3d91;color:#fff;border-radius:8px;padding:10px 14px;margin-bottom:10px">
+      <span style="font-weight:800;letter-spacing:.6px;font-size:15px">COSTO POR NOCHE</span>
+      <span id="pnBigVal" style="font-size:32px;font-weight:900;line-height:1">—</span>
+      <label style="font-size:13px;font-weight:700">NOCHES <input id="pnNights" type="number" min="0" style="width:72px;font-size:17px;font-weight:800;padding:3px 6px;border-radius:6px;border:none;color:#12263a" oninput="pnNightsSet(this.value)"></label>
+      <span id="pnBigBasis" style="font-size:12.5px;opacity:.88"></span>
+    </div>
     <div class="ib-wrap">
       <div class="ib-col" id="ibL"></div>
       <div class="ib-col" id="ibM"></div>
@@ -1908,6 +1915,27 @@ function confBannerHtml(c){
   if (c.conf === 'no') return '<div style="background:#b3261e;color:#fff;' + base + '">\uD83D\uDD34 NOT CONFIRMED \u2014 ' + when + '</div>';
   return '<div style="background:#e8a100;color:#231a00;' + base + '">\u26A0\uFE0F CONFIRMATION UNKNOWN \u2014 ' + when + '</div>';
 }
+function pnSync(){
+  var b = $('pnBigVal'); if (!b) return;
+  var x = $('q_xnight'); var v = x ? x.textContent : '—';
+  b.textContent = v || '—';
+  var ni = $('pnNights'), qn = $('q_nights');
+  if (ni && qn && document.activeElement !== ni) ni.value = qNightsDef ? '' : qn.value;
+  var bas = $('pnBigBasis');
+  if (bas){
+    var ty = $('q_xtotyr');
+    bas.textContent = (v && v !== '—')
+      ? ('Total anual ' + (ty ? ty.textContent : '') + ' \u00F7 ' + (qn ? qn.value : '') + ' noches')
+      : 'Sin noches registradas. Teclea las noches y sale al momento.';
+  }
+}
+function pnNightsSet(v){
+  var qn = $('q_nights'); if (qn) qn.value = v;
+  qNightsDef = !(String(v).trim() !== '' && +v > 0);
+  qRecalc();
+  try { qAutoSave(); } catch(e){}
+  pnSync();
+}
 function renderBar(c, n){
   var bar = $('cbar');
   var mmo = c.mmo || 0, mf = c.mf || 0;
@@ -1936,6 +1964,11 @@ function renderBar(c, n){
       (c.email ? '<div class="ib-line">' + escH(c.email) + '</div>' : '') +
       (c.email2 ? '<div class="ib-line">' + escH(c.email2) + '</div>' : '') +
       (c.address ? '<div class="ib-line">📍 ' + escH(c.address) + '</div>' : '');
+  try {
+    var pb = $('pnBigVal'); if (pb) pb.textContent = perNight;
+    var pni = $('pnNights'); if (pni) pni.value = nights > 0 ? nights : '';
+    var pbb = $('pnBigBasis'); if (pbb) pbb.textContent = nights > 0 ? ('Total anual ' + fmtD(totyr) + ' \u00F7 ' + nights + ' noches') : 'Sin noches registradas. Teclea las noches y sale al momento.';
+  } catch(e){}
   var bl = $('barLinks'); if (bl) bl.innerHTML = linksHtml;
   var bt = $('barTitle'); if (bt) bt.textContent = (c.name || '') + (c.resort ? ' — ' + c.resort : '');
   var bs = $('barStrip'); if (bs) bs.style.display = 'flex';
@@ -4298,7 +4331,7 @@ function qRecalc(){
   $('q_xmoyr').textContent = fmtD(moyr); $('q_xmfyr').textContent = fmtD(mfoyr); $('q_xofyr').textContent = fmtD(ofees);
   $('q_xtotyr').textContent = fmtD(totyr);
   var nightsV = qNightsDef ? 0 : qNum('q_nights'); // PNNIGHT_BASIS_V1 (2026-11-22): costo por noche SOLO con base real — las noches del registro o un NOCHES tecleado por Sebastian (qNightsDef=false). El default de despliegue (5) NUNCA es base: sin base registrada se omite (—), nunca se inventa.
-  $('q_xnight').textContent = nightsV > 0 ? fmtC(totyr / nightsV) : '—';
+  $('q_xnight').textContent = nightsV > 0 ? fmtC(totyr / nightsV) : '—'; try{ pnSync(); }catch(e){}
   $('q_xpnightyr').textContent = (pnight > 0 && nightsV > 0) ? fmtC(pnight * nightsV) : '—';
   $('q_xmo10').textContent = fmtD(mo10);
   var xsEl = $('q_xsch'); if (xsEl) xsEl.textContent = mmo > 0 ? fmtD(mmo) + ' × ' + term + ' meses = ' + fmtD(mmo * term) : '—';
