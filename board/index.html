@@ -43,7 +43,7 @@ a.back{color:#0b5cad}
 .bsec.bcollapsed table{display:none}
 </style></head><body>
 <h1>📋 BOARD — Deal Board</h1>
-<div class="sub">Live mirror of <a class="back" href="/script/">/script</a> + the <b>SOLD RATIO</b> tab — for tab clients, their tab status and pending note govern. Last sync: 2026-11-28 11:21 ET · Your edits on this page save automatically and survive syncs. · ☀️ <a class="back" href="/morning/" target="_blank" rel="noopener"><b>Morning Board</b></a></div>
+<div class="sub">Live mirror of <a class="back" href="/script/">/script</a> + the <b>SOLD RATIO</b> tab — for tab clients, their tab status and pending note govern. Last sync: 2026-11-28 11:27 ET · Your edits on this page save automatically and survive syncs. · ☀️ <a class="back" href="/morning/" target="_blank" rel="noopener"><b>Morning Board</b></a></div>
 <div class="chips">
 <div class="chip">TOTAL LEADS: <b>166</b></div>
 <div class="chip">From the tab: <b>62</b></div>
@@ -736,7 +736,7 @@ If there is no confirmed payment type or total, the commission shows "—" and t
     if(s.price_total){ applyPrice(tr, s.price_total); }
     if(s.fu_date){ var fp=fuParts(s.fu_date); var inp=tr.querySelector('.bfu'); if(inp) inp.value=fp.date; var tinp=tr.querySelector('.bfut'); if(tinp) tinp.value=fp.time; refreshFuDisp(tr); }
     if(s.obstacle_note){ var ob=tr.querySelector('.bobst'); if(ob){ ob.innerHTML=''; var d=document.createElement('div'); d.textContent='✎ '+s.obstacle_note; ob.appendChild(d); } }
-    if(s.status_override){ var sel=tr.querySelector('.bst-sel'); if(sel) sel.value=s.status_override; moveRow(tr, s.status_override); }
+    if(s.status_override){ var sel=tr.querySelector('.bst-sel'); var so=s.status_override; if(so==='R:FUST'){ so='R:FU'; tr.setAttribute('data-fust','1'); } if(sel) sel.value=so; moveRow(tr, so); }
   }
   function applyAll(){ document.querySelectorAll('tr[data-key]').forEach(applyRow); recountAll(); applyFilter(); }
   function bind(){
