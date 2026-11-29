@@ -3513,6 +3513,14 @@ function qGhostHtml(){
 function qGhostBuild(L){
   var en = (L === 'en');
   var first = qWalkFirst();
+  // GHOST36_V1: resort + 36-month forecast (Sebastian exception, 2026-11-29)
+  var rsName = String((cur && (cur.resortShort || cur.resort)) || '').trim();
+  var fc36 = 0;
+  if (cur) { var _mm = Number(cur.mmo) || 0, _mf = Number(cur.mf) || 0; fc36 = (((Number(cur.payoff) || 0) > 0) ? _mm * 36 : 0) + _mf * 3.2464; }
+  var fcParts = '';
+  if (cur && (Number(cur.payoff) || 0) > 0 && (Number(cur.mmo) || 0) > 0 && (Number(cur.mf) || 0) > 0) fcParts = 'both';
+  else if (cur && (Number(cur.payoff) || 0) > 0 && (Number(cur.mmo) || 0) > 0) fcParts = 'mmo';
+  else if (cur && (Number(cur.mf) || 0) > 0) fcParts = 'mf';
   var T = en ? {
     greet: 'Hi',
     b1: 'When we spoke, everything was decided. The only thing missing was your signature to start your cancellation.',
@@ -3530,10 +3538,16 @@ function qGhostBuild(L){
     subj: 'Su caso sigue abierto',
     note: 'Copia el correo con formato y p\u00e9galo en tu Gmail (sebastian.short@linxlegal.com). Nada se env\u00eda autom\u00e1ticamente — revisa antes de enviar.'
   };
+  var bx = '';
+  if (rsName && fc36 > 0 && fcParts) {
+    if (en) { var pp = fcParts === 'both' ? 'between mortgage payments and maintenance fees' : (fcParts === 'mmo' ? 'in mortgage payments alone' : 'in maintenance fees alone'); bx = 'Meanwhile, ' + escH(rsName) + ' keeps charging you. Over the next 36 months you will pay about ' + fmtC(fc36) + ' ' + pp + ', and the debt is still there at the end.'; }
+    else { var pp2 = fcParts === 'both' ? 'entre la cuota del pr\u00e9stamo y las tarifas de mantenimiento' : (fcParts === 'mmo' ? 'solo en la cuota del pr\u00e9stamo' : 'solo en tarifas de mantenimiento'); bx = 'Mientras tanto, ' + escH(rsName) + ' le sigue cobrando. En los pr\u00f3ximos 36 meses van a pagar unos ' + fmtC(fc36) + ' ' + pp2 + ', y la deuda sigue ah\u00ed.'; }
+  }
   var e = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f6;"><tr><td align="center" style="padding:24px 8px;"><table role="presentation" width="640" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(20,50,60,.10);font-family:Arial,Helvetica,sans-serif;">';
   e += '<tr><td style="background:#1a5968;padding:22px 30px;"><div style="font-size:25px;font-weight:800;color:#ffffff;">Linx Legal</div><div style="font-size:13px;color:#bfe3ea;">' + (en ? 'Timeshare cancellation' : 'Cancelaci\u00f3n de tiempos compartidos') + '</div></td></tr>';
   e += '<tr><td style="padding:26px 30px 8px;font-size:15px;color:#23323b;line-height:1.6;"><p style="margin:0 0 12px;">' + T.greet + ' <b>' + escH(first) + '</b>,</p>';
   e += '<p style="margin:0 0 12px;">' + T.b1 + '</p>';
+  e += bx ? '<p style="margin:0 0 12px;">' + bx + '</p>' : '';
   e += '<p style="margin:0 0 12px;">' + T.b2 + '</p>';
   e += '<p style="margin:0 0 12px;">' + T.b3 + '</p>';
   e += '<p style="margin:10px 0 4px;">' + T.sign + '</p>';
