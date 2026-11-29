@@ -852,20 +852,6 @@ sideApply();
   </div>
   <textarea id="notesArea" placeholder="Escribe una nota nueva y pulsa Guardar nota — queda guardada con la fecha y hora de hoy."></textarea>
   <button id="notesAddBtn" onclick="notesAdd()">💾 Guardar nota</button>
-  <!-- NOTEPAD_V1: plantilla rapida — fecha / tema / quien lo dijo / cita / notas; guarda en las notas del cliente (npSave) -->
-  <div id="npPanel" style="border:1px solid #dbe4f0;border-radius:6px;padding:8px 10px;margin:10px 0 0;background:#f8fbff">
-  <div class="qsec" style="margin-top:0">🗒️ BLOC DE NOTAS — PLANTILLA <span class="tmin">fecha · tema · quién lo dijo · cita · notas</span></div>
-  <label class="qf">FECHA <input id="npDate" type="date"></label>
-  <label class="qf">TEMA / SUBJECT <input id="npSubject" type="text" placeholder="Tema…" style="width:65%"></label>
-  <label class="qf">QUIÉN LO DIJO <input id="npWho" type="text" placeholder="Nombre…" style="width:65%"></label>
-  <label class="qf" style="align-items:flex-start">CITA / QUOTE <textarea id="npQuote" placeholder="La cita, palabra por palabra…" style="width:65%;min-height:52px;padding:6px;font-family:inherit;font-size:1em;box-sizing:border-box"></textarea></label>
-  <label class="qf" style="align-items:flex-start">NOTAS <textarea id="npNotes" placeholder="Mis notas…" style="width:65%;min-height:52px;padding:6px;font-family:inherit;font-size:1em;box-sizing:border-box"></textarea></label>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
-    <button class="noteSaveBtn" onclick="npSave()">💾 Guardar en notas</button>
-    <button class="noteCancelBtn" onclick="npCopy()">📋 Copiar plantilla</button>
-    <span class="qsm" id="npMsg" style="align-self:center"></span>
-  </div>
-  </div>
   <div class="notesTools"><input id="notesSearch" type="text" placeholder="🔎 Buscar en las notas…" oninput="notesRender()"><input id="notesDate" type="date" onchange="notesRender()"><button class="notesClearBtn" onclick="notesClearFilters()">Limpiar filtros</button></div>
   <div id="notesList"></div>
   <div class="notesFoot" id="notesFoot">Modo local — falta conectar la base de datos.</div>
@@ -5165,77 +5151,6 @@ function notesAdd(){
   notesRender(); notesBadge();
   return true;
 }
-// ===== NOTEPAD_V1 (Sebastian, 2026-11-29): bloc de notas con plantilla =====
-// Fecha / Tema / Quien lo dijo / Cita / Notas. Guarda en las notas del cliente
-// actual por el MISMO camino que notesAdd() (tabla script_notes via notesDbReq,
-// con respaldo local si no hay conexion), y puede copiar la plantilla en
-// blanco al portapapeles para pegarla donde sea.
-function npToday(){ var d = new Date(); var m = '' + (d.getMonth() + 1), dd = '' + d.getDate(); if (m.length < 2) m = '0' + m; if (dd.length < 2) dd = '0' + dd; return d.getFullYear() + '-' + m + '-' + dd; }
-function npInit(){ var el = $('npDate'); if (el && !el.value) el.value = npToday(); }
-function npVal(id){ var el = $(id); return el ? String(el.value || '').trim() : ''; }
-function npBuild(blank){
-  var date = blank ? '' : npVal('npDate');
-  var subj = blank ? '' : npVal('npSubject');
-  var who  = blank ? '' : npVal('npWho');
-  var quo  = blank ? '' : npVal('npQuote');
-  var nts  = blank ? '' : npVal('npNotes');
-  var lines = [];
-  lines.push('\uD83D\uDCDD NOTEPAD \u00B7 ' + (date || '____-__-__'));
-  lines.push('Subject: ' + subj);
-  if (blank || who) lines.push('Who quoted: ' + who);
-  if (blank || quo) lines.push('Quote: "' + quo + '"');
-  if (blank || nts) lines.push('Notes: ' + nts);
-  return lines.join('\n');
-}
-function npMsg(t){ var m = $('npMsg'); if (m) m.textContent = t; }
-function npClear(){
-  ['npSubject', 'npWho', 'npQuote', 'npNotes'].forEach(function(id){ var el = $(id); if (el) el.value = ''; });
-  npInit();
-}
-function npSave(){
-  npInit();
-  if (!npVal('npSubject') && !npVal('npWho') && !npVal('npQuote') && !npVal('npNotes')){ npMsg('Escribe algo primero.'); return false; }
-  var txt = npBuild(false);
-  if (notesDbOn() && !notesDbError){
-    notesDbReq('', { method: 'POST', headers: { 'Prefer': 'return=representation' },
-      body: JSON.stringify({ client_id: notesClientId(), client_name: notesClientName(), body: txt }) })
-    .then(function(rows){
-      var n = (rows && rows[0]) ? notesNormDb(rows[0]) : { dbid: '', cid: notesClientId(), cname: notesClientName(), t: Date.now(), et: 0, x: txt, edits: [] };
-      notesCache.unshift(n);
-      notesCurHas = true; notesRender(); notesBadge();
-      npClear(); npMsg('\u2714 Guardado en las notas de ' + notesClientName());
-    })
-    .catch(function(e){
-      notesDbError = 'No se pudo guardar en la base de datos (' + e.message + '). La nota quedo guardada localmente en este navegador.';
-      notesLocalArr(notesClientId()).push({ dbid: '', cid: notesClientId(), cname: notesClientName(), t: Date.now(), et: 0, x: txt, edits: [] });
-      notesLocalSave(notesClientId());
-      notesCache = notesLocalView(); notesCurHas = true;
-      notesRender(); notesBadge(); notesFoot();
-      npClear(); npMsg('\u2714 Guardado local (sin conexion)');
-    });
-    return true;
-  }
-  notesLocalArr(notesClientId()).push({ dbid: '', cid: notesClientId(), cname: notesClientName(), t: Date.now(), et: 0, x: txt, edits: [] });
-  notesLocalSave(notesClientId());
-  notesCache = notesLocalView(); notesCurHas = true;
-  notesRender(); notesBadge();
-  npClear(); npMsg('\u2714 Guardado en las notas de ' + notesClientName());
-  return true;
-}
-function npCopy(){
-  var t = npBuild(true);
-  function done(){ npMsg('\u2714 Plantilla copiada'); }
-  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(function(){ npCopyFallback(t); done(); }); }
-  else { npCopyFallback(t); done(); }
-}
-function npCopyFallback(t){
-  var ta = document.createElement('textarea');
-  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); } catch(e){}
-  document.body.removeChild(ta);
-}
-npInit();
 // NOTECOLOR_V1 (Sebastian, 2026-11-23): la nota mientras se escribe es un sticky TAN
 // (#F2E3B6); al guardarse, la entrada queda VERDE claro de hoja de datos clasica
 // (#E2EFDA — ver .noteItem). El area de edicion arranca verde (texto = lo guardado)
