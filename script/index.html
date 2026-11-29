@@ -477,7 +477,7 @@ body #pegShowBtn { right: auto; left: 8px; }
 <style>
 /* DRAGSECTIONS_V1 (Sebastian 2026-11-25): reorder case-file sections by dragging.
    EDITMOVE_V1: tap the Edit layout button in the top bar to enter move mode;
-   drag by the handle; order persists in localStorage cfSectionOrderV4
+   drag by the handle; order persists in localStorage cfSectionOrderV5
    (NUMBERED_LAYOUT_V1: V2 starts fresh on Sebastian's numbered default). */
 .ds-sec { position: relative; }
 .ds-handle { display: none; position: absolute; top: 6px; left: 6px; z-index: 60; width: 48px; height: 48px; line-height: 48px; text-align: center; font-size: 24px; color: #fff; background: #0b3d91; border-radius: 8px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
@@ -624,7 +624,7 @@ sideApply();
 <button onclick="document.getElementById('s_impfile').click()" style="margin-left:8px;padding:3px 10px;font-size:0.85em;background:#0b3d91;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit">Importar JSON</button>
 <input type="file" id="s_impfile" accept=".json,application/json" style="display:none" onchange="importScriptClients(this)"></div>
 
-<!-- NUMBERED_LAYOUT_V1 (Sebastian 2026-11-25): his numbered order — 1 identity (ds-identity; the CONFIRMED banner renders inside ibL, attached above the name), 2 NOTAS (notesSection), 3 COMISIÓN/FEE (ds-fee), 4 Hoja de cierre (coversheet). Everything else sits below #4. (NOTESUP_V1 2026-11-29: NOTAS moved up from #4 to #2 on Sebastian's order.) -->
+<!-- NUMBERED_LAYOUT_V1 (Sebastian 2026-11-25): his numbered order — 1 identity (ds-identity; the CONFIRMED banner renders inside ibL, attached above the name), 2 SITUACION ACTUAL x2 (ds-trapgrid), 3 COMISIÓN/FEE (ds-fee), 4 Hoja de cierre (coversheet), 5 NOTAS + DISPOSICION (notesSection) at the very bottom. (NOTESDOWN_V1 2026-11-29: Sebastian moved NOTAS/DISPOSICION way down and both current-situation panels up top.) -->
 <div id="ds-lead">
 <div id="ds-identity">
   <div class="cbar" id="cbar" style="display:none">
@@ -645,31 +645,6 @@ sideApply();
     </div>
   </div>
 </div>
-  <div class="cpanel" id="notesSection"><!-- NOTESUP_V1: NOTAS is now #2 (right under identity) + core word prompt -->
-  <div class="qsec" style="margin-top:0">📝 NOTAS — HISTORIAL <span class="tmin" id="notesWho"></span></div>
-  <div class="notesTabs"><button id="notesTabClient" class="on" onclick="notesSetView('client')">Este cliente</button><button id="notesTabAll" onclick="notesSetView('all')">Todas</button></div>
-  <div id="dispoBlock" style="border:1px solid #dbe4f0;border-radius:6px;padding:8px 10px;margin:0 0 10px;background:#f8fbff">
-  <div class="qsec" style="margin-top:0">🎯 DISPOSICIÓN · ESTADO · RESULTADO <span class="tmin" id="dispoWho"></span></div>
-  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:end;margin:2px 0 8px">
-    <label class="qf" style="margin:0">RESULTADO MANUAL <select id="d_manual" onchange="setDispo(this.value)" style="font-weight:800"><option value="">Sin marcar</option><option value="NEW">NEW — Sin trabajar</option><option value="NO GO">NO GO — No va</option><option value="FU">FU — Seguimiento</option><option value="HOTTEST FU">🔥 HOTTEST FU</option><option value="QUOTED">QUOTED — Cotizado</option><option value="APT SET">APT SET — Cita agendada</option><option value="SOLD">SOLD — Vendido</option><option value="RS">RS — Reprogramado</option><option value="NA">NA — No contestó</option><option value="NQ">NQ — No califica</option><option value="NO">NO — No interesado</option><option value="CHARGED">CHARGED — Cobrado</option><option value="COM PAID">COM PAID — Comisión pagada</option></select></label>
-    <span class="qsm" id="d_lastapt" style="font-weight:700">ÚLTIMA CITA: —</span>
-    <span class="qsm" id="d_nextapt" style="font-weight:700">PRÓXIMA CITA: —</span>
-  </div>
-  <label class="qf">DISPOSICIÓN <select id="d_dispo" onchange="dispoSave()"><option value="">Sin marcar</option><option value="activo">Activo</option><option value="en seguimiento">En seguimiento</option><option value="vendido">Vendido</option><option value="reprogramado">Reprogramado</option><option value="no interesado">No interesado</option><option value="no califica">No califica</option><option value="perdido">Perdido</option></select></label>
-  <label class="qf">ESTADO DEL LEAD <select id="d_status" onchange="dispoSave()"><option value="">Sin marcar</option><option value="nuevo">Nuevo</option><option value="contactado">Contactado</option><option value="en seguimiento">En seguimiento</option><option value="cerrado">Cerrado</option><option value="perdido">Perdido</option></select></label>
-  <label class="qf">RESULTADO DE LA LLAMADA <select id="d_outcome" onchange="dispoSave()"><option value="">Sin marcar</option><option value="SOLD">SOLD — Vendido</option><option value="FU">FU — Seguimiento</option><option value="RS">RS — Reprogramado</option><option value="NA">NA — No contestó</option><option value="NO">NO — No interesado</option><option value="NO GO">NO GO — No va</option><option value="NQ">NQ — No califica</option></select></label>
-  <label class="qf">PRÓXIMO SEGUIMIENTO <select id="d_futype" onchange="dispoSave()"><option value="">Sin seguimiento</option><option value="evento">Evento de 15 minutos</option><option value="tarea">Tarea</option><option value="ca">Revisar con el CA</option></select></label>
-  <label class="qf">FECHA DEL SEGUIMIENTO <input id="d_fudate" type="date" onchange="dispoSave()"></label>
-  <label class="qf">HORA <span><input id="d_futime" type="time" onchange="dispoSave()" style="width:125px"> <select id="d_fuampm" onchange="dispoSave()" style="padding:4px;font-size:0.95em;font-family:inherit;"><option value="">AM/PM</option><option value="AM">AM</option><option value="PM">PM</option></select></span></label>
-  <div class="qsm" id="d_summary"></div>
-  </div>
-  <input id="notesCore" type="text" placeholder="Core word (palabra clave)…" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #c9dcf7;border-radius:6px;font-family:inherit;font-size:.95em;margin:0 0 8px">
-  <textarea id="notesArea" placeholder="Escribe una nota nueva y pulsa Guardar nota — queda guardada con la fecha y hora de hoy."></textarea>
-  <button id="notesAddBtn" onclick="notesAdd()">💾 Guardar nota</button>
-  <div class="notesTools"><input id="notesSearch" type="text" placeholder="🔎 Buscar en las notas…" oninput="notesRender()"><input id="notesDate" type="date" onchange="notesRender()"><button class="notesClearBtn" onclick="notesClearFilters()">Limpiar filtros</button></div>
-  <div id="notesList"></div>
-  <div class="notesFoot" id="notesFoot">Modo local — falta conectar la base de datos.</div>
-  </div>
 <!-- TRAPGRID_V1: SITUACION + DESGLOSE side by side above MI FEE (Sebastian 2026-11-25) -->
 <div class="calcgrid" id="ds-trapgrid"><div class="cpanel cpanel-trap" id="ds-situacion">
   <div class="qsec" style="margin-top:0">🏨 SITUACIÓN DEL RESORT — LA TRAMPA ACTUAL</div>
@@ -857,6 +832,31 @@ sideApply();
   <h2>📋 Hoja de cierre del deal <button onclick="window.print()" class="csprint">🖨 Imprimir</button></h2>
   <div id="cs_body"><span class="tmin">Selecciona un cliente arriba para generar la hoja de cierre.</span></div>
 </section>
+  <div class="cpanel" id="notesSection"><!-- NOTESDOWN_V1 (Sebastian 2026-11-29): NOTAS + DISPOSICION moved to the BOTTOM of the lead column; both current-situation panels (ds-trapgrid) sit at the top under identity. -->
+  <div class="qsec" style="margin-top:0">📝 NOTAS — HISTORIAL <span class="tmin" id="notesWho"></span></div>
+  <div class="notesTabs"><button id="notesTabClient" class="on" onclick="notesSetView('client')">Este cliente</button><button id="notesTabAll" onclick="notesSetView('all')">Todas</button></div>
+  <div id="dispoBlock" style="border:1px solid #dbe4f0;border-radius:6px;padding:8px 10px;margin:0 0 10px;background:#f8fbff">
+  <div class="qsec" style="margin-top:0">🎯 DISPOSICIÓN · ESTADO · RESULTADO <span class="tmin" id="dispoWho"></span></div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:end;margin:2px 0 8px">
+    <label class="qf" style="margin:0">RESULTADO MANUAL <select id="d_manual" onchange="setDispo(this.value)" style="font-weight:800"><option value="">Sin marcar</option><option value="NEW">NEW — Sin trabajar</option><option value="NO GO">NO GO — No va</option><option value="FU">FU — Seguimiento</option><option value="HOTTEST FU">🔥 HOTTEST FU</option><option value="QUOTED">QUOTED — Cotizado</option><option value="APT SET">APT SET — Cita agendada</option><option value="SOLD">SOLD — Vendido</option><option value="RS">RS — Reprogramado</option><option value="NA">NA — No contestó</option><option value="NQ">NQ — No califica</option><option value="NO">NO — No interesado</option><option value="CHARGED">CHARGED — Cobrado</option><option value="COM PAID">COM PAID — Comisión pagada</option></select></label>
+    <span class="qsm" id="d_lastapt" style="font-weight:700">ÚLTIMA CITA: —</span>
+    <span class="qsm" id="d_nextapt" style="font-weight:700">PRÓXIMA CITA: —</span>
+  </div>
+  <label class="qf">DISPOSICIÓN <select id="d_dispo" onchange="dispoSave()"><option value="">Sin marcar</option><option value="activo">Activo</option><option value="en seguimiento">En seguimiento</option><option value="vendido">Vendido</option><option value="reprogramado">Reprogramado</option><option value="no interesado">No interesado</option><option value="no califica">No califica</option><option value="perdido">Perdido</option></select></label>
+  <label class="qf">ESTADO DEL LEAD <select id="d_status" onchange="dispoSave()"><option value="">Sin marcar</option><option value="nuevo">Nuevo</option><option value="contactado">Contactado</option><option value="en seguimiento">En seguimiento</option><option value="cerrado">Cerrado</option><option value="perdido">Perdido</option></select></label>
+  <label class="qf">RESULTADO DE LA LLAMADA <select id="d_outcome" onchange="dispoSave()"><option value="">Sin marcar</option><option value="SOLD">SOLD — Vendido</option><option value="FU">FU — Seguimiento</option><option value="RS">RS — Reprogramado</option><option value="NA">NA — No contestó</option><option value="NO">NO — No interesado</option><option value="NO GO">NO GO — No va</option><option value="NQ">NQ — No califica</option></select></label>
+  <label class="qf">PRÓXIMO SEGUIMIENTO <select id="d_futype" onchange="dispoSave()"><option value="">Sin seguimiento</option><option value="evento">Evento de 15 minutos</option><option value="tarea">Tarea</option><option value="ca">Revisar con el CA</option></select></label>
+  <label class="qf">FECHA DEL SEGUIMIENTO <input id="d_fudate" type="date" onchange="dispoSave()"></label>
+  <label class="qf">HORA <span><input id="d_futime" type="time" onchange="dispoSave()" style="width:125px"> <select id="d_fuampm" onchange="dispoSave()" style="padding:4px;font-size:0.95em;font-family:inherit;"><option value="">AM/PM</option><option value="AM">AM</option><option value="PM">PM</option></select></span></label>
+  <div class="qsm" id="d_summary"></div>
+  </div>
+  <input id="notesCore" type="text" placeholder="Core word (palabra clave)…" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #c9dcf7;border-radius:6px;font-family:inherit;font-size:.95em;margin:0 0 8px">
+  <textarea id="notesArea" placeholder="Escribe una nota nueva y pulsa Guardar nota — queda guardada con la fecha y hora de hoy."></textarea>
+  <button id="notesAddBtn" onclick="notesAdd()">💾 Guardar nota</button>
+  <div class="notesTools"><input id="notesSearch" type="text" placeholder="🔎 Buscar en las notas…" oninput="notesRender()"><input id="notesDate" type="date" onchange="notesRender()"><button class="notesClearBtn" onclick="notesClearFilters()">Limpiar filtros</button></div>
+  <div id="notesList"></div>
+  <div class="notesFoot" id="notesFoot">Modo local — falta conectar la base de datos.</div>
+  </div>
   
 </div>
 
@@ -5649,7 +5649,7 @@ function mobToggleFn(){
    every section gets a big drag handle, section contents go inert, and a small
    bar appears (Done / Reset layout). Dragging is pointer-based (mouse + touch).
    Reordering works WITHIN each container only. The order is a page-level
-   preference saved in localStorage cfSectionOrderV4 and re-applied on every
+   preference saved in localStorage cfSectionOrderV5 and re-applied on every
    load; it survives client switches because the sections are static HTML
    (only their data re-renders).
    NUMBERED_LAYOUT_V1 (2026-11-25): the built-in default IS Sebastian's numbered
@@ -5658,9 +5658,9 @@ function mobToggleFn(){
    The key bumped V1 -> V2 so his phone drops the experimental V1 order and
    picks up this default; Reset layout restores THIS numbered order. */
 (function(){
-  var LSKEY = 'cfSectionOrderV4';
+  var LSKEY = 'cfSectionOrderV5';
   var GROUPS = [
-    { key: 'lead',       secs: ['ds-identity', 'notesSection', 'ds-trapgrid', 'ds-fee', 'coversheet'] },
+    { key: 'lead',       secs: ['ds-identity', 'ds-trapgrid', 'ds-fee', 'coversheet', 'notesSection'] },
     { key: 'aside',      secs: ['ds-segfu', 'ds-calc', 'eodBar', 'saveBlockMoved', 'emailBtnsMoved'] },
     { key: 'trapgrid',   secs: ['ds-situacion', 'ds-mid', 'ds-prestamo'] },
     { key: 'bottomgrid', secs: ['ds-tareas', 'ds-documentos', 'ds-fisico'] }
