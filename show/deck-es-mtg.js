@@ -23,16 +23,16 @@ window.DECK_TEXT_ES_MTG = {
     {
      "x": "Mi nombre es Sebastian.",
      "s": 0.0,
-     "d": 1.26
+     "d": 2.57
     },
     {
      "x": "Tenemos una llamada agendada para hoy para revisar su caso y la posible cancelación de su tiempo compartido.",
-     "s": 1.26,
-     "d": 5.66
+     "s": 2.57,
+     "d": 11.57
     }
    ],
    "start": 0.0,
-   "dur": 6.92,
+   "dur": 14.14,
    "img": 1015
   },
   {
@@ -42,12 +42,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Ahora, obviamente, tengo acá todos los datos que ustedes compartieron y el cuestionario que llenaron.",
-     "s": 6.92,
-     "d": 4.72
+     "s": 14.14,
+     "d": 9.64
     }
    ],
-   "start": 6.92,
-   "dur": 4.72,
+   "start": 14.14,
+   "dur": 9.64,
    "img": 1047
   },
   {
@@ -57,12 +57,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "{{CA}} es un Case Analyst.",
-     "s": 11.64,
-     "d": 1.57
+     "s": 23.78,
+     "d": 3.21
     }
    ],
-   "start": 11.64,
-   "dur": 1.57,
+   "start": 23.78,
+   "dur": 3.21,
    "img": 1035
   },
   {
@@ -72,12 +72,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Su trabajo es determinar si el caso de ustedes tiene el peso requerido y es lo suficientemente fuerte para continuar con el proceso.",
-     "s": 13.21,
-     "d": 7.23
+     "s": 26.99,
+     "d": 14.79
     }
    ],
-   "start": 13.21,
-   "dur": 7.23,
+   "start": 26.99,
+   "dur": 14.79,
    "img": 1015
   },
   {
@@ -87,12 +87,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Como {{CA}} determinó que su caso tenía el peso requerido, me lo envió para que yo elabore el caso con el cual vamos a estar peleando.",
-     "s": 20.44,
-     "d": 8.18
+     "s": 41.78,
+     "d": 16.71
     }
    ],
-   "start": 20.44,
-   "dur": 8.18,
+   "start": 41.78,
+   "dur": 16.71,
    "img": 1047
   },
   {
@@ -102,12 +102,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Nosotros solamente tomamos casos en los que podemos garantizar al 100% la cancelación de su tiempo compartido.",
-     "s": 28.62,
-     "d": 5.35
+     "s": 58.49,
+     "d": 10.93
     }
    ],
-   "start": 28.62,
-   "dur": 5.35,
+   "start": 58.49,
+   "dur": 10.93,
    "img": 1035
   },
   {
@@ -117,12 +117,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Para tener esa certeza, necesito entender con precisión cuál fue su punto de vista y su posición durante toda la experiencia que han tenido hasta el momento.",
-     "s": 33.97,
-     "d": 8.49
+     "s": 69.42,
+     "d": 17.36
     }
    ],
-   "start": 33.97,
-   "dur": 8.49,
+   "start": 69.42,
+   "dur": 17.36,
    "img": 1015
   },
   {
@@ -132,12 +132,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Entonces, por favor, en sus propias palabras: ¿por qué quieren anular esta obligación y devolverle la propiedad al resort (developer)?",
-     "s": 42.46,
-     "d": 6.29
+     "s": 86.78,
+     "d": 12.86
     }
    ],
-   "start": 42.46,
-   "dur": 6.29,
+   "start": 86.78,
+   "dur": 12.86,
    "img": 1047
   },
   {
@@ -147,17 +147,17 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Muy bien.",
-     "s": 48.75,
-     "d": 0.63
+     "s": 99.64,
+     "d": 1.29
     },
     {
      "x": "Entonces, si pudieran volver a tomar esa decisión, ¿no habrían comprado la propiedad?",
-     "s": 49.38,
-     "d": 4.09
+     "s": 100.93,
+     "d": 8.36
     }
    ],
-   "start": 48.75,
-   "dur": 4.72,
+   "start": 99.64,
+   "dur": 9.65,
    "img": 1035
   },
   {
@@ -167,12 +167,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Muy bien.",
-     "s": 53.47,
-     "d": 0.63
+     "s": 109.29,
+     "d": 1.29
     }
    ],
-   "start": 53.47,
-   "dur": 0.63,
+   "start": 109.29,
+   "dur": 1.29,
    "img": 1015
   },
   {
@@ -182,12 +182,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "El objetivo de mis preguntas será determinar si, durante la presentación, utilizaron tácticas engañosas, proporcionaron información falsa u omitieron información material para inducirlos a firmar el contrato.",
-     "s": 54.1,
-     "d": 8.49
+     "s": 110.58,
+     "d": 17.36
     }
    ],
-   "start": 54.1,
-   "dur": 8.49,
+   "start": 110.58,
+   "dur": 17.36,
    "img": 1047
   },
   {
@@ -197,12 +197,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Ahora, aunque el contrato que firmaron sea impenetrable, no vamos a pelear contra el contrato en sí.",
-     "s": 62.59,
-     "d": 5.35
+     "s": 127.94,
+     "d": 10.93
     }
    ],
-   "start": 62.59,
-   "dur": 5.35,
+   "start": 127.94,
+   "dur": 10.93,
    "img": 1035
   },
   {
@@ -212,12 +212,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "La firma está por todos lados y, legalmente, ustedes aparecen registrados como propietarios en las escrituras.",
-     "s": 67.94,
-     "d": 5.03
+     "s": 138.87,
+     "d": 10.29
     }
    ],
-   "start": 67.94,
-   "dur": 5.03,
+   "start": 138.87,
+   "dur": 10.29,
    "img": 1015
   },
   {
@@ -227,12 +227,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "La cuestión es que entrar en una transacción de propiedad representa un compromiso permanente.",
-     "s": 72.97,
-     "d": 4.4
+     "s": 149.16,
+     "d": 9.0
     }
    ],
-   "start": 72.97,
-   "dur": 4.4,
+   "start": 149.16,
+   "dur": 9.0,
    "img": 1047
   },
   {
@@ -242,12 +242,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Sin embargo, ustedes están protegidos por los derechos del consumidor, principalmente el derecho a recibir información completa y veraz antes de asumir una obligación contractual.",
-     "s": 77.37,
-     "d": 7.86
+     "s": 158.16,
+     "d": 16.07
     }
    ],
-   "start": 77.37,
-   "dur": 7.86,
+   "start": 158.16,
+   "dur": 16.07,
    "img": 1035
   },
   {
@@ -257,12 +257,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Lo que tenemos que determinar es si les proporcionaron la información legalmente requerida o si, por el contrario, los indujeron a contratar mediante información falsa, engañosa o incompleta.",
-     "s": 85.23,
-     "d": 8.81
+     "s": 174.23,
+     "d": 18.0
     }
    ],
-   "start": 85.23,
-   "dur": 8.81,
+   "start": 174.23,
+   "dur": 18.0,
    "img": 1015
   },
   {
@@ -272,12 +272,12 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Tenemos que demostrar que ustedes no habrían firmado si hubieran recibido toda la información necesaria para tomar una decisión informada.",
-     "s": 94.04,
-     "d": 6.29
+     "s": 192.23,
+     "d": 12.86
     }
    ],
-   "start": 94.04,
-   "dur": 6.29,
+   "start": 192.23,
+   "dur": 12.86,
    "img": 1047
   },
   {
@@ -287,238 +287,13 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Primero, quiero enseñarles los números que tengo acá para asegurarme de que entiendo al 100% qué es lo que ustedes están pagando.",
-     "s": 100.33,
-     "d": 6.92
+     "s": 205.09,
+     "d": 14.13
     }
    ],
-   "start": 100.33,
-   "dur": 6.92,
+   "start": 205.09,
+   "dur": 14.13,
    "img": 1035
-  },
-  {
-   "sec": "CONFIRMAR NÚMEROS Y COST BUILD-UP",
-   "kind": "text",
-   "panel": "confirm",
-   "sentences": [
-    {
-     "x": "Primeramente quiero enseñarles los números que tengo acá para asegurarme de que entiendo al 100% qué es lo que ustedes están pagando,",
-     "s": 107.25,
-     "d": 7.66
-    }
-   ],
-   "start": 107.25,
-   "dur": 7.66,
-   "img": 1016
-  },
-  {
-   "sec": "EL CONTRATO IMPENETRABLE",
-   "kind": "text",
-   "sentences": [
-    {
-     "x": "Y sí, sacamos a muchos propietarios de {{RESORT}}. Estoy hablando de más de media docena {{CAD}}.",
-     "s": 132.94,
-     "d": 8.24
-    }
-   ],
-   "panel": null,
-   "start": 114.91,
-   "dur": 8.24,
-   "img": 1048
-  },
-  {
-   "sec": "EL CONTRATO IMPENETRABLE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Antes de hacerles las preguntas, quiero que entiendan algo importante sobre este contrato.",
-     "s": 142.21,
-     "d": 7.69
-    }
-   ],
-   "start": 123.15,
-   "dur": 7.69,
-   "img": 1048
-  },
-  {
-   "sec": "EL CONTRATO IMPENETRABLE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Este contrato es impenetrable.",
-     "s": 149.9,
-     "d": 3.46
-    }
-   ],
-   "start": 130.84,
-   "dur": 3.46,
-   "img": 1029
-  },
-  {
-   "sec": "EL CONTRATO IMPENETRABLE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Es un contrato de bienes raíces, y está diseñado para una sola cosa: que ustedes y su familia sigan pagando tarifas de mantenimiento por generaciones.",
-     "s": 153.36,
-     "d": 11.65
-    }
-   ],
-   "start": 134.3,
-   "dur": 11.65,
-   "img": 164
-  },
-  {
-   "sec": "EL CONTRATO IMPENETRABLE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "No hay abogado que pueda pelear el contrato en sí.",
-     "s": 165.01,
-     "d": 4.23
-    },
-    {
-     "x": "Su firma está en todas las páginas.",
-     "s": 169.24,
-     "d": 3.84
-    }
-   ],
-   "start": 145.95,
-   "dur": 8.07,
-   "img": 1040
-  },
-  {
-   "sec": "EL CONTRATO IMPENETRABLE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Y el contrato lo dice claramente: no lo pueden vender, no lo pueden rentar, y cuando ustedes ya no estén, pasa a sus herederos.",
-     "s": 173.08,
-     "d": 10.35
-    }
-   ],
-   "start": 154.02,
-   "dur": 10.35,
-   "img": 1048
-  },
-  {
-   "sec": "EL CONTRATO IMPENETRABLE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Y esto es lo que nos separa de los demás.",
-     "s": 183.43,
-     "d": 5.19
-    }
-   ],
-   "start": 164.37,
-   "dur": 5.19,
-   "img": 1029
-  },
-  {
-   "sec": "EL CONTRATO IMPENETRABLE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Llevamos 17 años haciendo esto.",
-     "s": 188.62,
-     "d": 3.99
-    },
-    {
-     "x": "Nosotros no peleamos con ellos.",
-     "s": 192.61,
-     "d": 3.65
-    },
-    {
-     "x": "No los amenazamos con la corte.",
-     "s": 196.26,
-     "d": 3.46
-    }
-   ],
-   "start": 169.56,
-   "dur": 11.1,
-   "img": 164
-  },
-  {
-   "sec": "EL CONTRATO IMPENETRABLE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Tenemos un arreglo con ellos: si demostramos suficientes hallazgos en su caso — el mínimo es de $88,000 — ellos anulan el contrato.",
-     "s": 199.72,
-     "d": 11.31
-    }
-   ],
-   "start": 180.66,
-   "dur": 11.31,
-   "img": 1040
-  },
-  {
-   "sec": "EL CONTRATO IMPENETRABLE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Y esos hallazgos provienen directamente de las respuestas que ustedes me van a dar.",
-     "s": 211.03,
-     "d": 7.21
-    }
-   ],
-   "start": 191.97,
-   "dur": 7.21,
-   "img": 1048
-  },
-  {
-   "sec": "EL CONTRATO IMPENETRABLE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Porque lo que vamos a demostrar es esto: que ustedes jamás habrían firmado ese contrato si les hubieran dicho la verdad.",
-     "s": 218.24,
-     "d": 7.64
-    }
-   ],
-   "start": 199.18,
-   "dur": 7.64,
-   "img": 1029
-  },
-  {
-   "sec": "EL CONTRATO IMPENETRABLE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Si ellos hubieran hecho su trabajo y hubieran sido honestos con ustedes, ustedes no estarían en este contrato.",
-     "s": 225.88,
-     "d": 8.7
-    }
-   ],
-   "start": 206.82,
-   "dur": 8.7,
-   "img": 164
-  },
-  {
-   "sec": "EL CONTRATO IMPENETRABLE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Por eso les voy a hacer unas preguntas.",
-     "s": 234.58,
-     "d": 3.7
-    }
-   ],
-   "start": 215.52,
-   "dur": 3.7,
-   "img": 1040
   },
   {
    "sec": "EL CONTRATO IMPENETRABLE",
