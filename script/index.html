@@ -5200,6 +5200,10 @@ function notesAdd(){
   var txt = (ta.value || '').trim();
   var coreEl = $('notesCore'); var core = coreEl ? (coreEl.value || '').trim() : '';
   if (!txt && !core) return false;
+  // NOTESGUARD_V1 (2026-11-30): una nota sin cliente seleccionado NUNCA cae en silencio a General.
+  if (notesClientId() === 'global'){
+    if (!window.confirm('\u26A0\uFE0F No hay cliente seleccionado.\n\nEsta nota se guardaria en GENERAL, no en la ficha de un cliente.\n\n\u00BFGuardarla en General de todos modos?')) return false;
+  }
   if (core) txt = 'Core word: ' + core + (txt ? '\n' + txt : '');
   if (coreEl) coreEl.value = '';
   ta.value = ''; ta.classList.remove('noteDirty'); // NOTECOLOR_V1: guardada -> fuera el tan; la entrada nueva entra verde en la lista
