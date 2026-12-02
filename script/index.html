@@ -933,6 +933,8 @@ sideApply();
     <button id="emailBtn" type="button" onclick="qEmailHtml()">📧 EMAIL PRE-CITA</button>
     <button id="comboBtn" type="button" onclick="qComboHtml()">🧾 EMAIL COMPLETO</button>
     <button id="walkBtn" type="button" onclick="qWalkHtml()">✉️ EMAIL OUT</button>
+    <!-- STOPAY_EMAIL_V1 -->
+    <button id="stopayBtn" type="button" onclick="qStopayHtml()">✉️ SI DEJAS DE PAGAR</button>
     <!-- INTRO_EMAIL_V1 -->
     <button id="introBtn" type="button" onclick="qIntroHtml()">📧 INTRO</button>
     <!-- FU_EMAIL_V1 -->
@@ -2346,6 +2348,7 @@ window.__qDocRender = function(kind, L){
   if (kind === 'ca') return qCaBuild(L);
   if (kind === 'cb') return qCbBuild(L);
   if (kind === 'walk') return qWalkBuild(L);
+  if (kind === 'stopay') return qStopayBuild(L);
   if (kind === 'intro') return qIntroBuild(L);
   if (kind === 'research') return qResearchBuild(L);
   if (kind === 'reviews') return qReviewsBuild(L);
@@ -3170,19 +3173,19 @@ function qQuote48Build(L){
 // (sebastian.short@linxlegal.com) — nothing is ever sent from here. No quality gate: this is a
 // save/education email, usable before or after a sale.
 var WALK_VIDEOS = [
-  { id: 'cartoon', url: 'https://www.nofirmaria.com/cartoon-video.mp4', es: 'Si dejas de pagar — qué pasa, paso a paso', en: 'If you stop paying — what happens, step by step', ses: 'La escalación completa si dejas de pagar, en un video corto.', sen: 'The full escalation if you stop paying, in one short video.', def: 1 },
-  { id: 'intro', url: 'https://investiganos.com/intro-video.mp4', es: 'Tu contrato: lo que no te dijeron', en: 'Your contract: what they did not tell you', ses: 'Lo que el resort no te dijo antes de firmar.', sen: 'What the resort did not tell you before you signed.', def: 1 },
-  { id: 'redweek', url: 'https://investiganos.com/redweek-video.mp4', es: 'RedWeek — precios por noche', en: 'RedWeek — nightly prices', ses: 'Precios reales por noche: rentar sale más barato que ser dueño.', sen: 'Real nightly prices: renting is cheaper than owning.', def: 1 },
-  { id: 'ebay', url: 'https://investiganos.com/ebay-video.mp4', es: 'eBay — tiempos compartidos a $1', en: 'eBay — timeshares for $1', ses: 'El valor real de reventa de un tiempo compartido.', sen: 'The real resale value of a timeshare.', def: 1 },
-  { id: 'interest', url: 'https://investiganos.com/interest-video.mp4', es: 'La cuota: el interés que duplica el precio', en: 'The payment: interest that doubles the price', ses: 'Cómo el interés duplica lo que pagas por tu contrato.', sen: 'How interest doubles what you pay for your contract.', def: 1 },
-  { id: 'fees', url: 'https://investiganos.com/fees-video.mp4', es: 'Las tarifas de mantenimiento que nunca terminan', en: 'Maintenance fees that never end', ses: 'Suben cada año, para siempre — y pasan a tu familia.', sen: 'They rise every year, forever — and they pass to your family.', def: 1 },
-  { id: 'heirs', url: 'https://investiganos.com/heirs-video.mp4', es: 'Tus herederos lo heredan, quieran o no', en: 'Your heirs inherit it, whether they want it or not', ses: 'Un tiempo compartido es propiedad real: alguien siempre tiene que ser el dueño.', sen: 'A timeshare is real property: someone always has to be the owner.', def: 1 },
-  { id: 'bestco', url: 'https://investiganos.com/best-company-video.mp4', es: 'Best Company — #1 en cancelación de tiempos compartidos', en: 'Best Company — #1 in timeshare cancellation', ses: 'La empresa #1 en cancelación de tiempos compartidos, con un score de 9.5 de 10.', sen: 'The #1 timeshare cancellation company, with a score of 9.5 out of 10.', def: 1 },
-  { id: 'bbb', url: 'https://investiganos.com/bbb-video.mp4', es: 'Better Business Bureau — calificación A+', en: 'Better Business Bureau — A+ rating', ses: 'Acreditados ante el BBB con calificación A+ desde 2017.', sen: 'BBB accredited with an A+ rating since 2017.', def: 1 },
-  { id: 'google', url: 'https://investiganos.com/google-video.mp4', es: 'Reseñas de Google', en: 'Google reviews', ses: 'Lo que dicen nuestros clientes, sin editar.', sen: 'What our clients say, unedited.', def: 1 },
-  { id: 'about', url: 'https://investiganos.com/about-video.mp4', es: 'Conoce a Linx Legal', en: 'Meet Linx Legal', ses: 'Quiénes somos y cómo trabajamos tu caso.', sen: 'Who we are and how we work your case.', def: 1 },
-  { id: 'full', url: 'https://investiganos.com/homepage-proof-video.mp4', es: 'VIDEO COMPLETO — todo en un solo video', en: 'FULL VIDEO — everything in one video', ses: 'Todos los videos en uno solo.', sen: 'All the videos in one.', def: 1 },
-  { id: 'sebastian', url: 'https://investiganos.com/sebastian-video.mp4', es: 'Sebastian Short · Tu asesor', en: 'Sebastian Short · Your advisor', ses: 'Conoce a tu asesor.', sen: 'Meet your advisor.', def: 0 }
+  { id: 'cartoon', url: 'https://sebastianlinks.com/videos/cartoon-video.mp4', es: 'Si dejas de pagar — qué pasa, paso a paso', en: 'If you stop paying — what happens, step by step', ses: 'La escalación completa si dejas de pagar, en un video corto.', sen: 'The full escalation if you stop paying, in one short video.', def: 1 },
+  { id: 'intro', url: 'https://sebastianlinks.com/videos/intro-video.mp4', es: 'Tu contrato: lo que no te dijeron', en: 'Your contract: what they did not tell you', ses: 'Lo que el resort no te dijo antes de firmar.', sen: 'What the resort did not tell you before you signed.', def: 1 },
+  { id: 'redweek', url: 'https://sebastianlinks.com/videos/redweek-video.mp4', es: 'RedWeek — precios por noche', en: 'RedWeek — nightly prices', ses: 'Precios reales por noche: rentar sale más barato que ser dueño.', sen: 'Real nightly prices: renting is cheaper than owning.', def: 1 },
+  { id: 'ebay', url: 'https://sebastianlinks.com/videos/ebay-video.mp4', es: 'eBay — tiempos compartidos a $1', en: 'eBay — timeshares for $1', ses: 'El valor real de reventa de un tiempo compartido.', sen: 'The real resale value of a timeshare.', def: 1 },
+  { id: 'interest', url: 'https://sebastianlinks.com/videos/interest-video.mp4', es: 'La cuota: el interés que duplica el precio', en: 'The payment: interest that doubles the price', ses: 'Cómo el interés duplica lo que pagas por tu contrato.', sen: 'How interest doubles what you pay for your contract.', def: 1 },
+  { id: 'fees', url: 'https://sebastianlinks.com/videos/fees-video.mp4', es: 'Las tarifas de mantenimiento que nunca terminan', en: 'Maintenance fees that never end', ses: 'Suben cada año, para siempre — y pasan a tu familia.', sen: 'They rise every year, forever — and they pass to your family.', def: 1 },
+  { id: 'heirs', url: 'https://sebastianlinks.com/videos/heirs-video.mp4', es: 'Tus herederos lo heredan, quieran o no', en: 'Your heirs inherit it, whether they want it or not', ses: 'Un tiempo compartido es propiedad real: alguien siempre tiene que ser el dueño.', sen: 'A timeshare is real property: someone always has to be the owner.', def: 1 },
+  { id: 'bestco', url: 'https://sebastianlinks.com/videos/best-company-video.mp4', es: 'Best Company — #1 en cancelación de tiempos compartidos', en: 'Best Company — #1 in timeshare cancellation', ses: 'La empresa #1 en cancelación de tiempos compartidos, con un score de 9.5 de 10.', sen: 'The #1 timeshare cancellation company, with a score of 9.5 out of 10.', def: 1 },
+  { id: 'bbb', url: 'https://sebastianlinks.com/videos/bbb-video.mp4', es: 'Better Business Bureau — calificación A+', en: 'Better Business Bureau — A+ rating', ses: 'Acreditados ante el BBB con calificación A+ desde 2017.', sen: 'BBB accredited with an A+ rating since 2017.', def: 1 },
+  { id: 'google', url: 'https://sebastianlinks.com/videos/google-video.mp4', es: 'Reseñas de Google', en: 'Google reviews', ses: 'Lo que dicen nuestros clientes, sin editar.', sen: 'What our clients say, unedited.', def: 1 },
+  { id: 'about', url: 'https://sebastianlinks.com/videos/about-video.mp4', es: 'Conoce a Linx Legal', en: 'Meet Linx Legal', ses: 'Quiénes somos y cómo trabajamos tu caso.', sen: 'Who we are and how we work your case.', def: 1 },
+  { id: 'full', url: 'https://sebastianlinks.com/videos/homepage-proof-video.mp4', es: 'VIDEO COMPLETO — todo en un solo video', en: 'FULL VIDEO — everything in one video', ses: 'Todos los videos en uno solo.', sen: 'All the videos in one.', def: 1 },
+  { id: 'sebastian', url: 'https://sebastianlinks.com/videos/sebastian-video.mp4', es: 'Sebastian Short · Tu asesor', en: 'Sebastian Short · Your advisor', ses: 'Conoce a tu asesor.', sen: 'Meet your advisor.', def: 0 }
 ];
 function qWalkFirst(){ var n = String((cur && cur.name) || '').split(/[\/&]/)[0].trim(); return n.split(/\s+/)[0] || n; }
 function qWalkHtml(){
@@ -3309,6 +3312,111 @@ function qWalkBuild(L){
   h += '</body></html>';
   return h;
 }
+// ===== STOP-PAYING EMAIL (STOPAY_EMAIL_V1) (Sebastian, 2026-12-02): dedicated email option —
+// "what happens if you stop paying WITHOUT representation" — the walk-away argument plus the
+// difference representation makes, with the stop-paying cartoon hosted on sebastianlinks.com
+// (the old nofirmaria.com / investiganos.com .mp4 URLs are dead — they redirect to linxlegal.com).
+// Mirrors the EMAIL OUT doc pattern: QDOC_BAR, COPY FORMATTED EMAIL, OPEN IN GMAIL, ES/EN toggle,
+// same Linx header + signature. No quality gate. Nothing is ever sent from here.
+function qStopayHtml(){
+  if (!cur){ alert('Selecciona un cliente primero.'); return; }
+  qDocOpen(qStopayBuild(qDocDefLang()));
+}
+function qStopayBuild(L){
+  var en = (L === 'en');
+  var first = qWalkFirst();
+  var vid = en
+    ? { url: 'https://sebastianlinks.com/videos/if-you-stop-paying.mp4', t: 'If you stop paying — what happens, step by step', s: 'The full escalation if you stop paying, in one short video.' }
+    : { url: 'https://sebastianlinks.com/videos/cartoon-video.mp4', t: 'Si dejas de pagar — qué pasa, paso a paso', s: 'La escalación completa si dejas de pagar, en un video corto.' };
+  var T = en ? {
+    greet: 'Hi',
+    p1: 'Before you decide anything, I want you to know the truth about what happens if you simply stop paying on your timeshare without representation, because nobody is going to explain it this clearly:',
+    p2: 'Your contract does not disappear because you stop paying. The contract stays alive, the balance keeps growing, and the resort has every legal right to collect it.',
+    hM: 'If you have a loan (the monthly payment):',
+    m: ['Every late payment adds late fees and interest on the balance.',
+        'The loan goes into default and moves to collections: calls, letters and collection agencies.',
+        'The default is reported to your credit and damages it for years.',
+        'The resort can foreclose — but on their terms, on their timeline, and the damage to your credit is already done.'],
+    hF: 'Maintenance fees do not stop:',
+    f: ['They keep accruing every year, whether you pay or not, whether you use the property or not.',
+        'With late charges, they can become a lien against your property.',
+        'And because it is real property, that obligation passes to your heirs.'],
+    red: 'Stopping payment does not set you free. It leaves you alone and unprotected, facing the resort and the collection agencies on your own — and the contract is still there.',
+    hW: 'The difference when you do it WITH representation:',
+    w: ['At Linx Legal we have worked with the resorts for 17 years. We have a strong relationship with them, and that changes everything.',
+        'We have an arrangement with the resort: every client we take into this process never falls in arrears with the resort while their case is in process.',
+        'Your exit is done legally: with a signed release, your name removed from the deed and your credit protected.',
+        'Defaulting alone and unprotected is not the same as exiting the legal way, with a team the resort already knows.'],
+    vintro: 'Watch it in this short video — step by step, what happens if you stop paying:',
+    watch: '&#9654; WATCH VIDEO',
+    lhead: 'And here are the links, so you can check everything on your own:',
+    links: [['Better Business Bureau (A+, accredited)', 'https://www.bbb.org/search?find_text=Linx+Legal'], ['Our Google reviews', 'https://www.google.com/maps/search/Linx+Legal'], ['RedWeek — the real resale value', 'https://www.redweek.com/search'], ['eBay — timeshares selling for $1', 'https://www.ebay.com']],
+    close: 'Getting out of this contract IS possible — but it has to be done the right way: legally, protected, and without falling in arrears. Call me and we will talk it through calmly. I am on your side.',
+    subj: 'What happens if you stop paying — and the difference representation makes',
+    note: 'Copy the formatted email and paste it into your Gmail (sebastian.short@linxlegal.com). Nothing is sent automatically — review before sending.'
+  } : {
+    greet: 'Hola',
+    p1: 'Antes de tomar cualquier decisión, quiero que sepas la verdad sobre lo que pasa si simplemente dejas de pagar tu tiempo compartido sin representación, porque nadie te lo va a explicar así de claro:',
+    p2: 'Tu contrato no desaparece porque dejes de pagar. El contrato sigue vivo, la deuda sigue creciendo, y el resort tiene todo el derecho legal de cobrarla.',
+    hM: 'Si tienes préstamo (la cuota mensual):',
+    m: ['Cada pago atrasado suma cargos por mora e intereses sobre el balance.',
+        'El préstamo entra en incumplimiento (default) y pasa a cobros: llamadas, cartas y agencias de cobranza.',
+        'El incumplimiento se reporta a tu crédito y lo daña por años.',
+        'El resort puede ejecutar la hipoteca (foreclosure) — pero en sus términos, a su tiempo, y el daño a tu crédito ya quedó hecho.'],
+    hF: 'Las tarifas de mantenimiento no paran:',
+    f: ['Se siguen acumulando cada año, pagues o no, uses o no la propiedad.',
+        'Con cargos por mora, pueden convertirse en un gravamen (lien) contra tu propiedad.',
+        'Y como es propiedad real, esa obligación pasa a tus herederos.'],
+    red: 'Dejar de pagar no te libera. Te deja solo, sin protección, enfrentando al resort y a las agencias de cobro por tu cuenta — y el contrato sigue ahí.',
+    hW: 'La diferencia de hacerlo CON representación:',
+    w: ['En Linx Legal llevamos 17 años trabajando con los resorts. Tenemos una relación fuerte con ellos, y eso cambia todo.',
+        'Tenemos un arreglo con el resort: todo cliente que tomamos en este proceso nunca queda en mora con el resort mientras su caso está en proceso.',
+        'Tu salida se hace de forma legal: con una liberación firmada, tu nombre removido de la escritura y tu crédito protegido.',
+        'No es lo mismo incumplir solo y sin protección, que salir por la vía legal con un equipo que el resort ya conoce.'],
+    vintro: 'Míralo en este video corto — paso a paso, lo que pasa si dejas de pagar:',
+    watch: '&#9654; VER VIDEO',
+    lhead: 'Y aquí tienes los enlaces, para que lo compruebes por tu cuenta:',
+    links: [['Better Business Bureau — calificación A+', 'https://www.bbb.org/search?find_text=Linx+Legal'], ['Nuestras reseñas en Google', 'https://www.google.com/maps/search/Linx+Legal'], ['RedWeek — el valor real de reventa', 'https://www.redweek.com/search'], ['eBay — tiempos compartidos vendiéndose por $1', 'https://www.ebay.com']],
+    close: 'Salir de este contrato SÍ es posible — pero se hace de la forma correcta: legalmente, protegido y sin quedar en mora. Llámame y lo hablamos con calma. Estoy de tu lado.',
+    subj: 'Lo que pasa si dejas de pagar — y la diferencia de hacerlo con representación',
+    note: 'Copia el correo con formato y pégalo en tu Gmail (sebastian.short@linxlegal.com). Nada se envía automáticamente — revisa antes de enviar.'
+  };
+  function bullets(arr){ var s = ''; arr.forEach(function(b){ s += '<p style="margin:4px 0 4px 16px;">&#8226; ' + b + '</p>'; }); return s; }
+  function head(t){ return '<div style="font-size:16px;font-weight:700;color:#1a5968;margin:18px 0 6px;">' + t + '</div>'; }
+  var e = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f6;"><tr><td align="center" style="padding:24px 8px;"><table role="presentation" width="640" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(20,50,60,.10);font-family:Arial,Helvetica,sans-serif;">';
+  e += '<tr><td style="background:#1a5968;padding:22px 30px;"><div style="font-size:25px;font-weight:800;color:#ffffff;">Linx Legal</div><div style="font-size:13px;color:#bfe3ea;">' + (en ? 'Timeshare cancellation' : 'Cancelación de tiempos compartidos') + '</div></td></tr>';
+  e += '<tr><td style="padding:26px 30px 8px;font-size:15px;color:#23323b;line-height:1.6;"><p style="margin:0 0 12px;">' + T.greet + ' <b>' + escH(first) + '</b>,</p>';
+  e += '<p style="margin:0 0 12px;">' + T.p1 + '</p>';
+  e += '<p style="margin:0 0 12px;">' + T.p2 + '</p>';
+  e += head(T.hM) + bullets(T.m);
+  e += head(T.hF) + bullets(T.f);
+  e += '<div style="background:#fdecec;border:2px solid #c0392b;border-radius:10px;padding:14px 16px;margin:18px 0;font-weight:700;color:#8e241a;">' + T.red + '</div>';
+  e += head(T.hW) + bullets(T.w);
+  e += '<p style="font-weight:700;color:#1a5968;font-size:16px;margin:20px 0 10px;">&#127916; ' + T.vintro + '</p>';
+  e += '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:10px;"><tr><td style="background:#edf5f6;border:1px solid #cfe0e3;border-radius:10px;padding:14px 16px;"><div style="font-size:16px;font-weight:700;color:#1a5968;">' + vid.t + '</div><div style="font-size:13px;color:#536a72;margin:4px 0 11px;">' + vid.s + '</div><a href="' + vid.url + '" style="display:inline-block;background:#1a5968;color:#ffffff;text-decoration:none;font-weight:700;padding:9px 18px;border-radius:6px;font-size:14px;">' + T.watch + '</a></td></tr></table>';
+  e += '<div style="font-size:16px;font-weight:700;color:#1a5968;margin:20px 0 8px;">&#128279; ' + T.lhead + '</div>';
+  T.links.forEach(function(lk){
+    e += '<p style="margin:7px 0;font-size:14px;"><a href="' + lk[1] + '" style="color:#1f7a8c;font-weight:700;">' + escH(lk[0]) + '</a><br><a href="' + lk[1] + '" style="color:#6c7d84;font-size:12px;">' + lk[1] + '</a></p>';
+  });
+  e += '<p style="margin:18px 0 4px;">' + T.close + '</p>';
+  e += '</td></tr>';
+  e += '<tr><td style="padding:19px 30px;background:#f7f9fa;border-top:1px solid #e5ebed;font-size:13px;color:#536a72;line-height:1.55;">Sebastian Short<br><b>Senior Case Builder · Linx Legal Inc.</b><br><a href="mailto:sebastian.short@linxlegal.com" style="color:#1f7a8c;">sebastian.short@linxlegal.com</a> &nbsp;·&nbsp; (689) 326-8754</td></tr>';
+  e += '</table></td></tr></table>';
+  var h = '<!DOCTYPE html><html lang="' + (en ? 'en' : 'es') + '"><head><meta charset="utf-8"><title>' + 'SI DEJAS DE PAGAR — ' + escH(cur.name) + '</title></head><body style="margin:0;padding:20px 8px;background:#f2f5f6;font-family:Arial,Helvetica,sans-serif;color:#23323b;">';
+  h += '<div ' + QDOC_BAR + '><b>' + '&#9993;&#65039; SI DEJAS DE PAGAR' + '</b><span style="font-size:13px">' + (en ? 'To: ' : 'Para: ') + '<input id="emTo" value="' + escH(cur.email || '') + '" style="padding:5px;border-radius:4px;border:none;min-width:210px"> ' + (en ? 'Subject: ' : 'Asunto: ') + '<input id="emSubj" value="' + escH(T.subj) + '" style="padding:5px;border-radius:4px;border:none;min-width:300px"></span>' +
+    '<button ' + QDOC_BTN + ' onclick="spCopy(this)">&#128203; COPY FORMATTED EMAIL</button>' +
+    '<button ' + QDOC_BTN + ' onclick="spGmail()">&#9993;&#65039; OPEN IN GMAIL</button>' +
+    '<button ' + QDOC_BTN + ' onclick="qLangT(\'stopay\',\'' + (en ? 'es' : 'en') + '\')">' + (en ? '&#127760; ESPAÑOL' : '&#127760; ENGLISH') + '</button>' +
+    '<button ' + QDOC_BTN + ' onclick="qRefresh(\'stopay\')">' + (en ? '🔄 UPDATE DOC' : '🔄 ACTUALIZAR DOC') + '</button>' +
+    '<span style="font-size:12px;opacity:.85">' + T.note + '</span></div>';
+  h += '<div id="eml" contenteditable="true">' + e + '</div>';
+  h += '<scr' + 'ipt>function spCopy(b){var n=document.getElementById("eml");try{navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([n.innerHTML],{type:"text/html"}),"text/plain":new Blob([n.innerText],{type:"text/plain"})})]).then(function(){b.textContent="✅ COPIADO";});}catch(err){var r=document.createRange();r.selectNode(n);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");b.textContent="✅ COPIADO";}}' +
+    'function spGmail(){var to=document.getElementById("emTo").value,su=document.getElementById("emSubj").value,tx=document.getElementById("eml").innerText;window.open("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(to)+"&su="+encodeURIComponent(su)+"&body="+encodeURIComponent(tx),"_blank");}</scr' + 'ipt>';
+  h += qDocToggleJs(en);
+  h += '</body></html>';
+  return h;
+}
+
 // ===== INTRO EMAIL (INTRO_EMAIL_V1) (Sebastian, 2026-11-03): short intro email — FIRST the recent-exits
 // video (stage-video.mp4), THEN the investiganos.com site. Mirrors the EMAIL OUT doc pattern exactly:
 // same toolbar (Para/Asunto, COPY FORMATTED EMAIL, OPEN IN GMAIL, language toggle), same Linx Legal
