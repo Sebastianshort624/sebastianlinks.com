@@ -2473,6 +2473,9 @@ function qQuoteBuild(L){
   sitH += '</div><div style="flex:1;min-width:260px">';
   sitH += rowQ(en ? 'Maintenance fees per year' : 'Tarifas de mantenimiento por año', fmtD(mf));
   if (ofees > 0) sitH += rowQ(en ? 'Other fees per year' : 'Otros gastos por año', fmtD(ofees));
+  var pnNightsQ = (cur && +cur.nights > 0) ? +cur.nights : (qNightsDef ? 0 : qNum('q_nights')); // PERNIGHT_EMAIL_V1 (Sebastian, 2026-12-02): costo por noche SOLO con noches reales (registro o tecleadas) — el default 5 nunca es base; sin noches, la cotizacion queda identica
+  var pnYrQ = mmo * 12 + mf;
+  if (pnNightsQ > 0 && pnYrQ > 0){ sitH += rowQ(en ? 'Cost per night' : 'Costo por noche', fmtC(pnYrQ / pnNightsQ)); sitH += rowQ(en ? 'Lodging/year' : 'Hospedaje/año', fmtC(pnYrQ / pnNightsQ) + ' × ' + pnNightsQ + (en ? ' nights = ' : ' noches = ') + fmtC(pnYrQ)); }
   if (PTDq){ sitH += rowQ(en ? 'Paid in interest' : 'Ha pagado en intereses', fmtD(PTDq.inte)); sitH += rowQ(en ? 'Paid in principal' : 'Ha pagado en principal', fmtD(PTDq.prin)); }
   sitH += '</div></div>';
   if (PTDq && PTDq.level === 'estimado') sitH += '<p style="font-size:12px;color:#6b7280;margin:8px 0 0">' + (en ? '* Interest/principal: estimates.' : '* Intereses y principal: estimados.') + '</p>';
@@ -2799,6 +2802,9 @@ function qQuoteCurBuild(L){
   e += '<tr><td style="' + ROWL + '">' + (en ? 'Annual maintenance' : 'Mantenimiento anual') + '</td><td style="' + ROWR + '">' + fmt0(F.mf) + '</td></tr>';
   e += '<tr><td style="' + ROWL + '">' + (en ? 'Maintenance per month' : 'Mantenimiento al mes') + '</td><td style="' + ROWR + '">' + fmt0(mfMo) + '</td></tr>';
   e += '<tr><td style="' + ROWL + 'font-weight:700">' + (en ? 'Estimated monthly total' : 'Total mensual estimado') + '</td><td style="' + ROWR + 'font-size:16px">' + fmt0(totMo) + '</td></tr>';
+  var pnNQ = (cur && +cur.nights > 0) ? +cur.nights : (qNightsDef ? 0 : qNum('q_nights')); // PERNIGHT_EMAIL_V1 (Sebastian, 2026-12-02): misma base que el panel — sin noches reales no se muestran las filas
+  var pnYrC = F.mmo * 12 + F.mf;
+  if (pnNQ > 0 && pnYrC > 0){ e += '<tr><td style="' + ROWL + '">' + (en ? 'Cost per night' : 'Costo por noche') + '</td><td style="' + ROWR + '">' + fmtC(pnYrC / pnNQ) + '</td></tr>'; e += '<tr><td style="' + ROWL + '">' + (en ? 'Lodging/year' : 'Hospedaje/año') + '</td><td style="' + ROWR + '">' + fmtC(pnYrC / pnNQ) + ' × ' + pnNQ + (en ? ' nights = ' : ' noches = ') + fmtC(pnYrC) + '</td></tr>'; }
   e += '</table>';
   if (note) e += '<p style="font-size:12.5px;color:' + MUT + ';line-height:1.55;margin:10px 0 0">' + note + '</p>';
   if (OL) e += '<p style="font-size:12.5px;color:' + MUT + ';line-height:1.55;margin:4px 0 0">' + (en ? 'Original loan: ' : 'Préstamo original: ') + '<b>' + fmt0(OL.financed) + '</b> ' + (en ? 'financed' : 'financiados') + ' · ' + fmt0(OL.mmo) + ' × ' + OL.term + (en ? ' payments = ' : ' pagos = ') + '<b>' + fmt0(OL.totalScheduled) + '</b>' + (en ? ' total scheduled (interest ' : ' total programado (interés ') + fmt0(OL.totalInterest) + ')</p>';
