@@ -1497,6 +1497,66 @@ function qRenderCombo(list){
     bc.innerHTML = '\uD83E\uDDEE SALDO COMBINADO (' + act.length + ' CONTRATOS): <b>' + fmtD(saldo) + '</b> \u00B7 PAGO COMBINADO: <b>' + fmtD(Math.round(pagoC)) + '/mes</b> \u00B7 MF COMBINADO: <b>' + fmtD(Math.round(anual - act.reduce(function(s, c){ return s + (c.mmo || 0) * 12; }, 0))) + '/a\u00F1o</b>' + (unvC ? ' \u2014 <b>ESTIMADO SIN VERIFICAR</b>' : '');
   }
 }
+
+// ===== EMAIL2C_V1 (Sebastian, 2026-12-03): TODOS los emails reflejan 2/3 contratos =====
+// When the panel carries 2+ ACTIVE contracts, every email builder reads its figures from THIS
+// object: per-contract lines (saldo / pago / MF, resort name when the record carries one) plus
+// COMBINED totals, combined projections and combined paid-to-date. An unverified saldo (record
+// poffUnverified, or a contract 2/3 without poffVerified) keeps the COMBINADO labeled ESTIMADO —
+// never exacto, never verificado. Returns null for single-contract records: the builders then run
+// their original code paths untouched (byte-identical emails).
+function qPtdValsC(mmo, aprSrc, pyr, pmonth, term){
+  if (!(mmo > 0) || !(pyr > 0)) return null;
+  if (!(term > 0)) term = 120;
+  if (!(pmonth >= 1 && pmonth <= 12)) pmonth = 1;
+  var now = new Date();
+  var elapsed = (now.getFullYear() - pyr) * 12 + (now.getMonth() + 1 - pmonth);
+  if (elapsed <= 0) return null;
+  if (elapsed > term) elapsed = term;
+  var apr = !(aprSrc > 0) ? 17 : (Math.abs(aprSrc - Math.round(aprSrc)) < 1e-9 ? aprSrc + 0.99 : aprSrc);
+  var rr = apr / 100 / 12;
+  var loan = mmo * (1 - Math.pow(1 + rr, -term)) / rr;
+  if (!(loan > 0)) return null;
+  var s = amortSched(loan, apr, mmo, elapsed);
+  return { elapsed: elapsed, total: s.prin + s.inte, inte: s.inte, prin: s.prin, bal: s.bal, loan: loan, apr: apr, level: 'estimado' };
+}
+function qMultiEmail(){
+  if (typeof qNC === 'undefined' || qNC < 2 || typeof qComboCalc !== 'function') return null;
+  var list = qComboCalc();
+  var nAct = 0; list.forEach(function(c){ if (c.active) nAct++; });
+  if (nAct < 2) return null;
+  var c = (typeof cur !== 'undefined' && cur) ? cur : null;
+  var names = [];
+  if (c && c.resort) names = String(c.resort).split(/\s\+\s|\s\/\s|\s*,\s*|\s+y\s+|\s+and\s+/i).map(function(s){ return s.trim(); }).filter(function(s){ return !!s; });
+  var items = list.map(function(cc, i){
+    var cx = i === 0 ? null : (c ? c['c' + (i + 1)] : null);
+    var px = i === 0 ? 'q_' : 'q' + (i + 1) + '_';
+    var term = qNum(px + 'term') || 120;
+    var aprV = i === 0 ? qNum('q_aapr') : qNum(px + 'apr');
+    if (i > 0){ if (aprV > 0 && aprV === Math.floor(aprV)) aprV += 0.99; else if (!(aprV > 0)) aprV = 17.98; }
+    var mrem = null;
+    if (cc.mg.status === 'ok') mrem = cc.mg.months;
+    else if (cc.mg.status === 'paid') mrem = 0;
+    else if (cc.payoff > 0 && cc.mmo > 0){
+      var rr = aprV / 100 / 12;
+      if (rr > 0){ if (cc.mmo > cc.payoff * rr) mrem = Math.min(term, Math.ceil(-Math.log(1 - cc.payoff * rr / cc.mmo) / Math.log(1 + rr))); }
+      else mrem = Math.min(term, Math.ceil(cc.payoff / cc.mmo));
+    }
+    else if (!(cc.payoff > 0)) mrem = 0;
+    return { n: i + 1, name: (cx && (cx.resort || cx.name)) || names[i] || '', payoff: cc.payoff, mmo: cc.mmo, mf: (cc.mfEff != null ? cc.mfEff : cc.mf), esc: cc.esc || 8, term: term, apr: aprV, mg: cc.mg, mrem: mrem, active: cc.active,
+      unv: i === 0 ? !!(c && c.poffUnverified) : (cc.payoff > 0 && !(cx && cx.poffVerified === true)) };
+  });
+  var M = { items: items, count: nAct, payoff: 0, mmo: 0, mf: 0, anyUnv: false, maxMrem: 0, maxTerm: 120 };
+  items.forEach(function(it){ if (!it.active) return; M.payoff += it.payoff; M.mmo += it.mmo; M.mf += it.mf; if (it.unv) M.anyUnv = true; if (it.mrem !== null && it.mrem > M.maxMrem) M.maxMrem = it.mrem; if (it.term > M.maxTerm) M.maxTerm = it.term; });
+  function chg(it, months){ return it.mrem === null ? months : Math.min(months, it.mrem); }
+  // Suma los contratos 2/3 sobre una celda TRUE COST del panel (la celda ya trae contrato 1 + otros gastos tal como el panel los muestra)
+  M.cellAdd = function(base, months){ var t = base; for (var k = 1; k < items.length; k++){ var it = items[k]; if (!it.active) continue; t += it.mmo * chg(it, months) + (months % 12 === 0 && months > 0 ? mfTot(it.mf, it.esc / 100, months / 12) : it.mf * months / 12); } return t; };
+  // Compromiso restante combinado (hipoteca + mantenimiento hasta el fin de cada contrato) + otros gastos; null si algun contrato sigue PENDIENTE en el modelo estricto
+  M.remaining = function(ofees, escR){ var t = 0, mx = 0; for (var k = 0; k < items.length; k++){ var it = items[k]; if (!it.active) continue; if (it.mg.status === 'pending' || it.mrem === null) return null; var mm = it.mg.status === 'ok' ? it.mg.months : 0; if (mm > mx) mx = mm; t += it.mmo * mm + (mm < 12 ? it.mf * mm / 12 : mfTot(it.mf, it.esc / 100, mm / 12)); } if (ofees > 0) t += mx < 12 ? ofees * mx / 12 : mfTot(ofees, escR, mx / 12); return t; };
+  // Pagado a la fecha combinado (regla de computo aplicada por contrato; el nivel combinado siempre se etiqueta ESTIMADO)
+  M.ptd = (function(){ var tot = null; for (var k = 0; k < items.length; k++){ var it = items[k]; if (!it.active || !(it.mmo > 0)) continue; var p = null; if (k === 0) p = (typeof qPaidToDate === 'function') ? qPaidToDate() : null; else { var cxp = c ? c['c' + (k + 1)] : null; p = qPtdValsC(it.mmo, cxp && cxp.apr ? cxp.apr : qNum('q' + (k + 1) + '_apr'), Math.round(qNum('q' + (k + 1) + '_pyr')) || (cxp ? cxp.pyr : 0), 0, it.term); } if (!p) return null; if (!tot) tot = { total: 0, inte: 0, prin: 0, level: 'estimado' }; tot.total += p.total; tot.inte += p.inte; tot.prin += p.prin; } return tot; })();
+  return M;
+}
   /* ===== MARCA DE CITA / RESULTADO DEL DIA (botones grandes EOD) ===== */
   var HL_KEY='sl_hitlist_v1';
 function hlLoad(){ try{ var v=JSON.parse(localStorage.getItem(HL_KEY)||'null'); if(Array.isArray(v)) return v; }catch(e){}
@@ -2413,6 +2473,7 @@ function qQuoteBuild(L){
   var payoff = qNum('q_payoff'), mmo = (qIsDB() && !(qNum('q_payoff') > 0)) ? 0 : qNum('q_mmo'), mf = qNum('q_mf'), esc = qNum('q_esc') || 8, escR = esc / 100, ofees = qNum('q_ofees'), pnight = qNum('q_pnight');
   var term = qNum('q_term') || 120, pyr = qNum('q_pyr'), pmonth = qNum('q_pmonth');
   var MG = qMortgage(); // shared model (SAI 2026-10-20) — same outputs as the panel, no private formula
+  var M = (typeof qMultiEmail === 'function') ? qMultiEmail() : null; // EMAIL2C_V1
   var fee = qNum('q_fee');
   if (qIsDB() && $('q_sheetfee') && $('q_sheetfee').value !== '' && qNum('q_sheetfee') > 0) fee = qNum('q_sheetfee') + 299 + qDbPad() + qDbCycAmt();
   if (!(fee > 0)){ // sin tarifa tecleada: el precio se calcula del saldo en el registro (la cotización sale siempre que haya saldo)
@@ -2434,7 +2495,7 @@ function qQuoteBuild(L){
   var t10 = mp10 === null ? null : mp10 + mfPart(10) + ofPart(10), t20 = mp20 === null ? null : mp20 + mfPart(20) + ofPart(20);
   var s10 = t10 === null ? null : t10 - fee, s20 = t20 === null ? null : t20 - fee;
   function fmtP(v){ return v === null ? qDocPend(en) : fmtC(v); }
-  var nights = qNum('q_nights'), totyr = mmo * 12 + mf + ofees;
+  var nights = qNum('q_nights'), totyr = (M ? M.mmo : mmo) * 12 + (M ? M.mf : mf) + ofees; // EMAIL2C_V1: costo anual combinado
   var perNight = nights > 0 ? fmtC(totyr / nights) : '';
   var monNames = en ? ['January','February','March','April','May','June','July','August','September','October','November','December'] : ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   var bought = (pyr > 0) ? ((pmonth >= 1 && pmonth <= 12) ? monNames[pmonth - 1] + (en ? ' ' : ' de ') : '') + pyr : '';
@@ -2454,7 +2515,7 @@ function qQuoteBuild(L){
   var subQ = Math.max(0, fee - adminQ);
   var listaQ;
   if (isDBq){ listaQ = ($('q_sheetfee') && qNum('q_sheetfee') > 0) ? qNum('q_sheetfee') : subQ; }
-  else { var pctQ = parseFloat(($('q_feepct') || {}).value || '47') || 47; listaQ = payoff > 0 ? Math.max(Math.round(payoff * pctQ / 100), 3500) : subQ; }
+  else { var pctQ = parseFloat(($('q_feepct') || {}).value || '47') || 47; if (M){ listaQ = 0; M.items.forEach(function(it){ if (it.active && it.payoff > 0) listaQ += Math.max(Math.round(it.payoff * pctQ / 100), 3500); }); if (!(listaQ > 0)) listaQ = subQ; } else listaQ = payoff > 0 ? Math.max(Math.round(payoff * pctQ / 100), 3500) : subQ; }
   if (listaQ < subQ) listaQ = subQ;
   var descQ = listaQ - subQ;
   var downRawQ = qNum('q_down');
@@ -2462,9 +2523,10 @@ function qQuoteBuild(L){
   var ourMoQ2 = parseFloat((moTxt || '').replace(/[^0-9.]/g, '')) || 0;
   var planDown = downQ, planMo = ourMoQ2, planN = fmo;
   if (!(planN > 0) || !(planMo > 0)){ planDown = adminQ; planN = 12; planMo = Math.round(subQ / 12 * 100) / 100; }
-  var PTDq = (typeof qPaidToDate === 'function') ? qPaidToDate() : null;
+  var PTDq = M ? M.ptd : ((typeof qPaidToDate === 'function') ? qPaidToDate() : null); // EMAIL2C_V1
   var projQ = null;
-  if (MG.status === 'ok' && MG.months > 0){ var remYq = MG.months / 12; var moRemQ = qMortOver(MG, remYq); var mfRemQ = MG.months < 12 ? (mf + ofees) * MG.months / 12 : mfTot(mf + ofees, escR, remYq); if (moRemQ !== null) projQ = moRemQ + mfRemQ; }
+  if (M){ projQ = M.remaining(ofees, escR); } // EMAIL2C_V1: compromiso restante combinado
+  else if (MG.status === 'ok' && MG.months > 0){ var remYq = MG.months / 12; var moRemQ = qMortOver(MG, remYq); var mfRemQ = MG.months < 12 ? (mf + ofees) * MG.months / 12 : mfTot(mf + ofees, escR, remYq); if (moRemQ !== null) projQ = moRemQ + mfRemQ; }
   else if (MG.status === 'paid'){ projQ = mfTot(mf + ofees, escR, 10); }
   var finNameQ = paymQ === 'uga' ? 'UGA' : (paymQ === 'inhouse' ? (en ? 'our in-house plan' : 'nuestro plan interno') : 'UCFS');
   var SECQ = 'style="font-size:20px;font-weight:800;letter-spacing:1px;color:#0b3d91;border-bottom:3px solid #93c5fd;padding-bottom:6px;margin:42px 0 18px"';
@@ -2487,19 +2549,27 @@ function qQuoteBuild(L){
   // (2) el ahorro de ellos, (3) su situacion actual AL FINAL. Nunca al reves.
   var theirMoQ = Math.round(totyr / 12);
   var saveMoQ = theirMoQ - Math.round(planMo);
-  var theirYrsQ = MG.status === 'ok' ? Math.max(1, Math.round(MG.months / 12)) : Math.max(1, Math.round(term / 12));
+  var theirYrsQ = M ? Math.max(1, Math.round(M.maxMrem / 12)) : (MG.status === 'ok' ? Math.max(1, Math.round(MG.months / 12)) : Math.max(1, Math.round(term / 12))); // EMAIL2C_V1
   var saveTotQ = projQ !== null ? projQ - finQ : null;
   var saveTotTxtQ = saveTotQ !== null && saveTotQ > 0 ? (saveTotQ >= 1000 ? '$' + Math.round(saveTotQ / 1000) + 'k' : fmtD(saveTotQ)) : '';
   var sitH = '<div ' + SECQ + '>' + (en ? 'CURRENT SITUATION' : 'SITUACION ACTUAL') + '</div>';
   sitH += '<div style="display:flex;gap:34px;flex-wrap:wrap"><div style="flex:1;min-width:260px">';
-  sitH += rowQ(en ? 'Total mortgage amount' : 'Monto total de la hipoteca', payoff > 0 ? fmtD(payoff) : (en ? 'Paid in full' : 'Pagada'));
-  sitH += rowQ(en ? 'Monthly mortgage payment' : 'Pago mensual de la hipoteca', mmo > 0 ? fmtD(mmo) : '—');
-  sitH += rowQ(en ? 'Months remaining on mortgage' : 'Meses restantes de hipoteca', MG.status === 'ok' ? String(MG.months) : '—');
-  sitH += '</div><div style="flex:1;min-width:260px">';
-  sitH += rowQ(en ? 'Maintenance fees per year' : 'Tarifas de mantenimiento por año', fmtD(mf));
+  if (M){ // EMAIL2C_V1: una linea por contrato + totales combinados
+    M.items.forEach(function(it){ if (!it.active) return; var vv = []; if (it.payoff > 0) vv.push((en ? 'Balance ' : 'Saldo ') + fmtD(it.payoff)); if (it.mmo > 0) vv.push(fmtD(it.mmo) + (en ? '/mo' : '/mes')); if (it.mf > 0) vv.push('MF ' + fmtD(it.mf) + (en ? '/yr' : '/año')); if (it.mrem) vv.push(it.mrem + (en ? ' months left' : ' meses restantes')); sitH += rowQ((en ? 'Contract ' : 'Contrato ') + it.n + (it.name ? ' — ' + escH(it.name) : ''), vv.join(' · ') || '—'); });
+    sitH += rowQ(en ? 'Combined balance' : 'Saldo combinado', M.payoff > 0 ? fmtD(M.payoff) + (M.anyUnv ? (en ? ' (ESTIMATE)' : ' (ESTIMADO)') : '') : (en ? 'Paid in full' : 'Pagada'));
+    sitH += rowQ(en ? 'Combined monthly payment' : 'Pago mensual combinado', M.mmo > 0 ? fmtD(M.mmo) : '—');
+    sitH += '</div><div style="flex:1;min-width:260px">';
+    sitH += rowQ(en ? 'Combined maintenance per year' : 'Mantenimiento combinado por año', fmtD(M.mf));
+  } else {
+    sitH += rowQ(en ? 'Total mortgage amount' : 'Monto total de la hipoteca', payoff > 0 ? fmtD(payoff) : (en ? 'Paid in full' : 'Pagada'));
+    sitH += rowQ(en ? 'Monthly mortgage payment' : 'Pago mensual de la hipoteca', mmo > 0 ? fmtD(mmo) : '—');
+    sitH += rowQ(en ? 'Months remaining on mortgage' : 'Meses restantes de hipoteca', MG.status === 'ok' ? String(MG.months) : '—');
+    sitH += '</div><div style="flex:1;min-width:260px">';
+    sitH += rowQ(en ? 'Maintenance fees per year' : 'Tarifas de mantenimiento por año', fmtD(mf));
+  }
   if (ofees > 0) sitH += rowQ(en ? 'Other fees per year' : 'Otros gastos por año', fmtD(ofees));
   var pnNightsQ = (cur && +cur.nights > 0) ? +cur.nights : (qNightsDef ? 0 : qNum('q_nights')); // PERNIGHT_EMAIL_V1 (Sebastian, 2026-12-02): costo por noche SOLO con noches reales (registro o tecleadas) — el default 5 nunca es base; sin noches, la cotizacion queda identica
-  var pnYrQ = mmo * 12 + mf;
+  var pnYrQ = (M ? M.mmo : mmo) * 12 + (M ? M.mf : mf); // EMAIL2C_V1
   if (pnNightsQ > 0 && pnYrQ > 0){ sitH += rowQ(en ? 'Cost per night' : 'Costo por noche', fmtC(pnYrQ / pnNightsQ)); sitH += rowQ(en ? 'Lodging/year' : 'Hospedaje/año', fmtC(pnYrQ / pnNightsQ) + ' × ' + pnNightsQ + (en ? ' nights = ' : ' noches = ') + fmtC(pnYrQ)); }
   if (PTDq){ sitH += rowQ(en ? 'Paid in interest' : 'Ha pagado en intereses', fmtD(PTDq.inte)); sitH += rowQ(en ? 'Paid in principal' : 'Ha pagado en principal', fmtD(PTDq.prin)); }
   sitH += '</div></div>';
@@ -2586,6 +2656,7 @@ function qEmailBuild(L){
   // COMPROMISO CONTRACTUAL ACTUAL cards, total bar, PROYECCION table, verification footnote, signature.
   var en = (L === 'en');
   var F = qCaseFacts();
+  var M = (typeof qMultiEmail === 'function') ? qMultiEmail() : null; // EMAIL2C_V1
   var resortT = escH(cur.resort || '');
   var nC = F.multi ? F.multi.length : (cur.contracts || 1);
   var apr = qNum('q_aapr');
@@ -2610,6 +2681,7 @@ function qEmailBuild(L){
   }
   var totMo = (F.isDB ? 0 : F.mmo) + mfMo;
   if (comboOk) totMo = comboList.reduce(function(s, c){ return s + c.mmo + (c.mfEff != null ? c.mfEff : c.mf) / 12; }, 0);
+  if (M) totMo = M.mmo + (M.mf + (F.ofees || 0)) / 12; // EMAIL2C_V1: total mensual combinado siempre que haya 2+ contratos activos
   var gv2 = function(id){ var el = $(id); return el ? el.textContent : ''; };
   var prows = [['q_w30','Próximos 30 días','Next 30 days'],['q_w90','Próximos 90 días','Next 90 days'],['q_t1','Próximo 1 año','Next 1 year'],['q_t3','Próximos 3 años','Next 3 years'],['q_t5','Próximos 5 años','Next 5 years'],['q_t10','Próximos 10 años','Next 10 years'],['q_t20','Próximos 20 años','Next 20 years'],['q_t30','Próximos 30 años','Next 30 years']];
   var prowHtml = '';
@@ -2617,6 +2689,7 @@ function qEmailBuild(L){
   prows.forEach(function(r, i){
     var v = gv2(r[0]);
     if (comboOk){ var cv = eWin(prowMonths[i]); if (cv !== null) v = fmtC(cv); }
+    else if (M){ var bm2 = [1, 3, 12, 36, 60, 120, 240, 360][i]; var bv2 = parseFloat(String(v).replace(/[^0-9.\-]/g, '')); if (bm2 && isFinite(bv2) && v && v !== '—' && v !== PEND_TXT) v = fmtC(M.cellAdd(bv2, bm2)); } // EMAIL2C_V1
     if (!v || v === '—' || v === PEND_TXT) return; // proyección no computable: se omite, nunca se imprime como dato
     var last = i === prows.length - 1;
     if (last) prowHtml += '<tr><td style="padding:14px 12px;background:#eaf6f4;font-weight:700;color:#174b56;">' + (en ? r[2] : r[1]) + '</td><td align="right" style="padding:14px 12px;background:#eaf6f4;font-size:18px;font-weight:700;color:#174b56;">' + escH(v) + '</td></tr>';
@@ -2626,7 +2699,9 @@ function qEmailBuild(L){
     prowHtml = '<tr><td colspan="2" style="padding:11px 12px;color:#b45309;"><b>' + (en ? '🔴 Projections pending — missing: ' : '🔴 Proyecciones pendientes — falta: ') + qMissingLoan().join(', ') + '.</b></td></tr>';
   }
   var note = '';
-  if (!F.isDB && F.payoff > 0){
+  if (M && !F.isDB && (M.payoff > 0 || M.mmo > 0)){ // EMAIL2C_V1
+    note = (en ? 'Combined mortgage balance — ' : 'Saldo hipotecario combinado — ') + M.count + (en ? ' contracts: ' : ' contratos: ') + '<b>' + fmtC(M.payoff) + '</b>' + (M.anyUnv ? (en ? ' — ESTIMATE, subject to verification.' : ' — ESTIMADO, sujeto a verificación.') : '.');
+  } else if (!F.isDB && F.payoff > 0){
     note = (F.MG.level === 'verificado' ? (en ? 'Verified mortgage balance: ' : 'Saldo hipotecario verificado: ') : (en ? 'Reported mortgage balance: ' : 'Saldo hipotecario reportado: ')) + '<b>' + fmtC(F.payoff) + '</b>' +
       (apr > 0 ? ' · ' + (en ? 'APR rate: ' : 'Tasa APR: ') + '<b>' + apr + '%</b>' : '') +
       (F.MG.status === 'ok' ? ' · ' + (en ? 'Approximately ' : 'Aproximadamente ') + '<b>' + F.MG.months + (en ? ' months' : ' meses') + '</b>' + (en ? ' remaining' : ' restantes') : '') +
@@ -2634,10 +2709,10 @@ function qEmailBuild(L){
   } else if (F.isDB){
     note = en ? 'No mortgage balance — property paid off.' : 'Sin saldo hipotecario — propiedad pagada.';
   }
-  var foot = (en ? '* Illustrative projections: initial maintenance of ' : '* Proyecciones ilustrativas: mantenimiento inicial de ') + fmtC(F.mf) + (en ? '/year increasing ' : '/año con aumento del ') + F.esc + (en ? '% annually' : '% anual') +
-    (!F.isDB && F.mmo > 0 && F.MG.status === 'ok' ? (en ? ', plus ' : ', más ') + F.MG.months + (en ? ' estimated mortgage payments of ' : ' pagos hipotecarios estimados de ') + fmtC(F.mmo) : '') +
+  var foot = (en ? '* Illustrative projections: initial maintenance of ' : '* Proyecciones ilustrativas: mantenimiento inicial de ') + fmtC(M ? M.mf : F.mf) + (en ? '/year increasing ' : '/año con aumento del ') + F.esc + (en ? '% annually' : '% anual') +
+    (M ? (M.mmo > 0 ? (en ? ', plus ' : ', más ') + (en ? 'estimated mortgage payments of ' : 'pagos hipotecarios estimados de ') + fmtC(M.mmo) + (en ? '/month across all ' : '/mes entre los ') + M.count + (en ? ' contracts' : ' contratos') : '') : (!F.isDB && F.mmo > 0 && F.MG.status === 'ok' ? (en ? ', plus ' : ', más ') + F.MG.months + (en ? ' estimated mortgage payments of ' : ' pagos hipotecarios estimados de ') + fmtC(F.mmo) : '')) +
     (en ? '. The final mortgage figure may vary based on actual amortization, payment dates, and the confirmed balance.' : '. La cifra hipotecaria final puede variar según amortización real, fecha de pago y saldo confirmado.') +
-    (!F.isDB && F.payoff > 0 && F.MG.level !== 'verificado' ? (en ? ' The balance of ' : ' El saldo de ') + fmtC(F.payoff) + (en ? ' still requires verification.' : ' aún requiere verificación.') : '');
+    (M ? (M.anyUnv && M.payoff > 0 ? (en ? ' The combined balance of ' : ' El saldo combinado de ') + fmtC(M.payoff) + (en ? ' is an ESTIMATE and still requires verification.' : ' es un ESTIMADO y aún requiere verificación.') : '') : (!F.isDB && F.payoff > 0 && F.MG.level !== 'verificado' ? (en ? ' The balance of ' : ' El saldo de ') + fmtC(F.payoff) + (en ? ' still requires verification.' : ' aún requiere verificación.') : ''));
   var compra = (cur.pyr > 0 ? (en ? 'Purchased: ' : 'Compra: ') + cur.pyr + ' &nbsp;·&nbsp; ' : '') + (en ? 'Contracts: ' : 'Contratos: ') + nC;
   var e = '<style>@media screen and (max-width:620px){.outer{width:100%!important}.pad{padding:22px 18px!important}.big{font-size:25px!important}.metric{font-size:18px!important}}</style>';
   e += '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse"><tr><td align="center">';
@@ -2645,14 +2720,14 @@ function qEmailBuild(L){
   e += '<tr><td style="background:#1f7a8c;padding:24px 30px;color:#ffffff;"><div style="font-size:12px;font-weight:700;letter-spacing:2px;color:#ccf3f1;">' + (en ? 'PRE-APPOINTMENT · FINANCIAL SUMMARY' : 'PRE-CITA · RESUMEN FINANCIERO') + '</div><div class="big" style="font-size:29px;font-weight:700;line-height:1.2;margin-top:8px;">' + resortT + '</div><div style="font-size:14px;margin-top:11px;color:#e9f6f7;">' + compra + '</div></td></tr>';
   e += '<tr><td class="pad" style="padding:27px 30px 18px;"><div style="font-size:13px;letter-spacing:1px;color:#4f6971;font-weight:700;margin-bottom:12px;">' + (en ? 'CURRENT CONTRACTUAL COMMITMENT' : 'COMPROMISO CONTRACTUAL ACTUAL') + '</div>';
   e += '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><tr>';
-  e += '<td width="49%" valign="top" style="background:#f2f8f9;border-radius:10px;padding:15px 12px;"><div style="font-size:12px;color:#5c737c;">' + (en ? 'Monthly mortgage' : 'Hipoteca mensual') + '</div><div class="metric" style="font-size:21px;font-weight:700;color:#194f5b;margin-top:4px;">' + (F.isDB ? (en ? 'Paid off' : 'Pagada') : fmtC(F.mmo)) + '</div></td><td width="2%">&nbsp;</td>';
-  e += '<td width="49%" valign="top" style="background:#f2f8f9;border-radius:10px;padding:15px 12px;"><div style="font-size:12px;color:#5c737c;">' + (en ? 'Annual maintenance' : 'Mantenimiento anual') + '</div><div class="metric" style="font-size:21px;font-weight:700;color:#194f5b;margin-top:4px;">' + fmtC(F.mf) + '</div><div style="font-size:12px;color:#5c737c;margin-top:3px;">' + fmtC(mfMo) + (en ? ' per month' : ' al mes') + '</div></td>';
+  e += '<td width="49%" valign="top" style="background:#f2f8f9;border-radius:10px;padding:15px 12px;"><div style="font-size:12px;color:#5c737c;">' + (en ? 'Monthly mortgage' : 'Hipoteca mensual') + '</div><div class="metric" style="font-size:21px;font-weight:700;color:#194f5b;margin-top:4px;">' + (M ? (M.mmo > 0 ? fmtC(M.mmo) : (en ? 'Paid off' : 'Pagada')) : (F.isDB ? (en ? 'Paid off' : 'Pagada') : fmtC(F.mmo))) + '</div></td><td width="2%">&nbsp;</td>';
+  e += '<td width="49%" valign="top" style="background:#f2f8f9;border-radius:10px;padding:15px 12px;"><div style="font-size:12px;color:#5c737c;">' + (en ? 'Annual maintenance' : 'Mantenimiento anual') + '</div><div class="metric" style="font-size:21px;font-weight:700;color:#194f5b;margin-top:4px;">' + fmtC(M ? M.mf : F.mf) + '</div><div style="font-size:12px;color:#5c737c;margin-top:3px;">' + fmtC(M ? (M.mf + (F.ofees || 0)) / 12 : mfMo) + (en ? ' per month' : ' al mes') + '</div></td>';
   e += '</tr></table>';
   e += '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-top:12px;"><tr><td style="background:#e7f4f2;border-left:4px solid #39d0c8;border-radius:7px;padding:14px 16px;"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td style="font-size:15px;font-weight:bold;color:#25555e;">' + (en ? 'Estimated monthly total' : 'Total mensual estimado') + '</td><td align="right" style="font-size:23px;font-weight:700;color:#164a57;">' + fmtC(totMo) + '</td></tr></table></td></tr></table>';
   if (note) e += '<div style="font-size:12px;color:#63757c;line-height:1.55;margin-top:12px;">' + note + '</div>';
-  var OL2 = (typeof qOrigLoan === 'function') ? qOrigLoan() : null;
+  var OL2 = M ? null : ((typeof qOrigLoan === 'function') ? qOrigLoan() : null); // EMAIL2C_V1: el prestamo original es del contrato 1 — con 2+ contratos no se presenta como el total
   if (OL2) e += '<div style="font-size:12px;color:#63757c;line-height:1.55;margin-top:6px;">' + (en ? 'Original loan: ' : 'Préstamo original: ') + '<b>' + fmtC(OL2.financed) + '</b> ' + (en ? 'financed' : 'financiados') + ' · ' + fmtC(OL2.mmo) + ' × ' + OL2.term + (en ? ' payments = ' : ' pagos = ') + '<b>' + fmtC(OL2.totalScheduled) + '</b>' + (en ? ' total scheduled (interest ' : ' total programado (interés ') + fmtC(OL2.totalInterest) + ')</div>';
-  var PTD = (typeof qPaidToDate === 'function') ? qPaidToDate() : null;
+  var PTD = M ? M.ptd : ((typeof qPaidToDate === 'function') ? qPaidToDate() : null); // EMAIL2C_V1
   if (PTD && !F.isDB) e += '<div style="font-size:12px;color:#63757c;line-height:1.55;margin-top:6px;">' + (en ? 'Of what you have paid to date (' : 'De lo que has pagado hasta hoy (') + '<b>' + fmtC(PTD.total) + '</b>): <b>' + fmtC(PTD.inte) + '</b>' + (en ? ' went to interest and only <b>' : ' fueron a intereses y solo <b>') + fmtC(PTD.prin) + '</b>' + (en ? ' reduced your debt.' : ' bajaron tu deuda.') + (PTD.level === 'estimado' ? (en ? ' (estimate)' : ' (estimado)') : '') + '</div>';
   if (F.MG.status === 'pending' && !F.isDB){ var miss = qMissingLoan(); if (miss.length) e += '<div style="font-size:12px;color:#b45309;line-height:1.55;margin-top:6px;"><b>' + (en ? '🔴 PENDING — missing: ' : '🔴 PENDIENTE — falta: ') + miss.join(', ') + '.</b></div>'; }
   if (!F.isDB && F.MG.status === 'ok' && F.MG.level === 'verificado') e += '<div style="font-size:12px;color:#2f7d32;line-height:1.55;margin-top:6px;"><b>✅ ' + (en ? 'VERIFIED' : 'VERIFICADO') + '</b> — ' + (en ? 'remaining amortization from verified loan information.' : 'amortización restante con información del préstamo verificada.') + '</div>';
@@ -2667,10 +2742,11 @@ function qEmailBuild(L){
       if (pd) e += ' · ' + (en ? 'Purchase/upgrade: ' : 'Compra/upgrade: ') + escH(pd);
       e += '<br>';
       if (!c.active) e += '<b style="color:#b91c1c;">🔴 ' + (en ? 'PENDING — UNVERIFIED DATA' : 'PENDIENTE — DATO NO VERIFICADO') + '</b>' + (en ? ': this contract\u2019s individual amounts are not documented, so nothing for this contract is included in the totals.' : ': los montos individuales de este contrato no están documentados, así que no se incluye nada de este contrato en los totales.');
-      else e += (en ? 'Monthly mortgage: ' : 'Hipoteca mensual: ') + '<b>' + fmtC(c.mmo) + '</b> · ' + (en ? 'Maintenance: ' : 'Mantenimiento: ') + '<b>' + fmtC(c.mf) + (en ? '/year' : '/año') + '</b>' + (c.mg.status === 'ok' ? ' · <b>' + c.mg.months + (en ? ' months' : ' meses') + '</b>' + (en ? ' remaining' : ' restantes') : (c.mg.status === 'paid' ? ' · ' + (en ? 'Paid off' : 'Pagada') : ' · 🔴 ' + (en ? 'PENDING' : 'PENDIENTE')));
+      else e += (en ? 'Balance: ' : 'Saldo: ') + '<b>' + fmtC(c.payoff) + '</b>' + ((M && M.items[i] && M.items[i].unv && c.payoff > 0) ? (en ? ' (ESTIMATE — unverified)' : ' (ESTIMADO — sin verificar)') : '') + '<br>' + (en ? 'Monthly mortgage: ' : 'Hipoteca mensual: ') + '<b>' + fmtC(c.mmo) + '</b> · ' + (en ? 'Maintenance: ' : 'Mantenimiento: ') + '<b>' + fmtC(c.mf) + (en ? '/year' : '/año') + '</b>' + (c.mg.status === 'ok' ? ' · <b>' + c.mg.months + (en ? ' months' : ' meses') + '</b>' + (en ? ' remaining' : ' restantes') : (c.mg.status === 'paid' ? ' · ' + (en ? 'Paid off' : 'Pagada') : ' · 🔴 ' + (en ? 'PENDING' : 'PENDIENTE')));
       e += '</div>';
     });
-    if (comboOk) e += '<div style="font-size:13px;color:#25555e;"><b>' + (en ? 'Combined monthly total: ' : 'Total mensual combinado: ') + fmtC(totMo) + '</b>' + (en ? ' — the projection table below combines all contracts.' : ' — la tabla de proyección combina todos los contratos.') + '</div>';
+    if (M && !comboOk) e += '<div style="font-size:13px;color:#25555e;margin-bottom:6px;"><b>' + (en ? 'Combined balance: ' : 'Saldo combinado: ') + fmtC(M.payoff) + '</b> · ' + (en ? 'Combined payment: ' : 'Pago combinado: ') + '<b>' + fmtC(M.mmo) + (en ? '/month' : '/mes') + '</b> · ' + (en ? 'Combined maintenance: ' : 'Mantenimiento combinado: ') + '<b>' + fmtC(M.mf) + (en ? '/year' : '/año') + '</b>' + (M.anyUnv ? (en ? ' — balances are ESTIMATES, subject to verification.' : ' — saldos ESTIMADOS, sujetos a verificación.') : '') + '</div>'; // EMAIL2C_V1
+    if (comboOk) e += '<div style="font-size:13px;color:#25555e;"><b>' + (en ? 'Combined balance: ' : 'Saldo combinado: ') + fmtC(M ? M.payoff : F.payoff) + ' · ' + (en ? 'Combined monthly total: ' : 'Total mensual combinado: ') + fmtC(totMo) + '</b>' + (M && M.anyUnv ? (en ? ' Balances are ESTIMATES, subject to verification.' : ' Los saldos son ESTIMADOS, sujetos a verificación.') : '') + (en ? ' — the projection table below combines all contracts.' : ' — la tabla de proyección combina todos los contratos.') + '</div>';
     e += '</td></tr>';
   }
   e += '<tr><td class="pad" style="padding:8px 30px 28px;"><div style="font-size:21px;color:#1a5968;font-weight:700;margin:0 0 6px;">📈 ' + (en ? 'PROJECTION — THE TRAP' : 'PROYECCIÓN — LA TRAMPA') + '</div><div style="font-size:13px;color:#697b82;margin-bottom:14px;">' + (en ? 'Estimated cost of keeping the timeshare' : 'Costo estimado de conservar el tiempo compartido') + '</div>';
@@ -2746,6 +2822,7 @@ function qComboBuild(L){
 function qQuoteCurSubj(en){
   qRecalc();
   var mmo = qNum('q_mmo'), mf = qNum('q_mf'), term = qNum('q_term') || 120, fmo = qNum('q_fmo'), fee = qNum('q_fee');
+  var MxS = (typeof qMultiEmail === 'function') ? qMultiEmail() : null; if (MxS){ mmo = MxS.mmo; mf = MxS.mf; term = MxS.maxTerm; } // EMAIL2C_V1
   var moTxt = ($('q_mo') || {}).textContent || '';
   var ourMo = parseFloat((moTxt || '').replace(/[^0-9.]/g, '')) || 0;
   if (!(ourMo > 0) && fee > 0) ourMo = Math.round(fee / 36 * 100) / 100;
@@ -2767,6 +2844,7 @@ function qQuoteCurBuild(L){
   var en = (L === 'en');
   qRecalc();
   var F = qCaseFacts();
+  var M = (typeof qMultiEmail === 'function') ? qMultiEmail() : null; // EMAIL2C_V1
   var legal = qLegalName();
   var fee = qNum('q_fee');
   if (F.isDB && $('q_sheetfee') && $('q_sheetfee').value !== '' && qNum('q_sheetfee') > 0) fee = qNum('q_sheetfee') + 299 + qDbPad() + qDbCycAmt();
@@ -2781,8 +2859,9 @@ function qQuoteCurBuild(L){
   if (!subj) subj = (en ? 'Your quote — ' : 'Tu cotización — ') + (cur.resort || '');
   var mfMo = (F.mf + (F.ofees || 0)) / 12;
   var totMo = (F.isDB ? 0 : F.mmo) + mfMo;
+  if (M){ mfMo = (M.mf + (F.ofees || 0)) / 12; totMo = M.mmo + mfMo; } // EMAIL2C_V1
   var bem = 0;
-  if (fee > 0 && totMo > 0){ var cum = 0, escR2 = (F.esc || 8) / 100; while (cum < fee && bem < 600){ bem++; cum += (F.isDB ? 0 : F.mmo) + mfMo * Math.pow(1 + escR2, Math.floor((bem - 1) / 12)); } }
+  if (fee > 0 && totMo > 0){ var cum = 0, escR2 = (F.esc || 8) / 100; while (cum < fee && bem < 600){ bem++; if (M){ var bcum = M.mmo + ((F.ofees || 0) / 12) * Math.pow(1 + escR2, Math.floor((bem - 1) / 12)); M.items.forEach(function(it){ if (it.active) bcum += (it.mf / 12) * Math.pow(1 + it.esc / 100, Math.floor((bem - 1) / 12)); }); cum += bcum; } else cum += (F.isDB ? 0 : F.mmo) + mfMo * Math.pow(1 + escR2, Math.floor((bem - 1) / 12)); } }
   var NAVY = '#14304d', SLATE = '#26313a', MUT = '#68757f', LINE = '#e3e8ec';
   var LBL = 'font-size:11px;font-weight:700;letter-spacing:1.6px;color:' + MUT;
   var ROWL = 'padding:9px 0;border-bottom:1px solid ' + LINE + ';font-size:14px;color:' + SLATE;
@@ -2800,7 +2879,7 @@ function qQuoteCurBuild(L){
   if (totMo > 0 && !F.isDB){
     e += '<tr><td style="padding:24px 34px 0"><div style="' + LBL + '">' + (en ? 'MONTHLY COMPARISON' : 'COMPARACIÓN MENSUAL') + '</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-top:8px">';
     e += '<tr><td width="50%" style="padding:8px 12px 8px 0;font-size:12px;font-weight:700;letter-spacing:1px;color:' + MUT + ';border-bottom:2px solid ' + NAVY + '">' + (en ? 'WHAT YOU PAY TODAY' : 'LO QUE PAGAS HOY') + '</td><td width="50%" style="padding:8px 0 8px 12px;font-size:12px;font-weight:700;letter-spacing:1px;color:' + MUT + ';border-bottom:2px solid ' + NAVY + '">' + (en ? 'WHAT YOU PAY WITH US' : 'LO QUE PAGAS CON NOSOTROS') + '</td></tr>';
-    e += '<tr><td style="padding:10px 12px 0 0;font-size:14px;color:' + SLATE + '">' + (en ? 'Mortgage' : 'Hipoteca') + '<br><span style="font-size:16px;font-weight:600">' + fmt0(F.mmo) + (en ? '/month' : '/mes') + '</span></td><td style="padding:10px 0 0 12px;font-size:14px;color:' + SLATE + '">' + ((ourMo > 0 && fmo > 0) ? (en ? 'One monthly payment — everything included' : 'Un solo pago mensual — todo incluido') : (en ? 'One single payment — everything included' : 'Un solo pago — todo incluido')) + '<br><span style="font-size:16px;font-weight:600;color:' + NAVY + '">' + ((ourMo > 0 && fmo > 0) ? fmt0(ourMo) + (en ? '/month' : '/mes') : fmt0(fee)) + '</span></td></tr>';
+    e += '<tr><td style="padding:10px 12px 0 0;font-size:14px;color:' + SLATE + '">' + (en ? 'Mortgage' : 'Hipoteca') + '<br><span style="font-size:16px;font-weight:600">' + fmt0(M ? M.mmo : F.mmo) + (en ? '/month' : '/mes') + '</span></td><td style="padding:10px 0 0 12px;font-size:14px;color:' + SLATE + '">' + ((ourMo > 0 && fmo > 0) ? (en ? 'One monthly payment — everything included' : 'Un solo pago mensual — todo incluido') : (en ? 'One single payment — everything included' : 'Un solo pago — todo incluido')) + '<br><span style="font-size:16px;font-weight:600;color:' + NAVY + '">' + ((ourMo > 0 && fmo > 0) ? fmt0(ourMo) + (en ? '/month' : '/mes') : fmt0(fee)) + '</span></td></tr>';
     if (mfMo > 0) e += '<tr><td style="padding:8px 12px 0 0;font-size:14px;color:' + SLATE + '">' + (en ? 'Maintenance' : 'Mantenimiento') + '<br><span style="font-size:16px;font-weight:600">' + fmt0(mfMo) + (en ? '/month' : '/mes') + '</span></td><td style="padding:8px 0 0 12px;font-size:13.5px;color:' + MUT + '">' + ((ourMo > 0 && fmo > 0) ? '× ' + fmo + (en ? ' months' : ' meses') + (down > 0 ? ' · ' + fmt0(down) + (en ? ' down payment' : ' de anticipo') : (en ? ' · no down payment' : ' · sin pago inicial')) : '') + '</td></tr>';
     e += '<tr><td style="padding:10px 12px 2px 0;font-size:17px;font-weight:700;color:' + SLATE + ';border-top:1px solid ' + LINE + '">' + fmt0(totMo) + (en ? '/month' : '/mes') + '</td><td style="border-top:1px solid ' + LINE + '"></td></tr>';
     e += '</table>';
@@ -2811,29 +2890,32 @@ function qQuoteCurBuild(L){
   var gv = function(id){ var el = $(id); return el ? el.textContent : ''; };
   var prows = [['q_w30', 'Próximos 30 días', 'Next 30 days'], ['q_w90', 'Próximos 90 días', 'Next 90 days'], ['q_t1', 'Próximo 1 año', 'Next 1 year'], ['q_t3', 'Próximos 3 años', 'Next 3 years'], ['q_t5', 'Próximos 5 años', 'Next 5 years'], ['q_t10', 'Próximos 10 años', 'Next 10 years'], ['q_t20', 'Próximos 20 años', 'Next 20 years'], ['q_t30', 'Próximos 30 años', 'Next 30 years']];
   var prowHtml = '';
-  prows.forEach(function(r){ var raw = gv(r[0]); if (!raw || raw === '—') return; var v = parseFloat(String(raw).replace(/[^0-9.]/g, '')); if (!(v > 0)) return; prowHtml += '<tr><td style="' + ROWL + '">' + (en ? r[2] : r[1]) + '</td><td style="' + ROWR + '">' + fmt0(v) + '</td></tr>'; });
+  prows.forEach(function(r, ri){ var raw = gv(r[0]); if (!raw || raw === '—') return; var v = parseFloat(String(raw).replace(/[^0-9.]/g, '')); if (!(v > 0)) return; if (M) v = M.cellAdd(v, [1, 3, 12, 36, 60, 120, 240, 360][ri]); prowHtml += '<tr><td style="' + ROWL + '">' + (en ? r[2] : r[1]) + '</td><td style="' + ROWR + '">' + fmt0(v) + '</td></tr>'; });
   if (prowHtml){
-    var foot = (en ? '* Illustrative projections: initial maintenance of ' : '* Proyecciones ilustrativas: mantenimiento inicial de ') + fmt0(F.mf) + (en ? '/year increasing ' : '/año con aumento del ') + F.esc + (en ? '% annually' : '% anual') + (!F.isDB && F.mmo > 0 && F.MG.status === 'ok' ? (en ? ', plus ' : ', más ') + F.MG.months + (en ? ' estimated mortgage payments of ' : ' pagos hipotecarios estimados de ') + fmt0(F.mmo) : '') + (en ? '. The final mortgage figure may vary based on actual amortization, payment dates, and the confirmed balance.' : '. La cifra hipotecaria final puede variar según amortización real, fecha de pago y saldo confirmado.') + (!F.isDB && F.payoff > 0 && F.MG.level !== 'verificado' ? (en ? ' The balance of ' : ' El saldo de ') + fmt0(F.payoff) + (en ? ' still requires verification.' : ' aún requiere verificación.') : '');
+    var foot = (en ? '* Illustrative projections: initial maintenance of ' : '* Proyecciones ilustrativas: mantenimiento inicial de ') + fmt0(M ? M.mf : F.mf) + (en ? '/year increasing ' : '/año con aumento del ') + F.esc + (en ? '% annually' : '% anual') + (M ? (M.mmo > 0 ? (en ? ', plus ' : ', más ') + (en ? 'estimated mortgage payments of ' : 'pagos hipotecarios estimados de ') + fmt0(M.mmo) + (en ? '/month across all ' : '/mes entre los ') + M.count + (en ? ' contracts' : ' contratos') : '') : (!F.isDB && F.mmo > 0 && F.MG.status === 'ok' ? (en ? ', plus ' : ', más ') + F.MG.months + (en ? ' estimated mortgage payments of ' : ' pagos hipotecarios estimados de ') + fmt0(F.mmo) : '')) + (en ? '. The final mortgage figure may vary based on actual amortization, payment dates, and the confirmed balance.' : '. La cifra hipotecaria final puede variar según amortización real, fecha de pago y saldo confirmado.') + (M ? (M.anyUnv && M.payoff > 0 ? (en ? ' The combined balance of ' : ' El saldo combinado de ') + fmt0(M.payoff) + (en ? ' is an ESTIMATE and still requires verification.' : ' es un ESTIMADO y aún requiere verificación.') : '') : (!F.isDB && F.payoff > 0 && F.MG.level !== 'verificado' ? (en ? ' The balance of ' : ' El saldo de ') + fmt0(F.payoff) + (en ? ' still requires verification.' : ' aún requiere verificación.') : ''));
     e += '<tr><td style="padding:24px 34px 0"><div style="' + LBL + '">' + (en ? 'PROJECTION — THE TRAP' : 'PROYECCIÓN — LA TRAMPA') + '</div><div style="font-size:13px;color:' + MUT + ';margin-top:3px">' + (en ? 'Estimated cost of keeping the timeshare' : 'Costo estimado de conservar el tiempo compartido') + '</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-top:4px">' + prowHtml + '</table><p style="font-size:11.5px;color:' + MUT + ';line-height:1.55;margin:10px 0 0">' + foot + '</p></td></tr>';
   }
   var apr = qNum('q_aapr');
   var note = '';
-  if (!F.isDB && F.payoff > 0){
+  if (M && !F.isDB && (M.payoff > 0 || M.mmo > 0)){ // EMAIL2C_V1
+    note = (en ? 'Combined mortgage balance — ' : 'Saldo hipotecario combinado — ') + M.count + (en ? ' contracts: ' : ' contratos: ') + '<b>' + fmt0(M.payoff) + '</b>' + (M.anyUnv ? (en ? ' — ESTIMATE, subject to verification.' : ' — ESTIMADO, sujeto a verificación.') : '.');
+  } else if (!F.isDB && F.payoff > 0){
     note = (F.MG.level === 'verificado' ? (en ? 'Verified mortgage balance: ' : 'Saldo hipotecario verificado: ') : (en ? 'Reported mortgage balance: ' : 'Saldo hipotecario reportado: ')) + '<b>' + fmt0(F.payoff) + '</b>' + (apr > 0 ? ' · ' + (en ? 'APR rate: ' : 'Tasa APR: ') + '<b>' + apr + '%</b>' : '') + (F.MG.status === 'ok' ? ' · ' + (en ? 'Approximately ' : 'Aproximadamente ') + '<b>' + F.MG.months + (en ? ' months' : ' meses') + '</b>' + (en ? ' remaining' : ' restantes') : '') + (F.MG.level === 'verificado' ? '.' : (en ? ', subject to verification.' : ', sujeto a verificación.'));
   } else if (F.isDB){ note = en ? 'No mortgage balance — property paid off.' : 'Sin saldo hipotecario — propiedad pagada.'; }
-  var OL = (typeof qOrigLoan === 'function') ? qOrigLoan() : null;
+  var OL = M ? null : ((typeof qOrigLoan === 'function') ? qOrigLoan() : null); // EMAIL2C_V1
   e += '<tr><td style="padding:24px 34px 0"><div style="' + LBL + '">' + (en ? 'CURRENT CONTRACTUAL COMMITMENT' : 'COMPROMISO CONTRACTUAL ACTUAL') + '</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-top:4px">';
-  e += '<tr><td style="' + ROWL + '">' + (en ? 'Monthly mortgage' : 'Hipoteca mensual') + '</td><td style="' + ROWR + '">' + (F.isDB ? (en ? 'Paid off' : 'Pagada') : fmt0(F.mmo)) + '</td></tr>';
-  e += '<tr><td style="' + ROWL + '">' + (en ? 'Annual maintenance' : 'Mantenimiento anual') + '</td><td style="' + ROWR + '">' + fmt0(F.mf) + '</td></tr>';
+  if (M){ M.items.forEach(function(it){ if (!it.active) return; var vv = []; if (it.payoff > 0) vv.push((en ? 'Balance ' : 'Saldo ') + fmt0(it.payoff) + (it.unv ? (en ? ' (ESTIMATE)' : ' (ESTIMADO)') : '')); if (it.mmo > 0) vv.push(fmt0(it.mmo) + (en ? '/mo' : '/mes')); if (it.mf > 0) vv.push('MF ' + fmt0(it.mf) + (en ? '/yr' : '/año')); if (it.mrem) vv.push(it.mrem + (en ? ' months left' : ' meses restantes')); e += '<tr><td style="' + ROWL + '">' + (en ? 'Contract ' : 'Contrato ') + it.n + (it.name ? ' — ' + escH(it.name) : '') + '</td><td style="' + ROWR + '">' + (vv.join(' · ') || '—') + '</td></tr>'; }); } // EMAIL2C_V1
+  e += '<tr><td style="' + ROWL + '">' + (M ? (en ? 'Combined monthly mortgage' : 'Hipoteca mensual combinada') : (en ? 'Monthly mortgage' : 'Hipoteca mensual')) + '</td><td style="' + ROWR + '">' + (M ? (M.mmo > 0 ? fmt0(M.mmo) : (en ? 'Paid off' : 'Pagada')) : (F.isDB ? (en ? 'Paid off' : 'Pagada') : fmt0(F.mmo))) + '</td></tr>';
+  e += '<tr><td style="' + ROWL + '">' + (M ? (en ? 'Combined annual maintenance' : 'Mantenimiento anual combinado') : (en ? 'Annual maintenance' : 'Mantenimiento anual')) + '</td><td style="' + ROWR + '">' + fmt0(M ? M.mf : F.mf) + '</td></tr>';
   e += '<tr><td style="' + ROWL + '">' + (en ? 'Maintenance per month' : 'Mantenimiento al mes') + '</td><td style="' + ROWR + '">' + fmt0(mfMo) + '</td></tr>';
   e += '<tr><td style="' + ROWL + 'font-weight:700">' + (en ? 'Estimated monthly total' : 'Total mensual estimado') + '</td><td style="' + ROWR + 'font-size:16px">' + fmt0(totMo) + '</td></tr>';
   var pnNQ = (cur && +cur.nights > 0) ? +cur.nights : (qNightsDef ? 0 : qNum('q_nights')); // PERNIGHT_EMAIL_V1 (Sebastian, 2026-12-02): misma base que el panel — sin noches reales no se muestran las filas
-  var pnYrC = F.mmo * 12 + F.mf;
+  var pnYrC = (M ? M.mmo : F.mmo) * 12 + (M ? M.mf : F.mf); // EMAIL2C_V1
   if (pnNQ > 0 && pnYrC > 0){ e += '<tr><td style="' + ROWL + '">' + (en ? 'Cost per night' : 'Costo por noche') + '</td><td style="' + ROWR + '">' + fmtC(pnYrC / pnNQ) + '</td></tr>'; e += '<tr><td style="' + ROWL + '">' + (en ? 'Lodging/year' : 'Hospedaje/año') + '</td><td style="' + ROWR + '">' + fmtC(pnYrC / pnNQ) + ' × ' + pnNQ + (en ? ' nights = ' : ' noches = ') + fmtC(pnYrC) + '</td></tr>'; }
   e += '</table>';
   if (note) e += '<p style="font-size:12.5px;color:' + MUT + ';line-height:1.55;margin:10px 0 0">' + note + '</p>';
   if (OL) e += '<p style="font-size:12.5px;color:' + MUT + ';line-height:1.55;margin:4px 0 0">' + (en ? 'Original loan: ' : 'Préstamo original: ') + '<b>' + fmt0(OL.financed) + '</b> ' + (en ? 'financed' : 'financiados') + ' · ' + fmt0(OL.mmo) + ' × ' + OL.term + (en ? ' payments = ' : ' pagos = ') + '<b>' + fmt0(OL.totalScheduled) + '</b>' + (en ? ' total scheduled (interest ' : ' total programado (interés ') + fmt0(OL.totalInterest) + ')</p>';
-  var PTDC = (typeof qPaidToDate === 'function') ? qPaidToDate() : null;
+  var PTDC = M ? M.ptd : ((typeof qPaidToDate === 'function') ? qPaidToDate() : null); // EMAIL2C_V1
   if (PTDC && !F.isDB) e += '<p style="font-size:12.5px;color:' + MUT + ';line-height:1.55;margin:4px 0 0">' + (en ? 'Of what you have paid to date (' : 'De lo que has pagado hasta hoy (') + '<b>' + fmtC(PTDC.total) + '</b>): <b>' + fmtC(PTDC.inte) + '</b>' + (en ? ' went to interest and only <b>' : ' fueron a intereses y solo <b>') + fmtC(PTDC.prin) + '</b>' + (en ? ' reduced your debt.' : ' bajaron tu deuda.') + (PTDC.level === 'estimado' ? (en ? ' (estimate)' : ' (estimado)') : '') + '</p>';
   if (!F.isDB && F.MG.status === 'pending'){ var miss = qMissingLoan(); if (miss.length) e += '<p style="font-size:12.5px;color:#9a6a12;line-height:1.55;margin:4px 0 0"><b>' + (en ? 'PENDING — missing: ' : 'PENDIENTE — falta: ') + miss.join(', ') + '.</b></p>'; }
   e += '</td></tr>';
@@ -2866,6 +2948,7 @@ function qCompBuild(L){
   var en = (L === 'en');
   qRecalc();
   var F = qCaseFacts();
+  var M = (typeof qMultiEmail === 'function') ? qMultiEmail() : null; // EMAIL2C_V1
   var legal = qLegalName();
   var resort = cur.resort || legal || '';
   var fmt0 = function(v){ return '$' + Math.round(v).toLocaleString('en-US'); };
@@ -2875,6 +2958,7 @@ function qCompBuild(L){
   var totMo = (F.isDB ? 0 : F.mmo) + mfMo;
   var hipYr = (F.isDB ? 0 : F.mmo) * 12;
   var totYr = hipYr + F.mf + (F.ofees || 0);
+  if (M){ mfMo = (M.mf + (F.ofees || 0)) / 12; totMo = M.mmo + mfMo; hipYr = M.mmo * 12; totYr = hipYr + M.mf + (F.ofees || 0); } // EMAIL2C_V1
   var nights = (cur && +cur.nights > 0) ? +cur.nights : (qNightsDef ? 0 : qNum('q_nights')); // PNNIGHT_BASIS_V1 (2026-11-22): misma regla que el panel — sin noches registradas ni tecleadas no hay costo por noche; la fila se omite (perNight 0), nunca se divide entre el default 5.
   var perNight = (totYr > 0 && nights > 0) ? totYr / nights : 0;
   var firstName = String(cur.name || '').split('/')[0].trim().split(' ')[0];
@@ -2888,36 +2972,40 @@ function qCompBuild(L){
   e += '<tr><td style="padding:22px 34px 0"><div style="' + LBL + '">' + (en ? 'PREPARED FOR' : 'PREPARADA PARA') + '</div><div style="font-size:16px;font-weight:700;color:' + NAVY + ';margin-top:5px">' + escH(cur.name) + '</div>' + (legal ? '<div style="font-size:13.5px;color:' + MUT + ';margin-top:2px">' + escH(legal) + (cur.loc ? ' · ' + escH(cur.loc) : '') + '</div>' : '') + '</td></tr>';
   e += '<tr><td style="padding:20px 34px 0"><p style="font-size:14.5px;line-height:1.6;color:' + SLATE + ';margin:0">' + (en ? 'Hello ' : 'Hola ') + escH(firstName) + ',</p><p style="font-size:14.5px;line-height:1.6;color:' + SLATE + ';margin:10px 0 0">' + (en ? ('We thought you might like to have a summary of your contractual obligation with ' + escH(resort) + '. One of your consumer rights may have been violated — the Right to be Informed. The resort is legally bound to honor that right by giving you the information you need to make an informed decision before entering into any lifetime contractual obligation.') : ('Pensamos que te gustaría tener un resumen de su compromiso contractual con ' + escH(resort) + '. Es posible que uno de tus derechos como consumidor haya sido violado: el derecho a estar informado. El resort está legalmente obligado a respetar ese derecho, dándote la información necesaria para tomar una decisión informada antes de asumir una obligación contractual de por vida.')) + '</p></td></tr>';
   e += '<tr><td style="padding:24px 34px 0"><div style="' + LBL + '">' + (en ? 'WHAT YOU PAY TODAY' : 'LO QUE PAGAS HOY') + '</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-top:4px">';
-  e += '<tr><td style="' + ROWL + '">' + (en ? 'Annual mortgage' : 'Hipoteca anual') + '</td><td style="' + ROWR + '">' + (F.isDB ? (en ? 'Paid off' : 'Pagada') : fmt0(hipYr)) + '</td></tr>';
-  e += '<tr><td style="' + ROWL + '">' + (en ? 'Annual maintenance' : 'Mantenimiento anual') + '</td><td style="' + ROWR + '">' + fmt0(F.mf) + '</td></tr>';
+  if (M){ M.items.forEach(function(it){ if (!it.active) return; var vv = []; if (it.payoff > 0) vv.push((en ? 'Balance ' : 'Saldo ') + fmt0(it.payoff) + (it.unv ? (en ? ' (ESTIMATE)' : ' (ESTIMADO)') : '')); if (it.mmo > 0) vv.push(fmt0(it.mmo) + (en ? '/mo' : '/mes')); if (it.mf > 0) vv.push('MF ' + fmt0(it.mf) + (en ? '/yr' : '/año')); if (it.mrem) vv.push(it.mrem + (en ? ' months left' : ' meses restantes')); e += '<tr><td style="' + ROWL + '">' + (en ? 'Contract ' : 'Contrato ') + it.n + (it.name ? ' — ' + escH(it.name) : '') + '</td><td style="' + ROWR + '">' + (vv.join(' · ') || '—') + '</td></tr>'; }); } // EMAIL2C_V1
+  e += '<tr><td style="' + ROWL + '">' + (M ? (en ? 'Combined annual mortgage' : 'Hipoteca anual combinada') : (en ? 'Annual mortgage' : 'Hipoteca anual')) + '</td><td style="' + ROWR + '">' + (M ? (M.mmo > 0 ? fmt0(hipYr) : (en ? 'Paid off' : 'Pagada')) : (F.isDB ? (en ? 'Paid off' : 'Pagada') : fmt0(hipYr))) + '</td></tr>';
+  e += '<tr><td style="' + ROWL + '">' + (M ? (en ? 'Combined annual maintenance' : 'Mantenimiento anual combinado') : (en ? 'Annual maintenance' : 'Mantenimiento anual')) + '</td><td style="' + ROWR + '">' + fmt0(M ? M.mf : F.mf) + '</td></tr>';
   e += '<tr><td style="' + ROWL + '">' + (en ? 'Other annual expenses' : 'Otros gastos anual') + '</td><td style="' + ROWR + '">' + fmt0(F.ofees || 0) + '</td></tr>';
   e += '<tr><td style="' + ROWL + 'font-weight:700">' + (en ? 'Annual total' : 'Total anual') + '</td><td style="' + ROWR + 'font-size:16px">' + fmt0(totYr) + '</td></tr>';
   if (perNight > 0) e += '<tr><td style="' + ROWL + '">' + (en ? 'Cost per night' : 'Costo por noche') + '</td><td style="' + ROWR + '">' + fmtC(perNight) + '</td></tr>';
   e += '</table></td></tr>';
   e += '<tr><td style="padding:24px 34px 0"><div style="' + LBL + '">' + (en ? 'CURRENT CONTRACTUAL COMMITMENT' : 'COMPROMISO CONTRACTUAL ACTUAL') + '</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-top:4px">';
-  e += '<tr><td style="' + ROWL + '">' + (en ? 'Monthly mortgage' : 'Hipoteca mensual') + '</td><td style="' + ROWR + '">' + (F.isDB ? (en ? 'Paid off' : 'Pagada') : fmt0(F.mmo)) + '</td></tr>';
-  e += '<tr><td style="' + ROWL + '">' + (en ? 'Annual maintenance' : 'Mantenimiento anual') + '</td><td style="' + ROWR + '">' + fmt0(F.mf) + '</td></tr>';
+  if (M){ M.items.forEach(function(it){ if (!it.active) return; var vv = []; if (it.payoff > 0) vv.push((en ? 'Balance ' : 'Saldo ') + fmt0(it.payoff) + (it.unv ? (en ? ' (ESTIMATE)' : ' (ESTIMADO)') : '')); if (it.mmo > 0) vv.push(fmt0(it.mmo) + (en ? '/mo' : '/mes')); if (it.mf > 0) vv.push('MF ' + fmt0(it.mf) + (en ? '/yr' : '/año')); if (it.mrem) vv.push(it.mrem + (en ? ' months left' : ' meses restantes')); e += '<tr><td style="' + ROWL + '">' + (en ? 'Contract ' : 'Contrato ') + it.n + (it.name ? ' — ' + escH(it.name) : '') + '</td><td style="' + ROWR + '">' + (vv.join(' · ') || '—') + '</td></tr>'; }); } // EMAIL2C_V1
+  e += '<tr><td style="' + ROWL + '">' + (M ? (en ? 'Combined monthly mortgage' : 'Hipoteca mensual combinada') : (en ? 'Monthly mortgage' : 'Hipoteca mensual')) + '</td><td style="' + ROWR + '">' + (M ? (M.mmo > 0 ? fmt0(M.mmo) : (en ? 'Paid off' : 'Pagada')) : (F.isDB ? (en ? 'Paid off' : 'Pagada') : fmt0(F.mmo))) + '</td></tr>';
+  e += '<tr><td style="' + ROWL + '">' + (M ? (en ? 'Combined annual maintenance' : 'Mantenimiento anual combinado') : (en ? 'Annual maintenance' : 'Mantenimiento anual')) + '</td><td style="' + ROWR + '">' + fmt0(M ? M.mf : F.mf) + '</td></tr>';
   e += '<tr><td style="' + ROWL + '">' + (en ? 'Maintenance per month' : 'Mantenimiento al mes') + '</td><td style="' + ROWR + '">' + fmt0(mfMo) + '</td></tr>';
   e += '<tr><td style="' + ROWL + 'font-weight:700">' + (en ? 'Estimated monthly total' : 'Total mensual estimado') + '</td><td style="' + ROWR + 'font-size:16px">' + fmt0(totMo) + '</td></tr>';
   e += '</table></td></tr>';
   var gv = function(id){ var el = $(id); return el ? el.textContent : ''; };
   var prows = [['q_w30', 'Próximos 30 días', 'Next 30 days'], ['q_w90', 'Próximos 90 días', 'Next 90 days'], ['q_t1', 'Próximo 1 año', 'Next 1 year'], ['q_t3', 'Próximos 3 años', 'Next 3 years'], ['q_t5', 'Próximos 5 años', 'Next 5 years'], ['q_t10', 'Próximos 10 años', 'Next 10 years'], ['q_t20', 'Próximos 20 años', 'Next 20 years'], ['q_t30', 'Próximos 30 años', 'Next 30 years']];
   var prowHtml = '';
-  prows.forEach(function(r){ var raw = gv(r[0]); if (!raw || raw === '—') return; var v = parseFloat(String(raw).replace(/[^0-9.]/g, '')); if (!(v > 0)) return; prowHtml += '<tr><td style="' + ROWL + '">' + (en ? r[2] : r[1]) + '</td><td style="' + ROWR + '">' + fmt0(v) + '</td></tr>'; });
+  prows.forEach(function(r, ri){ var raw = gv(r[0]); if (!raw || raw === '—') return; var v = parseFloat(String(raw).replace(/[^0-9.]/g, '')); if (!(v > 0)) return; if (M) v = M.cellAdd(v, [1, 3, 12, 36, 60, 120, 240, 360][ri]); prowHtml += '<tr><td style="' + ROWL + '">' + (en ? r[2] : r[1]) + '</td><td style="' + ROWR + '">' + fmt0(v) + '</td></tr>'; });
   if (prowHtml){
-    var foot = (en ? '* Illustrative projections: initial maintenance of ' : '* Proyecciones ilustrativas: mantenimiento inicial de ') + fmt0(F.mf) + (en ? '/year increasing ' : '/año con aumento del ') + F.esc + (en ? '% annually' : '% anual') + (!F.isDB && F.mmo > 0 && F.MG.status === 'ok' ? (en ? ', plus ' : ', más ') + F.MG.months + (en ? ' estimated mortgage payments of ' : ' pagos hipotecarios estimados de ') + fmt0(F.mmo) : '') + (en ? '. The final mortgage figure may vary based on actual amortization, payment dates, and the confirmed balance.' : '. La cifra hipotecaria final puede variar según amortización real, fecha de pago y saldo confirmado.') + (!F.isDB && F.payoff > 0 && F.MG.level !== 'verificado' ? (en ? ' The balance of ' : ' El saldo de ') + fmt0(F.payoff) + (en ? ' still requires verification.' : ' aún requiere verificación.') : '');
+    var foot = (en ? '* Illustrative projections: initial maintenance of ' : '* Proyecciones ilustrativas: mantenimiento inicial de ') + fmt0(M ? M.mf : F.mf) + (en ? '/year increasing ' : '/año con aumento del ') + F.esc + (en ? '% annually' : '% anual') + (M ? (M.mmo > 0 ? (en ? ', plus ' : ', más ') + (en ? 'estimated mortgage payments of ' : 'pagos hipotecarios estimados de ') + fmt0(M.mmo) + (en ? '/month across all ' : '/mes entre los ') + M.count + (en ? ' contracts' : ' contratos') : '') : (!F.isDB && F.mmo > 0 && F.MG.status === 'ok' ? (en ? ', plus ' : ', más ') + F.MG.months + (en ? ' estimated mortgage payments of ' : ' pagos hipotecarios estimados de ') + fmt0(F.mmo) : '')) + (en ? '. The final mortgage figure may vary based on actual amortization, payment dates, and the confirmed balance.' : '. La cifra hipotecaria final puede variar según amortización real, fecha de pago y saldo confirmado.') + (M ? (M.anyUnv && M.payoff > 0 ? (en ? ' The combined balance of ' : ' El saldo combinado de ') + fmt0(M.payoff) + (en ? ' is an ESTIMATE and still requires verification.' : ' es un ESTIMADO y aún requiere verificación.') : '') : (!F.isDB && F.payoff > 0 && F.MG.level !== 'verificado' ? (en ? ' The balance of ' : ' El saldo de ') + fmt0(F.payoff) + (en ? ' still requires verification.' : ' aún requiere verificación.') : ''));
     e += '<tr><td style="padding:24px 34px 0"><div style="' + LBL + '">' + (en ? 'PROJECTION — THE TRAP' : 'PROYECCIÓN — LA TRAMPA') + '</div><div style="font-size:13px;color:' + MUT + ';margin-top:3px">' + (en ? 'Estimated cost of keeping the timeshare' : 'Costo estimado de conservar el tiempo compartido') + '</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-top:4px">' + prowHtml + '</table><p style="font-size:11.5px;color:' + MUT + ';line-height:1.55;margin:10px 0 0">' + foot + '</p></td></tr>';
   }
   var apr = qNum('q_aapr');
   var note = '';
-  if (!F.isDB && F.payoff > 0){
+  if (M && !F.isDB && (M.payoff > 0 || M.mmo > 0)){ // EMAIL2C_V1
+    note = (en ? 'Combined mortgage balance — ' : 'Saldo hipotecario combinado — ') + M.count + (en ? ' contracts: ' : ' contratos: ') + '<b>' + fmt0(M.payoff) + '</b>' + (M.anyUnv ? (en ? ' — ESTIMATE, subject to verification.' : ' — ESTIMADO, sujeto a verificación.') : '.');
+  } else if (!F.isDB && F.payoff > 0){
     note = (F.MG.level === 'verificado' ? (en ? 'Verified mortgage balance: ' : 'Saldo hipotecario verificado: ') : (en ? 'Reported mortgage balance: ' : 'Saldo hipotecario reportado: ')) + '<b>' + fmt0(F.payoff) + '</b>' + (apr > 0 ? ' · ' + (en ? 'APR rate: ' : 'Tasa APR: ') + '<b>' + apr + '%</b>' : '') + (F.MG.status === 'ok' ? ' · ' + (en ? 'Approximately ' : 'Aproximadamente ') + '<b>' + F.MG.months + (en ? ' months' : ' meses') + '</b>' + (en ? ' remaining' : ' restantes') : '') + (F.MG.level === 'verificado' ? '.' : (en ? ', subject to verification.' : ', sujeto a verificación.'));
   } else if (F.isDB){ note = en ? 'No mortgage balance — property paid off.' : 'Sin saldo hipotecario — propiedad pagada.'; }
-  var OL = (typeof qOrigLoan === 'function') ? qOrigLoan() : null;
+  var OL = M ? null : ((typeof qOrigLoan === 'function') ? qOrigLoan() : null); // EMAIL2C_V1
   e += '<tr><td style="padding:18px 34px 0">';
   if (note) e += '<p style="font-size:12.5px;color:' + MUT + ';line-height:1.55;margin:0">' + note + '</p>';
   if (OL) e += '<p style="font-size:12.5px;color:' + MUT + ';line-height:1.55;margin:4px 0 0">' + (en ? 'Original loan: ' : 'Préstamo original: ') + '<b>' + fmt0(OL.financed) + '</b> ' + (en ? 'financed' : 'financiados') + ' · ' + fmt0(OL.mmo) + ' × ' + OL.term + (en ? ' payments = ' : ' pagos = ') + '<b>' + fmt0(OL.totalScheduled) + '</b>' + (en ? ' total scheduled (interest ' : ' total programado (interés ') + fmt0(OL.totalInterest) + ')</p>';
-  var PTDC = (typeof qPaidToDate === 'function') ? qPaidToDate() : null;
+  var PTDC = M ? M.ptd : ((typeof qPaidToDate === 'function') ? qPaidToDate() : null); // EMAIL2C_V1
   if (PTDC && !F.isDB) e += '<p style="font-size:12.5px;color:' + MUT + ';line-height:1.55;margin:4px 0 0">' + (en ? 'Of what you have paid to date (' : 'De lo que has pagado hasta hoy (') + '<b>' + fmtC(PTDC.total) + '</b>): <b>' + fmtC(PTDC.inte) + '</b>' + (en ? ' went to interest and only <b>' : ' fueron a intereses y solo <b>') + fmtC(PTDC.prin) + '</b>' + (en ? ' reduced your debt.' : ' bajaron tu deuda.') + (PTDC.level === 'estimado' ? (en ? ' (estimate)' : ' (estimado)') : '') + '</p>';
   if (!F.isDB && F.MG.status === 'pending'){ var miss = qMissingLoan(); if (miss.length) e += '<p style="font-size:12.5px;color:#9a6a12;line-height:1.55;margin:4px 0 0"><b>' + (en ? 'PENDING — missing: ' : 'PENDIENTE — falta: ') + miss.join(', ') + '.</b></p>'; }
   e += '</td></tr>';
@@ -3087,6 +3175,7 @@ function qPush48Text(){
 function qQuote48Subj(en){
   qRecalc();
   var mmo = qNum('q_mmo'), mf = qNum('q_mf'), term = qNum('q_term') || 120;
+  var MxS = (typeof qMultiEmail === 'function') ? qMultiEmail() : null; if (MxS){ mmo = MxS.mmo; mf = MxS.mf; term = MxS.maxTerm; } // EMAIL2C_V1
   var F = qCaseFacts();
   var P48 = qPush48Fee();
   var fee = P48.fee, down = P48.down, mo48 = P48.mo;
@@ -3108,6 +3197,7 @@ function qQuote48Build(L){
   var en = (L === 'en');
   qRecalc();
   var F = qCaseFacts();
+  var M = (typeof qMultiEmail === 'function') ? qMultiEmail() : null; // EMAIL2C_V1
   var legal = qLegalName();
   var P48 = qPush48Fee();
   var fee = P48.fee;
@@ -3120,8 +3210,9 @@ function qQuote48Build(L){
   if (!subj) subj = (en ? 'Your 48-month plan — ' : 'Tu plan a 48 meses — ') + (cur.resort || '');
   var mfMo = (F.mf + (F.ofees || 0)) / 12;
   var totMo = (F.isDB ? 0 : F.mmo) + mfMo;
+  if (M){ mfMo = (M.mf + (F.ofees || 0)) / 12; totMo = M.mmo + mfMo; } // EMAIL2C_V1
   var bem = 0;
-  if (fee > 0 && totMo > 0){ var cum = 0, escR2 = (F.esc || 8) / 100; while (cum < fee && bem < 600){ bem++; cum += (F.isDB ? 0 : F.mmo) + mfMo * Math.pow(1 + escR2, Math.floor((bem - 1) / 12)); } }
+  if (fee > 0 && totMo > 0){ var cum = 0, escR2 = (F.esc || 8) / 100; while (cum < fee && bem < 600){ bem++; if (M){ var bcum = M.mmo + ((F.ofees || 0) / 12) * Math.pow(1 + escR2, Math.floor((bem - 1) / 12)); M.items.forEach(function(it){ if (it.active) bcum += (it.mf / 12) * Math.pow(1 + it.esc / 100, Math.floor((bem - 1) / 12)); }); cum += bcum; } else cum += (F.isDB ? 0 : F.mmo) + mfMo * Math.pow(1 + escR2, Math.floor((bem - 1) / 12)); } }
   var NAVY = '#14304d', SLATE = '#26313a', MUT = '#68757f', LINE = '#e3e8ec';
   var LBL = 'font-size:11px;font-weight:700;letter-spacing:1.6px;color:' + MUT;
   var ROWL = 'padding:9px 0;border-bottom:1px solid ' + LINE + ';font-size:14px;color:' + SLATE;
@@ -3138,7 +3229,7 @@ function qQuote48Build(L){
   if (totMo > 0 && !F.isDB){
     e += '<tr><td style="padding:24px 34px 0"><div style="' + LBL + '">' + (en ? 'MONTHLY COMPARISON' : 'COMPARACIÓN MENSUAL') + '</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-top:8px">';
     e += '<tr><td width="50%" style="padding:8px 12px 8px 0;font-size:12px;font-weight:700;letter-spacing:1px;color:' + MUT + ';border-bottom:2px solid ' + NAVY + '">' + (en ? 'WHAT YOU PAY TODAY' : 'LO QUE PAGAS HOY') + '</td><td width="50%" style="padding:8px 0 8px 12px;font-size:12px;font-weight:700;letter-spacing:1px;color:' + MUT + ';border-bottom:2px solid ' + NAVY + '">' + (en ? 'WHAT YOU PAY WITH US' : 'LO QUE PAGAS CON NOSOTROS') + '</td></tr>';
-    e += '<tr><td style="padding:10px 12px 0 0;font-size:14px;color:' + SLATE + '">' + (en ? 'Mortgage' : 'Hipoteca') + '<br><span style="font-size:16px;font-weight:600">' + fmt0(F.mmo) + (en ? '/month' : '/mes') + '</span></td><td style="padding:10px 0 0 12px;font-size:14px;color:' + SLATE + '">' + (en ? 'One monthly payment — everything included' : 'Un solo pago mensual — todo incluido') + '<br><span style="font-size:16px;font-weight:600;color:' + NAVY + '">' + fmt0(ourMo) + (en ? '/month' : '/mes') + '</span></td></tr>';
+    e += '<tr><td style="padding:10px 12px 0 0;font-size:14px;color:' + SLATE + '">' + (en ? 'Mortgage' : 'Hipoteca') + '<br><span style="font-size:16px;font-weight:600">' + fmt0(M ? M.mmo : F.mmo) + (en ? '/month' : '/mes') + '</span></td><td style="padding:10px 0 0 12px;font-size:14px;color:' + SLATE + '">' + (en ? 'One monthly payment — everything included' : 'Un solo pago mensual — todo incluido') + '<br><span style="font-size:16px;font-weight:600;color:' + NAVY + '">' + fmt0(ourMo) + (en ? '/month' : '/mes') + '</span></td></tr>';
     if (mfMo > 0) e += '<tr><td style="padding:8px 12px 0 0;font-size:14px;color:' + SLATE + '">' + (en ? 'Maintenance' : 'Mantenimiento') + '<br><span style="font-size:16px;font-weight:600">' + fmt0(mfMo) + (en ? '/month' : '/mes') + '</span></td><td style="padding:8px 0 0 12px;font-size:13.5px;color:' + MUT + '">× 48 ' + (en ? 'months' : 'meses') + ' · ' + fmt0(down) + (en ? ' down payment · no credit check' : ' de anticipo · sin verificación de crédito') + '</td></tr>';
     e += '<tr><td style="padding:10px 12px 2px 0;font-size:17px;font-weight:700;color:' + SLATE + ';border-top:1px solid ' + LINE + '">' + fmt0(totMo) + (en ? '/month' : '/mes') + '</td><td style="border-top:1px solid ' + LINE + '"></td></tr>';
     e += '</table>';
@@ -3149,26 +3240,29 @@ function qQuote48Build(L){
   var gv = function(id){ var el = $(id); return el ? el.textContent : ''; };
   var prows = [['q_w30', 'Próximos 30 días', 'Next 30 days'], ['q_w90', 'Próximos 90 días', 'Next 90 days'], ['q_t1', 'Próximo 1 año', 'Next 1 year'], ['q_t3', 'Próximos 3 años', 'Next 3 years'], ['q_t5', 'Próximos 5 años', 'Next 5 years'], ['q_t10', 'Próximos 10 años', 'Next 10 years'], ['q_t20', 'Próximos 20 años', 'Next 20 years'], ['q_t30', 'Próximos 30 años', 'Next 30 years']];
   var prowHtml = '';
-  prows.forEach(function(r){ var raw = gv(r[0]); if (!raw || raw === '—') return; var v = parseFloat(String(raw).replace(/[^0-9.]/g, '')); if (!(v > 0)) return; prowHtml += '<tr><td style="' + ROWL + '">' + (en ? r[2] : r[1]) + '</td><td style="' + ROWR + '">' + fmt0(v) + '</td></tr>'; });
+  prows.forEach(function(r, ri){ var raw = gv(r[0]); if (!raw || raw === '—') return; var v = parseFloat(String(raw).replace(/[^0-9.]/g, '')); if (!(v > 0)) return; if (M) v = M.cellAdd(v, [1, 3, 12, 36, 60, 120, 240, 360][ri]); prowHtml += '<tr><td style="' + ROWL + '">' + (en ? r[2] : r[1]) + '</td><td style="' + ROWR + '">' + fmt0(v) + '</td></tr>'; });
   if (prowHtml){
-    var foot = (en ? '* Illustrative projections: initial maintenance of ' : '* Proyecciones ilustrativas: mantenimiento inicial de ') + fmt0(F.mf) + (en ? '/year increasing ' : '/año con aumento del ') + F.esc + (en ? '% annually' : '% anual') + (!F.isDB && F.mmo > 0 && F.MG.status === 'ok' ? (en ? ', plus ' : ', más ') + F.MG.months + (en ? ' estimated mortgage payments of ' : ' pagos hipotecarios estimados de ') + fmt0(F.mmo) : '') + (en ? '. The final mortgage figure may vary based on actual amortization, payment dates, and the confirmed balance.' : '. La cifra hipotecaria final puede variar según amortización real, fecha de pago y saldo confirmado.') + (!F.isDB && F.payoff > 0 && F.MG.level !== 'verificado' ? (en ? ' The balance of ' : ' El saldo de ') + fmt0(F.payoff) + (en ? ' still requires verification.' : ' aún requiere verificación.') : '');
+    var foot = (en ? '* Illustrative projections: initial maintenance of ' : '* Proyecciones ilustrativas: mantenimiento inicial de ') + fmt0(M ? M.mf : F.mf) + (en ? '/year increasing ' : '/año con aumento del ') + F.esc + (en ? '% annually' : '% anual') + (M ? (M.mmo > 0 ? (en ? ', plus ' : ', más ') + (en ? 'estimated mortgage payments of ' : 'pagos hipotecarios estimados de ') + fmt0(M.mmo) + (en ? '/month across all ' : '/mes entre los ') + M.count + (en ? ' contracts' : ' contratos') : '') : (!F.isDB && F.mmo > 0 && F.MG.status === 'ok' ? (en ? ', plus ' : ', más ') + F.MG.months + (en ? ' estimated mortgage payments of ' : ' pagos hipotecarios estimados de ') + fmt0(F.mmo) : '')) + (en ? '. The final mortgage figure may vary based on actual amortization, payment dates, and the confirmed balance.' : '. La cifra hipotecaria final puede variar según amortización real, fecha de pago y saldo confirmado.') + (M ? (M.anyUnv && M.payoff > 0 ? (en ? ' The combined balance of ' : ' El saldo combinado de ') + fmt0(M.payoff) + (en ? ' is an ESTIMATE and still requires verification.' : ' es un ESTIMADO y aún requiere verificación.') : '') : (!F.isDB && F.payoff > 0 && F.MG.level !== 'verificado' ? (en ? ' The balance of ' : ' El saldo de ') + fmt0(F.payoff) + (en ? ' still requires verification.' : ' aún requiere verificación.') : ''));
     e += '<tr><td style="padding:24px 34px 0"><div style="' + LBL + '">' + (en ? 'PROJECTION — THE TRAP' : 'PROYECCIÓN — LA TRAMPA') + '</div><div style="font-size:13px;color:' + MUT + ';margin-top:3px">' + (en ? 'Estimated cost of keeping the timeshare' : 'Costo estimado de conservar el tiempo compartido') + '</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-top:4px">' + prowHtml + '</table><p style="font-size:11.5px;color:' + MUT + ';line-height:1.55;margin:10px 0 0">' + foot + '</p></td></tr>';
   }
   var apr = qNum('q_aapr');
   var note = '';
-  if (!F.isDB && F.payoff > 0){
+  if (M && !F.isDB && (M.payoff > 0 || M.mmo > 0)){ // EMAIL2C_V1
+    note = (en ? 'Combined mortgage balance — ' : 'Saldo hipotecario combinado — ') + M.count + (en ? ' contracts: ' : ' contratos: ') + '<b>' + fmt0(M.payoff) + '</b>' + (M.anyUnv ? (en ? ' — ESTIMATE, subject to verification.' : ' — ESTIMADO, sujeto a verificación.') : '.');
+  } else if (!F.isDB && F.payoff > 0){
     note = (F.MG.level === 'verificado' ? (en ? 'Verified mortgage balance: ' : 'Saldo hipotecario verificado: ') : (en ? 'Reported mortgage balance: ' : 'Saldo hipotecario reportado: ')) + '<b>' + fmt0(F.payoff) + '</b>' + (apr > 0 ? ' · ' + (en ? 'APR rate: ' : 'Tasa APR: ') + '<b>' + apr + '%</b>' : '') + (F.MG.status === 'ok' ? ' · ' + (en ? 'Approximately ' : 'Aproximadamente ') + '<b>' + F.MG.months + (en ? ' months' : ' meses') + '</b>' + (en ? ' remaining' : ' restantes') : '') + (F.MG.level === 'verificado' ? '.' : (en ? ', subject to verification.' : ', sujeto a verificación.'));
   } else if (F.isDB){ note = en ? 'No mortgage balance — property paid off.' : 'Sin saldo hipotecario — propiedad pagada.'; }
-  var OL = (typeof qOrigLoan === 'function') ? qOrigLoan() : null;
+  var OL = M ? null : ((typeof qOrigLoan === 'function') ? qOrigLoan() : null); // EMAIL2C_V1
   e += '<tr><td style="padding:24px 34px 0"><div style="' + LBL + '">' + (en ? 'CURRENT CONTRACTUAL COMMITMENT' : 'COMPROMISO CONTRACTUAL ACTUAL') + '</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-top:4px">';
-  e += '<tr><td style="' + ROWL + '">' + (en ? 'Monthly mortgage' : 'Hipoteca mensual') + '</td><td style="' + ROWR + '">' + (F.isDB ? (en ? 'Paid off' : 'Pagada') : fmt0(F.mmo)) + '</td></tr>';
-  e += '<tr><td style="' + ROWL + '">' + (en ? 'Annual maintenance' : 'Mantenimiento anual') + '</td><td style="' + ROWR + '">' + fmt0(F.mf) + '</td></tr>';
+  if (M){ M.items.forEach(function(it){ if (!it.active) return; var vv = []; if (it.payoff > 0) vv.push((en ? 'Balance ' : 'Saldo ') + fmt0(it.payoff) + (it.unv ? (en ? ' (ESTIMATE)' : ' (ESTIMADO)') : '')); if (it.mmo > 0) vv.push(fmt0(it.mmo) + (en ? '/mo' : '/mes')); if (it.mf > 0) vv.push('MF ' + fmt0(it.mf) + (en ? '/yr' : '/año')); if (it.mrem) vv.push(it.mrem + (en ? ' months left' : ' meses restantes')); e += '<tr><td style="' + ROWL + '">' + (en ? 'Contract ' : 'Contrato ') + it.n + (it.name ? ' — ' + escH(it.name) : '') + '</td><td style="' + ROWR + '">' + (vv.join(' · ') || '—') + '</td></tr>'; }); } // EMAIL2C_V1
+  e += '<tr><td style="' + ROWL + '">' + (M ? (en ? 'Combined monthly mortgage' : 'Hipoteca mensual combinada') : (en ? 'Monthly mortgage' : 'Hipoteca mensual')) + '</td><td style="' + ROWR + '">' + (M ? (M.mmo > 0 ? fmt0(M.mmo) : (en ? 'Paid off' : 'Pagada')) : (F.isDB ? (en ? 'Paid off' : 'Pagada') : fmt0(F.mmo))) + '</td></tr>';
+  e += '<tr><td style="' + ROWL + '">' + (M ? (en ? 'Combined annual maintenance' : 'Mantenimiento anual combinado') : (en ? 'Annual maintenance' : 'Mantenimiento anual')) + '</td><td style="' + ROWR + '">' + fmt0(M ? M.mf : F.mf) + '</td></tr>';
   e += '<tr><td style="' + ROWL + '">' + (en ? 'Maintenance per month' : 'Mantenimiento al mes') + '</td><td style="' + ROWR + '">' + fmt0(mfMo) + '</td></tr>';
   e += '<tr><td style="' + ROWL + 'font-weight:700">' + (en ? 'Estimated monthly total' : 'Total mensual estimado') + '</td><td style="' + ROWR + 'font-size:16px">' + fmt0(totMo) + '</td></tr>';
   e += '</table>';
   if (note) e += '<p style="font-size:12.5px;color:' + MUT + ';line-height:1.55;margin:10px 0 0">' + note + '</p>';
   if (OL) e += '<p style="font-size:12.5px;color:' + MUT + ';line-height:1.55;margin:4px 0 0">' + (en ? 'Original loan: ' : 'Préstamo original: ') + '<b>' + fmt0(OL.financed) + '</b> ' + (en ? 'financed' : 'financiados') + ' · ' + fmt0(OL.mmo) + ' × ' + OL.term + (en ? ' payments = ' : ' pagos = ') + '<b>' + fmt0(OL.totalScheduled) + '</b>' + (en ? ' total scheduled (interest ' : ' total programado (interés ') + fmt0(OL.totalInterest) + ')</p>';
-  var PTDC = (typeof qPaidToDate === 'function') ? qPaidToDate() : null;
+  var PTDC = M ? M.ptd : ((typeof qPaidToDate === 'function') ? qPaidToDate() : null); // EMAIL2C_V1
   if (PTDC && !F.isDB) e += '<p style="font-size:12.5px;color:' + MUT + ';line-height:1.55;margin:4px 0 0">' + (en ? 'Of what you have paid to date (' : 'De lo que has pagado hasta hoy (') + '<b>' + fmtC(PTDC.total) + '</b>): <b>' + fmtC(PTDC.inte) + '</b>' + (en ? ' went to interest and only <b>' : ' fueron a intereses y solo <b>') + fmtC(PTDC.prin) + '</b>' + (en ? ' reduced your debt.' : ' bajaron tu deuda.') + (PTDC.level === 'estimado' ? (en ? ' (estimate)' : ' (estimado)') : '') + '</p>';
   if (!F.isDB && F.MG.status === 'pending'){ var miss = qMissingLoan(); if (miss.length) e += '<p style="font-size:12.5px;color:#9a6a12;line-height:1.55;margin:4px 0 0"><b>' + (en ? 'PENDING — missing: ' : 'PENDIENTE — falta: ') + miss.join(', ') + '.</b></p>'; }
   e += '</td></tr>';
@@ -3704,11 +3798,14 @@ function qGhostBuild(L){
   // GHOST36_V1: resort + 36-month forecast (Sebastian exception, 2026-11-29)
   var rsName = String((cur && (cur.resortShort || cur.resort)) || '').trim();
   var fc36 = 0;
-  if (cur) { var _mm = Number(cur.mmo) || 0, _mf = Number(cur.mf) || 0; fc36 = (((Number(cur.payoff) || 0) > 0) ? _mm * 36 : 0) + _mf * 3.2464; }
+  // EMAIL2C_V1: con 2/3 contratos el pronostico de 36 meses suma TODOS los contratos del registro
+  var _po = Number(cur && cur.payoff) || 0, _mm = Number(cur && cur.mmo) || 0, _mf = Number(cur && cur.mf) || 0;
+  if (cur) { [2, 3].forEach(function(gn){ var gx = cur['c' + gn]; if (gx && ((Number(gx.payoff) || 0) > 0 || (Number(gx.mmo) || 0) > 0 || (Number(gx.mf) || 0) > 0)){ _po += Number(gx.payoff) || 0; _mm += Number(gx.mmo) || 0; if (!gx.mfShared) _mf += Number(gx.mf) || 0; } }); }
+  if (cur) { fc36 = ((_po > 0) ? _mm * 36 : 0) + _mf * 3.2464; }
   var fcParts = '';
-  if (cur && (Number(cur.payoff) || 0) > 0 && (Number(cur.mmo) || 0) > 0 && (Number(cur.mf) || 0) > 0) fcParts = 'both';
-  else if (cur && (Number(cur.payoff) || 0) > 0 && (Number(cur.mmo) || 0) > 0) fcParts = 'mmo';
-  else if (cur && (Number(cur.mf) || 0) > 0) fcParts = 'mf';
+  if (cur && _po > 0 && _mm > 0 && _mf > 0) fcParts = 'both';
+  else if (cur && _po > 0 && _mm > 0) fcParts = 'mmo';
+  else if (cur && _mf > 0) fcParts = 'mf';
   var T = en ? {
     greet: 'Hi',
     b1: 'When we spoke, everything was decided. The only thing missing was your signature to start your cancellation.',
