@@ -261,6 +261,102 @@ document.querySelectorAll('.tkhide').forEach(function(cb){
     Object.keys(TSTATE).forEach(tApply);
   }).catch(function(){});
 })();
+// ===== AM_SYNC_V1 (Sebastian 2026-12-04): /am updates itself from the case
+// file. Every case-file (/script) edit saves the record to Supabase
+// script_clients; this block pulls the fresh records on load, every 60s
+// while the page is open, and whenever the tab becomes visible again, then
+// re-renders each card's money line, flag line, deal-type badge and status
+// from the cloud record (same formulas as build_morning_board.py).
+// Ownership: a board_state status_override (set on the board or here) still
+// wins for status, and a status Sebastian just picked in this page's own
+// dropdown is never stomped mid-edit. Task checkboxes and layout untouched.
+var AMSYNC={rows:{},ovr:{},touched:{},busy:false};
+function amMoney(v){ v=Number(v)||0; var f=(v%1===0)?0:2; return '$'+v.toLocaleString('en-US',{minimumFractionDigits:f,maximumFractionDigits:f}); }
+function amMoneyHtml(rec){
+  var sheet=Number(rec.sheetFee)||0, fee=Number(rec.fee)||0, payoff=Number(rec.payoff)||0, mmo=Number(rec.mmo)||0;
+  var parts=[], price=0;
+  if((rec.dtype||'')==='DB'){
+    if(sheet){ parts.push('Lista '+amMoney(sheet)); parts.push('Min '+amMoney(sheet+299)); }
+    if(fee){ parts.push('Price '+amMoney(fee)); var pad=sheet?fee-(sheet+299):0; parts.push(pad>0?('Comm '+amMoney(300+pad/2)):'Comm $300 + ½ pad'); }
+    else if(sheet){ parts.push('Price '+amMoney(sheet+299+200)+' (pad $200)'); parts.push('Comm $400'); }
+  } else if(payoff||mmo){
+    if(mmo) parts.push('Mortgage '+amMoney(mmo)+'/mo');
+    if(payoff) parts.push('Bal '+amMoney(payoff));
+    price=fee;
+    if(price) parts.push('Price '+amMoney(price));
+    else if(payoff){ var base=Math.round(0.47*payoff*100)/100; price=base+(base>=10000?399:299); parts.push('Price '+amMoney(price)+' @47%'); }
+    if(price){
+      var admin=price>=10000?399:299, m=String(rec.payMethod||rec.paymethod||'').toLowerCase(), rate, fees;
+      if(m.indexOf('ucfs')>=0){ rate=0.08; fees=199; }
+      else if(m.indexOf('uga')>=0||m.indexOf('in-house')>=0||m.indexOf('inhouse')>=0||m.indexOf('monthly')>=0){ rate=0.04; fees=199; }
+      else { rate=0.10; fees=Math.round(0.03*price*100)/100; }
+      parts.push('Comm ~'+amMoney(Math.max(0, Math.round((price-fees-admin)*rate*100)/100)));
+    }
+  }
+  return parts.length?('💲 '+parts.join(' · ')):'';
+}
+function amFlag(rec){
+  var fee=Number(rec.fee)||0, payoff=Number(rec.payoff)||0, sheet=Number(rec.sheetFee)||0;
+  if((rec.dtype||'')==='DB' && !sheet && !fee) return 'Deed-back lista NOT SET — CB2 blank';
+  if(!fee) return 'CB2 blank — price not landed';
+  if(/sin verificar/i.test(String(rec.notes||'')) && payoff) return 'Payoff SIN VERIFICAR';
+  return '';
+}
+function amApply(){
+  document.querySelectorAll('.stsel').forEach(function(sel){
+    var rid=sel.getAttribute('data-rid'); if(!rid) return;
+    var rec=AMSYNC.rows[rid]; if(!rec) return;
+    var card=sel.closest?sel.closest('.card'):null; if(!card) return;
+    var main=card.querySelector('.main');
+    var mh=amMoneyHtml(rec), mel=card.querySelector('.money');
+    if(mh){
+      if(!mel && main){ mel=document.createElement('div'); mel.className='money'; var anch=main.querySelector('.ca')||main.querySelector('.client'); if(anch&&anch.nextSibling) main.insertBefore(mel, anch.nextSibling); else main.appendChild(mel); }
+      if(mel && mel.textContent!==mh) mel.textContent=mh;
+    } else if(mel){ mel.parentNode.removeChild(mel); }
+    var nf=amFlag(rec), fel=card.querySelector('.flag'), cur=fel?fel.textContent:'';
+    if(cur.indexOf('⚠️ Double-booked slot')===0) nf=nf?('⚠️ Double-booked slot · '+nf):'⚠️ Double-booked slot';
+    if(nf){
+      if(!fel && main){ fel=document.createElement('div'); fel.className='flag'; main.appendChild(fel); }
+      if(fel && fel.textContent!==nf) fel.textContent=nf;
+    } else if(fel){ fel.parentNode.removeChild(fel); }
+    var dtb=card.querySelector('.dt');
+    if(dtb){ var isdb=(rec.dtype||'')==='DB'; var want=isdb?'🟧 DEED-BACK':'MTG'; if(dtb.textContent!==want){ dtb.textContent=want; dtb.className=isdb?'dt db':'dt'; } }
+    var ov=AMSYNC.ovr[rid], ovv=ov?FROM_OVR[ov]:null;
+    if(ovv){ if(sel.value!==ovv) setSel(sel,ovv); return; }
+    if(AMSYNC.touched[rid] && (Date.now()-AMSYNC.touched[rid])<90000) return;
+    var ps=String(rec.pstatus||'').toUpperCase().trim().replace(/ +/g,' ');
+    if(ps==='FUST') ps='FU ST';
+    if(ps && Object.prototype.hasOwnProperty.call(CLS,ps)){
+      if(ps==='FU' && rec.fuTime) ps='FU ST';
+      if(ps==='FU' && sel.value==='FU ST') return;
+      if(sel.value!==ps){ setSel(sel,ps); saveLocal(rid,ps); }
+    }
+  });
+}
+function amStamp(){
+  var el=document.querySelector('.updated'); if(!el) return;
+  var base=el.getAttribute('data-base'); if(!base){ base=el.textContent; el.setAttribute('data-base',base); }
+  el.textContent=base+' · ↻ case-file sync '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+}
+function amPull(){
+  if(AMSYNC.busy) return; AMSYNC.busy=true;
+  var p1=fetch(BCFG.url+'/rest/v1/script_clients?select=client_id,data,updated_at',{headers:headers()}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; });
+  var p2=fetch(BCFG.url+'/rest/v1/board_state?select=client_key,status_override',{headers:headers()}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; });
+  Promise.all([p1,p2]).then(function(res){
+    AMSYNC.busy=false;
+    if(res[1]){ var o={}; res[1].forEach(function(rw){ if(rw&&rw.status_override) o[rw.client_key]=rw.status_override; }); AMSYNC.ovr=o; }
+    if(res[0]){ var m={}; res[0].forEach(function(rw){ var d=rw&&rw.data; if(d&&d.id) m[d.id]=d; }); AMSYNC.rows=m; amApply(); amStamp(); }
+  }).catch(function(){ AMSYNC.busy=false; });
+}
+document.querySelectorAll('.stsel').forEach(function(sel){
+  sel.addEventListener('change',function(){ var rid=sel.getAttribute('data-rid'); if(rid) AMSYNC.touched[rid]=Date.now(); });
+});
+amPull();
+setInterval(amPull,60000);
+try{
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) amPull(); });
+  window.addEventListener('focus',amPull);
+}catch(e){}
 </script>
 </body>
 </html>
