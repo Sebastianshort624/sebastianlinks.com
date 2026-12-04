@@ -5368,6 +5368,35 @@ function notesLocalSave(cid){
   var arr = notesLocalArrays[cid] || [];
   try { localStorage.setItem('sl_notes_' + cid, JSON.stringify(arr.map(function(n){ return { t: n.t, et: n.et || 0, x: n.x, cname: n.cname, edits: n.edits }; }))); } catch(e){}
 }
+// NOTESFIX_V1 (2026-12-04): BORRADOR de la nota en curso. Lo tecleado en el area de notas
+// se guarda al momento en localStorage (clave por cliente sl_draft_<cid>, FUERA del
+// espacio sl_notes_ porque la vista "Todas" escanea esas claves como arreglos de notas).
+// Al cargar las notas del cliente, si el borrador es mas nuevo que la ultima nota
+// guardada, se restaura en el area para que ningun texto se pierda por un fallo de guardado.
+function notesDraftKey(cid){ return 'sl_draft_' + cid; }
+function notesDraftSave(){
+  var ta = $('notesArea'); if (!ta) return;
+  try {
+    var v = ta.value || '';
+    if (v) localStorage.setItem(notesDraftKey(notesClientId()), JSON.stringify({ x: v, t: Date.now() }));
+    else localStorage.removeItem(notesDraftKey(notesClientId()));
+  } catch(e){}
+}
+function notesDraftClear(cid){ try { localStorage.removeItem(notesDraftKey(cid || notesClientId())); } catch(e){} }
+function notesDraftRestore(){
+  if (notesView !== 'client') return;
+  var ta = $('notesArea'); if (!ta || ta.value) return;
+  var raw = ''; try { raw = localStorage.getItem(notesDraftKey(notesClientId())) || ''; } catch(e){}
+  if (!raw) return;
+  var d = null; try { d = JSON.parse(raw); } catch(e){}
+  if (!d || !d.x) return;
+  var newest = 0, i, tt;
+  for (i = 0; i < notesCache.length; i++){ tt = notesCache[i].et || notesCache[i].t || 0; if (tt > newest) newest = tt; }
+  var loc = notesLocalArr(notesClientId());
+  for (i = 0; i < loc.length; i++){ tt = loc[i].et || loc[i].t || 0; if (tt > newest) newest = tt; }
+  if ((d.t || 0) <= newest){ notesDraftClear(); return; }
+  ta.value = d.x; ta.classList.add('noteDirty');
+}
 function notesSortDesc(a){ return a.slice().sort(function(p, q){ return (q.t || 0) - (p.t || 0); }); }
 function notesLocalView(){
   if (notesView === 'all'){
@@ -5407,7 +5436,7 @@ function syncDbReq(path, opts){
 function syncPushRecord(c, quiet){
   if (!syncDbOn() || !c || !c.id) return;
   if (bfBlocked(c)) return Promise.resolve(); // BLANKFIX_V1: una copia vacia nunca sube sobre un registro poblado
-  var body = [{ client_id: c.id, data: c, updated_at: new Date(c._upd || Date.now()).toISOString() }, {"_upd": 1795199185633, "address": "2346 Winkler ave, A101, Fort Myers, FL 33901", "appt": "Sat Nov 21 7:00 PM", "apr": 15, "ca": "", "confApt": "2026-11-21T19:00:00", "contracts": 1, "dbCyc": 0, "down": 0, "dtype": "MTG", "email": "josemanueldelosreyes80@gmail.com", "email2": "sjuliayanet@gmail.com", "esc": 8, "fee": 0, "folderPath": "~/Desktop/deals/Jose Manuel De Los Reyes y Julia Yane Sala Pantoja/", "id": "c-delosreyes-1121", "lang": "es", "loc": "Fort Myers, FL", "mf": 1200, "mmo": 453, "name": "Jose Manuel De Los Reyes / Julia Yane Sala Pantoja", "notes": "SOLICITANTE\n1. Nombre legal completo: Jose Manuel De Los Reyes\n2. Telefono celular: 832-848-7693\n   - Phone 1: 832-848-7693 (work + main contact)\n   - Phone 2: 346-698-0007 (Julia, home)\n   - Phone 3: 346-441-7513 (Lisandro De Los Reyes - aparece en el cuestionario; rol NO CONSTA)\n   - ALL phones/emails shown per Sebastian's display rule\n   - PHONE DEAL C.B. CALL with Sebastian Short - Sat Nov 21, 2026 7:00 PM ET (Pipeline: Booked - CB)\n3. Correo electronico: josemanueldelosreyes80@gmail.com\n   - Email 2: sjuliayanet@gmail.com (Julia)\n   - Email 3: lisandrodelosreyes@gmail.com (Lisandro)\n4. Direccion actual: 2346 Winkler ave, A101, Fort Myers, FL 33901\n5. Idioma: ESPANOL\n   - #13 Spanish Lead: Yes; >17 Preferred Language: BLANK\n   - Cuestionario respondido en espanol - record built in Spanish\n\nCO-SOLICITANTE\n6. Nombre legal completo: Julia Yane Sala Pantoja\n7. Telefono celular: 346-698-0007\n8. Correo electronico: sjuliayanet@gmail.com\n\nPROPIEDAD\n9. Desarrollador / Resort: Westgate\n   - Developer as written in CRM (Company / >33 / DB2): Westgate\n   - Propiedad exacta / ciudad de compra: NO CONSTA en el CRM (>31 Points & Location: None; cuestionario origino en Orlando, FL - origen, NO ciudad de compra)\n10. Ubicacion de la propiedad: NO CONSTA (Fort Myers, FL es RESIDENCIA)\n11. Numero de contrato: NO CONSTA\n12. Fecha de compra: 04 03 2026 (primera y ultima compra la misma fecha - Abr 2026)\n13. Escrituras / contratos activos: 1 escritura (>35); contratos NO CONSTA (DB21 blank, CB42 None)\n\nPRESTAMO - COMO SE COMPRO\n14. Monto original financiado: NO CONSTA (precio de compra NO aparece en el CRM)\n15. Plazo (meses): 120 (10 anos, >22)\n16. APR: 15% (>21 - bajo la puerta del 21%)\n\nPOSICION ACTUAL\n17. Payoff: $25,000 ESTIMADO SIN VERIFICAR (>5 cuestionario; >6 verified BLANK)\n18. Pago mensual hipoteca: $453/mes (>7)\n19. Mantenimiento: $1,200/ano (>8)\n20. Total anual: $6,636/ano (calculado: 453x12 + 1,200; >9 BLANK en CRM)\n21. Al corriente en pagos: SI (>34 Yes)\n22. DeedBack: No - MORTGAGE (payoff > $0)\n\nEMPLEO E INGRESOS\n23. NO CONSTA en el CRM\n\nCASO DE SALIDA\n24. Como compraron (cuestionario): oferta valida solo ese dia; no querian perder la oportunidad; les dijeron que un empleado les ayudaria a rentarlo, que la renta/upgrade pagaria el costo, que aumentaria su valor y les daria mejor uso\n25. Lo que descubrieron: parecia bueno pero no fue asi; mas caro de lo que les dijeron; el mantenimiento no se estabilizo ni bajo; no mejoro su disponibilidad; las mismas propiedades se consiguen por centavos y se rentan mas barato\n26. Les dijeron que podrian: comprarlo de vuelta en el futuro; cancelar en cualquier momento - intentaron cancelar y NO se lo permitieron; multiples consultas de credito\n27. Al firmar: les dijeron que escribieran las razones de compra ese dia y que no podian escribir ciertas cosas / les dijeron que escribir\n28. Lo que piden ahora (verbatim): \"No es lo q pensabamos, fue un engano, no podemos utilisarlo\"\n29. Uso: NO CONSTA (SCA23 None)\n\nESTADO DEL CASO\n30. Case Analyst: SIN CA - fresh four-field read 2026-11-20: #2 OutBound-C.A. blank, #3 InBound-C.A. blank, #5 SCA blank, SCA2 blank (record owner / precall: Eli Flores, precall Sat Nov 21 6:30 PM - owner is NOT a CA)\n31. CB fields en Pipeline al 2026-11-20: CB5/CB1/CB1.2 en blanco al primer read - llenados por readiness-enforcer este run (verificar en delivery); CB22 BLANK (regla 2026-11-17: nunca asumido); CB2 BLANK (sin precio cerrado)\n32. PRECIO SI EL PAYOFF SE VERIFICA: 47% de $25,000 + $299 = $12,049 - NO cotizar hasta verificar el saldo en la llamada\n33. NEW APPOINTMENT - first seen 2026-11-20 1244 alerts run (Sat 7:00 PM); tab + record + reminder entry built by readiness-enforcer 2026-11-20 1315 run", "padComm": 0, "payoff": 25000, "phone": "832-848-7693", "phone2": "346-698-0007", "phone3": "346-441-7513", "pipelineUrl": "https://app.pipelinecrm.com/people/1310618281", "pmonth": 4, "poffUnverified": true, "pyr": 2026, "resort": "Westgate", "sheetFee": 0, "sheetUrl": "https://docs.google.com/spreadsheets/d/1P-F605ws8W1_XgRNQ2_5caHvl7cwZ-5RouqF4qOwb5I/edit#gid=415252666", "term": 120, "tz": "America/New_York"}];
+  var body = [{ client_id: c.id, data: c, updated_at: new Date(c._upd || Date.now()).toISOString() }]; // NOTESFIX_V1 (2026-12-04): SOLO el registro que se guarda — un segundo elemento fijo (De Los Reyes) hacia que Supabase rechazara TODO el upsert y ningun guardado llegara a la nube.
   return syncDbReq('?on_conflict=client_id', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(body) })
     .then(function(){ if (!quiet){ try { qSaveState('\u2601\uFE0F Sincronizado \u00B7 ' + new Date().toLocaleTimeString('es')); } catch(e){} } })
     .catch(function(){ if (!quiet){ try { qSaveState('\uD83D\uDCBE Guardado local \u00B7 ' + new Date().toLocaleTimeString('es') + ' \u2014 sin conexion con la base; se sincroniza al abrir de nuevo.'); } catch(e){} } });
@@ -5489,6 +5518,7 @@ function notesAfterLoad(){
   if (notesView === 'client'){ notesCurHas = notesCache.length > 0; notesLoadedFor = notesClientId(); }
   var who = $('notesWho'); if (who) who.textContent = (notesView === 'all') ? '\u00B7 todos los clientes' : '\u00B7 ' + notesClientName();
   notesRender(); notesBadge(); notesFoot();
+  try { notesDraftRestore(); } catch(e){} // NOTESFIX_V1
 }
 function notesFoot(){
   var f = $('notesFoot'); if (!f) return;
@@ -5516,14 +5546,15 @@ function notesAdd(){
   }
   if (core) txt = 'Core word: ' + core + (txt ? '\n' + txt : '');
   if (coreEl) coreEl.value = '';
-  ta.value = ''; ta.classList.remove('noteDirty'); // NOTECOLOR_V1: guardada -> fuera el tan; la entrada nueva entra verde en la lista
-  if (notesDbOn() && !notesDbError){
+  ta.value = ''; ta.classList.remove('noteDirty'); notesDraftClear(); // NOTECOLOR_V1: guardada -> fuera el tan; la entrada nueva entra verde en la lista
+  if (notesDbOn()){ // NOTESFIX_V1: intentar SIEMPRE la nube — un error viejo (notesDbError) ya no condena la sesion a guardar solo local
     notesDbReq('', { method: 'POST', headers: { 'Prefer': 'return=representation' },
       body: JSON.stringify({ client_id: notesClientId(), client_name: notesClientName(), body: txt }) })
     .then(function(rows){
       var n = (rows && rows[0]) ? notesNormDb(rows[0]) : { dbid: '', cid: notesClientId(), cname: notesClientName(), t: Date.now(), et: 0, x: txt, edits: [] };
       notesCache.unshift(n);
       notesCurHas = true; notesRender(); notesBadge();
+      if (notesDbError){ notesDbError = ''; notesFoot(); } // NOTESFIX_V1: un guardado bueno limpia el error
     })
     .catch(function(e){
       notesDbError = 'No se pudo guardar en la base de datos (' + e.message + '). La nota quedo guardada localmente en este navegador.';
@@ -5547,7 +5578,7 @@ function notesAdd(){
 // la devuelve a la entrada verde. Delegado: sobrevive a los re-render de la lista.
 document.addEventListener('input', function(ev){
   var t = ev.target; if (!t || !t.classList) return;
-  if (t.id === 'notesArea'){ t.classList.toggle('noteDirty', !!String(t.value || '').trim()); }
+  if (t.id === 'notesArea'){ t.classList.toggle('noteDirty', !!String(t.value || '').trim()); notesDraftSave(); }
   else if (t.id === 'notesEditArea'){ t.classList.toggle('noteDirty', !notesEditing || String(t.value || '').trim() !== notesEditing.x); }
 }, true);
 // --- Edicion con historial (la version anterior nunca se pierde) ---
@@ -5564,7 +5595,7 @@ function notesEditSave(){
     revs.push({ t: new Date(prev.t).toISOString(), x: prev.x });
     notesDbReq('?id=eq.' + encodeURIComponent(n.dbid), { method: 'PATCH', headers: { 'Prefer': 'return=representation' },
       body: JSON.stringify({ body: txt, edited_at: new Date(nowMs).toISOString(), revisions: revs }) })
-    .then(function(){ n.edits.push(prev); n.x = txt; n.et = nowMs; notesEditing = null; notesRender(); })
+    .then(function(){ n.edits.push(prev); n.x = txt; n.et = nowMs; notesEditing = null; if (notesDbError){ notesDbError = ''; notesFoot(); } notesRender(); }) // NOTESFIX_V1
     .catch(function(e){ notesDbError = 'No se pudo guardar la edicion en la base de datos (' + e.message + ').'; notesFoot(); });
     return;
   }
