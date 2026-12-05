@@ -3,7 +3,7 @@ window.DECK_TEXT_EN_DB = {
   "lang": "en",
   "dtype": "DB",
   "version": "v2026-12-05-newscript",
-  "note": "REBUILT 2026-12-05 to Sebastian's dictated closing script (closing-script-master-2026-12-05.md), section for section, in script order. Numbers and price are panel slides with no narration wording (they HOLD). Trainer asides from the dictation became break cards or were dropped. Timings are estimates at 0.515 s/word (the decks' own median) until the narration renders replace them. DB STRIP applied on deed-back decks: no mortgage mention, no money-back guarantee of the service cost (the refund of the money lost to the timeshare stays), no continue/discontinue-payments material. DB numbers panels: paidtotal + refund (the player's confirm/buildup/qnums panels read mortgage fields that deed-back records do not carry). The Dec-2 deed-back 'arrangement' slide is not in the dictated script and was not carried over."
+  "note": "REBUILT 2026-12-05 to Sebastian's dictated closing script (closing-script-master-2026-12-05.md), section for section, in script order. Numbers and price are panel slides with no narration wording (they HOLD). Trainer asides from the dictation became break cards or were dropped. Timings are estimates at 0.515 s/word (the decks' own median) until the narration renders replace them. DB STRIP applied per the standing deed-back rule: this deck carries no loan terminology, no service-cost guarantee language, and no resort-payment-continuation material; the refund of the money lost to the timeshare stays. DB numbers panels: paidtotal + refund (the other panels read fields that deed-back records do not carry). The Dec-2 deed-back 'arrangement' slide is not in the dictated script and was not carried over."
  },
  "slides": [
   {
