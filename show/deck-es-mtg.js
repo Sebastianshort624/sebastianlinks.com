@@ -3,7 +3,7 @@ window.DECK_TEXT_ES_MTG = {
   "lang": "es",
   "dtype": "MTG",
   "version": "v2026-12-05-newscript",
-  "note": "REBUILT 2026-12-05 to Sebastian's dictated closing script (closing-script-master-2026-12-05.md), section for section, in script order. Numbers and price are panel slides with no narration wording (they HOLD). Trainer asides from the dictation became break cards or were dropped. Timings are estimates at 0.515 s/word (the decks' own median) until the narration renders replace them."
+  "note": "REBUILT 2026-12-05 to Sebastian's dictated closing script (closing-script-master-2026-12-05.md), section for section, in script order. Numbers and price are panel slides with no narration wording (they HOLD). Trainer asides from the dictation became break cards or were dropped. Timings are estimates at 0.515 s/word (the decks' own median) until the narration renders replace them. EDIT 2026-12-05 (Sebastian): the \"háganse esta cuenta\" slide moved from CONFIRMAR NÚMEROS to right before \"El objetivo de mis preguntas\" in EL CONTRATO IMPENETRABLE; slides numbered in the player."
  },
  "slides": [
   {
@@ -161,12 +161,27 @@ window.DECK_TEXT_ES_MTG = {
    "panel": null,
    "sentences": [
     {
-     "x": "El objetivo de mis preguntas será determinar si, durante la presentación, utilizaron tácticas engañosas,",
+     "x": "Y en cada una, háganse esta cuenta: si me hubieran dicho esto, ¿habrían firmado?",
      "s": 87.07,
      "d": 7.21
     }
    ],
    "start": 87.07,
+   "dur": 7.21,
+   "img": 1035
+  },
+  {
+   "sec": "EL CONTRATO IMPENETRABLE",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "El objetivo de mis preguntas será determinar si, durante la presentación, utilizaron tácticas engañosas,",
+     "s": 94.28,
+     "d": 7.21
+    }
+   ],
+   "start": 94.28,
    "dur": 7.21,
    "img": 1036
   },
@@ -177,11 +192,11 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "proporcionaron información falsa u omitieron información material para inducirlos a firmar el contrato.",
-     "s": 94.28,
+     "s": 101.49,
      "d": 6.7
     }
    ],
-   "start": 94.28,
+   "start": 101.49,
    "dur": 6.7,
    "img": 1041
   },
@@ -192,11 +207,11 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Ahora, aunque el contrato que firmaron sea impenetrable, no vamos a pelear contra el contrato en sí.",
-     "s": 100.98,
+     "s": 108.19,
      "d": 8.76
     }
    ],
-   "start": 100.98,
+   "start": 108.19,
    "dur": 8.76,
    "img": 1044
   },
@@ -207,11 +222,11 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "La firma está por todos lados y, legalmente, ustedes aparecen registrados como propietarios en las escrituras.",
-     "s": 109.74,
+     "s": 116.95,
      "d": 8.24
     }
    ],
-   "start": 109.74,
+   "start": 116.95,
    "dur": 8.24,
    "img": 1050
   },
@@ -222,11 +237,11 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "La cuestión es que entrar en una transacción de propiedad representa un compromiso permanente.",
-     "s": 117.98,
+     "s": 125.19,
      "d": 7.21
     }
    ],
-   "start": 117.98,
+   "start": 125.19,
    "dur": 7.21,
    "img": 1060
   },
@@ -237,11 +252,11 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Sin embargo, ustedes están protegidos por los derechos del consumidor, principalmente el derecho a recibir información completa y veraz antes de asumir una obligación contractual.",
-     "s": 125.19,
+     "s": 132.4,
      "d": 12.88
     }
    ],
-   "start": 125.19,
+   "start": 132.4,
    "dur": 12.88,
    "img": 1016
   },
@@ -252,11 +267,11 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Lo que tenemos que determinar es si les proporcionaron la información legalmente requerida o si, por el contrario, los indujeron a contratar mediante información falsa,",
-     "s": 138.07,
+     "s": 145.28,
      "d": 12.88
     }
    ],
-   "start": 138.07,
+   "start": 145.28,
    "dur": 12.88,
    "img": 1054
   },
@@ -267,16 +282,16 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "engañosa o incompleta.",
-     "s": 150.95,
+     "s": 158.16,
      "d": 1.54
     },
     {
      "x": "Tenemos que demostrar que ustedes no habrían firmado si hubieran recibido toda la información necesaria para tomar una decisión informada.",
-     "s": 152.49,
+     "s": 159.7,
      "d": 10.3
     }
    ],
-   "start": 150.95,
+   "start": 158.16,
    "dur": 11.84,
    "img": 1015
   },
@@ -287,28 +302,13 @@ window.DECK_TEXT_ES_MTG = {
    "sentences": [
     {
      "x": "Primero, quiero enseñarles los números que tengo acá para asegurarme de que entiendo al 100% qué es lo que ustedes están pagando.",
-     "s": 162.79,
+     "s": 170.0,
      "d": 11.33
     }
    ],
-   "start": 162.79,
+   "start": 170.0,
    "dur": 11.33,
    "img": 1047
-  },
-  {
-   "sec": "CONFIRMAR NÚMEROS Y COST BUILD-UP",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Y en cada una, háganse esta cuenta: si me hubieran dicho esto, ¿habrían firmado?",
-     "s": 174.12,
-     "d": 7.21
-    }
-   ],
-   "start": 174.12,
-   "dur": 7.21,
-   "img": 1035
   },
   {
    "sec": "CONFIRMAR NÚMEROS Y COST BUILD-UP",
