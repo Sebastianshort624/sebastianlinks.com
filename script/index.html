@@ -689,6 +689,19 @@ sideApply();
   <div class="qsec">Compromiso Contractual Actual</div>
   <div id="q_calcstatus" style="font-size:.92em;line-height:1.5;margin:0 0 8px"></div>
   <div id="q_conflict" style="display:none;background:#fdecea;border:2px solid #c62828;color:#7f1d1d;border-radius:8px;padding:8px 10px;font-size:.92em;line-height:1.5;margin:0 0 8px"></div>
+  <div id="q_cmp" style="margin:0 0 10px">
+    <div class="qsec" style="margin-top:0">⚖️ ACTUAL vs PROPUESTO</div>
+    <table style="width:100%;border-collapse:collapse;font-size:.92em">
+      <tr><th style="text-align:left;padding:3px 6px;color:#68757f;font-size:.85em"></th><th style="text-align:right;padding:3px 6px;color:#b91c1c">ACTUAL</th><th style="text-align:right;padding:3px 6px;color:#1e7d32">PROPUESTO</th></tr>
+      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">1 mes</td><td id="cmp_a_1mo" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_1mo" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
+      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">3 meses</td><td id="cmp_a_3mo" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_3mo" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
+      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">1 año</td><td id="cmp_a_1yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_1yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
+      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">3 años</td><td id="cmp_a_3yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_3yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
+      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">5 años</td><td id="cmp_a_5yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_5yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
+      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">10 años</td><td id="cmp_a_10yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_10yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
+    </table>
+    <div class="tmin" id="cmp_note" style="margin-top:4px"></div>
+  </div>
   <div class="qout">
     <div class="qsm"><span class="qhl" data-es="Próximos 30 días" data-en="Next 30 days">Próximos 30 días</span> <b id="q_w30">—</b></div>
     <div class="qsm"><span class="qhl" data-es="Próximos 90 días" data-en="Next 90 days">Próximos 90 días</span> <b id="q_w90">—</b></div>
@@ -927,6 +940,7 @@ sideApply();
     <option value="qResearchHtml()">🔎 RESEARCH LINX LEGAL</option>
     <option value="qReviewsHtml()">⭐ REVIEWS / BBB</option>
     <option value="qGhostHtml()">👻 FANTASMA — IBA A PAGAR</option>
+    <option value="qSplitHtml()">🔄 DESCUENTO — SPLIT 70/30 INVERTIDO</option>
   </select>
   <button id="sentqBtn" type="button" onclick="qSentqView()" title="Ver la cotizacion que le enviaste a este cliente" style="flex:0 0 auto;padding:7px 10px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff">📤 ENVIADO</button>
   </div>
@@ -2444,6 +2458,7 @@ window.__qDocRender = function(kind, L){
   if (kind === 'reviews') return qReviewsBuild(L);
   if (kind === 'fucorto') return qFuCortoBuild(L);
   if (kind === 'ghost') return qGhostBuild(L);
+  if (kind === 'split') return qSplitBuild(L);
   if (kind === 'combo') return qComboBuild(L);
   return null;
 };
@@ -3859,6 +3874,80 @@ function qGhostBuild(L){
   h += '</body></html>';
   return h;
 }
+
+// ===== DESCUENTO SPLIT 70/30 EMAIL (Sebastian, 2026-12-06): el correo que explica la
+// aprobacion para INVERTIR el reparto del dinero recuperado — de 70% compania / 30%
+// cliente a 70% cliente / 30% compania — y como esa aprobacion baja el precio desde el
+// frente ("front down, back up"). Si el registro guarda un precio anterior mayor
+// (recordFee), muestra el ANTES tachado y el precio nuevo. Nada se envia solo.
+function qSplitHtml(){
+  if (!cur){ alert('Selecciona un cliente primero.'); return; }
+  qDocOpen(qSplitBuild(qDocDefLang()));
+}
+function qSplitBuild(L){
+  var en = (L === 'en');
+  qRecalc();
+  var first = qWalkFirst();
+  var feeNow = qNum('q_fee');
+  var feeWas = (cur && +cur.fee > feeNow) ? +cur.fee : 0;
+  var fmt0 = function(v){ return '$' + Math.round(v).toLocaleString('en-US'); };
+  var priceRow = '';
+  if (feeNow > 0){
+    priceRow = (en ? 'With this approval applied, your price comes down to ' : 'Con esta aprobación aplicada, tu precio queda en ') + '<b>' + fmt0(feeNow) + '</b>' + (feeWas > 0 ? (en ? ' — down from ' : ' — bajó de ') + '<s>' + fmt0(feeWas) + '</s>' : '') + '.';
+  }
+  var T = en ? {
+    greet: 'Hi',
+    b1: 'I have good news, and I want to explain it well because this is not the norm.',
+    b2: 'There is a clause in our agreement about the money recovered from the developer when a case is resolved. As it is normally written, that recovered money is split 70% to the company and 30% to you. In other words, for every dollar recovered, you would keep thirty cents.',
+    b3: 'I was not comfortable leaving your case that way, so I asked for a special approval to reverse that split in your case: now 70% of the recovered money is yours and 30% is the company\u2019s. The approval has been granted.',
+    b4: 'And because the company will participate less in that money at the back end, I was able to bring your price down up front.',
+    b5: 'This approval is not given to everyone, and it is one of the reasons it is worth closing your case now, with these terms already locked in.',
+    b6: 'Take a calm look and let me know. I am here for whatever you need.',
+    sign: 'Best regards',
+    subj: 'Good news: I got the 70/30 split reversed in your favor',
+    note: 'Explains the approval that reverses the recovered-money split (70% to you / 30% to the company) and the up-front price drop. Nothing is sent automatically.'
+  } : {
+    greet: 'Hola',
+    b1: 'Te tengo una buena noticia, y te la quiero explicar bien porque esto no es lo normal.',
+    b2: 'En nuestro contrato hay una cláusula sobre el dinero que se recupera del desarrollador cuando el caso se resuelve. Como está escrita normalmente, ese dinero recuperado se reparte 70% para la compañía y 30% para ti. O sea, de cada dólar que se recuperara, tú te quedabas con treinta centavos.',
+    b3: 'Yo no estaba de acuerdo con dejar tu caso así, así que pedí una aprobación especial para invertir ese reparto en tu caso: ahora el 70% del dinero recuperado es para ti y el 30% para la compañía. La aprobación quedó concedida.',
+    b4: 'Y como la compañía va a participar menos en ese dinero del final, pude bajar el precio desde el frente.',
+    b5: 'Esto no se lo aprueban a todo el mundo, y es una de las razones por las que vale la pena cerrar tu caso ahora, con estas condiciones ya aseguradas.',
+    b6: 'Revísalo con calma y me dices. Estoy aquí para lo que necesites.',
+    sign: 'Un abrazo',
+    subj: 'Buenas noticias: logré que invirtieran el reparto 70/30 a tu favor',
+    note: 'Explica la aprobación que invierte el reparto del dinero recuperado (70% para ti / 30% para la compañía) y la baja de precio desde el frente. Nada se envía automáticamente.'
+  };
+  var e = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f6;"><tr><td align="center" style="padding:24px 8px;"><table role="presentation" width="640" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(20,50,60,.10);font-family:Arial,Helvetica,sans-serif;">';
+  e += '<tr><td style="background:#1a5968;padding:22px 30px;"><div style="font-size:25px;font-weight:800;color:#ffffff;">Linx Legal</div><div style="font-size:13px;color:#bfe3ea;">' + (en ? 'Timeshare cancellation' : 'Cancelación de tiempos compartidos') + '</div></td></tr>';
+  e += '<tr><td style="padding:26px 30px 8px;font-size:15px;color:#23323b;line-height:1.6;"><p style="margin:0 0 12px;">' + T.greet + ' <b>' + escH(first) + '</b>,</p>';
+  e += '<p style="margin:0 0 12px;">' + T.b1 + '</p>';
+  e += '<p style="margin:0 0 12px;">' + T.b2 + '</p>';
+  e += '<p style="margin:0 0 12px;">' + T.b3 + '</p>';
+  e += '<p style="margin:0 0 12px;">' + T.b4 + (priceRow ? ' ' + priceRow : '') + '</p>';
+  e += '<p style="margin:0 0 12px;">' + T.b5 + '</p>';
+  e += '<p style="margin:0 0 12px;">' + T.b6 + '</p>';
+  e += '<p style="margin:10px 0 4px;">' + T.sign + ',</p>';
+  e += '</td></tr>';
+  e += '<tr><td style="padding:19px 30px;background:#f7f9fa;border-top:1px solid #e5ebed;font-size:13px;color:#536a72;line-height:1.55;">Sebastian Short<br><b>Senior Case Builder · Linx Legal Inc.</b><br><a href="mailto:sebastian.short@linxlegal.com" style="color:#1f7a8c;">sebastian.short@linxlegal.com</a> &nbsp;·&nbsp; (689) 326-8754<br><a href="' + (en ? 'https://informedownership.com/' : 'https://investiganos.com/') + '" style="color:#1f7a8c;">' + (en ? 'informedownership.com' : 'investiganos.com') + '</a></td></tr>';
+  e += '</table></td></tr></table>';
+  var h = '<!DOCTYPE html><html lang="' + (en ? 'en' : 'es') + '"><head><meta charset="utf-8"><title>' + (en ? 'SPLIT 70/30 DISCOUNT' : 'DESCUENTO SPLIT 70/30') + ' — ' + escH(cur.name) + '</title></head><body style="margin:0;padding:20px 8px;background:#f2f5f6;font-family:Arial,Helvetica,sans-serif;color:#23323b;">';
+  h += '<div ' + QDOC_BAR + '><b>' + (en ? '🔄 SPLIT 70/30 DISCOUNT' : '🔄 DESCUENTO — SPLIT 70/30 INVERTIDO') + '</b><span style="font-size:13px">' + (en ? 'To: ' : 'Para: ') + '<input id="emTo" value="' + escH(cur.email || '') + '" style="padding:5px;border-radius:4px;border:none;min-width:210px"> ' + (en ? 'Subject: ' : 'Asunto: ') + '<input id="emSubj" value="' + escH(T.subj) + '" style="padding:5px;border-radius:4px;border:none;min-width:300px"></span>' +
+    '<button ' + QDOC_BTN + ' onclick="inCopy(this)">📋 COPY FORMATTED EMAIL</button>' +
+    '<button ' + QDOC_BTN + ' onclick="inGmail()">✉️ OPEN IN GMAIL</button>' +
+    qSentBtn('EMAIL — SPLIT 70/30', en) +
+    qDocToggleBtn('split', en) +
+    qDocRefreshBtn('split', en) +
+    '<span style="font-size:12px;opacity:.85">' + T.note + '</span></div>';
+  h += '<div id="eml" contenteditable="true">' + e + '</div>';
+  h += '<scr' + 'ipt>' +
+    'function inCopy(b){ var n = document.getElementById("eml"); try { navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([n.innerHTML], { type: "text/html" }), "text/plain": new Blob([n.innerText], { type: "text/plain" }) })]).then(function(){ b.textContent = "\u2705 COPIADO"; }); } catch (err){ var r = document.createRange(); r.selectNode(n); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); b.textContent = "\u2705 COPIADO"; } }' +
+    'function inGmail(){ var to = document.getElementById("emTo").value, su = document.getElementById("emSubj").value, tx = document.getElementById("eml").innerText; window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + encodeURIComponent(su) + "&body=" + encodeURIComponent(tx), "_blank"); }' +
+    '</scr' + 'ipt>';
+  h += qDocToggleJs(en);
+  h += '</body></html>';
+  return h;
+}
 // ===== TEXTS OUT (TEXTS_OUT_V1) (Sebastian, 2026-11-03): copyable SMS texts for RingCentral — PLAIN TEXT
 // only (no HTML formatting), one block per text, each with its own COPIAR button. TEXTS 1-2 are FIXED
 // (his exact words) and do NOT depend on the selected client: TEXT 2 keeps the literal [Nombre]
@@ -4730,6 +4819,27 @@ function qRecalc(){
   function winMo(m){ return mmo * mCharged(m) + (mf + ofees) * m / 12; }
   var w30 = winMo(1), w90 = winMo(3), w6 = winMo(6);
   var t1 = win(1), t3 = win(3), t5 = win(5), t10 = win(10), t20 = win(20), t30 = win(30);
+  // CMP_V1 (Sebastian, 2026-12-06): ACTUAL vs PROPUESTO, columna por columna y
+  // mismo periodo contra mismo periodo (1 mes vs 1 mes, 3 años vs 3 años).
+  // ACTUAL = seguir con el timeshare (mismo modelo TRUE COST de arriba).
+  // PROPUESTO = el precio (fee) repartido en el plazo elegido (q_fmo meses) con
+  // el APR de financiamiento (q_fapr); con ese plazo el costo total es el precio
+  // completo y despues $0 — sin hipoteca y sin mantenimiento.
+  (function(){
+    var feeC = qNum('q_fee'), fmoC = qNum('q_fmo'), faprC = qNum('q_fapr');
+    var pmtC = 0;
+    if (feeC > 0){ var rrC = faprC / 100 / 12; pmtC = (fmoC > 0) ? (rrC > 0 ? feeC * rrC / (1 - Math.pow(1 + rrC, -fmoC)) : feeC / fmoC) : feeC; }
+    function prop(m){ if (!(feeC > 0)) return null; if (!(fmoC > 0)) return feeC; return pmtC * Math.min(m, fmoC); }
+    var A = { '1mo': w30, '3mo': w90, '1yr': t1, '3yr': t3, '5yr': t5, '10yr': t10 };
+    var MS = { '1mo': 1, '3mo': 3, '1yr': 12, '3yr': 36, '5yr': 60, '10yr': 120 };
+    ['1mo', '3mo', '1yr', '3yr', '5yr', '10yr'].forEach(function(k){
+      var ea = $('cmp_a_' + k), ep = $('cmp_p_' + k);
+      if (ea) ea.textContent = fmtC(A[k]);
+      if (ep){ var pv = prop(MS[k]); ep.textContent = (pv === null ? PEND_TXT : fmtC(pv)); }
+    });
+    var cn = $('cmp_note');
+    if (cn) cn.textContent = (feeC > 0) ? ('Propuesto: precio ' + fmtC(feeC) + (fmoC > 0 ? (' en ' + fmoC + ' pagos de ' + fmtC(pmtC) + (faprC > 0 ? ' al ' + faprC + '% APR' : ' sin interés')) : ' de contado') + ' — después $0.') : 'Propuesto: falta el precio (fee) para comparar.';
+  })();
   function setW(id, v){ var e = $(id); if (e) e.textContent = v === null ? PEND_TXT : fmtC(v); }
   setW('q_w30', w30); setW('q_w90', w90);
   function setT(id, v){ var e = $(id); if (e) e.textContent = v === null ? PEND_TXT : fmtC(v); }
