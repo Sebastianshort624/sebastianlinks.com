@@ -539,7 +539,7 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
     <a href="#" onclick="resetOverall();return false;" title="Reiniciar el temporizador general">↺ Reiniciar</a>
     
     
-    <a href="#coversheet">📝 Contrato</a> <button id="mobToggle" type="button" onclick="mobToggleFn()" style="background:#111827;color:#fff;border:1px solid #374151;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;font-family:inherit">📱 Móvil</button> <button id="dsEditBtn" type="button" title="Mover secciones" style="background:#374151;color:#fff;border:1px solid #374151;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:1em">✏️ Edit layout</button>
+<button id="mobToggle" type="button" onclick="mobToggleFn()" style="background:#111827;color:#fff;border:1px solid #374151;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;font-family:inherit">📱 Móvil</button> <button id="dsEditBtn" type="button" title="Mover secciones" style="background:#374151;color:#fff;border:1px solid #374151;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:1em">✏️ Edit layout</button>
     <select id="dispoBig" onchange="setDispo(this.value)" title="Disposición del cliente"><option value="">— Sin marcar</option><option value="NEW">NEW — Sin trabajar</option><option value="FU">FU — Seguimiento</option><option value="HOTTEST FU">🔥 HOTTEST FU</option><option value="NA">NA — No contestó</option><option value="NO">NO — No interesado</option><option value="NO GO">NO GO — No va</option><option value="NQ">NQ — No califica</option><option value="RS">RS — Reprogramado</option><option value="QUOTED">QUOTED — Cotizado</option><option value="APT SET">APT SET — Cita agendada</option><option value="SOLD">SOLD — Vendido</option><option value="CHARGED">CHARGED — Cobrado</option><option value="COM PAID">COM PAID — Comisión pagada</option></select>
     <select id="soldWhen" onchange="soldWhenChange()" title="¿Cuándo se vendió?" style="padding:4px 6px;font-weight:700;font-family:inherit;border-radius:6px;border:1px solid #7f1d1d;background:#fff7ed"><option value="">¿Cuándo?</option><option value="ON APT">EN LA CITA</option><option value="AFTER APT">DESPUÉS DE LA CITA</option></select>
     <!-- TEXTS_OUT_V1 -->
@@ -564,7 +564,7 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
 <div id="q_dbnote" class="tmin" style="display:none;margin-bottom:8px">DEED-BACK = hipoteca pagada por completo (saldo $0). Un saldo en $0 NO prueba que la escritura ya se haya transferido: la transferencia de la escritura es parte del proceso.</div>
 <!-- CFBAR_V1 (Sebastian, 2026-11-25): TIPO / RESULTADO chip bar at the top of the case file -->
 <div id="cfBar">
-  <div class="cfbar-row"><span class="cfbar-lab">TIPO:</span><button type="button" class="cfchip" data-tipo="NEW" onclick="cfTipoSet('NEW')">NEW APT</button><button type="button" class="cfchip" data-tipo="RS" onclick="cfTipoSet('RS')">RESCH</button><button type="button" class="cfchip" data-tipo="FU" onclick="cfTipoSet('FU')">FU APT</button><span class="cfbar-lab" style="min-width:0;margin-left:12px">SET DATE:</span><input type="date" id="cf_setdate" class="cfdate" onchange="cfSetDate(this.value)"></div>
+  <div class="cfbar-row"><span class="cfbar-lab">TIPO:</span><button type="button" class="cfchip" data-tipo="NEW" onclick="cfTipoSet('NEW')">NEW APT</button><button type="button" class="cfchip" data-tipo="RS" onclick="cfTipoSet('RS')">RESCH</button><button type="button" class="cfchip" data-tipo="FU" onclick="cfTipoSet('FU')">FU APT</button><span class="cfbar-lab" style="min-width:0;margin-left:12px">SET DATE:</span><input type="date" id="cf_setdate" class="cfdate" onchange="cfSetDate(this.value)"><span class="cfbar-lab" style="min-width:0;margin-left:12px">SET TIME:</span><input type="time" id="cf_settime" class="cfdate" onchange="cfSetTime(this.value)"></div>
   <div class="cfbar-row"><span class="cfbar-lab">RESULTADO:</span><button type="button" class="cfchip sold" data-manual="SOLD" onclick="cfResSet('SOLD','SOLD')">SOLD</button><button type="button" class="cfchip" data-manual="RS" onclick="cfResSet('RS','RS')">RS</button><button type="button" class="cfchip" data-manual="FU" onclick="cfResSet('FU','FU')">FU</button><button type="button" class="cfchip fuh" data-manual="HOTTEST FU" onclick="cfResSet('HOTTEST FU','FU')">FUH</button><button type="button" class="cfchip neg" data-manual="NA" onclick="cfResSet('NA','NA')">NA</button><button type="button" class="cfchip neg" data-manual="NO GO" onclick="cfResSet('NO GO','NO GO')">NO &middot; NG</button><button type="button" class="cfchip neg" data-manual="NQ" onclick="cfResSet('NQ','NQ')">NQ</button></div>
 </div>
 
@@ -847,26 +847,21 @@ sideApply();
 
 
   </div>
-<section class="coversheet" id="coversheet">
-  <h2>📋 Hoja de cierre del deal <button onclick="window.print()" class="csprint">🖨 Imprimir</button></h2>
-  <div id="cs_body"><span class="tmin">Selecciona un cliente arriba para generar la hoja de cierre.</span></div>
-</section>
   <div class="cpanel" id="notesSection"><!-- NOTESDOWN_V1 (Sebastian 2026-11-29): NOTAS + DISPOSICION moved to the BOTTOM of the lead column; both current-situation panels (ds-trapgrid) sit at the top under identity. -->
   <div class="qsec" style="margin-top:0">📝 NOTAS — HISTORIAL <span class="tmin" id="notesWho"></span></div>
   <div class="notesTabs"><button id="notesTabClient" class="on" onclick="notesSetView('client')">Este cliente</button><button id="notesTabAll" onclick="notesSetView('all')">Todas</button></div>
-  <div id="dispoBlock" style="border:1px solid #dbe4f0;border-radius:6px;padding:8px 10px;margin:0 0 10px;background:#f8fbff">
-  <div class="qsec" style="margin-top:0">🎯 DISPOSICIÓN · ESTADO · RESULTADO <span class="tmin" id="dispoWho"></span></div>
-  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:end;margin:2px 0 8px">
-    <label class="qf" style="margin:0">RESULTADO MANUAL <select id="d_manual" onchange="setDispo(this.value)" style="font-weight:800"><option value="">Sin marcar</option><option value="NEW">NEW — Sin trabajar</option><option value="NO GO">NO GO — No va</option><option value="FU">FU — Seguimiento</option><option value="HOTTEST FU">🔥 HOTTEST FU</option><option value="QUOTED">QUOTED — Cotizado</option><option value="APT SET">APT SET — Cita agendada</option><option value="SOLD">SOLD — Vendido</option><option value="RS">RS — Reprogramado</option><option value="NA">NA — No contestó</option><option value="NQ">NQ — No califica</option><option value="NO">NO — No interesado</option><option value="CHARGED">CHARGED — Cobrado</option><option value="COM PAID">COM PAID — Comisión pagada</option></select></label>
-    <span class="qsm" id="d_lastapt" style="font-weight:700">ÚLTIMA CITA: —</span>
-    <span class="qsm" id="d_nextapt" style="font-weight:700">PRÓXIMA CITA: —</span>
-  </div>
-  <label class="qf">DISPOSICIÓN <select id="d_dispo" onchange="dispoSave()"><option value="">Sin marcar</option><option value="activo">Activo</option><option value="en seguimiento">En seguimiento</option><option value="vendido">Vendido</option><option value="reprogramado">Reprogramado</option><option value="no interesado">No interesado</option><option value="no califica">No califica</option><option value="perdido">Perdido</option></select></label>
-  <label class="qf">ESTADO DEL LEAD <select id="d_status" onchange="dispoSave()"><option value="">Sin marcar</option><option value="nuevo">Nuevo</option><option value="contactado">Contactado</option><option value="en seguimiento">En seguimiento</option><option value="cerrado">Cerrado</option><option value="perdido">Perdido</option></select></label>
-  <label class="qf">RESULTADO DE LA LLAMADA <select id="d_outcome" onchange="dispoSave()"><option value="">Sin marcar</option><option value="SOLD">SOLD — Vendido</option><option value="FU">FU — Seguimiento</option><option value="RS">RS — Reprogramado</option><option value="NA">NA — No contestó</option><option value="NO">NO — No interesado</option><option value="NO GO">NO GO — No va</option><option value="NQ">NQ — No califica</option></select></label>
-  <label class="qf">PRÓXIMO SEGUIMIENTO <select id="d_futype" onchange="dispoSave()"><option value="">Sin seguimiento</option><option value="evento">Evento de 15 minutos</option><option value="tarea">Tarea</option><option value="ca">Revisar con el CA</option></select></label>
-  <label class="qf">FECHA DEL SEGUIMIENTO <input id="d_fudate" type="date" onchange="dispoSave()"></label>
-  <label class="qf">HORA <span><input id="d_futime" type="time" onchange="dispoSave()" style="width:125px"> <select id="d_fuampm" onchange="dispoSave()" style="padding:4px;font-size:0.95em;font-family:inherit;"><option value="">AM/PM</option><option value="AM">AM</option><option value="PM">PM</option></select></span></label>
+  <div id="dispoBlock" style="display:none" aria-hidden="true"><!-- CF_CLEANUP_20261206: panel visible eliminado por orden de Sebastian; controles ocultos conservan los ids que usa el JS de disposicion (dispoSave/dispoLoad/setDispo) -->
+  <span class="tmin" id="dispoWho"></span>
+  <select id="d_manual"><option value="">Sin marcar</option><option value="NEW">NEW</option><option value="NO GO">NO GO</option><option value="FU">FU</option><option value="HOTTEST FU">HOTTEST FU</option><option value="QUOTED">QUOTED</option><option value="APT SET">APT SET</option><option value="SOLD">SOLD</option><option value="RS">RS</option><option value="NA">NA</option><option value="NQ">NQ</option><option value="NO">NO</option><option value="CHARGED">CHARGED</option><option value="COM PAID">COM PAID</option></select>
+  <span class="qsm" id="d_lastapt"></span>
+  <span class="qsm" id="d_nextapt"></span>
+  <select id="d_dispo"><option value="">Sin marcar</option><option value="activo">Activo</option><option value="en seguimiento">En seguimiento</option><option value="vendido">Vendido</option><option value="reprogramado">Reprogramado</option><option value="no interesado">No interesado</option><option value="no califica">No califica</option><option value="perdido">Perdido</option></select>
+  <select id="d_status"><option value="">Sin marcar</option><option value="nuevo">Nuevo</option><option value="contactado">Contactado</option><option value="en seguimiento">En seguimiento</option><option value="cerrado">Cerrado</option><option value="perdido">Perdido</option></select>
+  <select id="d_outcome"><option value="">Sin marcar</option><option value="SOLD">SOLD</option><option value="FU">FU</option><option value="RS">RS</option><option value="NA">NA</option><option value="NO">NO</option><option value="NO GO">NO GO</option><option value="NQ">NQ</option></select>
+  <select id="d_futype"><option value="">Sin seguimiento</option><option value="evento">Evento de 15 minutos</option><option value="tarea">Tarea</option><option value="ca">Revisar con el CA</option></select>
+  <input id="d_fudate" type="date">
+  <input id="d_futime" type="time">
+  <select id="d_fuampm"><option value="">AM/PM</option><option value="AM">AM</option><option value="PM">PM</option></select>
   <div class="qsm" id="d_summary"></div>
   </div>
   <input id="notesCore" type="text" placeholder="Core word (palabra clave)…" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #c9dcf7;border-radius:6px;font-family:inherit;font-size:.95em;margin:0 0 8px">
@@ -896,23 +891,11 @@ sideApply();
   <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
   <div style="display:flex;align-items:center;gap:7px">
   <div style="font-weight:600;font-size:11px;letter-spacing:.12em;margin:0;white-space:nowrap;color:#9ca3af">TIPO:</div>
-  <div style="display:flex;gap:7px;flex-wrap:wrap">
-    <button type="button" class="eodbtn" data-kind="apt" data-tag="NEW APT" style="background:#0b3d91;color:#fff" onclick="eodSet('apt','NEW APT')">NEW APT</button>
-    <button type="button" class="eodbtn" data-kind="apt" data-tag="RESCH" style="background:#38bdf8;color:#111" onclick="eodSet('apt','RESCH')">RESCH</button>
-    <button type="button" class="eodbtn" data-kind="apt" data-tag="FU APT" style="background:#7c3aed;color:#fff" onclick="eodSet('apt','FU APT')">FU APT</button>
-  </div>
+  <select id="eodTipoSel" onchange="eodPick('apt', this.value)" style="padding:5px 7px;font-weight:700;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff"><option value="">Sin marcar</option><option value="NEW APT">NEW APT</option><option value="RESCH">RESCH</option><option value="FU APT">FU APT</option></select>
   </div>
   <div style="margin-left:auto;display:flex;align-items:center;gap:7px">
   <div style="font-weight:600;font-size:11px;letter-spacing:.12em;margin:0;white-space:nowrap;color:#9ca3af">RESULTADO:</div>
-  <div style="display:flex;gap:7px;flex-wrap:wrap">
-    <button type="button" class="eodbtn" data-kind="out" data-tag="SOLD" style="background:#16a34a;color:#fff" onclick="eodSet('out','SOLD')">SOLD</button>
-    <button type="button" class="eodbtn" data-kind="out" data-tag="RS" style="background:#dc2626;color:#fff" onclick="eodSet('out','RS')">RS</button>
-    <button type="button" class="eodbtn" data-kind="out" data-tag="FU" style="background:#2563eb;color:#fff" onclick="eodSet('out','FU')">FU</button>
-    <button type="button" class="eodbtn" data-kind="out" data-tag="FUH" style="background:#f97316;color:#fff" onclick="eodSet('out','FUH')">FUH</button>
-    <button type="button" class="eodbtn" data-kind="out" data-tag="NA" style="background:#6b7280;color:#fff" onclick="eodSet('out','NA')">NA</button>
-    <button type="button" class="eodbtn" data-kind="out" data-tag="NO" style="background:#7f1d1d;color:#fff" onclick="eodSet('out','NO')">NO · NG</button>
-    <button type="button" class="eodbtn" data-kind="out" data-tag="NQ" style="background:#111827;color:#fff" onclick="eodSet('out','NQ')">NQ</button>
-  </div>
+  <select id="eodOutSel" onchange="eodPick('out', this.value)" style="padding:5px 7px;font-weight:700;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff"><option value="">Sin marcar</option><option value="SOLD">SOLD</option><option value="RS">RS</option><option value="FU">FU</option><option value="FUH">FUH</option><option value="NA">NA</option><option value="NO">NO · NG</option><option value="NQ">NQ</option></select>
   </div>
   </div>
   <div class="qsm" id="eodSummary" style="margin-top:4px;font-weight:400;color:#6b7280"></div>
@@ -926,30 +909,27 @@ sideApply();
     <div id="q_audithist" style="display:none;margin-bottom:8px"></div>
 </div>
 <div class="cbox" id="emailBtnsMoved">
-    <button id="quoteBtn" type="button" onclick="qQuoteHtml()">📄 Cotización</button>
-    <button id="quotecurBtn" type="button" onclick="qQuoteCurHtml()">📧 QUOTE + CURRENT</button>
-    <!-- COMPROMISO_V1 -->
-    <button id="compBtn" type="button" onclick="qCompHtml()">📧 COMPROMISO CONTRACTUAL ACTUAL</button>
-    <!-- INCENTIVO_V1 -->
-    <button id="incBtn" type="button" onclick="qIncHtml()">📧 INCENTIVO FDS</button>
-    <button id="quote48Btn" type="button" onclick="qQuote48Html()">🚀 48-MO PUSH</button>
-    <!-- SENT_QUOTE_V1 -->
-    <button id="sentqBtn" type="button" onclick="qSentqView()" title="Ver la cotizacion que le enviaste a este cliente">📤 ENVIADO</button>
-    <button id="emailBtn" type="button" onclick="qEmailHtml()">📧 EMAIL PRE-CITA</button>
-    <button id="comboBtn" type="button" onclick="qComboHtml()">🧾 EMAIL COMPLETO</button>
-    <button id="walkBtn" type="button" onclick="qWalkHtml()">✉️ EMAIL OUT</button>
-    <!-- STOPAY_EMAIL_V1 -->
-    <button id="stopayBtn" type="button" onclick="qStopayHtml()">✉️ SI DEJAS DE PAGAR</button>
-    <!-- INTRO_EMAIL_V1 -->
-    <button id="introBtn" type="button" onclick="qIntroHtml()">📧 INTRO</button>
-    <!-- FU_EMAIL_V1 -->
-    <button id="fuCortoBtn" type="button" onclick="qFuCortoHtml()">📧 FU CORTO — GERENTE DE CASO</button>
-    <!-- RESEARCH_EMAIL_V1 -->
-    <button id="researchBtn" type="button" onclick="qResearchHtml()">&#128270; RESEARCH LINX LEGAL</button>
-    <!-- REVIEWS_EMAIL_V1 -->
-    <button id="reviewsBtn" type="button" onclick="qReviewsHtml()">&#11088; REVIEWS / BBB</button>
-    <!-- GHOST_EMAIL_V1 -->
-    <button id="ghostBtn" type="button" onclick="qGhostHtml()">&#128123; FANTASMA \u2014 IBA A PAGAR</button>
+  <!-- EMAIL_DROPDOWN_V1 (Sebastian, 2026-12-06): un solo dropdown para conservar espacio; al elegir se genera el correo con el mismo handler de antes. ENVIADO va aparte porque es una vista, no un correo nuevo. -->
+  <div style="display:flex;gap:6px;align-items:stretch">
+  <select id="emailPick" style="flex:1 1 auto;padding:7px 8px;font-weight:700;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff;min-width:0">
+    <option value="">📧 Elegir correo…</option>
+    <option value="qQuoteHtml()">📄 Cotización</option>
+    <option value="qQuoteCurHtml()">📧 QUOTE + CURRENT</option>
+    <option value="qCompHtml()">📧 COMPROMISO CONTRACTUAL ACTUAL</option>
+    <option value="qIncHtml()">📧 INCENTIVO FDS</option>
+    <option value="qQuote48Html()">🚀 48-MO PUSH</option>
+    <option value="qEmailHtml()">📧 EMAIL PRE-CITA</option>
+    <option value="qComboHtml()">🧾 EMAIL COMPLETO</option>
+    <option value="qWalkHtml()">✉️ EMAIL OUT</option>
+    <option value="qStopayHtml()">✉️ SI DEJAS DE PAGAR</option>
+    <option value="qIntroHtml()">📧 INTRO</option>
+    <option value="qFuCortoHtml()">📧 FU CORTO — GERENTE DE CASO</option>
+    <option value="qResearchHtml()">🔎 RESEARCH LINX LEGAL</option>
+    <option value="qReviewsHtml()">⭐ REVIEWS / BBB</option>
+    <option value="qGhostHtml()">👻 FANTASMA — IBA A PAGAR</option>
+  </select>
+  <button id="sentqBtn" type="button" onclick="qSentqView()" title="Ver la cotizacion que le enviaste a este cliente" style="flex:0 0 auto;padding:7px 10px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff">📤 ENVIADO</button>
+  </div>
 </div>
 <!-- LAYOUTMOVE_20261125 END -->
   </aside>
@@ -1693,16 +1673,19 @@ function eodToday(){ var t = new Date(); return t.getFullYear() + '-' + String(t
     try { syncPushRecord(cur, true); } catch(e){}
     eodBarRender();
   }
+  function eodPick(kind, tag){
+    if (!cur) return;
+    var today = eodToday();
+    var curTag = (kind === 'apt') ? (cur.aptDate === today ? (cur.aptTag || '') : '') : (cur.outDate === today ? (cur.outTag || '') : '');
+    if (tag === curTag){ eodBarRender(); return; }
+    eodSet(kind, tag || curTag);
+  }
   function eodBarRender(){
     var bar = document.getElementById('eodBar'); if (!bar || !cur) return;
     var today = eodToday();
     var w = document.getElementById('eodWho'); if (w) w.textContent = '\u2014 ' + (cur.name || '');
-    var btns = bar.querySelectorAll('.eodbtn');
-    for (var i = 0; i < btns.length; i++){
-      var b = btns[i], kind = b.getAttribute('data-kind'), tag = b.getAttribute('data-tag');
-      var on = (kind === 'apt') ? (cur.aptTag === tag && cur.aptDate === today) : (cur.outTag === tag && cur.outDate === today);
-      b.classList.toggle('on', !!on);
-    }
+    var ts = document.getElementById('eodTipoSel'); if (ts) ts.value = (cur.aptDate === today) ? (cur.aptTag || '') : '';
+    var os = document.getElementById('eodOutSel'); if (os) os.value = (cur.outDate === today) ? (cur.outTag || '') : '';
     var sm = document.getElementById('eodSummary');
     if (sm){
       var parts = [];
@@ -1725,7 +1708,7 @@ function eodToday(){ var t = new Date(); return t.getFullYear() + '-' + String(t
     var defM = (cur && typeof DISPO_DEFAULTS !== 'undefined' && DISPO_DEFAULTS[cur.id]) || '';
     var recD = null, recT = 0;
     if (cur && (cur.dispo || cur.outcome || cur.pstatus)){
-      recD = { manual: cur.manual || defM, dispo: cur.dispo || '', status: cur.leadStatus || '', outcome: cur.outcome || cur.pstatus || '', futype: cur.fuType || '', fudate: cur.fuDate || '', futime: cur.fuTime || '', fuampm: cur.fuAmpm || '', tipo: cur.tipo || '', setdate: cur.setDate || '' };
+      recD = { manual: cur.manual || defM, dispo: cur.dispo || '', status: cur.leadStatus || '', outcome: cur.outcome || cur.pstatus || '', futype: cur.fuType || '', fudate: cur.fuDate || '', futime: cur.fuTime || '', fuampm: cur.fuAmpm || '', tipo: cur.tipo || '', setdate: cur.setDate || '', settime: cur.setTime || '' };
       recT = cur.dispoUpdated || cur._upd || 0;
     }
     if (local){
@@ -1735,7 +1718,7 @@ function eodToday(){ var t = new Date(); return t.getFullYear() + '-' + String(t
       return recD;
     }
     if (recD) return recD;
-    return { manual: defM, dispo:'', status:'', outcome:'', futype:'', fudate:'', futime:'', fuampm:'', tipo:'', setdate:'' };
+    return { manual: defM, dispo:'', status:'', outcome:'', futype:'', fudate:'', futime:'', fuampm:'', tipo:'', setdate:'', settime:'' };
   }
   function soldKey(){ return 'sl_sold_' + (cur ? cur.id : ''); }
 function soldGet(){ try { return JSON.parse(localStorage.getItem(soldKey()) || '{}'); } catch(e){ return {}; } }
@@ -1854,7 +1837,7 @@ function dispoLoad(){
   }
   function dispoSave(){
     var k = dispoKey(); if (!k) return;
-    var d = { manual: ($('d_manual') || {}).value || '', dispo: $('d_dispo').value, status: $('d_status').value, outcome: $('d_outcome').value, futype: $('d_futype').value, fudate: $('d_fudate').value, futime: $('d_futime').value, fuampm: $('d_fuampm').value, tipo: (typeof cfTipoCur !== 'undefined' && cfTipoCur) ? cfTipoCur : '', setdate: ($('cf_setdate') || {}).value || '', updated: new Date().toISOString() };
+    var d = { manual: ($('d_manual') || {}).value || '', dispo: $('d_dispo').value, status: $('d_status').value, outcome: $('d_outcome').value, futype: $('d_futype').value, fudate: $('d_fudate').value, futime: $('d_futime').value, fuampm: $('d_fuampm').value, tipo: (typeof cfTipoCur !== 'undefined' && cfTipoCur) ? cfTipoCur : '', setdate: ($('cf_setdate') || {}).value || '', settime: ($('cf_settime') || {}).value || '', updated: new Date().toISOString() };
     try { localStorage.setItem(k, JSON.stringify(d)); } catch(e){}
     /* DISPO_SYNC_V1: espejo al registro + nube (mismo camino que qAutoSave).
        El outcome (SOLD/FU/RS/NA/NO/NQ) alimenta pstatus, que es el campo
@@ -1863,7 +1846,7 @@ function dispoLoad(){
     try {
       if (cur && cur.id){
         cur.manual = d.manual; cur.dispo = d.dispo; cur.leadStatus = d.status; cur.outcome = d.outcome;
-        cur.fuType = d.futype; cur.fuDate = d.fudate; cur.fuTime = d.futime; cur.fuAmpm = d.fuampm; cur.tipo = d.tipo; cur.setDate = d.setdate;
+        cur.fuType = d.futype; cur.fuDate = d.fudate; cur.fuTime = d.futime; cur.fuAmpm = d.fuampm; cur.tipo = d.tipo; cur.setDate = d.setdate; cur.setTime = d.settime;
         cur.dispoUpdated = Date.parse(d.updated) || Date.now();
         if (d.outcome) cur.pstatus = d.outcome;
         bfHeal(cur); // BLANKFIX_V1: nunca guardar una copia vacia sobre un registro poblado
@@ -1900,6 +1883,8 @@ function dispoLoad(){
     try { dAll = dispoRead() || {}; man = dAll.manual || ''; } catch(e){}
     var sdi = document.getElementById('cf_setdate');
     if (sdi && document.activeElement !== sdi) sdi.value = dAll.setdate || (tipo === 'FU' ? (dAll.fudate || '') : '');
+    var sti = document.getElementById('cf_settime');
+    if (sti && document.activeElement !== sti) sti.value = dAll.settime || (tipo === 'FU' ? (dAll.futime || '') : '');
     var rchips = bar.querySelectorAll('[data-manual]');
     for (var j = 0; j < rchips.length; j++) rchips[j].classList.toggle('on', rchips[j].getAttribute('data-manual') === man);
   }
@@ -1917,6 +1902,21 @@ function dispoLoad(){
     if ((cfTipoCur || '') === 'FU' && v){ var fd = $('d_fudate'); if (fd) fd.value = v; }
     dispoSave();
   }
+  /* CFBAR_V3 (Sebastian, 2026-12-06): SET TIME box next to SET DATE. Stamps
+     the record's setTime through the dispo save path; on FU APT it also
+     drives fuTime (the field the FU task/calendar reflection reads). */
+  function cfSetTime(v){
+    if (!cur) return;
+    if ((cfTipoCur || '') === 'FU' && v){ var ft = $('d_futime'); if (ft) ft.value = v; }
+    dispoSave();
+  }
+  /* EMAIL_DROPDOWN_V1: el dropdown dispara el mismo generador de correo que
+     disparaba el boton; vuelve a "Elegir correo" para poder repetir. */
+  document.addEventListener('change', function(ev){
+    if (!ev.target || ev.target.id !== 'emailPick') return;
+    var fn = ev.target.value; ev.target.value = '';
+    if (fn && typeof window[fn.replace('()', '')] === 'function') window[fn.replace('()', '')]();
+  });
   function cfResSet(manual, outcome){
     if (!cur) return;
     var curMan = '';
@@ -2062,12 +2062,7 @@ function renderBar(c, n){
   if (c.behind === 0 || c.behind === '0') behindChip = ' <span class="ib-chip ib-chip-current">✅ AL CORRIENTE</span>';
   else if (c.behind) behindChip = ' <span class="ib-chip ib-chip-behind">🔴 ATRASADO: ' + escH(String(c.behind)) + ' MESES</span>';
   var lk = [];
-  if (qPipeUrl(c)) lk.push('<a href="' + escH(qPipeUrl(c)) + '" target="_blank" rel="noopener">🔗 Pipeline</a>');
-  if (c.sheetUrl) lk.push('<a href="' + escH(c.sheetUrl) + '" target="_blank" rel="noopener">📋 Hoja PRE-CALL</a>');
-  if (c.id) lk.push('<a href="#" onclick="qCopyInfo(\'script\', this);return false;" title="Copiar el enlace /script de este cliente">🔗 Copiar enlace /script</a>');
-  if (c.docusignUrl) lk.push('<a href="' + escH(c.docusignUrl) + '" target="_blank" rel="noopener">✍️ DocuSign</a>');
-  if (c.folderPath) lk.push('<a href="#" onclick="qCopyInfo(\'folder\', this);return false;" title="' + escH(c.folderPath) + ' — clic para copiar la ruta">📁 Carpeta</a>');
-  if (c.loanNote || c.folderPath) lk.push('<a href="#" onclick="qCopyInfo(\'loan\', this);return false;" title="' + escH((c.loanNote || 'Contrato de préstamo') + (c.folderPath ? ' — ' + c.folderPath : '') + ' — clic para copiar la ruta') + '">📄 Préstamo</a>');
+  /* CF_CLEANUP_20261206 (Sebastian): fila de enlaces eliminada — Pipeline / Hoja PRE-CALL / Copiar enlace /script / DocuSign / Carpeta / Prestamo ya no se muestran en la barra de identidad. */
   var linksHtml = lk.length ? '<div class="ib-links">' + lk.join('<span class="ib-sep">·</span>') + '</div>' : '';
   $('ibL').innerHTML = confBannerHtml(c) + '<div class="ib-client">' + qNameLink(c) + chip + behindChip + '</div>' +
       '<div class="ib-cal"><span class="ib-lab2">ANALISTA DE CASOS:</span> ' + escH(c.ca || '—') + '</div>' + (ph ? '<div class="ib-ph">' + telListHtml(c) + '</div>' : '') +
@@ -2282,6 +2277,7 @@ function qTaskSave(){
     tpl: $('qt_tpl').value, crm: $('qt_crm').checked, id: $('qt_id').checked })); } catch(e){}
 }
 function qTaskLoad(){
+  if (!$('qt_email')) return; /* CF_CLEANUP_20261206: panel TAREAS eliminado */
   ['qt_email','qt_text','qt_ds','qt_crm','qt_id'].forEach(function(id){ $(id).checked = false; });
   $('qt_tpl').value = 'Acuerdo de servicio';
   var k = qTaskKey(); if (!k) return;
@@ -2352,6 +2348,7 @@ function qPhSave(){
 }
 function qPhLoad(){
   var i, el;
+  if (!$('ph1')) return; /* CF_CLEANUP_20261206: panel FISICO eliminado */
   for (i = 1; i <= 20; i++){ el = $('ph' + i); if (el) el.checked = false; }
   var k = qPhKey(); if (!k) return;
   try { var o = JSON.parse(localStorage.getItem(k) || '{}');
@@ -4401,53 +4398,6 @@ function qSigners(){
   }
   return [cur.name];
 }
-function qCoverKey(){ return cur ? 'sl_cover_' + cur.id : null; }
-function qCoverSave(){
-  var k = qCoverKey(); if (!k) return;
-  var o = {};
-  ['cs_up_id','cs_up_pay','cs_up_agr'].forEach(function(id){ var el = $(id); o[id] = el ? el.checked : false; });
-  qSigners().forEach(function(s, i){ var el = $('cs_sg' + i); o['cs_sg' + i] = el ? el.checked : false; });
-  try { localStorage.setItem(k, JSON.stringify(o)); } catch(e){}
-}
-function qCover(){
-  var body = $('cs_body');
-  if (!cur){ body.innerHTML = '<span class="tmin">Selecciona un cliente arriba para generar la hoja de cierre.</span>'; return; }
-  var payLabels = {ach:'ACH', check:'CHEQUE', cc:'CC (+3%)', ucfs:'UCFS', equity:'EQUITY', uga:'UGA'};
-  var paym = $('q_paym').value, sg = qSigners();
-  function fdate2(s){ return s || '—'; }
-  var html = '<div class="csgrid">' +
-    '<div><b>Cliente:</b> ' + qNameLink(cur) + '</div>' +
-    '<div><b>Resort:</b> <span class="rs-name">' + escH(cur.resort || '—') + (cur.resort2 ? ' · ' + escH(cur.resort2) : '') + '</span></div>' +
-    '<div><b>Teléfono:</b> ' + escH([cur.phone, cur.phone2].filter(Boolean).map(fmtPhone).join(' · ') || '—') + '</div>' +
-    '<div><b>Correo:</b> ' + escH([cur.email, cur.email2].filter(Boolean).join(' · ') || '—') + '</div>' +
-    '<div><b>Tarifa total:</b> ' + $('q_ftot').textContent + '</div>' +
-    '<div><b>Forma de pago:</b> ' + (payLabels[paym] || paym) + '</div>' +
-    '<div><b>Anticipo:</b> ' + fmtD(qNum('q_down')) + ' el ' + fdate2($('q_ddate').value) + '</div>' +
-    '<div><b>Pago/mes:</b> ' + fmtD(qNum('q_pmt')) + ' desde ' + fdate2($('q_pdate').value) + '</div>' +
-    '<div><b>Fin:</b> ' + ($('q_fmo').value || '—') + ' meses @ ' + ($('q_fapr').value || '—') + '%</div>' +
-    '<div><b>Comisión:</b> ' + $('q_comm').textContent + ' (lista el ' + $('q_cdate').textContent + ')</div>' +
-    '<div><b>Ahorro 10 años:</b> ' + $('q_s10').textContent + '</div>' +
-    '<div><b>Plantilla DocuSign:</b> ' + escH($('qt_tpl').value) + '</div>' +
-    '</div>';
-  var t = {};
-  try { t = JSON.parse(localStorage.getItem(qTaskKey()) || '{}'); } catch(e){}
-  function ck(v){ return v ? '☑' : '☐'; }
-  html += '<div class="cssec">Tareas</div><div class="cschecks"><span>' +
-    [ck(t.email) + ' Correo', ck(t.text) + ' Texto', ck(t.ds) + ' DocuSign', ck(t.crm) + ' CRM', ck(t.id) + ' ID'].join('</span> <span>') +
-    '</span></div>';
-  html += '<div class="cssec">Subidas</div><div class="cschecks">' +
-    '<label><input type="checkbox" id="cs_up_id" onchange="qCoverSave()"> ID</label>' +
-    '<label><input type="checkbox" id="cs_up_pay" onchange="qCoverSave()"> Comprobante de pago</label>' +
-    '<label><input type="checkbox" id="cs_up_agr" onchange="qCoverSave()"> Acuerdo firmado</label></div>';
-  html += '<div class="cssec">Firmas</div><div class="cschecks">' +
-    sg.map(function(s, i){ return '<label><input type="checkbox" id="cs_sg' + i + '" onchange="qCoverSave()"> ' + escH(s) + '</label>'; }).join('') +
-    '</div>';
-  body.innerHTML = html;
-  try { var o = JSON.parse(localStorage.getItem(qCoverKey()) || '{}');
-    ['cs_up_id','cs_up_pay','cs_up_agr'].forEach(function(id){ var el = $(id); if (el) el.checked = !!o[id]; });
-    sg.forEach(function(s, i){ var el2 = $('cs_sg' + i); if (el2) el2.checked = !!o['cs_sg' + i]; });
-  } catch(e){}
-}
 function qMulti(c){ return !!(c && c.contractsList && c.contractsList.length >= 2); }
 function qRenderContracts(c){
   var box = $('q_contracts'); if (!box) return;
@@ -4998,7 +4948,7 @@ function qRecalc(){
   var mos = Math.min(term, Math.max(0, Math.round(qNum('q_mos')))); // cap at the contract's own term, not a hardcoded 120 (2026-10-27)
   var mgSuf = MG.derived === 'schedule' ? ' — según cronograma del contrato vigente' : (MG.level === 'verificado' ? ' — según saldo verificado' : ' — según saldo reportado');
   if (MG.assumedStart === 'purchase') mgSuf += ' · inicio asumido desde la compra (sin upgrade documentado)';
-  $('q_mleft').textContent = MG.status === 'paid' ? 'Sin hipoteca — pagada' : (MG.status === 'ok' ? (MG.level === 'estimado' ? '🟡 ESTIMADO · ' : MG.level === 'reportado' ? '🟠 REPORTADO · ' : '✅ VERIFICADO · ') + MG.months + ' meses restantes de hipoteca' + mgSuf : (MGP.projEst ? '🟡 ESTIMADO · ' + MGP.months + ' meses restantes de hipoteca — proyección con el saldo registrado (' + MGP.projNote + ')' : '🔴 ' + PEND_TXT + ' — falta: ' + qMissingLoan().join(', ')));
+  $('q_mleft').textContent = MG.status === 'paid' ? 'Sin hipoteca — pagada' : (MG.status === 'ok' ? (MG.level === 'estimado' ? '🟡 ESTIMADO · ' : MG.level === 'reportado' ? '🟠 REPORTADO · ' : '✅ VERIFICADO · ') + MG.months + ' meses restantes de hipoteca' + mgSuf : (MGP.projEst ? '' : '🔴 ' + PEND_TXT + ' — falta: ' + qMissingLoan().join(', ')));
   var CS = $('q_calcstatus');
   if (CS){
     if (MG.status === 'ok' && MG.level === 'verificado') CS.innerHTML = '✅ <b>VERIFICADO</b> — ' + (MG.derived === 'schedule' ? 'términos completos del contrato vigente verificados' : 'saldo confirmado del prestamista');
@@ -5094,7 +5044,7 @@ function qRecalc(){
   c2.pmonth = parseInt($('q_pmonth').value, 10) || (cur.pmonth || 0);
   c2.nights = qNum('q_nights'); c2.ofees = ofees; c2.pnight = pnight;
   qRenderCombo(COMBO);
-  renderBar(c2, n); applyFills(c2, n); soldRender(); qCover(); qAutoSave();
+  renderBar(c2, n); applyFills(c2, n); soldRender(); qAutoSave();
 }
 var QFIN_LABELS = { q_payoff: 'Saldo (payoff)', q_mmo: 'Pago mensual hipoteca', q_mf: 'Mantenimiento anual', q_ofees: 'Otros gastos anuales', q_pnight: '$ por noche', q_esc: 'Escalación MF %', q_aapr: 'APR hipoteca', q_term: 'Plazo (meses)', q_loan: 'Monto financiado', q_pyr: 'Año de compra', q_fee: 'Tarifa Linx (fee)', q_down: 'Down payment', q_fapr: 'APR financiamiento Linx', q_fmo: 'Meses financiamiento Linx', q_sheetfee: 'Tarifa hoja (deed-back)', q_padcomm: 'Pad DB ($ extra a comision)', q_dbcyc: 'Ciclos MF extra DB', q_dp1a: 'Porción 1 $', q_dp1d: 'Porción 1 fecha', q_dp2a: 'Porción 2 $', q_dp2d: 'Porción 2 fecha', q_dp3a: 'Porción 3 $', q_dp3d: 'Porción 3 fecha', q_dp4a: 'Porción 4 $', q_dp4d: 'Porción 4 fecha', q_dp5a: 'Porción 5 $', q_dp5d: 'Porción 5 fecha', q_dp6a: 'Porción 6 $', q_dp6d: 'Porción 6 fecha', q2_payoff: 'C2 Saldo', q2_mmo: 'C2 Pago mensual', q2_mf: 'C2 Mantenimiento', q2_apr: 'C2 APR', q2_term: 'C2 Plazo', q2_fee: 'C2 Tarifa', q3_payoff: 'C3 Saldo', q3_mmo: 'C3 Pago mensual', q3_mf: 'C3 Mantenimiento', q3_apr: 'C3 APR', q3_term: 'C3 Plazo', q3_fee: 'C3 Tarifa', q_disc: 'Descuento', q_discmode: 'Descuento modo' };
 var qFinSnap = {};
@@ -5794,7 +5744,7 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ notes
     var dcid0 = new URLSearchParams(location.search).get('c');
     if (dcid0){
       var cs0 = slClients();
-      for (var z0 = 0; z0 < cs0.length; z0++) if (cs0[z0].id === dcid0){ var cb9 = $('cs_body'); if (cb9) cb9.innerHTML = '<span class="tmin">Cargando cliente\u2026</span>'; break; }
+      for (var z0 = 0; z0 < cs0.length; z0++) if (cs0[z0].id === dcid0){ break; }
     }
   } catch(e){}
   function cfInitLate(){
@@ -5817,22 +5767,7 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ notes
 
 
 <!-- bottom_panels_v1 (Sebastian 2026-10-31): COMISION + TAREAS + DOCUMENTOS + ETAPAS + FISICO moved to the bottom, in this order -->
-<div class="calcgrid" id="ds-grid-bottom"><div class="cpanel" id="ds-tareas">
-  <div class="qsec" style="margin-top:0">TAREAS DEL DEAL</div>
-  <div class="qtasks">
-    <label><input type="checkbox" id="qt_email" onchange="qTaskSave()"> <a id="qt_emailL" href="#">Enviar correo</a></label>
-    <label><input type="checkbox" id="qt_text" onchange="qTaskSave()"> <span id="qt_textT" onclick="qCopyText()" style="text-decoration:underline;cursor:pointer">Enviar texto (toca para copiar)</span></label>
-    <label><input type="checkbox" id="qt_ds" onchange="qTaskSave()"> Crear DocuSign<br>
-      <select id="qt_tpl" onchange="qTaskSave()">
-        <option>Acuerdo de servicio</option>
-        <option>Acuerdo de servicio + Aut. financiera</option>
-        <option>Acuerdo deed-back</option>
-        <option>Solo aut. financiera</option>
-      </select></label>
-    <label><input type="checkbox" id="qt_crm" onchange="qTaskSave()"> Actualizar CRM <a id="qt_crmL" href="#" target="_blank" style="display:none">abrir lead ↗</a></label>
-    <label><input type="checkbox" id="qt_id" onchange="qTaskSave()"> Subir ID</label>
-  </div>
-  </div>
+<div class="calcgrid" id="ds-grid-bottom">
     <div class="cpanel" id="ds-documentos">
   <div class="qsec" style="margin-top:0">📎 DOCUMENTOS</div>
   <div class="tmin" style="margin-bottom:6px">Se guardan solo en este navegador (unos pocos MB máximo).</div>
@@ -5840,30 +5775,6 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ notes
   <div><button onclick="document.getElementById('q_docfile').click()" style="padding:6px 14px;font-size:0.9em;background:#0b3d91;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit">Subir documentos</button></div>
   <div id="q_docs" style="margin-top:6px"></div>
   </div>
-<div class="cpanel" id="ds-fisico">
-<div class="qsec" style="margin-top:0">✔ FÍSICO</div>
-<div class="fpitem"><label><input type="checkbox" id="ph1" onchange="qPhSave()"><span>Pre-Llamada</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph2" onchange="qPhSave()"><span>Hoja Pre-Call</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph3" onchange="qPhSave()"><span>Script / JSON</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph4" onchange="qPhSave()"><span>Preparar DocuSign</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph5" onchange="qPhSave()"><span>Marcar Etapas Del Guión</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph6" onchange="qPhSave()"><span>El Cierre</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph7" onchange="qPhSave()"><span>Astro — Calcular Precio</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph8" onchange="qPhSave()"><span>Cálculo Automático De Pagos</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph9" onchange="qPhSave()"><span>UCFS Aplicado</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph10" onchange="qPhSave()"><span>Llamada De Verificación UCFS</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph11" onchange="qPhSave()"><span>DocuSign</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph12" onchange="qPhSave()"><span>Foto De Identificación</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph13" onchange="qPhSave()"><span>Revisión De Imágenes</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph14" onchange="qPhSave()"><span>Actualizar CRM</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph15" onchange="qPhSave()"><span>Revisar Documentos Firmados</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph16" onchange="qPhSave()"><span>Revisar Solicitud De Préstamo</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph17" onchange="qPhSave()"><span>Posventa</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph18" onchange="qPhSave()"><span>Revisar CRM</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph19" onchange="qPhSave()"><span>Chat Posventa</span></label></div>
-<div class="fpitem"><label><input type="checkbox" id="ph20" onchange="qPhSave()"><span>Revisar Publicación</span></label></div>
-</div>
-</div>
 <button id="notesFab" onclick="notesJump()">📝 Notas</button>
 <div id="lcModal">
   <div class="lcBox">
@@ -6077,10 +5988,10 @@ function mobToggleFn(){
 (function(){
   var LSKEY = 'cfSectionOrderV5';
   var GROUPS = [
-    { key: 'lead',       secs: ['ds-identity', 'ds-trapgrid', 'ds-fee', 'coversheet', 'notesSection'] },
+    { key: 'lead',       secs: ['ds-identity', 'ds-trapgrid', 'ds-fee', 'notesSection'] },
     { key: 'aside',      secs: ['ds-segfu', 'ds-calc', 'eodBar', 'saveBlockMoved', 'emailBtnsMoved'] },
     { key: 'trapgrid',   secs: ['ds-situacion', 'ds-mid', 'ds-prestamo'] },
-    { key: 'bottomgrid', secs: ['ds-tareas', 'ds-documentos', 'ds-fisico'] }
+    { key: 'bottomgrid', secs: ['ds-documentos'] }
   ];
   var CONTAINER_SECS = { 'ds-trapgrid': 1, 'ds-grid-bottom': 1 };
   var ORIG = {};
