@@ -713,12 +713,12 @@ function render(){
       return '<span class="w" data-w="' + i + '">' + esc(w) + '</span>';
     }).join(' ');
     html = '<div class="card"><div class="sec">' + esc(sl.sec) + '</div>' +
-      '<div class="ref">' + secCount(idx) + '</div>' +
+      '<div class="ref">' + slideRef(idx) + '</div>' +
       '<div class="txt">' + spans + '</div>' + panelHTML(sl.panel) +
       BIGCTL + drawImg(sl.sec) + '</div>';
   }
   stage.innerHTML = html;
-  $('counter').textContent = secCount(idx);
+  $('counter').textContent = slideRef(idx);
   $('secname').textContent = sl.sec || '';
   $('prog').style.width = ((idx + 1) / slides.length * 100) + '%';
   elapsed = 0; lastTick = null; chunkIdx = 0;
@@ -738,6 +738,11 @@ function secCount(i){
     if (((slides[j].sec) || '') === s){ K++; if (j <= i) k = K; }
   }
   return k + ' of ' + K;
+}
+/* SLIDE NUMBER (Sebastian, 2026-12-05: "number the slides"): the global
+   slide number leads, the section count from 2026-11-27 rides along. */
+function slideRef(i){
+  return 'Slide ' + (i + 1) + ' of ' + slides.length + ' · ' + secCount(i);
 }
 function wordEls(){ return document.querySelectorAll('#stage .txt .w'); }
 function chunkCount(){
