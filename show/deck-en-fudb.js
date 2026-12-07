@@ -2,8 +2,8 @@ window.DECK_TEXT_EN_FUDB = {
  "meta": {
   "lang": "en",
   "dtype": "FUDB",
-  "version": "v2026-12-05-newscript",
-  "note": "REBUILT 2026-12-05 to Sebastian's dictated closing script. FU OPENING / RECAP / INVESTMENT slides kept verbatim from the approved FU source (retimed); the tail (payment options, agreement review, closing) is rebuilt from the new script with the price called an investment throughout. The old PUSH and FINANCING APPLICATION sections are replaced by the script's own think-it-over and closing material. Timings are estimates at 0.515 s/word until the narration renders replace them. DB STRIP applied per the standing deed-back rule: the kept investment section's service-cost guarantee slides, the payments-to-the-resort section and the credit section are removed."
+  "version": "v2026-12-07-newscript",
+  "note": "REBUILT 2026-12-07 to Sebastian's edited Google Doc closing script (closing-script-master-2026-12-07.md). FU OPENING / RECAP / INVESTMENT slides kept verbatim from the approved FU source (retimed); the tail (payment options, agreement review, closing) is rebuilt from the new script with the price called an investment throughout. The old PUSH and FINANCING APPLICATION sections are replaced by the script's own think-it-over and closing material. Timings are estimates at 0.515 s/word until the narration renders replace them. DB STRIP applied per the standing deed-back rule: the kept investment section's service-cost guarantee slides, the payments-to-the-resort section and the credit section are removed."
  },
  "slides": [
   {
