@@ -949,6 +949,7 @@ sideApply();
     <option value="qGhostHtml()">👻 FANTASMA — IBA A PAGAR</option>
     <option value="qSplitHtml()">🔄 DESCUENTO — SPLIT 70/30 INVERTIDO</option>
     <option value="qSplitQuoteHtml()">📄 COTIZACIÓN — SPLIT 70/30 INVERTIDO</option>
+    <option value="qSplit6040Html()">🔄 DESCUENTO HOY — SPLIT 60/40</option>
   </select>
   <button id="sentqBtn" type="button" onclick="qSentqView()" title="Ver la cotizacion que le enviaste a este cliente" style="flex:0 0 auto;padding:7px 10px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff">📤 ENVIADO</button>
   </div>
@@ -2468,6 +2469,7 @@ window.__qDocRender = function(kind, L){
   if (kind === 'ghost') return qGhostBuild(L);
   if (kind === 'split') return qSplitBuild(L);
   if (kind === 'splitquote') return qSplitQuoteBuild(L);
+  if (kind === 'split6040') return qSplit6040Build(L);
   if (kind === 'combo') return qComboBuild(L);
   return null;
 };
@@ -4041,6 +4043,79 @@ function qSplitBuild(L){
   h += '</body></html>';
   return h;
 }
+// ===== DESCUENTO HOY — SPLIT 60/40 EMAIL (SPLIT6040_V1, Sebastian 2026-12-07): el
+// correo del descuento GRANDE de hoy a cambio de ajustar el reparto del dinero
+// recuperado: la compania toma MAS del final que en el reparto invertido — 40%
+// compania / 60% cliente — y deja claro que el dinero de reembolso NO es
+// garantizado (el ahorro seguro es el descuento de hoy). Si el registro guarda un
+// precio anterior mayor, muestra el ANTES tachado y el precio nuevo. Nada se envia solo.
+function qSplit6040Html(){
+  if (!cur){ alert('Selecciona un cliente primero.'); return; }
+  qDocOpen(qSplit6040Build(qDocDefLang()));
+}
+function qSplit6040Build(L){
+  var en = (L === 'en');
+  qRecalc();
+  var first = qWalkFirst();
+  var feeNow = qNum('q_fee');
+  var feeWas = (cur && +cur.fee > feeNow) ? +cur.fee : 0;
+  var fmt0 = function(v){ return '$' + Math.round(v).toLocaleString('en-US'); };
+  var priceRow = '';
+  if (feeNow > 0){
+    priceRow = (en ? 'Your price today comes down to ' : 'Tu precio de hoy queda en ') + '<b>' + fmt0(feeNow) + '</b>' + (feeWas > 0 ? (en ? ' — down from ' : ' — bajó de ') + '<s>' + fmt0(feeWas) + '</s>' : '') + '.';
+  }
+  var T = en ? {
+    greet: 'Hi',
+    b1: 'I know you were looking for savings, and I got them: today\u2019s discount is a big one.',
+    b2: 'To justify a discount this big today, we are now taking more of the money recovered from the developer when the case is resolved: 40% of that money goes to the company and 60% is yours.',
+    b3: 'And as I mentioned before: the refund money we go after is not guaranteed. That is why the sure savings is this one, today\u2019s discount \u2014 whatever is recovered at the end is extra.',
+    b5: 'It is one of the reasons it is worth closing your case today, with this discount already locked in.',
+    b6: 'Take a calm look and let me know. I am here for whatever you need.',
+    sign: 'Best regards',
+    subj: 'I got your discount for today \u2014 here is the split: 60% to you',
+    note: 'Explains today\u2019s discount in exchange for adjusting the recovered-money split (60% to you / 40% to the company), and that the refund money is not guaranteed. Nothing is sent automatically.'
+  } : {
+    greet: 'Hola',
+    b1: 'Sé que buscaban un ahorro, y lo logré: el descuento de hoy es buenísimo.',
+    b2: 'Para justificar un descuento así de grande hoy, ahora tomamos más del dinero que se recupera del desarrollador cuando el caso se resuelve: el 40% de ese dinero es para la compañía y el 60% es para ti.',
+    b3: 'Y como te comenté antes: el dinero que buscamos de reembolso no es garantizado. Por eso el ahorro seguro es este, el descuento de hoy \u2014 lo que se recupere al final es un extra.',
+    b5: 'Es una de las razones por las que vale la pena cerrar tu caso hoy, con este descuento ya asegurado.',
+    b6: 'Revísalo con calma y me dices. Estoy aquí para lo que necesites.',
+    sign: 'Un abrazo',
+    subj: 'Logré tu descuento de hoy \u2014 así queda el reparto: 60% para ti',
+    note: 'Explica el descuento de hoy a cambio de ajustar el reparto del dinero recuperado (60% para ti / 40% para la compañía) y que el dinero de reembolso no es garantizado. Nada se envía automáticamente.'
+  };
+  var e = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f6;"><tr><td align="center" style="padding:24px 8px;"><table role="presentation" width="640" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(20,50,60,.10);font-family:Arial,Helvetica,sans-serif;">';
+  e += '<tr><td style="background:#1a5968;padding:22px 30px;"><div style="font-size:25px;font-weight:800;color:#ffffff;">Linx Legal</div><div style="font-size:13px;color:#bfe3ea;">' + (en ? 'Timeshare cancellation' : 'Cancelación de tiempos compartidos') + '</div></td></tr>';
+  e += '<tr><td style="padding:26px 30px 8px;font-size:15px;color:#23323b;line-height:1.6;"><p style="margin:0 0 12px;">' + T.greet + ' <b>' + escH(first) + '</b>,</p>';
+  e += '<p style="margin:0 0 12px;">' + T.b1 + '</p>';
+  if (priceRow) e += '<p style="margin:0 0 12px;">' + priceRow + '</p>';
+  e += '<p style="margin:0 0 12px;">' + T.b2 + '</p>';
+  e += '<p style="margin:0 0 12px;">' + T.b3 + '</p>';
+  e += '<p style="margin:0 0 12px;">' + T.b5 + '</p>';
+  e += '<p style="margin:0 0 12px;">' + T.b6 + '</p>';
+  e += '<p style="margin:10px 0 4px;">' + T.sign + ',</p>';
+  e += '</td></tr>';
+  e += '<tr><td style="padding:19px 30px;background:#f7f9fa;border-top:1px solid #e5ebed;font-size:13px;color:#536a72;line-height:1.55;">Sebastian Short<br><b>Senior Case Builder · Linx Legal Inc.</b><br><a href="mailto:sebastian.short@linxlegal.com" style="color:#1f7a8c;">sebastian.short@linxlegal.com</a> &nbsp;·&nbsp; (689) 326-8754<br><a href="' + (en ? 'https://informedownership.com/' : 'https://investiganos.com/') + '" style="color:#1f7a8c;">' + (en ? 'informedownership.com' : 'investiganos.com') + '</a></td></tr>';
+  e += '</table></td></tr></table>';
+  var h = '<!DOCTYPE html><html lang="' + (en ? 'en' : 'es') + '"><head><meta charset="utf-8"><title>' + (en ? 'TODAY DISCOUNT — 60/40 SPLIT' : 'DESCUENTO HOY — SPLIT 60/40') + ' — ' + escH(cur.name) + '</title></head><body style="margin:0;padding:20px 8px;background:#f2f5f6;font-family:Arial,Helvetica,sans-serif;color:#23323b;">';
+  h += '<div ' + QDOC_BAR + '><b>' + (en ? '🔄 TODAY\u2019S DISCOUNT — 60/40 SPLIT' : '🔄 DESCUENTO DE HOY — SPLIT 60/40') + '</b><span style="font-size:13px">' + (en ? 'To: ' : 'Para: ') + '<input id="emTo" value="' + escH(cur.email || '') + '" style="padding:5px;border-radius:4px;border:none;min-width:210px"> ' + (en ? 'Subject: ' : 'Asunto: ') + '<input id="emSubj" value="' + escH(T.subj) + '" style="padding:5px;border-radius:4px;border:none;min-width:300px"></span>' +
+    '<button ' + QDOC_BTN + ' onclick="inCopy(this)">📋 COPY FORMATTED EMAIL</button>' +
+    '<button ' + QDOC_BTN + ' onclick="inGmail()">✉️ OPEN IN GMAIL</button>' +
+    qSentBtn('EMAIL — SPLIT 60/40', en) +
+    qDocToggleBtn('split6040', en) +
+    qDocRefreshBtn('split6040', en) +
+    '<span style="font-size:12px;opacity:.85">' + T.note + '</span></div>';
+  h += '<div id="eml" contenteditable="true">' + e + '</div>';
+  h += '<scr' + 'ipt>' +
+    'function inCopy(b){ var n = document.getElementById("eml"); try { navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([n.innerHTML], { type: "text/html" }), "text/plain": new Blob([n.innerText], { type: "text/plain" }) })]).then(function(){ b.textContent = "\u2705 COPIADO"; }); } catch (err){ var r = document.createRange(); r.selectNode(n); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); b.textContent = "\u2705 COPIADO"; } }' +
+    'function inGmail(){ var to = document.getElementById("emTo").value, su = document.getElementById("emSubj").value, tx = document.getElementById("eml").innerText; window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + encodeURIComponent(su) + "&body=" + encodeURIComponent(tx), "_blank"); }' +
+    '</scr' + 'ipt>';
+  h += qDocToggleJs(en);
+  h += '</body></html>';
+  return h;
+}
+
 // ===== TEXTS OUT (TEXTS_OUT_V1) (Sebastian, 2026-11-03): copyable SMS texts for RingCentral — PLAIN TEXT
 // only (no HTML formatting), one block per text, each with its own COPIAR button. TEXTS 1-2 are FIXED
 // (his exact words) and do NOT depend on the selected client: TEXT 2 keeps the literal [Nombre]
