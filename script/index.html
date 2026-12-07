@@ -2877,7 +2877,7 @@ function qQuoteCurHtml(){
   if (qf.length){ alert('⛔ CONTROL DE CALIDAD — QUOTE + CURRENT NO se generó:\n• ' + qf.join('\n• ') + '\n\nCorrige estos puntos y vuelve a intentarlo. Nada se copió ni se envió.'); return; }
   qDocOpen(qQuoteCurBuild(qDocDefLang()));
 }
-function qQuoteCurBuild(L){
+function qQuoteCurBuild(L, embed){ // QUOTE_IN_SPLIT_V1: embed=true devuelve solo el cuerpo (la cotizacion) para insertarla en otro correo
   var en = (L === 'en');
   qRecalc();
   var F = qCaseFacts();
@@ -2917,9 +2917,7 @@ function qQuoteCurBuild(L){
       '<tr><td style="padding:3px 0;font-size:14.5px;font-weight:700;color:' + SLATE + '">' + (en ? '3 years' : '3 años') + '</td><td align="center" style="padding:3px 0;font-size:14.5px;font-weight:600;color:' + SLATE + '">' + escH(cA3) + '</td><td align="center" style="padding:3px 0;font-size:14.5px;font-weight:700;color:' + NAVY + '">' + escH(cP3) + '</td></tr>' +
       '<tr><td style="padding:3px 0 9px;font-size:14.5px;font-weight:700;color:' + SLATE + '">' + (en ? '5 years' : '5 años') + '</td><td align="center" style="padding:3px 0 9px;font-size:14.5px;font-weight:600;color:' + SLATE + '">' + escH(cA5) + '</td><td align="center" style="padding:3px 0 9px;font-size:14.5px;font-weight:700;color:' + NAVY + '">' + escH(cP5) + '</td></tr></table></td></tr>';
   } else if (F.mmo > 0 && subj) e += '<tr><td style="padding:18px 34px 0"><div style="border-top:1px solid ' + LINE + ';border-bottom:1px solid ' + LINE + ';padding:13px 0;text-align:center;font-size:15.5px;font-weight:700;color:' + NAVY + '">' + escH(subj) + '</div></td></tr>';
-  // SPLITSHORT_QC_V1 (Sebastian, 2026-12-07): version CORTA del correo SPLIT 60/40, insertada debajo
-  // del encabezado de QUOTE + CURRENT por su orden — el reparto cambia de 30/70 a 40/60 y el reembolso no es garantizado.
-  e += '<tr><td style="padding:20px 34px 0"><div style="background:#eef7f8;border-left:4px solid #1a5968;padding:14px 16px"><div style="font-size:12px;font-weight:700;letter-spacing:1.4px;color:#1a5968">' + (en ? "TODAY'S DISCOUNT \u2014 40/60 SPLIT" : 'DESCUENTO DE HOY \u2014 REPARTO 40/60') + '</div><p style="font-size:14px;line-height:1.55;color:' + SLATE + ';margin:7px 0 0">' + (en ? 'I know you were looking for savings, and I got them. To bring your price down to the one below, the split of the money recovered from the developer changes: before it was 30/70 and now it is 40/60 \u2014 40% to the company and 60% to you. That refund money is not guaranteed; today\u2019s discount is. Whatever is recovered at the end is extra.' : 'Sé que buscaban un ahorro, y lo logré. Para bajar tu precio al que ves abajo, el reparto del dinero que se recupere del desarrollador cambia: antes era 30/70 y ahora queda 40/60 \u2014 40% para la compañía y 60% para ti. Ese dinero de reembolso no es garantizado; el descuento de hoy sí. Lo que se recupere al final es extra.') + (qDiscC.active ? (en ? ' Your price comes down from ' : ' Tu precio baja de ') + fmt0(qDiscC.gross) + (en ? ' to ' : ' a ') + fmt0(fee) + '.' : '') + '</p></div></td></tr>';
+
   e += '<tr><td style="padding:24px 34px 0"><div style="' + LBL + '">' + (en ? 'TOTAL PRICE' : 'PRECIO TOTAL') + '</div><div style="font-size:36px;font-weight:700;color:' + NAVY + ';line-height:1.15;margin-top:4px">' + fmt0(fee) + '</div><p style="font-size:14px;line-height:1.55;color:' + SLATE + ';margin:10px 0 0">' + (en ? 'This price includes everything, beginning to end. We never ask for another dollar. It eliminates all past, present and future debt, and your name is removed from the deed at the county level, so your estate is protected and your next of kin will never inherit this nightmare.' : 'Esta inversión incluye todo, de principio a fin. Nunca pedimos otro dólar. Este precio elimina toda la deuda pasada, presente y futura, y tu nombre se retira de la escritura a nivel del condado, así tu patrimonio queda protegido y tus herederos nunca heredarán esta pesadilla.') + '</p></td></tr>';
   if (qDiscC.active) e += '<tr><td style="padding:10px 34px 0"><div style="font-size:14.5px;color:#047857;font-weight:700">' + (en ? 'Special discount applied: \u2212' + fmt0(qDiscC.amt) + ' off the original price of ' + fmt0(qDiscC.gross) + ' \u2014 the total price above already includes it.' : 'Descuento especial aplicado: \u2212' + fmt0(qDiscC.amt) + ' sobre el precio original de ' + fmt0(qDiscC.gross) + ' \u2014 el precio total de arriba ya lo incluye.') + '</div></td></tr>'; // DISC_V1
   var INC = en ? ['Everything included, beginning to end — we never ask for another dollar', 'Elimination of all past, present and future debt', 'Your name removed from the deed at the county level', 'Your estate is safe — your next of kin will never inherit this nightmare'] : ['Todo incluido, de principio a fin — nunca pedimos otro dólar', 'Eliminación de toda la deuda pasada, presente y futura', 'Tu nombre retirado de la escritura a nivel del condado', 'Tu patrimonio protegido — tus herederos nunca heredarán esta pesadilla'];
@@ -2970,6 +2968,7 @@ function qQuoteCurBuild(L){
   e += '</td></tr>';
   e += '<tr><td style="padding:26px 34px 28px"><div style="border-top:1px solid ' + LINE + ';padding-top:16px;font-size:14px;color:' + SLATE + ';line-height:1.55">' + (en ? 'Best regards,' : 'Un abrazo,') + '<br><br><b>Sebastian Short</b><br>Senior Case Builder · Linx Legal Inc.<br><span style="color:' + MUT + '">sebastian.short@linxlegal.com · (689) 326-8754 · investiganos.com</span></div></td></tr>';
   e += '</table></td></tr></table>';
+  if (embed) return e; // QUOTE_IN_SPLIT_V1: el correo de descuento incrusta este cuerpo tal cual
   var h = '<!DOCTYPE html><html lang="' + (en ? 'en' : 'es') + '"><head><meta charset="utf-8"><title>QUOTE + CURRENT — ' + escH(cur.name) + '</title></head><body style="margin:0;padding:20px 8px;background:#f2f5f6;font-family:Arial,Helvetica,sans-serif;color:#23323b;">';
   h += '<div ' + QDOC_BAR + '><b>📧 QUOTE + CURRENT</b><span style="font-size:13px">' + (en ? 'To: ' : 'Para: ') + '<input id="emTo" value="' + escH(cur.email || '') + '" style="padding:5px;border-radius:4px;border:none;min-width:210px"> ' + (en ? 'Subject: ' : 'Asunto: ') + '<input id="emSubj" value="' + escH(subj) + '" style="padding:5px;border-radius:4px;border:none;min-width:300px"></span>' +
     '<button ' + QDOC_BTN + ' onclick="qcCopy(this)">📋 COPY FORMATTED EMAIL</button>' +
@@ -4088,7 +4087,7 @@ function qSplit6040Build(L){
     b6: 'Take a calm look and let me know. I am here for whatever you need.',
     sign: 'Best regards',
     subj: 'I got your discount for today \u2014 the split changes from 30/70 to 40/60',
-    note: 'Explains today\u2019s discount in exchange for adjusting the recovered-money split: before 30/70, now 40/60 (40% company / 60% to you), and that the refund money is not guaranteed. Nothing is sent automatically.'
+    note: 'Explains today\u2019s discount in exchange for adjusting the recovered-money split: before 30/70, now 40/60 (40% company / 60% to you), and that the refund money is not guaranteed. The full QUOTE + CURRENT quote is inserted inside this email, below the discount explanation. Nothing is sent automatically.'
   } : {
     greet: 'Hola',
     b1: 'Sé que buscaban un ahorro, y lo logré: el descuento de hoy es buenísimo.',
@@ -4098,7 +4097,7 @@ function qSplit6040Build(L){
     b6: 'Revísalo con calma y me dices. Estoy aquí para lo que necesites.',
     sign: 'Un abrazo',
     subj: 'Logré tu descuento de hoy \u2014 el reparto cambia de 30/70 a 40/60',
-    note: 'Explica el descuento de hoy a cambio de ajustar el reparto del dinero recuperado: antes 30/70, ahora 40/60 (40% compañía / 60% para ti), y que el dinero de reembolso no es garantizado. Nada se envía automáticamente.'
+    note: 'Explica el descuento de hoy a cambio de ajustar el reparto del dinero recuperado: antes 30/70, ahora 40/60 (40% compañía / 60% para ti), y que el dinero de reembolso no es garantizado. La cotización completa de QUOTE + CURRENT va insertada dentro de este correo, debajo de la explicación del descuento. Nada se envía automáticamente.'
   };
   var e = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f6;"><tr><td align="center" style="padding:24px 8px;"><table role="presentation" width="640" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(20,50,60,.10);font-family:Arial,Helvetica,sans-serif;">';
   e += '<tr><td style="background:#1a5968;padding:22px 30px;"><div style="font-size:25px;font-weight:800;color:#ffffff;">Linx Legal</div><div style="font-size:13px;color:#bfe3ea;">' + (en ? 'Timeshare cancellation' : 'Cancelación de tiempos compartidos') + '</div></td></tr>';
@@ -4107,6 +4106,10 @@ function qSplit6040Build(L){
   if (priceRow) e += '<p style="margin:0 0 12px;">' + priceRow + '</p>';
   e += '<p style="margin:0 0 12px;">' + T.b2 + '</p>';
   e += '<p style="margin:0 0 12px;">' + T.b3 + '</p>';
+  e += '</td></tr></table></td></tr></table>';
+  e += qQuoteCurBuild(L, true); // QUOTE_IN_SPLIT_V1 (Sebastian, 2026-12-07): LA COTIZACION va insertada en el correo de descuento, no al reves
+  e += '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f6;"><tr><td align="center" style="padding:0 8px;"><table role="presentation" width="640" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(20,50,60,.10);font-family:Arial,Helvetica,sans-serif;">';
+  e += '<tr><td style="padding:22px 30px 8px;font-size:15px;color:#23323b;line-height:1.6;">';
   e += '<p style="margin:0 0 12px;">' + T.b5 + '</p>';
   e += '<p style="margin:0 0 12px;">' + T.b6 + '</p>';
   e += '<p style="margin:10px 0 4px;">' + T.sign + ',</p>';
