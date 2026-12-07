@@ -132,6 +132,8 @@
   .cpanel { background: #fff; border: 1px solid #c9dcf7; border-radius: 10px; padding: 16px 18px; }
   .cpanel-trap { border-top: 5px solid #0b3d91; }
   .cpanel-fee { border: 2px solid #0b3d91; background: #f0f6ff; box-shadow: 0 1px 5px rgba(11,61,145,.14); }
+  /* DESGLOSEMOVE_V1 (Sebastian 2026-12-07): left column of the trap grid = SITUACION with DESGLOSE directly under it, same width, 6px gap; ACTUAL vs PROPUESTO stays right. */
+  .trapcol { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .cpanel .qsec { font-size: 1.02em; }
   /* Sebastian 2026-11-23 (corrected 22:41): ONLY the phone numbers are bigger
      here — the calculator-numbers enlargement was his VIDEO MENU request,
@@ -659,7 +661,9 @@ sideApply();
   <div style="margin-top:8px"><button type="button" onclick="qEditInfoSave()" style="background:#0b3d91;color:#fff;border:none;border-radius:6px;padding:7px 16px;font-weight:800;cursor:pointer;font-family:inherit">💾 Guardar cambios</button> <button type="button" onclick="qEditInfoToggle(true)" style="background:#e2e8f0;color:#334155;border:none;border-radius:6px;padding:7px 16px;font-weight:800;cursor:pointer;font-family:inherit">Cancelar</button></div>
 </div>
 <!-- TRAPGRID_V1: SITUACION + DESGLOSE side by side above MI FEE (Sebastian 2026-11-25) -->
-<div class="calcgrid" id="ds-trapgrid"><div class="cpanel cpanel-trap" id="ds-situacion">
+<!-- DESGLOSEMOVE_V1: DESGLOSE under SITUACION, left column -->
+<div class="calcgrid" id="ds-trapgrid"><div class="trapcol">
+  <div class="cpanel cpanel-trap" id="ds-situacion">
   <div class="qsec" style="margin-top:0">🏨 SITUACIÓN DEL RESORT — LA TRAMPA ACTUAL</div>
   <div id="q_contracts" style="display:none"></div>
   <div id="q_ncrow" style="display:flex;gap:6px;align-items:center;margin:8px 0">
@@ -685,48 +689,8 @@ sideApply();
   <label class="qf mtgOnly">PLAZO (MESES) <input id="q_term" type="number" min="0" value="120" oninput="qTermDef=false;qRecalc()"></label>
   <label class="qf mtgOnly" style="color:#c62828;font-weight:700">SALDO (PAYOFF) <input id="q_payoff" type="number" min="0" oninput="qRecalc()" style="border:2px solid #c62828;color:#c62828;font-weight:700"></label>
   <label class="qf">ELEVACIÓN ANUAL % <input id="q_esc" type="number" min="0" oninput="qRecalc()"></label>
-  </div><div class="cpanel cpanel-mid" id="ds-mid">
-  <div class="qsec">Compromiso Contractual Actual</div>
-  <div id="q_calcstatus" style="font-size:.92em;line-height:1.5;margin:0 0 8px"></div>
-  <div id="q_conflict" style="display:none;background:#fdecea;border:2px solid #c62828;color:#7f1d1d;border-radius:8px;padding:8px 10px;font-size:.92em;line-height:1.5;margin:0 0 8px"></div>
-  <div id="q_cmp" style="margin:0 0 10px">
-    <div class="qsec" style="margin-top:0">⚖️ ACTUAL vs PROPUESTO</div>
-    <table style="width:100%;border-collapse:collapse;font-size:.92em">
-      <tr><th style="text-align:left;padding:3px 6px;color:#68757f;font-size:.85em"></th><th style="text-align:right;padding:3px 6px;color:#b91c1c">ACTUAL</th><th style="text-align:right;padding:3px 6px;color:#1e7d32">PROPUESTO</th></tr>
-      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">1 mes</td><td id="cmp_a_1mo" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_1mo" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
-      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">3 meses</td><td id="cmp_a_3mo" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_3mo" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
-      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">1 año</td><td id="cmp_a_1yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_1yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
-      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">3 años</td><td id="cmp_a_3yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_3yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
-      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">5 años</td><td id="cmp_a_5yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_5yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
-      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">10 años</td><td id="cmp_a_10yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_10yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
-    </table>
-    <div class="tmin" id="cmp_note" style="margin-top:4px"></div>
   </div>
-  <div class="qout">
-    <div class="qsm"><span class="qhl" data-es="Próximos 30 días" data-en="Next 30 days">Próximos 30 días</span> <b id="q_w30">—</b></div>
-    <div class="qsm"><span class="qhl" data-es="Próximos 90 días" data-en="Next 90 days">Próximos 90 días</span> <b id="q_w90">—</b></div>
-    <div><span class="qhl" data-es="Próximo 1 año" data-en="Next 1 year">Próximo 1 año</span> <b id="q_t1">—</b></div>
-    <div><span class="qhl" data-es="Próximos 3 años" data-en="Next 3 years">Próximos 3 años</span> <b id="q_t3">—</b></div>
-    <div><span class="qhl" data-es="Próximos 5 años" data-en="Next 5 years">Próximos 5 años</span> <b id="q_t5">—</b></div>
-    <div><span class="qhl" data-es="Próximos 10 años" data-en="Next 10 years">Próximos 10 años</span> <b id="q_t10">—</b></div>
-    <div><span class="qhl" data-es="Próximos 20 años" data-en="Next 20 years">Próximos 20 años</span> <b id="q_t20">—</b></div>
-    <div><span class="qhl" data-es="Próximos 30 años" data-en="Next 30 years">Próximos 30 años</span> <b id="q_t30">—</b></div>
-    <div class="mtgOnly" style="border-top:2px solid #64748b;padding-top:5px;margin-top:5px">Hipoteca mensual <b id="q_xmmo">—</b></div>
-    <div>Mantenimiento mensual <b id="q_xmfmo">—</b></div>
-    <div>Otros gastos mensual <b id="q_xofmo">—</b></div>
-    <div style="border-bottom:2px solid #64748b;padding-bottom:5px;margin-bottom:5px">Total mensual <b id="q_xtotmo" style="background:#ffff00;color:#000;padding:0 5px;border-radius:2px">—</b></div>
-    <div class="mtgOnly">Hipoteca anual <b id="q_xmoyr">—</b></div>
-    <div>Mantenimiento anual <b id="q_xmfyr">—</b></div>
-    <div>Otros gastos anual <b id="q_xofyr">—</b></div>
-    <div style="border-bottom:2px solid #64748b;padding-bottom:5px;margin-bottom:5px">Total anual <b id="q_xtotyr" style="background:#ffff00;color:#000;padding:0 5px;border-radius:2px">—</b></div>
-    <div>Costo por noche <b id="q_xnight" style="background:#ffff00;color:#000;padding:0 5px;border-radius:2px">—</b></div>
-    <div>Hospedaje/año ($ × noches) <b id="q_xpnightyr">—</b></div>
-    <div class="mtgOnly">Hipoteca 10 años <b id="q_xmo10">—</b></div>
-    <div>Mantenimiento 10 años (<span id="q_xescp">8</span>% esc) <b id="q_xmf10">—</b></div>
-    <div>Otros gastos 10 años <b id="q_xof10">—</b></div>
-    <div style="border-bottom:2px solid #64748b;padding-bottom:5px;margin-bottom:5px">Proyección 10 años <b id="q_xproj10" style="background:#ffff00;color:#000;padding:0 5px;border-radius:2px">—</b></div>
-  </div>
-  </div><div class="cpanel" id="ds-prestamo">
+  <div class="cpanel" id="ds-prestamo">
   <div id="q_c2box" style="display:none;border-top:3px solid #0b3d91;margin-top:14px;padding-top:8px">
     <div class="qsec" style="margin-top:0">📄 CONTRATO 2</div>
     <label class="qf"><span>MF COMPARTIDO CON CONTRATO 1 (NO SE DUPLICA)</span><input id="q2_mfshared" type="checkbox" style="width:auto" onchange="qRecalc()"></label>
@@ -771,19 +735,62 @@ sideApply();
   <label class="qf mtgOnly">APR % <input id="q_aapr" type="number" min="0" oninput="qRecalc()"></label>
   <label class="qf mtgOnly">MESES <input id="q_mos" type="number" min="1" max="360" oninput="qRecalc()"></label>
   <div class="qout mtgOnly">
-    <div>Préstamo original (financiado) <span id="q_ofin_tag"></span> <b id="q_ofin">—</b></div>
-    <div>Total programado (pago × plazo) <b id="q_osch">—</b></div>
-    <div>Interés total (programado) <b id="q_oint">—</b></div>
+    <div>Préstamo original <span id="q_ofin_tag"></span> <b id="q_ofin">—</b></div>
+    <div>Total programado <b id="q_osch">—</b></div>
+    <div>Interés total <b id="q_oint">—</b></div>
     <div>Total pagado <span id="q_paidtag"></span> <b id="q_paid">—</b></div>
     <div>Capital <b id="q_prin">—</b></div>
     <div>Interés <b id="q_inte">—</b></div>
-    <div style="font-size:1.12em">PAYOFF EXACTO SEGÚN AMORTIZACIÓN <b id="q_bal2">—</b></div>
+    <div style="font-size:1.12em">PAYOFF EXACTO <b id="q_bal2">—</b></div>
     <div id="q_schtag" class="tmin" style="display:none;margin:2px 0"></div>
     <div id="q_bal2flag" style="display:none;background:#fdecea;border:2px solid #c62828;color:#7f1d1d;border-radius:8px;padding:6px 8px;font-size:.92em;line-height:1.45;margin:4px 0"></div>
     <div id="q_balcombo" style="display:none;font-size:1.05em;background:#fff7ed;border:2px solid #b45309;color:#7c2d12;border-radius:8px;padding:6px 8px;margin:4px 0"></div> <!-- TWOCONTRACTS_V1 -->
     <div>Interés del plazo <b id="q_tint">—</b></div>
-    <div>% interés de lo pagado <b id="q_ipct">—</b></div>
+    <div>% interés pagado <b id="q_ipct">—</b></div>
     <button class="lcBtn" onclick="lcOpen()">🏦 Calculadora de préstamo</button>
+  </div>
+  </div>
+  </div>
+  <div class="cpanel cpanel-mid" id="ds-mid">
+  <div class="qsec">Compromiso Contractual Actual</div>
+  <div id="q_calcstatus" style="font-size:.92em;line-height:1.5;margin:0 0 8px"></div>
+  <div id="q_conflict" style="display:none;background:#fdecea;border:2px solid #c62828;color:#7f1d1d;border-radius:8px;padding:8px 10px;font-size:.92em;line-height:1.5;margin:0 0 8px"></div>
+  <div id="q_cmp" style="margin:0 0 10px">
+    <div class="qsec" style="margin-top:0">⚖️ ACTUAL vs PROPUESTO</div>
+    <table style="width:100%;border-collapse:collapse;font-size:.92em">
+      <tr><th style="text-align:left;padding:3px 6px;color:#68757f;font-size:.85em"></th><th style="text-align:right;padding:3px 6px;color:#b91c1c">ACTUAL</th><th style="text-align:right;padding:3px 6px;color:#1e7d32">PROPUESTO</th></tr>
+      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">1 mes</td><td id="cmp_a_1mo" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_1mo" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
+      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">3 meses</td><td id="cmp_a_3mo" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_3mo" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
+      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">1 año</td><td id="cmp_a_1yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_1yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
+      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">3 años</td><td id="cmp_a_3yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_3yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
+      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">5 años</td><td id="cmp_a_5yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_5yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
+      <tr><td style="padding:3px 6px;border-top:1px solid #e3e8ec">10 años</td><td id="cmp_a_10yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td><td id="cmp_p_10yr" style="padding:3px 6px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700">—</td></tr>
+    </table>
+    <div class="tmin" id="cmp_note" style="margin-top:4px"></div>
+  </div>
+  <div class="qout">
+    <div class="qsm"><span class="qhl" data-es="Próximos 30 días" data-en="Next 30 days">Próximos 30 días</span> <b id="q_w30">—</b></div>
+    <div class="qsm"><span class="qhl" data-es="Próximos 90 días" data-en="Next 90 days">Próximos 90 días</span> <b id="q_w90">—</b></div>
+    <div><span class="qhl" data-es="Próximo 1 año" data-en="Next 1 year">Próximo 1 año</span> <b id="q_t1">—</b></div>
+    <div><span class="qhl" data-es="Próximos 3 años" data-en="Next 3 years">Próximos 3 años</span> <b id="q_t3">—</b></div>
+    <div><span class="qhl" data-es="Próximos 5 años" data-en="Next 5 years">Próximos 5 años</span> <b id="q_t5">—</b></div>
+    <div><span class="qhl" data-es="Próximos 10 años" data-en="Next 10 years">Próximos 10 años</span> <b id="q_t10">—</b></div>
+    <div><span class="qhl" data-es="Próximos 20 años" data-en="Next 20 years">Próximos 20 años</span> <b id="q_t20">—</b></div>
+    <div><span class="qhl" data-es="Próximos 30 años" data-en="Next 30 years">Próximos 30 años</span> <b id="q_t30">—</b></div>
+    <div class="mtgOnly" style="border-top:2px solid #64748b;padding-top:5px;margin-top:5px">Hipoteca mensual <b id="q_xmmo">—</b></div>
+    <div>Mantenimiento mensual <b id="q_xmfmo">—</b></div>
+    <div>Otros gastos mensual <b id="q_xofmo">—</b></div>
+    <div style="border-bottom:2px solid #64748b;padding-bottom:5px;margin-bottom:5px">Total mensual <b id="q_xtotmo" style="background:#ffff00;color:#000;padding:0 5px;border-radius:2px">—</b></div>
+    <div class="mtgOnly">Hipoteca anual <b id="q_xmoyr">—</b></div>
+    <div>Mantenimiento anual <b id="q_xmfyr">—</b></div>
+    <div>Otros gastos anual <b id="q_xofyr">—</b></div>
+    <div style="border-bottom:2px solid #64748b;padding-bottom:5px;margin-bottom:5px">Total anual <b id="q_xtotyr" style="background:#ffff00;color:#000;padding:0 5px;border-radius:2px">—</b></div>
+    <div>Costo por noche <b id="q_xnight" style="background:#ffff00;color:#000;padding:0 5px;border-radius:2px">—</b></div>
+    <div>Hospedaje/año ($ × noches) <b id="q_xpnightyr">—</b></div>
+    <div class="mtgOnly">Hipoteca 10 años <b id="q_xmo10">—</b></div>
+    <div>Mantenimiento 10 años (<span id="q_xescp">8</span>% esc) <b id="q_xmf10">—</b></div>
+    <div>Otros gastos 10 años <b id="q_xof10">—</b></div>
+    <div style="border-bottom:2px solid #64748b;padding-bottom:5px;margin-bottom:5px">Proyección 10 años <b id="q_xproj10" style="background:#ffff00;color:#000;padding:0 5px;border-radius:2px">—</b></div>
   </div>
   </div></div>
   <div class="cpanel cpanel-fee" id="ds-fee">
