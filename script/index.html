@@ -568,7 +568,26 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
 <!-- CFBAR_V1 (Sebastian, 2026-11-25): TIPO / RESULTADO chip bar at the top of the case file -->
 <div id="cfBar">
   <div class="cfbar-row"><span class="cfbar-lab">TIPO:</span><button type="button" class="cfchip" data-tipo="NEW" onclick="cfTipoSet('NEW')">NEW APT</button><button type="button" class="cfchip" data-tipo="RS" onclick="cfTipoSet('RS')">RESCH</button><button type="button" class="cfchip" data-tipo="FU" onclick="cfTipoSet('FU')">FU APT</button><span class="cfbar-lab" style="min-width:0;margin-left:12px">SET DATE:</span><input type="date" id="cf_setdate" class="cfdate" onchange="cfSetDate(this.value)"><span class="cfbar-lab" style="min-width:0;margin-left:12px">SET TIME:</span><input type="time" id="cf_settime" class="cfdate" onchange="cfSetTime(this.value)"></div>
-  <div class="cfbar-row"><span class="cfbar-lab">RESULTADO:</span><button type="button" class="cfchip sold" data-manual="SOLD" onclick="cfResSet('SOLD','SOLD')">SOLD</button><button type="button" class="cfchip" data-manual="RS" onclick="cfResSet('RS','RS')">RS</button><button type="button" class="cfchip" data-manual="FU" onclick="cfResSet('FU','FU')">FU</button><button type="button" class="cfchip fuh" data-manual="HOTTEST FU" onclick="cfResSet('HOTTEST FU','FU')">FUH</button><button type="button" class="cfchip neg" data-manual="NA" onclick="cfResSet('NA','NA')">NA</button><button type="button" class="cfchip neg" data-manual="NO GO" onclick="cfResSet('NO GO','NO GO')">NO &middot; NG</button><button type="button" class="cfchip neg" data-manual="NQ" onclick="cfResSet('NQ','NQ')">NQ</button></div>
+  <div class="cfbar-row"><span class="cfbar-lab">RESULTADO:</span><button type="button" class="cfchip sold" data-manual="SOLD" onclick="cfResSet('SOLD','SOLD')">SOLD</button><button type="button" class="cfchip" data-manual="RS" onclick="cfResSet('RS','RS')">RS</button><button type="button" class="cfchip" data-manual="FU" onclick="cfResSet('FU','FU')">FU</button><button type="button" class="cfchip fuh" data-manual="HOTTEST FU" onclick="cfResSet('HOTTEST FU','FU')">FUH</button><button type="button" class="cfchip neg" data-manual="NA" onclick="cfResSet('NA','NA')">NA</button><button type="button" class="cfchip neg" data-manual="NO GO" onclick="cfResSet('NO GO','NO GO')">NO &middot; NG</button><button type="button" class="cfchip neg" data-manual="NQ" onclick="cfResSet('NQ','NQ')">NQ</button>  <select id="emailPick" style="margin-left:auto;flex:0 1 380px;padding:7px 8px;font-weight:700;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff;min-width:200px">
+    <option value="">📧 Elegir correo…</option>
+    <option value="qQuoteHtml()">📄 Cotización</option>
+    <option value="qQuoteCurHtml()">📧 QUOTE + CURRENT</option>
+    <option value="qCompHtml()">📧 COMPROMISO CONTRACTUAL ACTUAL</option>
+    <option value="qIncHtml()">📧 INCENTIVO FDS</option>
+    <option value="qQuote48Html()">🚀 48-MO PUSH</option>
+    <option value="qEmailHtml()">📧 EMAIL PRE-CITA</option>
+    <option value="qComboHtml()">🧾 EMAIL COMPLETO</option>
+    <option value="qWalkHtml()">✉️ EMAIL OUT</option>
+    <option value="qStopayHtml()">✉️ SI DEJAS DE PAGAR</option>
+    <option value="qIntroHtml()">📧 INTRO</option>
+    <option value="qFuCortoHtml()">📧 FU CORTO — GERENTE DE CASO</option>
+    <option value="qResearchHtml()">🔎 RESEARCH LINX LEGAL</option>
+    <option value="qReviewsHtml()">⭐ REVIEWS / BBB</option>
+    <option value="qGhostHtml()">👻 FANTASMA — IBA A PAGAR</option>
+    <option value="qSplitHtml()">🔄 DESCUENTO — SPLIT 70/30 INVERTIDO</option>
+    <option value="qSplitQuoteHtml()">📄 COTIZACIÓN — SPLIT 70/30 INVERTIDO</option>
+    <option value="qSplit6040Html()">🔄 DESCUENTO HOY — SPLIT 60/40</option>
+  </select></div>
 </div>
 
 
@@ -929,30 +948,8 @@ sideApply();
     <button type="button" onclick="qAuditToggle()" style="background:#e2e8f0;color:#334155;border:none;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85em;margin-bottom:6px">🕘 Historial de cambios manuales</button>
     <div id="q_audithist" style="display:none;margin-bottom:8px"></div>
 </div>
-<div class="cbox" id="emailBtnsMoved">
-  <!-- EMAIL_DROPDOWN_V1 (Sebastian, 2026-12-06): un solo dropdown para conservar espacio; al elegir se genera el correo con el mismo handler de antes. ENVIADO va aparte porque es una vista, no un correo nuevo. -->
-  <div style="display:flex;gap:6px;align-items:stretch">
-  <select id="emailPick" style="flex:1 1 auto;padding:7px 8px;font-weight:700;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff;min-width:0">
-    <option value="">📧 Elegir correo…</option>
-    <option value="qQuoteHtml()">📄 Cotización</option>
-    <option value="qQuoteCurHtml()">📧 QUOTE + CURRENT</option>
-    <option value="qCompHtml()">📧 COMPROMISO CONTRACTUAL ACTUAL</option>
-    <option value="qIncHtml()">📧 INCENTIVO FDS</option>
-    <option value="qQuote48Html()">🚀 48-MO PUSH</option>
-    <option value="qEmailHtml()">📧 EMAIL PRE-CITA</option>
-    <option value="qComboHtml()">🧾 EMAIL COMPLETO</option>
-    <option value="qWalkHtml()">✉️ EMAIL OUT</option>
-    <option value="qStopayHtml()">✉️ SI DEJAS DE PAGAR</option>
-    <option value="qIntroHtml()">📧 INTRO</option>
-    <option value="qFuCortoHtml()">📧 FU CORTO — GERENTE DE CASO</option>
-    <option value="qResearchHtml()">🔎 RESEARCH LINX LEGAL</option>
-    <option value="qReviewsHtml()">⭐ REVIEWS / BBB</option>
-    <option value="qGhostHtml()">👻 FANTASMA — IBA A PAGAR</option>
-    <option value="qSplitHtml()">🔄 DESCUENTO — SPLIT 70/30 INVERTIDO</option>
-    <option value="qSplitQuoteHtml()">📄 COTIZACIÓN — SPLIT 70/30 INVERTIDO</option>
-    <option value="qSplit6040Html()">🔄 DESCUENTO HOY — SPLIT 60/40</option>
-  </select>
-  </div>
+<div class="cbox" id="emailBtnsMoved" style="display:none">
+  <!-- EMAILPICK_TOPRIGHT_V1 (Sebastian, 2026-12-07): el dropdown de correos se movio al cfBar, a la derecha de NQ debajo de SET TIME. Esta caja queda vacia a proposito. -->
 </div>
 <!-- LAYOUTMOVE_20261125 END -->
   </aside>
@@ -2865,8 +2862,14 @@ function qQuoteCurSubj(en){
   var yrsR = fmo > 0 ? Math.round(fmo / 12 * 10) / 10 : 3;
   var f2 = function(v){ return '$' + Math.round(v).toLocaleString('en-US'); };
   var yt = function(y){ return (y % 1 === 0) ? String(y) : String(Math.round(y * 10) / 10); };
-  // SUBJ_ANULA_FIRST_V2 (Sebastian, 2026-11-12 19:38): prefijo Anula + EL DE ELLOS primero — "Anula Hipoteca + Mantenimiento =$353/mes x 10 yrs vs $188/mes x 3 yrs"
-  return 'Anula Hipoteca + Mantenimiento =' + f2(mmo + mf / 12) + (en ? '/month x ' : '/mes x ') + yt(yrsL) + ' yrs vs ' + f2(ourMo) + (en ? '/month x ' : '/mes x ') + yt(yrsR) + ' yrs';
+  // SUBJ_35_V1 (Sebastian, 2026-12-07): la linea Anula QUEDA BORRADA por su orden — el asunto ahora es
+  // la comparacion de 3 y 5 años de la tabla ACTUAL vs PROPUESTO del CF (celdas cmp_a_3yr/cmp_p_3yr/
+  // cmp_a_5yr/cmp_p_5yr que llena qRecalc). Sin valores en la tabla, asunto vacio (la plantilla usa su respaldo).
+  var ct = function(id){ var el = $(id); return el ? (el.textContent || '').trim() : ''; };
+  var A3 = ct('cmp_a_3yr'), P3 = ct('cmp_p_3yr'), A5 = ct('cmp_a_5yr'), P5 = ct('cmp_p_5yr');
+  if (A3 && A3 !== '\u2014' && P3 && P3 !== '\u2014' && A5 && A5 !== '\u2014' && P5 && P5 !== '\u2014')
+    return (en ? 'Keeping it you pay ' : 'Si lo conservas pagas ') + A3 + (en ? ' in 3 years and ' : ' en 3 años y ') + A5 + (en ? ' in 5 years \u2014 with Linx Legal you pay ' : ' en 5 años \u2014 con Linx Legal pagas ') + P3 + (en ? ' in 3 years and ' : ' en 3 años y ') + P5 + (en ? ' in 5 years' : ' en 5 años');
+  return '';
 }
 function qQuoteCurHtml(){
   if (!cur){ alert('Selecciona un cliente primero.'); return; }
@@ -2904,7 +2907,19 @@ function qQuoteCurBuild(L){
   e += '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="640" style="width:640px;max-width:640px;border-collapse:collapse;background:#ffffff;border:1px solid #dfe5ea;font-family:Arial,Helvetica,sans-serif;color:' + SLATE + '">';
   e += '<tr><td style="background:' + NAVY + ';padding:22px 34px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td style="color:#ffffff;font-size:21px;font-weight:700;letter-spacing:.4px">Linx Legal</td><td align="right" style="color:#b9c9d8;font-size:12px">' + escH(today) + '</td></tr><tr><td colspan="2" style="color:#b9c9d8;font-size:12.5px;padding-top:3px">' + (en ? 'Timeshare cancellation services — quote' : 'Servicios de cancelación de tiempo compartido — cotización') + '</td></tr></table></td></tr>';
   e += '<tr><td style="padding:22px 34px 0"><div style="' + LBL + '">' + (en ? 'PREPARED FOR' : 'PREPARADA PARA') + '</div><div style="font-size:16px;font-weight:700;color:' + NAVY + ';margin-top:5px">' + escH(cur.name) + '</div>' + (legal ? '<div style="font-size:13.5px;color:' + MUT + ';margin-top:2px">' + escH(legal) + (cur.loc ? ' · ' + escH(cur.loc) : '') + '</div>' : '') + '</td></tr>';
-  if (F.mmo > 0 && subj) e += '<tr><td style="padding:18px 34px 0"><div style="border-top:1px solid ' + LINE + ';border-bottom:1px solid ' + LINE + ';padding:13px 0;text-align:center;font-size:15.5px;font-weight:700;color:' + NAVY + '">' + escH(subj) + '</div></td></tr>';
+  // BANNER_35_V1 (Sebastian, 2026-12-07): la linea Anula que iba aqui QUEDA BORRADA — en su lugar va la
+  // mini-tabla de 3 y 5 años de ACTUAL vs PROPUESTO, igual que en el CF (mismas celdas cmp_* de qRecalc).
+  var cmpT = function(id){ var el = $(id); return el ? (el.textContent || '').trim() : ''; };
+  var cA3 = cmpT('cmp_a_3yr'), cP3 = cmpT('cmp_p_3yr'), cA5 = cmpT('cmp_a_5yr'), cP5 = cmpT('cmp_p_5yr');
+  var hasCmp35 = cA3 && cA3 !== '\u2014' && cP3 && cP3 !== '\u2014' && cA5 && cA5 !== '\u2014' && cP5 && cP5 !== '\u2014';
+  if (hasCmp35){
+    e += '<tr><td style="padding:18px 34px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid ' + LINE + ';border-bottom:1px solid ' + LINE + '"><tr><td style="padding:9px 0 5px;font-size:11px;font-weight:700;letter-spacing:1.4px;color:' + MUT + '"></td><td align="center" style="padding:9px 0 5px;font-size:11px;font-weight:700;letter-spacing:1.4px;color:' + MUT + '">' + (en ? 'IF YOU KEEP IT' : 'SI LO CONSERVAS') + '</td><td align="center" style="padding:9px 0 5px;font-size:11px;font-weight:700;letter-spacing:1.4px;color:' + NAVY + '">' + (en ? 'WITH LINX LEGAL' : 'CON LINX LEGAL') + '</td></tr>' +
+      '<tr><td style="padding:3px 0;font-size:14.5px;font-weight:700;color:' + SLATE + '">' + (en ? '3 years' : '3 años') + '</td><td align="center" style="padding:3px 0;font-size:14.5px;font-weight:600;color:' + SLATE + '">' + escH(cA3) + '</td><td align="center" style="padding:3px 0;font-size:14.5px;font-weight:700;color:' + NAVY + '">' + escH(cP3) + '</td></tr>' +
+      '<tr><td style="padding:3px 0 9px;font-size:14.5px;font-weight:700;color:' + SLATE + '">' + (en ? '5 years' : '5 años') + '</td><td align="center" style="padding:3px 0 9px;font-size:14.5px;font-weight:600;color:' + SLATE + '">' + escH(cA5) + '</td><td align="center" style="padding:3px 0 9px;font-size:14.5px;font-weight:700;color:' + NAVY + '">' + escH(cP5) + '</td></tr></table></td></tr>';
+  } else if (F.mmo > 0 && subj) e += '<tr><td style="padding:18px 34px 0"><div style="border-top:1px solid ' + LINE + ';border-bottom:1px solid ' + LINE + ';padding:13px 0;text-align:center;font-size:15.5px;font-weight:700;color:' + NAVY + '">' + escH(subj) + '</div></td></tr>';
+  // SPLITSHORT_QC_V1 (Sebastian, 2026-12-07): version CORTA del correo SPLIT 60/40, insertada debajo
+  // del encabezado de QUOTE + CURRENT por su orden — el reparto cambia de 30/70 a 40/60 y el reembolso no es garantizado.
+  e += '<tr><td style="padding:20px 34px 0"><div style="background:#eef7f8;border-left:4px solid #1a5968;padding:14px 16px"><div style="font-size:12px;font-weight:700;letter-spacing:1.4px;color:#1a5968">' + (en ? "TODAY'S DISCOUNT \u2014 40/60 SPLIT" : 'DESCUENTO DE HOY \u2014 REPARTO 40/60') + '</div><p style="font-size:14px;line-height:1.55;color:' + SLATE + ';margin:7px 0 0">' + (en ? 'I know you were looking for savings, and I got them. To bring your price down to the one below, the split of the money recovered from the developer changes: before it was 30/70 and now it is 40/60 \u2014 40% to the company and 60% to you. That refund money is not guaranteed; today\u2019s discount is. Whatever is recovered at the end is extra.' : 'Sé que buscaban un ahorro, y lo logré. Para bajar tu precio al que ves abajo, el reparto del dinero que se recupere del desarrollador cambia: antes era 30/70 y ahora queda 40/60 \u2014 40% para la compañía y 60% para ti. Ese dinero de reembolso no es garantizado; el descuento de hoy sí. Lo que se recupere al final es extra.') + (qDiscC.active ? (en ? ' Your price comes down from ' : ' Tu precio baja de ') + fmt0(qDiscC.gross) + (en ? ' to ' : ' a ') + fmt0(fee) + '.' : '') + '</p></div></td></tr>';
   e += '<tr><td style="padding:24px 34px 0"><div style="' + LBL + '">' + (en ? 'TOTAL PRICE' : 'PRECIO TOTAL') + '</div><div style="font-size:36px;font-weight:700;color:' + NAVY + ';line-height:1.15;margin-top:4px">' + fmt0(fee) + '</div><p style="font-size:14px;line-height:1.55;color:' + SLATE + ';margin:10px 0 0">' + (en ? 'This price includes everything, beginning to end. We never ask for another dollar. It eliminates all past, present and future debt, and your name is removed from the deed at the county level, so your estate is protected and your next of kin will never inherit this nightmare.' : 'Esta inversión incluye todo, de principio a fin. Nunca pedimos otro dólar. Este precio elimina toda la deuda pasada, presente y futura, y tu nombre se retira de la escritura a nivel del condado, así tu patrimonio queda protegido y tus herederos nunca heredarán esta pesadilla.') + '</p></td></tr>';
   if (qDiscC.active) e += '<tr><td style="padding:10px 34px 0"><div style="font-size:14.5px;color:#047857;font-weight:700">' + (en ? 'Special discount applied: \u2212' + fmt0(qDiscC.amt) + ' off the original price of ' + fmt0(qDiscC.gross) + ' \u2014 the total price above already includes it.' : 'Descuento especial aplicado: \u2212' + fmt0(qDiscC.amt) + ' sobre el precio original de ' + fmt0(qDiscC.gross) + ' \u2014 el precio total de arriba ya lo incluye.') + '</div></td></tr>'; // DISC_V1
   var INC = en ? ['Everything included, beginning to end — we never ask for another dollar', 'Elimination of all past, present and future debt', 'Your name removed from the deed at the county level', 'Your estate is safe — your next of kin will never inherit this nightmare'] : ['Todo incluido, de principio a fin — nunca pedimos otro dólar', 'Eliminación de toda la deuda pasada, presente y futura', 'Tu nombre retirado de la escritura a nivel del condado', 'Tu patrimonio protegido — tus herederos nunca heredarán esta pesadilla'];
@@ -2962,7 +2977,7 @@ function qQuoteCurBuild(L){
     qSentBtn('EMAIL — QUOTE + CURRENT', en) +
     qDocToggleBtn('quotecur', en) +
     qDocRefreshBtn('quotecur', en) +
-    '<span style="font-size:12px;opacity:.85">' + (en ? 'Professional quote email — the Anula comparison is the subject, catered to this client. Nothing is sent automatically.' : 'Cotización profesional por correo — la comparación Anula es el asunto, calculada para este cliente. Nada se envía automáticamente.') + '</span></div>';
+    '<span style="font-size:12px;opacity:.85">' + (en ? 'Professional quote email — the subject is the 3 and 5 year comparison from your case (CURRENT vs PROPOSED), catered to this client. Nothing is sent automatically.' : 'Cotización profesional por correo — el asunto es la comparación de 3 y 5 años de tu caso (ACTUAL vs PROPUESTO), calculada para este cliente. Nada se envía automáticamente.') + '</span></div>';
   h += '<div id="eml" contenteditable="true">' + e + '</div>';
   h += '<scr' + 'ipt>function qcCopy(b){var n=document.getElementById("eml");try{navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([n.innerHTML],{type:"text/html"}),"text/plain":new Blob([n.innerText],{type:"text/plain"})})]).then(function(){b.textContent="✅ COPIADO";});}catch(err){var r=document.createRange();r.selectNode(n);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");b.textContent="✅ COPIADO";}}' +
     'function qcGmail(){var to=document.getElementById("emTo").value,su=document.getElementById("emSubj").value,tx=document.getElementById("eml").innerText;window.open("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(to)+"&su="+encodeURIComponent(su)+"&body="+encodeURIComponent(tx),"_blank");}</scr' + 'ipt>';
@@ -4067,23 +4082,23 @@ function qSplit6040Build(L){
   var T = en ? {
     greet: 'Hi',
     b1: 'I know you were looking for savings, and I got them: today\u2019s discount is a big one.',
-    b2: 'To justify a discount this big today, we are now taking more of the money recovered from the developer when the case is resolved: 40% of that money goes to the company and 60% is yours.',
+    b2: 'To justify a discount this big today, we adjusted the split of the money recovered from the developer when the case is resolved: before it was 30/70 \u2014 30% to the company and 70% to you \u2014 and now it is 40/60: 40% to the company and 60% to you. The company takes more at the end, and that is what lets it cut your price this much today.',
     b3: 'And as I mentioned before: the refund money we go after is not guaranteed. That is why the sure savings is this one, today\u2019s discount \u2014 whatever is recovered at the end is extra.',
     b5: 'It is one of the reasons it is worth closing your case today, with this discount already locked in.',
     b6: 'Take a calm look and let me know. I am here for whatever you need.',
     sign: 'Best regards',
-    subj: 'I got your discount for today \u2014 here is the split: 60% to you',
-    note: 'Explains today\u2019s discount in exchange for adjusting the recovered-money split (60% to you / 40% to the company), and that the refund money is not guaranteed. Nothing is sent automatically.'
+    subj: 'I got your discount for today \u2014 the split changes from 30/70 to 40/60',
+    note: 'Explains today\u2019s discount in exchange for adjusting the recovered-money split: before 30/70, now 40/60 (40% company / 60% to you), and that the refund money is not guaranteed. Nothing is sent automatically.'
   } : {
     greet: 'Hola',
     b1: 'Sé que buscaban un ahorro, y lo logré: el descuento de hoy es buenísimo.',
-    b2: 'Para justificar un descuento así de grande hoy, ahora tomamos más del dinero que se recupera del desarrollador cuando el caso se resuelve: el 40% de ese dinero es para la compañía y el 60% es para ti.',
+    b2: 'Para justificar un descuento así de grande hoy, ajustamos el reparto del dinero que se recupera del desarrollador cuando el caso se resuelve: antes era 30/70 \u2014 30% para la compañía y 70% para ti \u2014 y ahora queda 40/60: el 40% para la compañía y el 60% para ti. La compañía toma más del final, y por eso puede bajar tanto tu precio hoy.',
     b3: 'Y como te comenté antes: el dinero que buscamos de reembolso no es garantizado. Por eso el ahorro seguro es este, el descuento de hoy \u2014 lo que se recupere al final es un extra.',
     b5: 'Es una de las razones por las que vale la pena cerrar tu caso hoy, con este descuento ya asegurado.',
     b6: 'Revísalo con calma y me dices. Estoy aquí para lo que necesites.',
     sign: 'Un abrazo',
-    subj: 'Logré tu descuento de hoy \u2014 así queda el reparto: 60% para ti',
-    note: 'Explica el descuento de hoy a cambio de ajustar el reparto del dinero recuperado (60% para ti / 40% para la compañía) y que el dinero de reembolso no es garantizado. Nada se envía automáticamente.'
+    subj: 'Logré tu descuento de hoy \u2014 el reparto cambia de 30/70 a 40/60',
+    note: 'Explica el descuento de hoy a cambio de ajustar el reparto del dinero recuperado: antes 30/70, ahora 40/60 (40% compañía / 60% para ti), y que el dinero de reembolso no es garantizado. Nada se envía automáticamente.'
   };
   var e = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f6;"><tr><td align="center" style="padding:24px 8px;"><table role="presentation" width="640" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(20,50,60,.10);font-family:Arial,Helvetica,sans-serif;">';
   e += '<tr><td style="background:#1a5968;padding:22px 30px;"><div style="font-size:25px;font-weight:800;color:#ffffff;">Linx Legal</div><div style="font-size:13px;color:#bfe3ea;">' + (en ? 'Timeshare cancellation' : 'Cancelación de tiempos compartidos') + '</div></td></tr>';
