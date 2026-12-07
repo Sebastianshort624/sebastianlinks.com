@@ -941,6 +941,7 @@ sideApply();
     <option value="qReviewsHtml()">⭐ REVIEWS / BBB</option>
     <option value="qGhostHtml()">👻 FANTASMA — IBA A PAGAR</option>
     <option value="qSplitHtml()">🔄 DESCUENTO — SPLIT 70/30 INVERTIDO</option>
+    <option value="qSplitQuoteHtml()">📄 COTIZACIÓN — SPLIT 70/30 INVERTIDO</option>
   </select>
   <button id="sentqBtn" type="button" onclick="qSentqView()" title="Ver la cotizacion que le enviaste a este cliente" style="flex:0 0 auto;padding:7px 10px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff">📤 ENVIADO</button>
   </div>
@@ -2459,6 +2460,7 @@ window.__qDocRender = function(kind, L){
   if (kind === 'fucorto') return qFuCortoBuild(L);
   if (kind === 'ghost') return qGhostBuild(L);
   if (kind === 'split') return qSplitBuild(L);
+  if (kind === 'splitquote') return qSplitQuoteBuild(L);
   if (kind === 'combo') return qComboBuild(L);
   return null;
 };
@@ -3880,6 +3882,90 @@ function qGhostBuild(L){
 // cliente a 70% cliente / 30% compania — y como esa aprobacion baja el precio desde el
 // frente ("front down, back up"). Si el registro guarda un precio anterior mayor
 // (recordFee), muestra el ANTES tachado y el precio nuevo. Nada se envia solo.
+function qSplitQuoteHtml(){
+  if (!cur){ alert('Selecciona un cliente primero.'); return; }
+  qDocOpen(qSplitQuoteBuild(qDocDefLang()));
+}
+function qSplitQuoteBuild(L){
+  // SPLITQUOTE_V1 (Sebastian, 2026-12-06): the 70/30 back-end split reversal as a
+  // QUOTE (not an email): quote shell + the split explanation + price was/now +
+  // financing terms + the ACTUAL vs PROPUESTO two-column comparison, read from the
+  // on-screen columns (cmp_a_*/cmp_p_*) so the quote always matches the case file.
+  // Period labels: full words, one style — 1 MONTH / 3 MONTHS / 1 YEAR / 3 YEARS /
+  // 5 YEARS / 10 YEARS (ES: 1 MES / 3 MESES / 1 AÑO / 3 AÑOS / 5 AÑOS / 10 AÑOS).
+  var en = (L === 'en');
+  qRecalc();
+  var first = qWalkFirst();
+  var feeNow = qNum('q_fee');
+  var feeWas = (cur && +cur.fee > feeNow) ? +cur.fee : 0;
+  var down = qNum('q_down'), fmo = qNum('q_fmo'), fapr = qNum('q_fapr');
+  var fmt0 = function(v){ return '$' + Math.round(v).toLocaleString('en-US'); };
+  var today = new Date().toLocaleDateString(en ? 'en-US' : 'es-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  var S = 'style="margin:0;background:#e8eef1;font-family:Arial,Helvetica,sans-serif;color:#23323b;padding:26px 10px"';
+  var finPmt = 0;
+  if (feeNow > 0 && fmo > 0){ var rr = fapr / 100 / 12; var base = Math.max(0, feeNow - down); finPmt = rr > 0 ? base * rr / (1 - Math.pow(1 + rr, -fmo)) : base / fmo; }
+  var T = en ? {
+    title: 'Services Quote', nameL: 'Name: ', dateL: 'Date: ', advL: 'Advisor: ',
+    splitH: 'Special approval: the back-end split, reversed in your favor',
+    b2: 'There is a clause in our agreement about the money recovered from the developer when a case is resolved. As it is normally written, that recovered money is split 70% to the company and 30% to you.',
+    b3: 'I asked for a special approval to reverse that split in your case, and it was granted: now 70% of the recovered money is yours and 30% is the company\u2019s.',
+    b4: 'Because the company participates less in that money at the back end, I was able to bring your price down up front.',
+    priceL: 'Your price with this approval', wasL: 'Regular price',
+    downL: 'Down payment', finL: 'Financing', moL: 'monthly payments of', aprL: 'APR', cashL: 'one payment',
+    cmpH: 'Your current cost vs. this quote', aH: 'CURRENT', pH: 'PROPOSED',
+    note: 'Proposed: after the financing term, $0. No mortgage and no maintenance fees.',
+    sign: 'Sebastian Short', role: 'Senior Case Builder · Linx Legal Inc.'
+  } : {
+    title: 'Cotización de Servicios', nameL: 'Nombre: ', dateL: 'Fecha: ', advL: 'Asesor: ',
+    splitH: 'Aprobación especial: el reparto del final, invertido a tu favor',
+    b2: 'En nuestro contrato hay una cláusula sobre el dinero que se recupera del desarrollador cuando el caso se resuelve. Como está escrita normalmente, ese dinero recuperado se reparte 70% para la compañía y 30% para ti.',
+    b3: 'Pedí una aprobación especial para invertir ese reparto en tu caso, y quedó concedida: ahora el 70% del dinero recuperado es para ti y el 30% para la compañía.',
+    b4: 'Como la compañía participa menos en ese dinero del final, pude bajar tu precio desde el frente.',
+    priceL: 'Tu precio con esta aprobación', wasL: 'Precio regular',
+    downL: 'Enganche', finL: 'Financiamiento', moL: 'pagos mensuales de', aprL: 'APR', cashL: 'un solo pago',
+    cmpH: 'Tu costo actual vs. esta cotización', aH: 'ACTUAL', pH: 'PROPUESTO',
+    note: 'Propuesto: al terminar el plazo de financiamiento, $0. Sin hipoteca y sin mantenimiento.',
+    sign: 'Sebastian Short', role: 'Senior Case Builder · Linx Legal Inc.'
+  };
+  var PER = en ? [['1mo', '1 MONTH'], ['3mo', '3 MONTHS'], ['1yr', '1 YEAR'], ['3yr', '3 YEARS'], ['5yr', '5 YEARS'], ['10yr', '10 YEARS']]
+               : [['1mo', '1 MES'], ['3mo', '3 MESES'], ['1yr', '1 AÑO'], ['3yr', '3 AÑOS'], ['5yr', '5 AÑOS'], ['10yr', '10 AÑOS']];
+  var rows = '';
+  PER.forEach(function(pr){
+    var ea = document.getElementById('cmp_a_' + pr[0]), ep = document.getElementById('cmp_p_' + pr[0]);
+    var va = ea ? ea.textContent : '—', vp = ep ? ep.textContent : '—';
+    if (va === '—' && vp === '—') return;
+    rows += '<tr><td style="padding:7px 10px;border-top:1px solid #e3e8ec;font-size:16px">' + pr[1] + '</td><td style="padding:7px 10px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700;color:#b91c1c;font-size:16px">' + escH(va) + '</td><td style="padding:7px 10px;border-top:1px solid #e3e8ec;text-align:right;font-weight:700;color:#1e7d32;font-size:16px">' + escH(vp) + '</td></tr>';
+  });
+  var h = '<!DOCTYPE html><html lang="' + (en ? 'en' : 'es') + '"><head><meta charset="utf-8"><title>' + (en ? 'Quote — ' : 'Cotización — ') + escH(cur.name) + '</title></head><body ' + S + '>';
+  h += '<div ' + QDOC_BAR + '><b>' + (en ? '📄 QUOTE — SPLIT 70/30' : '📄 COTIZACIÓN — SPLIT 70/30') + '</b>' + qDocToggleBtn('splitquote', en) + qDocRefreshBtn('splitquote', en) + '<button ' + QDOC_BTN + ' onclick="qCopy(this)">' + (en ? '📋 COPY' : '📋 COPIAR') + '</button>' + qSentBtn('COTIZACIÓN', en) + '</div>';
+  h += '<div id="qDocBody">';
+  h += '<div style="background:#ffffff;border-radius:14px;padding:38px 42px;box-shadow:0 1px 8px rgba(0,0,0,.14)">';
+  h += '<div style="font-size:30px;font-weight:800;color:#0b3d91;letter-spacing:.5px">LINX LEGAL</div>';
+  h += '<div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:24px 26px;margin-top:18px"><div style="font-size:30px;font-weight:800;color:#0b3d91">' + T.title + '</div>';
+  h += '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 30px;margin-top:14px;font-size:17px"><span>' + T.nameL + '<b>' + escH(cur.name) + '</b></span><span>' + T.dateL + today + '</span></div>';
+  h += '<div style="font-size:17px;margin-top:8px">' + T.advL + 'Sebastian Short</div></div>';
+  h += '<div style="font-size:17px;line-height:1.6;margin-top:22px"><div style="font-size:20px;font-weight:800;color:#0b3d91;margin-bottom:8px">' + T.splitH + '</div>';
+  h += '<p style="margin:0 0 10px">' + T.b2 + '</p>';
+  h += '<p style="margin:0 0 10px">' + T.b3 + '</p>';
+  h += '<p style="margin:0 0 10px">' + T.b4 + '</p></div>';
+  if (feeNow > 0){
+    h += '<div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:20px 26px;margin-top:18px">';
+    if (feeWas > 0) h += '<div style="display:flex;justify-content:space-between;font-size:17px"><span>' + T.wasL + '</span><span style="text-decoration:line-through;color:#68757f">' + fmt0(feeWas) + '</span></div>';
+    h += '<div style="display:flex;justify-content:space-between;font-size:22px;font-weight:800;color:#14532d;margin-top:6px"><span>' + T.priceL + '</span><span>' + fmt0(feeNow) + '</span></div>';
+    if (down > 0) h += '<div style="display:flex;justify-content:space-between;font-size:17px;margin-top:8px"><span>' + T.downL + '</span><span>' + fmt0(down) + '</span></div>';
+    if (fmo > 0 && finPmt > 0) h += '<div style="display:flex;justify-content:space-between;font-size:17px;margin-top:8px"><span>' + T.finL + '</span><span>' + fmo + ' ' + T.moL + ' ' + fmt0(finPmt) + (fapr > 0 ? ' · ' + fapr + '% ' + T.aprL : '') + '</span></div>';
+    if (!(fmo > 0)) h += '<div style="font-size:17px;margin-top:8px">' + T.cashL + '</div>';
+    h += '</div>';
+  }
+  if (rows){
+    h += '<div style="font-size:20px;font-weight:800;color:#0b3d91;margin-top:26px">' + T.cmpH + '</div>';
+    h += '<table style="width:100%;border-collapse:collapse;margin-top:10px"><tr><th style="text-align:left;padding:7px 10px;color:#68757f;font-size:14px"></th><th style="text-align:right;padding:7px 10px;color:#b91c1c;font-size:14px">' + T.aH + '</th><th style="text-align:right;padding:7px 10px;color:#1e7d32;font-size:14px">' + T.pH + '</th></tr>' + rows + '</table>';
+    h += '<div style="font-size:14px;color:#536a72;margin-top:8px">' + T.note + '</div>';
+  }
+  h += '<div style="margin-top:26px;padding-top:16px;border-top:1px solid #e5ebed;font-size:14px;color:#536a72;line-height:1.55">' + T.sign + '<br><b>' + T.role + '</b><br>sebastian.short@linxlegal.com · (689) 326-8754<br><a href="' + (en ? 'https://informedownership.com/' : 'https://investiganos.com/') + '" style="color:#1f7a8c">' + (en ? 'informedownership.com' : 'investiganos.com') + '</a></div>';
+  h += '</div></div></body></html>';
+  return h;
+}
 function qSplitHtml(){
   if (!cur){ alert('Selecciona un cliente primero.'); return; }
   qDocOpen(qSplitBuild(qDocDefLang()));
@@ -4470,10 +4556,14 @@ function qCopyText(){
 }
 function qTaskSync(){
   qTaskLoad(); qFpLoad(); qPcLoad(); qStLoad(); qPhLoad();
-  $('qt_emailL').href = qEmailHref();
+  /* QTGUARD_V1 (2026-12-06): the TAREAS panel was deleted in the Dec 6 cleanup but
+     qTaskSync still wrote to its links unguarded — $('qt_emailL') is null, so EVERY
+     pickClient threw here, BEFORE renderBar/qRecalc ran. Result: on first load the
+     header (name/phone) never rendered and every calculated figure stayed a dash
+     until some later interaction re-ran the render. Guard both links. */
+  var qeL = $('qt_emailL'); if (qeL) qeL.href = qEmailHref();
   var hasCrm = !!(cur && cur.crmlink);
-  $('qt_crmL').href = hasCrm ? cur.crmlink : '#';
-  $('qt_crmL').style.display = hasCrm ? '' : 'none';
+  var qcL = $('qt_crmL'); if (qcL){ qcL.href = hasCrm ? cur.crmlink : '#'; qcL.style.display = hasCrm ? '' : 'none'; }
 }
 function qSigners(){
   if (!cur) return [];
