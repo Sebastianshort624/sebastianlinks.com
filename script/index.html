@@ -347,7 +347,8 @@
 .cfbar-lab{font-weight:800;font-size:12px;letter-spacing:.06em;color:#5b6b8c;min-width:86px}
 .cfchip{font-family:inherit;font-weight:800;font-size:13.5px;padding:6px 13px;border-radius:999px;border:2px solid #8a94a6;background:#fff;color:#16213a;cursor:pointer}
 .cfchip.on{background:#0b3d91;border-color:#0b3d91;color:#fff}
-.cfchip.on.sold{background:#1e9e52;border-color:#1e9e52}
+.cfchip.on.sold{background:#d40000;border-color:#d40000;color:#ffe600}
+#cf_tipoBadge{font-weight:900;font-size:15px;padding:6px 14px;border-radius:999px;letter-spacing:.04em;border:2px solid transparent}
 .cfchip.on.fuh{background:#e8590c;border-color:#e8590c}
 .cfchip.on.neg{background:#b02a30;border-color:#b02a30}
 .cfdate{font-family:inherit;font-weight:700;font-size:13.5px;padding:5px 9px;border-radius:8px;border:2px solid #8a94a6;background:#fff;color:#16213a}
@@ -567,10 +568,10 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
 <div id="q_dbnote" class="tmin" style="display:none;margin-bottom:8px">DEED-BACK = hipoteca pagada por completo (saldo $0). Un saldo en $0 NO prueba que la escritura ya se haya transferido: la transferencia de la escritura es parte del proceso.</div>
 <!-- CFBAR_V1 (Sebastian, 2026-11-25): TIPO / RESULTADO chip bar at the top of the case file -->
 <div id="cfBar">
-  <div class="cfbar-row"><span class="cfbar-lab">TIPO:</span><button type="button" class="cfchip" data-tipo="NEW" onclick="cfTipoSet('NEW')">NEW APT</button><button type="button" class="cfchip" data-tipo="RS" onclick="cfTipoSet('RS')">RESCH</button><button type="button" class="cfchip" data-tipo="FU" onclick="cfTipoSet('FU')">FU APT</button><span class="cfbar-lab" style="min-width:0;margin-left:12px">SET DATE:</span><input type="date" id="cf_setdate" class="cfdate" onchange="cfSetDate(this.value)"><span class="cfbar-lab" style="min-width:0;margin-left:12px">SET TIME:</span><input type="time" id="cf_settime" class="cfdate" onchange="cfSetTime(this.value)"></div>
+  <div class="cfbar-row"><span class="cfbar-lab">TIPO:</span><button type="button" class="cfchip" data-tipo="NEW" onclick="cfTipoSet('NEW')">NEW APT</button><button type="button" class="cfchip" data-tipo="RS" onclick="cfTipoSet('RS')">RESCH</button><button type="button" class="cfchip" data-tipo="FU" onclick="cfTipoSet('FU')">FU APT</button><span id="cf_tipoBadge" style="display:none"></span><span class="cfbar-lab" style="min-width:0;margin-left:12px">SET DATE:</span><input type="date" id="cf_setdate" class="cfdate" onchange="cfSetDate(this.value)"><span class="cfbar-lab" style="min-width:0;margin-left:12px">SET TIME:</span><input type="time" id="cf_settime" class="cfdate" onchange="cfSetTime(this.value)"></div>
   <!-- CLIENTPAGE_V1 (Sebastian, 2026-12-08): boton de la pagina del cliente, justo debajo de SET TIME -->
   <div class="cfbar-row"><span class="cfbar-lab">PÁGINA:</span><button type="button" class="cfchip" onclick="qClientPage()" style="background:#0D547A;color:#fff;border-color:#0D547A;font-weight:800">🌐 PÁGINA DEL CLIENTE</button><span id="cpUrl" style="font-size:12.5px;color:#44546e;margin-left:6px"></span><label style="margin-left:14px;font-size:13px;font-weight:700;color:#0D547A;cursor:pointer"><input type="checkbox" id="cf_showquote" onchange="cfShowQuote()"> 📋 COTIZACIÓN EN SU PÁGINA</label></div>
-  <div class="cfbar-row"><span class="cfbar-lab">RESULTADO:</span><button type="button" class="cfchip sold" data-manual="SOLD" onclick="cfResSet('SOLD','SOLD')">SOLD</button><button type="button" class="cfchip" data-manual="RS" onclick="cfResSet('RS','RS')">RS</button><button type="button" class="cfchip" data-manual="FU" onclick="cfResSet('FU','FU')">FU</button><button type="button" class="cfchip fuh" data-manual="HOTTEST FU" onclick="cfResSet('HOTTEST FU','FU')">FUH</button><button type="button" class="cfchip neg" data-manual="NA" onclick="cfResSet('NA','NA')">NA</button><button type="button" class="cfchip neg" data-manual="NO GO" onclick="cfResSet('NO GO','NO GO')">NO &middot; NG</button><button type="button" class="cfchip neg" data-manual="NQ" onclick="cfResSet('NQ','NQ')">NQ</button>  <select id="emailPick" style="margin-left:auto;flex:0 1 380px;padding:7px 8px;font-weight:700;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff;min-width:200px">
+  <div class="cfbar-row"><span class="cfbar-lab">RESULTADO:</span><button type="button" class="cfchip sold" data-manual="SOLD" onclick="cfResSet('SOLD','SOLD')">SOLD</button><button type="button" class="cfchip" data-manual="RS" onclick="cfResSet('RS','RS')">RS</button><button type="button" class="cfchip" data-manual="FU" onclick="cfResSet('FU','FU')">FU</button><button type="button" class="cfchip fuh" data-manual="HOTTEST FU" onclick="cfResSet('HOTTEST FU','FU')">HOTTEST FU</button><button type="button" class="cfchip neg" data-manual="NA" onclick="cfResSet('NA','NA')">NA</button><button type="button" class="cfchip neg" data-manual="NO GO" onclick="cfResSet('NO GO','NO GO')">NO &middot; NG</button><button type="button" class="cfchip neg" data-manual="NQ" onclick="cfResSet('NQ','NQ')">NQ</button>  <select id="emailPick" style="margin-left:auto;flex:0 1 380px;padding:7px 8px;font-weight:700;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff;min-width:200px">
     <option value="">📧 Elegir correo…</option>
     <option value="qQuoteHtml()">📄 Cotización</option>
     <option value="qQuoteCurHtml()">📧 QUOTE + CURRENT</option>
@@ -1911,6 +1912,25 @@ function dispoLoad(){
     if (sq && document.activeElement !== sq) sq.checked = !!((cur && cur.showQuote) || dAll.showquote);
     var rchips = bar.querySelectorAll('[data-manual]');
     for (var j = 0; j < rchips.length; j++) rchips[j].classList.toggle('on', rchips[j].getAttribute('data-manual') === man);
+    /* TIPO_RES_V1 (Sebastian, 2026-12-08): TIPO shows the SAME as RESULTADO —
+       he does not want to see what the appointment was originally. When a
+       resultado is set it governs the TIPO row: RS/FU light their chip, and a
+       loud badge carries the resultado (SOLD = red bg, yellow letters). */
+    var badge = document.getElementById('cf_tipoBadge');
+    if (man){
+      var tipoDisp = '__none__';
+      if (man === 'RS') tipoDisp = 'RS';
+      else if (man === 'FU' || man === 'HOTTEST FU') tipoDisp = 'FU';
+      for (var k = 0; k < chips.length; k++) chips[k].classList.toggle('on', chips[k].getAttribute('data-tipo') === tipoDisp);
+      if (badge){
+        badge.style.display = '';
+        badge.textContent = man;
+        if (man === 'SOLD'){ badge.style.background = '#d40000'; badge.style.color = '#ffe600'; badge.style.borderColor = '#d40000'; }
+        else if (man === 'HOTTEST FU'){ badge.style.background = '#e8590c'; badge.style.color = '#fff'; badge.style.borderColor = '#e8590c'; }
+        else if (man === 'NA' || man === 'NO GO' || man === 'NQ'){ badge.style.background = '#b02a30'; badge.style.color = '#fff'; badge.style.borderColor = '#b02a30'; }
+        else { badge.style.background = '#0b3d91'; badge.style.color = '#fff'; badge.style.borderColor = '#0b3d91'; }
+      }
+    } else if (badge){ badge.style.display = 'none'; }
   }
   function cfTipoSet(v){
     if (!cur) return;
