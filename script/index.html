@@ -569,7 +569,7 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
 <div id="cfBar">
   <div class="cfbar-row"><span class="cfbar-lab">TIPO:</span><button type="button" class="cfchip" data-tipo="NEW" onclick="cfTipoSet('NEW')">NEW APT</button><button type="button" class="cfchip" data-tipo="RS" onclick="cfTipoSet('RS')">RESCH</button><button type="button" class="cfchip" data-tipo="FU" onclick="cfTipoSet('FU')">FU APT</button><span class="cfbar-lab" style="min-width:0;margin-left:12px">SET DATE:</span><input type="date" id="cf_setdate" class="cfdate" onchange="cfSetDate(this.value)"><span class="cfbar-lab" style="min-width:0;margin-left:12px">SET TIME:</span><input type="time" id="cf_settime" class="cfdate" onchange="cfSetTime(this.value)"></div>
   <!-- CLIENTPAGE_V1 (Sebastian, 2026-12-08): boton de la pagina del cliente, justo debajo de SET TIME -->
-  <div class="cfbar-row"><span class="cfbar-lab">PÁGINA:</span><button type="button" class="cfchip" onclick="qClientPage()" style="background:#0D547A;color:#fff;border-color:#0D547A;font-weight:800">🌐 PÁGINA DEL CLIENTE</button><span id="cpUrl" style="font-size:12.5px;color:#44546e;margin-left:6px"></span></div>
+  <div class="cfbar-row"><span class="cfbar-lab">PÁGINA:</span><button type="button" class="cfchip" onclick="qClientPage()" style="background:#0D547A;color:#fff;border-color:#0D547A;font-weight:800">🌐 PÁGINA DEL CLIENTE</button><span id="cpUrl" style="font-size:12.5px;color:#44546e;margin-left:6px"></span><label style="margin-left:14px;font-size:13px;font-weight:700;color:#0D547A;cursor:pointer"><input type="checkbox" id="cf_showquote" onchange="cfShowQuote()"> 📋 COTIZACIÓN EN SU PÁGINA</label></div>
   <div class="cfbar-row"><span class="cfbar-lab">RESULTADO:</span><button type="button" class="cfchip sold" data-manual="SOLD" onclick="cfResSet('SOLD','SOLD')">SOLD</button><button type="button" class="cfchip" data-manual="RS" onclick="cfResSet('RS','RS')">RS</button><button type="button" class="cfchip" data-manual="FU" onclick="cfResSet('FU','FU')">FU</button><button type="button" class="cfchip fuh" data-manual="HOTTEST FU" onclick="cfResSet('HOTTEST FU','FU')">FUH</button><button type="button" class="cfchip neg" data-manual="NA" onclick="cfResSet('NA','NA')">NA</button><button type="button" class="cfchip neg" data-manual="NO GO" onclick="cfResSet('NO GO','NO GO')">NO &middot; NG</button><button type="button" class="cfchip neg" data-manual="NQ" onclick="cfResSet('NQ','NQ')">NQ</button>  <select id="emailPick" style="margin-left:auto;flex:0 1 380px;padding:7px 8px;font-weight:700;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff;min-width:200px">
     <option value="">📧 Elegir correo…</option>
     <option value="qQuoteHtml()">📄 Cotización</option>
@@ -1859,7 +1859,7 @@ function dispoLoad(){
   }
   function dispoSave(){
     var k = dispoKey(); if (!k) return;
-    var d = { manual: ($('d_manual') || {}).value || '', dispo: $('d_dispo').value, status: $('d_status').value, outcome: $('d_outcome').value, futype: $('d_futype').value, fudate: $('d_fudate').value, futime: $('d_futime').value, fuampm: $('d_fuampm').value, tipo: (typeof cfTipoCur !== 'undefined' && cfTipoCur) ? cfTipoCur : '', setdate: ($('cf_setdate') || {}).value || '', settime: ($('cf_settime') || {}).value || '', updated: new Date().toISOString() };
+    var d = { manual: ($('d_manual') || {}).value || '', dispo: $('d_dispo').value, status: $('d_status').value, outcome: $('d_outcome').value, futype: $('d_futype').value, fudate: $('d_fudate').value, futime: $('d_futime').value, fuampm: $('d_fuampm').value, tipo: (typeof cfTipoCur !== 'undefined' && cfTipoCur) ? cfTipoCur : '', setdate: ($('cf_setdate') || {}).value || '', settime: ($('cf_settime') || {}).value || '', showquote: ($('cf_showquote') || {}).checked ? 1 : 0, updated: new Date().toISOString() };
     try { localStorage.setItem(k, JSON.stringify(d)); } catch(e){}
     /* DISPO_SYNC_V1: espejo al registro + nube (mismo camino que qAutoSave).
        El outcome (SOLD/FU/RS/NA/NO/NQ) alimenta pstatus, que es el campo
@@ -1868,7 +1868,7 @@ function dispoLoad(){
     try {
       if (cur && cur.id){
         cur.manual = d.manual; cur.dispo = d.dispo; cur.leadStatus = d.status; cur.outcome = d.outcome;
-        cur.fuType = d.futype; cur.fuDate = d.fudate; cur.fuTime = d.futime; cur.fuAmpm = d.fuampm; cur.tipo = d.tipo; cur.setDate = d.setdate; cur.setTime = d.settime;
+        cur.fuType = d.futype; cur.fuDate = d.fudate; cur.fuTime = d.futime; cur.fuAmpm = d.fuampm; cur.tipo = d.tipo; cur.setDate = d.setdate; cur.setTime = d.settime; cur.showQuote = d.showquote;
         cur.dispoUpdated = Date.parse(d.updated) || Date.now();
         if (d.outcome) cur.pstatus = d.outcome;
         bfHeal(cur); // BLANKFIX_V1: nunca guardar una copia vacia sobre un registro poblado
@@ -1907,6 +1907,8 @@ function dispoLoad(){
     if (sdi && document.activeElement !== sdi) sdi.value = dAll.setdate || (tipo === 'FU' ? (dAll.fudate || '') : '');
     var sti = document.getElementById('cf_settime');
     if (sti && document.activeElement !== sti) sti.value = dAll.settime || (tipo === 'FU' ? (dAll.futime || '') : '');
+    var sq = document.getElementById('cf_showquote');
+    if (sq && document.activeElement !== sq) sq.checked = !!((cur && cur.showQuote) || dAll.showquote);
     var rchips = bar.querySelectorAll('[data-manual]');
     for (var j = 0; j < rchips.length; j++) rchips[j].classList.toggle('on', rchips[j].getAttribute('data-manual') === man);
   }
@@ -1932,6 +1934,12 @@ function dispoLoad(){
     if ((cfTipoCur || '') === 'FU' && v){ var ft = $('d_futime'); if (ft) ft.value = v; }
     dispoSave();
   }
+  /* QUOTE_ON_PAGE_V1 (Sebastian, 2026-12-08): checkbox junto a PAGINA DEL CLIENTE.
+     Marcado = la pagina del cliente muestra la cotizacion del registro
+     (fee/down/fmo/fapr); desmarcado = la seccion queda oculta. Viaja por
+     dispoSave -> cur.showQuote -> syncPushRecord -> nube, y las paginas de
+     cliente lo leen en su poll de siempre. */
+  function cfShowQuote(){ dispoSave(); }
   /* CLIENTPAGE_V1 (Sebastian, 2026-12-08): abre la pagina del cliente actual
      (sebastianlinks.com/<slug>/). El slug sale del manifiesto client-pages.json;
      si no esta, se deriva del nombre: nombre.inicialapellido (moises.b, yurilexis.m). */
