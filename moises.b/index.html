@@ -71,6 +71,42 @@
     <div class="cell"><label>Payoff por amortización</label><div class="val" id="c_bal">—</div></div>
   </div>
 
+  <div class="blk">
+    <h3 style="color:#0D547A;letter-spacing:1px;margin-bottom:8px;">LO QUE PAGAS HOY</h3>
+    <table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:15px;">
+      <tr><td style="padding:4px 0;">Hipoteca anual</td><td style="text-align:right;font-weight:bold;" id="t_hipano">$1,920</td></tr>
+      <tr><td style="padding:4px 0;">Mantenimiento anual</td><td style="text-align:right;font-weight:bold;" id="t_mfano">$957</td></tr>
+      <tr><td style="padding:4px 0;">Otros gastos anual</td><td style="text-align:right;font-weight:bold;">$0</td></tr>
+      <tr style="border-top:2px solid #C9A227;"><td style="padding:6px 0;font-weight:bold;">Total anual</td><td style="text-align:right;font-weight:bold;color:#0D547A;" id="t_totano">$2,877</td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <h3 style="color:#0D547A;letter-spacing:1px;margin-bottom:8px;">COMPROMISO CONTRACTUAL ACTUAL</h3>
+    <table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:15px;">
+      <tr><td style="padding:4px 0;">Hipoteca mensual</td><td style="text-align:right;font-weight:bold;" id="t_hipmes">$160</td></tr>
+      <tr><td style="padding:4px 0;">Mantenimiento anual</td><td style="text-align:right;font-weight:bold;" id="t_mfano2">$957</td></tr>
+      <tr><td style="padding:4px 0;">Mantenimiento al mes</td><td style="text-align:right;font-weight:bold;" id="t_mfmes">$80</td></tr>
+      <tr style="border-top:2px solid #C9A227;"><td style="padding:6px 0;font-weight:bold;">Total mensual estimado</td><td style="text-align:right;font-weight:bold;color:#0D547A;" id="t_totmes">$240</td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <h3 style="color:#0D547A;letter-spacing:1px;margin-bottom:4px;">PROYECCIÓN — LA TRAMPA</h3>
+    <p style="font-size:14px;color:#555;margin-bottom:8px;">Costo estimado de conservar el tiempo compartido</p>
+    <table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:15px;">
+      <tr><td style="padding:4px 0;">Próximos 30 días</td><td style="text-align:right;font-weight:bold;" id="p_1">$240</td></tr>
+      <tr><td style="padding:4px 0;">Próximos 90 días</td><td style="text-align:right;font-weight:bold;" id="p_3">$719</td></tr>
+      <tr><td style="padding:4px 0;">Próximo 1 año</td><td style="text-align:right;font-weight:bold;" id="p_12">$2,877</td></tr>
+      <tr><td style="padding:4px 0;">Próximos 3 años</td><td style="text-align:right;font-weight:bold;" id="p_36">$8,867</td></tr>
+      <tr><td style="padding:4px 0;">Próximos 5 años</td><td style="text-align:right;font-weight:bold;" id="p_60">$12,494</td></tr>
+      <tr><td style="padding:4px 0;">Próximos 10 años</td><td style="text-align:right;font-weight:bold;" id="p_120">$20,744</td></tr>
+      <tr><td style="padding:4px 0;">Próximos 20 años</td><td style="text-align:right;font-weight:bold;" id="p_240">$50,674</td></tr>
+      <tr><td style="padding:4px 0;">Próximos 30 años</td><td style="text-align:right;font-weight:bold;" id="p_360">$115,292</td></tr>
+    </table>
+    <p style="font-size:12.5px;color:#777;margin-top:10px;">* Proyecciones ilustrativas: mantenimiento inicial de $957/año con aumento del 8% anual. La cifra hipotecaria final puede variar según amortización real, fecha de pago y saldo confirmado. El saldo de $5,044 aún requiere verificación.</p>
+  </div>
+
   <div class="blk" id="b_saldo">Saldo hipotecario reportado: $5,044 · Tasa APR: 17.99%, sujeto a verificación.</div>
 
   <div class="blk" id="b_orig">Préstamo original: $8,883 financiados · $160 × 120 pagos = $19,200 total programado (interés $10,317)</div>
@@ -133,6 +169,20 @@
     el('b_saldo').textContent = 'Saldo hipotecario reportado: ' + money(saldoRep) + ' · Tasa APR: ' + apr.toFixed(2) + '%, sujeto a verificación.';
     el('b_orig').textContent = 'Préstamo original: ' + money(loan) + ' financiados · ' + money(pago) + ' × ' + term + ' pagos = ' + money(totalProg) + ' total programado (interés ' + money(intTotal) + ')';
     el('b_paid').textContent = 'De lo que has pagado hasta hoy (' + money2(paid) + '): ' + money2(intPaid) + ' fueron a intereses y solo ' + money2(prinPaid) + ' bajaron tu deuda. (estimado)';
+    var mf = num(el('f_mf').value), mfMo = mf / 12, left = term - elapsed;
+    el('t_hipano').textContent = money(pago * 12);
+    el('t_mfano').textContent = money(mf);
+    el('t_totano').textContent = money(pago * 12 + mf);
+    el('t_hipmes').textContent = money(pago);
+    el('t_mfano2').textContent = money(mf);
+    el('t_mfmes').textContent = money(mfMo);
+    el('t_totmes').textContent = money(pago + mfMo);
+    var marks = { 1: 'p_1', 3: 'p_3', 12: 'p_12', 36: 'p_36', 60: 'p_60', 120: 'p_120', 240: 'p_240', 360: 'p_360' };
+    var cum = 0;
+    for(var m = 1; m <= 360; m++){
+      cum += (m <= left ? pago : 0) + mfMo * Math.pow(1.08, Math.floor((m - 1) / 12));
+      if(marks[m]) el(marks[m]).textContent = money(cum);
+    }
     return { elapsed: elapsed, bal: bal };
   }
 
