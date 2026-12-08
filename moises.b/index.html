@@ -11,17 +11,21 @@
   header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid #C9A227; padding-bottom: 10px; margin-bottom: 18px; }
   header .brand { font-size: 26px; font-weight: bold; color: #0D547A; letter-spacing: .5px; }
   header .date { font-size: 14px; color: #555; }
-  h1 { font-size: 24px; color: #0D547a; color: #0D547A; margin-bottom: 14px; }
+  h1 { font-size: 24px; color: #0D547A; margin-bottom: 14px; }
   .prep { background: #fff; border: 1px solid #ddd; border-left: 5px solid #0D547A; padding: 12px 16px; margin-bottom: 18px; }
   .prep .lbl { font-size: 11px; letter-spacing: 2px; color: #888; text-transform: uppercase; }
   .prep .names { font-size: 19px; font-weight: bold; margin: 4px 0 2px; }
   .prep .sub { font-size: 14px; color: #555; }
   .hola { font-size: 17px; margin-bottom: 16px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
   .box { background: #fff; border: 1px solid #ccc; border-top: 3px solid #C9A227; padding: 8px 10px; }
   .box label { display: block; font-size: 10.5px; letter-spacing: 1.2px; color: #666; text-transform: uppercase; margin-bottom: 4px; font-family: Arial, sans-serif; }
   .box input { width: 100%; border: none; outline: none; font-size: 20px; font-weight: bold; color: #0D547A; background: transparent; font-family: Arial, sans-serif; }
   .box input:focus { background: #fdf6dd; }
+  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+  .calc .cell { background: #0D547A; color: #fff; padding: 12px 14px; }
+  .calc .cell label { display: block; font-size: 10.5px; letter-spacing: 1.2px; color: #C9A227; text-transform: uppercase; margin-bottom: 4px; font-family: Arial, sans-serif; }
+  .calc .cell .val { font-size: 24px; font-weight: bold; font-family: Arial, sans-serif; }
   .blk { background: #fff; border: 1px solid #ddd; padding: 14px 16px; margin-bottom: 12px; font-size: 15.5px; line-height: 1.55; }
   .blk.pend { border-left: 5px solid #C9A227; }
   .inv { background: #0D547A; color: #fff; padding: 18px 16px; text-align: center; margin: 20px 0 14px; }
@@ -55,18 +59,23 @@
     <div class="box"><label>Mes de compra</label><input id="f_pmonth" type="number" value="" placeholder="—"></div>
     <div class="box"><label>Hipoteca mensual</label><input id="f_mmo" type="number" step="0.01" value="160"></div>
     <div class="box"><label>MF</label><input id="f_mf" type="number" step="0.01" value="957"></div>
-    <div class="box"><label>Meses transcurridos</label><input id="f_mos" type="number" value="0"></div>
+    <div class="box"><label>Tasa APR %</label><input id="f_apr" type="number" step="0.01" value="17.99"></div>
     <div class="box"><label>Noches</label><input id="f_noches" type="number" value="5"></div>
     <div class="box"><label>$ por noche</label><input id="f_cpn" type="number" step="0.01" value="0"></div>
     <div class="box"><label>Plazo (meses)</label><input id="f_term" type="number" value="120"></div>
-    <div class="box"><label>Saldo (payoff)</label><input id="f_payoff" type="number" step="0.01" value="5044.21"></div>
+    <div class="box"><label>Saldo reportado</label><input id="f_payoff" type="number" step="0.01" value="5044.21"></div>
   </div>
 
-  <div class="blk">Saldo hipotecario reportado: $5,044 · Tasa APR: 17.99%, sujeto a verificación.</div>
+  <div class="calc">
+    <div class="cell"><label>Meses restantes</label><div class="val" id="c_left">—</div></div>
+    <div class="cell"><label>Payoff por amortización</label><div class="val" id="c_bal">—</div></div>
+  </div>
 
-  <div class="blk">Préstamo original: $8,883 financiados · $160 × 120 pagos = $19,200 total programado (interés $10,317)</div>
+  <div class="blk" id="b_saldo">Saldo hipotecario reportado: $5,044 · Tasa APR: 17.99%, sujeto a verificación.</div>
 
-  <div class="blk">De lo que has pagado hasta hoy ($13,280.00): $8,915.66 fueron a intereses y solo $4,364.34 bajaron tu deuda. (estimado)</div>
+  <div class="blk" id="b_orig">Préstamo original: $8,883 financiados · $160 × 120 pagos = $19,200 total programado (interés $10,317)</div>
+
+  <div class="blk" id="b_paid">De lo que has pagado hasta hoy ($13,280.00): $8,915.66 fueron a intereses y solo $4,364.34 bajaron tu deuda. (estimado)</div>
 
   <div class="blk pend">PENDIENTE — falta: saldo verificado, fecha de inicio del contrato vigente.</div>
 
@@ -84,22 +93,53 @@
   var CID = 'c-benavente-1203';
   var URL = 'https://onyrfjftvtvuwtxozgcc.supabase.co/rest/v1/script_clients';
   var KEY = 'sb_publishable_0Rl80iGMOWJHINvcCYKU_w_9aTg89Jz';
-  var FIELDS = { pyr:'f_pyr', pmonth:'f_pmonth', mmo:'f_mmo', mf:'f_mf', mos:'f_mos', noches:'f_noches', cpn:'f_cpn', term:'f_term', payoff:'f_payoff' };
+  var FIELDS = { pyr:'f_pyr', pmonth:'f_pmonth', mmo:'f_mmo', mf:'f_mf', apr:'f_apr', noches:'f_noches', cpn:'f_cpn', term:'f_term', payoff:'f_payoff' };
   var H = { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json' };
   var lastUpd = 0, timer = null, saving = false;
 
   function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+  function el(id){ return document.getElementById(id); }
+  function money(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 0}); }
+  function money2(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+
+  function calc(){
+    var pyr = num(el('f_pyr').value), pmo = num(el('f_pmonth').value);
+    var pago = num(el('f_mmo').value), apr = num(el('f_apr').value), term = num(el('f_term').value) || 120;
+    var saldoRep = num(el('f_payoff').value);
+    if(!pyr || !pago){ return; }
+    var month = pmo >= 1 && pmo <= 12 ? pmo : 7; /* year only -> July */
+    var now = new Date();
+    var elapsed = (now.getFullYear() - pyr) * 12 + (now.getMonth() + 1 - month);
+    if(elapsed < 0) elapsed = 0;
+    if(elapsed > term) elapsed = term;
+    var r = apr / 100 / 12;
+    var loan, bal;
+    if(r > 0){
+      loan = pago * (1 - Math.pow(1 + r, -term)) / r;
+      bal = loan * Math.pow(1 + r, elapsed) - pago * ((Math.pow(1 + r, elapsed) - 1) / r);
+    } else { loan = pago * term; bal = loan - pago * elapsed; }
+    if(bal < 0) bal = 0;
+    var totalProg = pago * term, intTotal = totalProg - loan;
+    var paid = pago * elapsed, prinPaid = loan - bal, intPaid = paid - prinPaid;
+    el('c_left').textContent = (term - elapsed) + ' meses';
+    el('c_bal').textContent = money2(bal);
+    el('b_saldo').textContent = 'Saldo hipotecario reportado: ' + money(saldoRep) + ' · Tasa APR: ' + apr.toFixed(2) + '%, sujeto a verificación.';
+    el('b_orig').textContent = 'Préstamo original: ' + money(loan) + ' financiados · ' + money(pago) + ' × ' + term + ' pagos = ' + money(totalProg) + ' total programado (interés ' + money(intTotal) + ')';
+    el('b_paid').textContent = 'De lo que has pagado hasta hoy (' + money2(paid) + '): ' + money2(intPaid) + ' fueron a intereses y solo ' + money2(prinPaid) + ' bajaron tu deuda. (estimado)';
+    return { elapsed: elapsed, bal: bal };
+  }
 
   function applyData(d){
     if(!d) return;
     Object.keys(FIELDS).forEach(function(k){
-      var el = document.getElementById(FIELDS[k]);
-      if(!el || document.activeElement === el) return;
+      var e = el(FIELDS[k]);
+      if(!e || document.activeElement === e) return;
       if(d[k] === undefined || d[k] === null) return;
       var v = (k === 'pmonth' && num(d[k]) === 0) ? '' : String(d[k]);
-      if(el.value !== v) el.value = v;
+      if(e.value !== v) e.value = v;
     });
     if(d._upd) lastUpd = d._upd;
+    calc();
   }
 
   function fetchRow(cb){
@@ -111,31 +151,24 @@
 
   function save(){
     if(saving) return; saving = true;
-    document.getElementById('syncState').textContent = '● guardando…';
+    el('syncState').textContent = '● guardando…';
     fetchRow(function(d){
-      Object.keys(FIELDS).forEach(function(k){
-        var el = document.getElementById(FIELDS[k]);
-        d[k] = num(el.value);
-      });
+      Object.keys(FIELDS).forEach(function(k){ d[k] = num(el(FIELDS[k]).value); });
+      var c = calc(); if(c){ d.mos = c.elapsed; }
       d._upd = Date.now();
-      fetch(URL + '?client_id=eq.' + CID, {
-        method: 'PATCH', headers: H,
-        body: JSON.stringify({ data: d })
-      }).then(function(){
-        lastUpd = d._upd; saving = false;
-        document.getElementById('syncState').textContent = '● en vivo';
-      }).catch(function(){ saving = false; });
+      fetch(URL + '?client_id=eq.' + CID, { method: 'PATCH', headers: H, body: JSON.stringify({ data: d }) })
+      .then(function(){ lastUpd = d._upd; saving = false; el('syncState').textContent = '● en vivo'; })
+      .catch(function(){ saving = false; });
     });
   }
 
   Object.keys(FIELDS).forEach(function(k){
-    document.getElementById(FIELDS[k]).addEventListener('input', function(){
-      clearTimeout(timer); timer = setTimeout(save, 700);
-    });
+    el(FIELDS[k]).addEventListener('input', function(){ calc(); clearTimeout(timer); timer = setTimeout(save, 700); });
   });
 
   fetchRow(applyData);
-  setInterval(function(){ if(!saving && document.activeElement.tagName !== 'INPUT') fetchRow(applyData); else if(!saving) fetchRow(function(d){ if(d._upd && d._upd !== lastUpd) applyData(d); }); }, 2500);
+  setInterval(function(){ if(!saving) fetchRow(function(d){ if(d._upd && d._upd !== lastUpd) applyData(d); }); }, 2500);
+  calc();
 })();
 </script>
 </body>
