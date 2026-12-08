@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu compromiso contractual actual — Linx Legal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #FAFAF8; color: #1a1a1a; padding: 24px 16px 48px; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid #C9A227; padding-bottom: 10px; margin-bottom: 18px; }
+  header .brand { font-size: 26px; font-weight: bold; color: #0D547A; letter-spacing: .5px; }
+  header .date { font-size: 14px; color: #555; }
+  h1 { font-size: 24px; color: #0D547A; margin-bottom: 14px; }
+  .prep { background: #fff; border: 1px solid #ddd; border-left: 5px solid #0D547A; padding: 12px 16px; margin-bottom: 18px; }
+  .prep .lbl { font-size: 11px; letter-spacing: 2px; color: #888; text-transform: uppercase; }
+  .prep .names { font-size: 19px; font-weight: bold; margin: 4px 0 2px; }
+  .prep .sub { font-size: 14px; color: #555; }
+  .hola { font-size: 17px; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .box { background: #fff; border: 1px solid #ccc; border-top: 3px solid #C9A227; padding: 8px 10px; }
+  .box label { display: block; font-size: 10.5px; letter-spacing: 1.2px; color: #666; text-transform: uppercase; margin-bottom: 4px; font-family: Arial, sans-serif; }
+  .box input { width: 100%; border: none; outline: none; font-size: 20px; font-weight: bold; color: #0D547A; background: transparent; font-family: Arial, sans-serif; }
+  .box input:focus { background: #fdf6dd; }
+  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+  .calc .cell { background: #0D547A; color: #fff; padding: 12px 14px; }
+  .calc .cell label { display: block; font-size: 10.5px; letter-spacing: 1.2px; color: #C9A227; text-transform: uppercase; margin-bottom: 4px; font-family: Arial, sans-serif; }
+  .calc .cell .val { font-size: 24px; font-weight: bold; font-family: Arial, sans-serif; }
+  .blk { background: #fff; border: 1px solid #ddd; padding: 14px 16px; margin-bottom: 12px; font-size: 15.5px; line-height: 1.55; }
+  .blk.pend { border-left: 5px solid #C9A227; }
+  .inv { background: #0D547A; color: #fff; padding: 18px 16px; text-align: center; margin: 20px 0 14px; }
+  .inv h2 { letter-spacing: 3px; font-size: 18px; margin-bottom: 8px; }
+  .inv p { font-size: 15px; line-height: 1.5; margin-bottom: 14px; }
+  .inv a { display: inline-block; background: #C9A227; color: #fff; text-decoration: none; padding: 10px 28px; font-family: Arial, sans-serif; font-weight: bold; letter-spacing: 1px; }
+  .close { font-size: 16.5px; text-align: center; margin-top: 18px; }
+  .sync { font-size: 11.5px; color: #999; text-align: right; font-family: Arial, sans-serif; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Linx Legal</div>
+    <div class="date">8 de diciembre de 2026</div>
+  </header>
+
+  <h1>Tu compromiso contractual actual</h1>
+
+  <div class="prep">
+    <div class="lbl">Preparada para</div>
+    <div class="names">Claudia Ochoa / Ricardo Sandino</div>
+    <div class="sub">Vacation Village at Parkway · Pembroke Pines, FL</div>
+  </div>
+
+  <p class="hola">Hola Claudia,</p>
+
+  <div class="sync" id="syncState">● en vivo</div>
+  <div class="grid">
+    <div class="box"><label>Año de compra</label><input id="f_pyr" type="number" value=""></div>
+    <div class="box"><label>Mes de compra</label><input id="f_pmonth" type="number" value=""></div>
+    <div class="box"><label>Hipoteca mensual</label><input id="f_mmo" type="number" step="0.01" value="0"></div>
+    <div class="box"><label>MF</label><input id="f_mf" type="number" step="0.01" value="1250"></div>
+    <div class="box"><label>Tasa APR %</label><input id="f_apr" type="number" step="0.01" value="0"></div>
+    <div class="box"><label>Noches</label><input id="f_noches" type="number" value="5"></div>
+    <div class="box"><label>$ por noche (calculado)</label><input id="f_cpn" type="number" step="0.01" value="0" readonly style="color:#888;"></div>
+    <div class="box"><label>Plazo (meses)</label><input id="f_term" type="number" value="120"></div>
+    <div class="box"><label>Saldo reportado</label><input id="f_payoff" type="number" step="0.01" value="0"></div>
+  </div>
+
+  <div class="calc" style="grid-template-columns:1fr 1fr 1fr;">
+    <div class="cell"><label>Meses restantes</label><div class="val" id="c_left">—</div></div>
+    <div class="cell"><label>Payoff por amortización</label><div class="val" id="c_bal">—</div></div>
+    <div class="cell"><label>Costo por mes</label><div class="val" id="c_mes">—</div></div>
+  </div>
+
+  <div class="blk">
+    <h3 style="color:#0D547A;letter-spacing:1px;margin-bottom:8px;">LO QUE PAGAS HOY</h3>
+    <table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:15px;">
+      <tr><td style="padding:4px 0;">Hipoteca anual</td><td style="text-align:right;font-weight:bold;" id="t_hipano">$0</td></tr>
+      <tr><td style="padding:4px 0;">Mantenimiento anual</td><td style="text-align:right;font-weight:bold;" id="t_mfano">$1,250</td></tr>
+      <tr><td style="padding:4px 0;">Otros gastos anual</td><td style="text-align:right;font-weight:bold;">$0</td></tr>
+      <tr style="border-top:2px solid #C9A227;"><td style="padding:6px 0;font-weight:bold;">Total anual</td><td style="text-align:right;font-weight:bold;color:#0D547A;" id="t_totano">$1,250</td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <h3 style="color:#0D547A;letter-spacing:1px;margin-bottom:8px;">COMPROMISO CONTRACTUAL ACTUAL</h3>
+    <table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:15px;">
+      <tr><td style="padding:4px 0;">Hipoteca mensual</td><td style="text-align:right;font-weight:bold;" id="t_hipmes">$0</td></tr>
+      <tr><td style="padding:4px 0;">Mantenimiento anual</td><td style="text-align:right;font-weight:bold;" id="t_mfano2">$1,250</td></tr>
+      <tr><td style="padding:4px 0;">Mantenimiento al mes</td><td style="text-align:right;font-weight:bold;" id="t_mfmes">$104</td></tr>
+      <tr style="border-top:2px solid #C9A227;"><td style="padding:6px 0;font-weight:bold;">Total mensual estimado</td><td style="text-align:right;font-weight:bold;color:#0D547A;" id="t_totmes">$104</td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <h3 style="color:#0D547A;letter-spacing:1px;margin-bottom:4px;">PROYECCIÓN — LA TRAMPA</h3>
+    <p style="font-size:14px;color:#555;margin-bottom:8px;">Costo estimado de conservar el tiempo compartido</p>
+    <table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:15px;">
+      <tr><td style="padding:4px 0;">Próximos 30 días</td><td style="text-align:right;font-weight:bold;" id="p_1">$104</td></tr>
+      <tr><td style="padding:4px 0;">Próximo 1 año</td><td style="text-align:right;font-weight:bold;" id="p_12">$1,250</td></tr>
+      <tr style="background:#fdf6dd;"><td style="padding:4px 0;">Próximos 3 años</td><td style="text-align:right;font-weight:bold;" id="p_36">$4,058</td></tr>
+      <tr style="background:#fdf6dd;"><td style="padding:4px 0;">Próximos 5 años</td><td style="text-align:right;font-weight:bold;" id="p_60">$7,333</td></tr>
+      <tr style="background:#fdf6dd;"><td style="padding:4px 0;">Próximos 10 años</td><td style="text-align:right;font-weight:bold;" id="p_120">$18,108</td></tr>
+      <tr style="background:#fdf6dd;"><td style="padding:4px 0;">Próximos 20 años</td><td style="text-align:right;font-weight:bold;" id="p_240">$57,202</td></tr>
+      <tr><td style="padding:4px 0;">Próximos 30 años</td><td style="text-align:right;font-weight:bold;" id="p_360">$141,604</td></tr>
+    </table>
+    <p style="font-size:12.5px;color:#777;margin-top:10px;">* Proyecciones ilustrativas: mantenimiento inicial de $1,250/año con aumento del 8% anual.</p>
+  </div>
+
+  <div class="blk">Hipoteca: pagada por completo — sin saldo.</div>
+
+  <div class="inv">
+    <h2>INVESTÍGANOS</h2>
+    <p>Y aquí puedes investigarnos completo: calificación A+ del Better Business Bureau, el puesto número 1 en Best Company y las reseñas reales de Google.</p>
+    <a href="https://investiganos.com" target="_blank" rel="noopener">IR AL SITIO</a>
+  </div>
+
+  <div class="inv" style="background:#fff;color:#1a1a1a;border:1px solid #ddd;">
+    <h2 style="color:#0D547A;">ENLACES</h2>
+    <p style="margin-bottom:8px;"><a href="https://investiganos.com" target="_blank" rel="noopener" style="background:none;color:#0D547A;padding:0;font-size:17px;">Investigános — investiganos.com</a></p>
+    <p style="margin-bottom:8px;"><a href="https://www.ebay.com" target="_blank" rel="noopener" style="background:none;color:#0D547A;padding:0;font-size:17px;">eBay — ebay.com</a></p>
+    <p style="margin-bottom:0;"><a href="https://www.redweek.com" target="_blank" rel="noopener" style="background:none;color:#0D547A;padding:0;font-size:17px;">RedWeek — redweek.com</a></p>
+  </div>
+
+  <p class="close">Míralo con calma y me dices qué piensas.</p>
+</div>
+
+<script>
+(function(){
+  var CID = 'c-ochoa-1106';
+  var URL = 'https://onyrfjftvtvuwtxozgcc.supabase.co/rest/v1/script_clients';
+  var KEY = 'sb_publishable_0Rl80iGMOWJHINvcCYKU_w_9aTg89Jz';
+  var FIELDS = { pyr:'f_pyr', pmonth:'f_pmonth', mmo:'f_mmo', mf:'f_mf', apr:'f_apr', noches:'f_noches', cpn:'f_cpn', term:'f_term', payoff:'f_payoff' };
+  var H = { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json' };
+  var lastUpd = 0, timer = null, saving = false;
+
+  function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+  function el(id){ return document.getElementById(id); }
+  function money(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 0}); }
+  function money2(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+
+  function calc(){
+    var pyr = num(el('f_pyr').value), pmo = num(el('f_pmonth').value);
+    var pago = num(el('f_mmo').value), apr = num(el('f_apr').value), term = num(el('f_term').value) || 120;
+    var saldoRep = num(el('f_payoff').value);
+    if(!pyr || !pago){ return; }
+    var month = pmo >= 1 && pmo <= 12 ? pmo : 7; /* year only -> July */
+    var now = new Date();
+    var elapsed = (now.getFullYear() - pyr) * 12 + (now.getMonth() + 1 - month);
+    if(elapsed < 0) elapsed = 0;
+    if(elapsed > term) elapsed = term;
+    var r = apr / 100 / 12;
+    var loan, bal;
+    if(r > 0){
+      loan = pago * (1 - Math.pow(1 + r, -term)) / r;
+      bal = loan * Math.pow(1 + r, elapsed) - pago * ((Math.pow(1 + r, elapsed) - 1) / r);
+    } else { loan = pago * term; bal = loan - pago * elapsed; }
+    if(bal < 0) bal = 0;
+    var totalProg = pago * term, intTotal = totalProg - loan;
+    var paid = pago * elapsed, prinPaid = loan - bal, intPaid = paid - prinPaid;
+    el('c_left').textContent = (term - elapsed) + ' meses';
+    el('c_bal').textContent = money2(bal);
+    el('b_saldo').textContent = 'Saldo hipotecario reportado: ' + money(saldoRep) + ' · Tasa APR: ' + apr.toFixed(2) + '%, sujeto a verificación.';
+    el('b_orig').textContent = 'Préstamo original: ' + money(loan) + ' financiados · ' + money(pago) + ' × ' + term + ' pagos = ' + money(totalProg) + ' total programado (interés ' + money(intTotal) + ')';
+    el('b_paid').textContent = 'De lo que has pagado hasta hoy (' + money2(paid) + '): ' + money2(intPaid) + ' fueron a intereses y solo ' + money2(prinPaid) + ' bajaron tu deuda. (estimado)';
+    var mf = num(el('f_mf').value), mfMo = mf / 12, left = term - elapsed;
+    el('t_hipano').textContent = money(pago * 12);
+    el('t_mfano').textContent = money(mf);
+    el('t_totano').textContent = money(pago * 12 + mf);
+    el('t_hipmes').textContent = money(pago);
+    el('t_mfano2').textContent = money(mf);
+    el('t_mfmes').textContent = money(mfMo);
+    el('t_totmes').textContent = money(pago + mfMo);
+    var marks = { 1: 'p_1', 12: 'p_12', 36: 'p_36', 60: 'p_60', 120: 'p_120', 240: 'p_240', 360: 'p_360' };
+    var cum = 0;
+    for(var m = 1; m <= 360; m++){
+      cum += (m <= left ? pago : 0) + mfMo * Math.pow(1.08, Math.floor((m - 1) / 12));
+      if(marks[m]) el(marks[m]).textContent = money(cum);
+    }
+    el('c_mes').textContent = money(pago + mfMo);
+    var nch = num(el('f_noches').value);
+    if(nch > 0) el('f_cpn').value = ((pago * 12 + mf) / nch).toFixed(2);
+    return { elapsed: elapsed, bal: bal };
+  }
+
+  function applyData(d){
+    if(!d) return;
+    Object.keys(FIELDS).forEach(function(k){
+      var e = el(FIELDS[k]);
+      if(!e || document.activeElement === e) return;
+      if(d[k] === undefined || d[k] === null) return;
+      var v = (k === 'pmonth' && num(d[k]) === 0) ? '' : String(d[k]);
+      if(e.value !== v) e.value = v;
+    });
+    if(d._upd) lastUpd = d._upd;
+    calc();
+  }
+
+  function fetchRow(cb){
+    fetch(URL + '?select=data&client_id=eq.' + CID, { headers: H })
+      .then(function(r){ return r.json(); })
+      .then(function(rows){ if(rows && rows[0]) cb(rows[0].data || {}); })
+      .catch(function(){});
+  }
+
+  function save(){
+    if(saving) return; saving = true;
+    el('syncState').textContent = '● guardando…';
+    fetchRow(function(d){
+      Object.keys(FIELDS).forEach(function(k){ d[k] = num(el(FIELDS[k]).value); });
+      var c = calc(); if(c){ d.mos = c.elapsed; }
+      d._upd = Date.now();
+      fetch(URL + '?client_id=eq.' + CID, { method: 'PATCH', headers: H, body: JSON.stringify({ data: d }) })
+      .then(function(){ lastUpd = d._upd; saving = false; el('syncState').textContent = '● en vivo'; })
+      .catch(function(){ saving = false; });
+    });
+  }
+
+  Object.keys(FIELDS).forEach(function(k){
+    el(FIELDS[k]).addEventListener('input', function(){ calc(); clearTimeout(timer); timer = setTimeout(save, 700); });
+  });
+
+  fetchRow(applyData);
+  setInterval(function(){ if(!saving) fetchRow(function(d){ if(d._upd && d._upd !== lastUpd) applyData(d); }); }, 2500);
+  calc();
+})();
+</script>
+</body>
+</html>
