@@ -7028,6 +7028,51 @@ function mobToggleFn(){
   else addButtons();
 })();
 </script>
+<!-- SAVEBAR_V1 (Sebastian, 2026-12-08): barra fija de guardado — siempre visible, con boton GUARDAR AHORA -->
+<style>
+#savebar{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#10222e;box-shadow:0 -2px 12px rgba(0,0,0,.4)}
+#savebarState{font-weight:800;font-size:17px;letter-spacing:.3px;color:#9e9e9e}
+#savebarState.dirty{color:#ffb300}
+#savebarState.saving{color:#64b5f6}
+#savebarState.saved{color:#69f0ae}
+#savebarState.error{color:#ff5252}
+#savebarBtn{background:#C9A227;color:#10222e;border:none;border-radius:8px;font-weight:900;font-size:17px;padding:12px 22px;cursor:pointer;font-family:inherit}
+#savebarBtn:active{transform:scale(.97)}
+body{padding-bottom:66px}
+</style>
+<div id="savebar"><span id="savebarState" class="saved">&#9989; GUARDADO</span><button type="button" id="savebarBtn" onclick="saveBarSaveNow()">GUARDAR AHORA</button></div>
+<script>
+(function(){
+  function barEl(){ return document.getElementById('savebarState'); }
+  function setBar(cls, txt){ var b = barEl(); if (!b) return; b.className = cls; b.textContent = txt; }
+  function nowT(){ return new Date().toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'}); }
+  var origQSS = window.qSaveState;
+  window.qSaveState = function(msg){
+    try { if (origQSS) origQSS(msg); } catch(e){}
+    try {
+      var m = String(msg || '');
+      if (/Sincronizado|Submitted/.test(m)) setBar('saved', '\u2705 GUARDADO \u00B7 ' + nowT());
+      else if (/sin conexion|sin conexi\u00F3n/i.test(m)) setBar('error', '\u26A0\uFE0F GUARDADO SOLO AQUI \u2014 SIN CONEXION \u00B7 ' + nowT());
+      else if (/Guardado local/.test(m)) setBar('dirty', '\uD83D\uDCBE GUARDADO AQUI \u00B7 SINCRONIZANDO\u2026');
+      else if (/\u2713|Actualizado/.test(m)) setBar('saved', '\u2705 GUARDADO \u00B7 ' + nowT());
+    } catch(e){}
+  };
+  function markDirty(){
+    var b = barEl(); if (!b) return;
+    if (b.className === 'saving') return;
+    setBar('dirty', '\u270F\uFE0F CAMBIOS SIN GUARDAR');
+  }
+  function isField(t){ return t && t.id && /^(q\d?_?|cf_)/.test(t.id); }
+  document.addEventListener('input', function(ev){ if (isField(ev.target)) markDirty(); }, true);
+  document.addEventListener('change', function(ev){ if (isField(ev.target)) markDirty(); }, true);
+  window.saveBarSaveNow = function(){
+    setBar('saving', '\u23F3 GUARDANDO\u2026');
+    try { if (typeof qAutoSave === 'function') qAutoSave(); } catch(e){}
+    try { if (typeof dispoSave === 'function') dispoSave(); } catch(e){}
+    setTimeout(function(){ var b = barEl(); if (b && b.className === 'saving') setBar('saved', '\u2705 GUARDADO \u00B7 ' + nowT()); }, 3000);
+  };
+})();
+</script>
 </body>
 </html>
 
