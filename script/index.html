@@ -5465,6 +5465,13 @@ function qRecalc(){
     var realP = Math.round(pmtF * 100) / 100;
     pmtEl.value = realP; window.__qPmtMir = realP; pmtEl.readOnly = true;
     pmtEl.title = 'Calculado: (precio \u2212 anticipo) @ APR financiamiento / meses. Para cambiar el pago, cambia MESES FINANC.';
+  } else if (feeKnown && (paym === 'ach' || paym === 'cc') && bal > 0 && fmo > 0) {
+    // DEP_Q_V5 (Sebastian, 2026-12-08 — "when I change to 8 it does not change"): ACH/CC = sin
+    // interes, PAGO/MES se auto-llena como saldo / meses y sigue a MESES. Antes el valor guardado
+    // (pmtmo) sobrevivía cada recalc y el pago nunca cambiaba con los meses.
+    var cashP = Math.round(bal / fmo * 100) / 100;
+    pmtEl.value = cashP; window.__qPmtMir = cashP; pmtEl.readOnly = true;
+    pmtEl.title = 'Calculado: saldo / meses, sin interés (ACH/CC). Para cambiar el pago, cambia MESES.';
   } else { pmtEl.readOnly = false; pmtEl.title = ''; if (feeKnown && !pmtEl.value) pmtEl.value = ftot < 10000 ? 299 : 399; }
   var qpmt = qNum('q_pmt'), mosn = '—';
   if (feeKnown && qpmt > 0 && bal > 0){
