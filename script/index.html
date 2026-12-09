@@ -706,7 +706,7 @@ sideApply();
     <div style="font-weight:800;font-size:1.05em">🧮 TOTALES COMBINADOS — <span id="q_combo_n">1</span> CONTRATOS</div>
     <div id="q_combo_lines" style="font-size:.97em;line-height:1.55"></div>
   </div>
-  <label class="qf mtgOnly">AÑO DE COMPRA <input id="q_pyr" type="number" min="0" oninput="qRecalc()"></label>
+  <label class="qf">AÑO DE COMPRA <input id="q_pyr" type="number" min="0" oninput="qRecalc()"></label>
   <label class="qf">MES DE COMPRA <select id="q_pmonth" onchange="qRecalc()"><option value="">—</option><option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option><option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option><option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select></label>
   <label class="qf mtgOnly">HIPOTECA MENSUAL <input id="q_mmo" type="number" min="0" oninput="qRecalc()"></label>
   <label class="qf">MF <input id="q_mf" type="number" min="0" oninput="qRecalc()"></label>
@@ -3375,8 +3375,8 @@ function qMonthlyTxt(){
   var fapr = qNum('q_fapr'), fmo = qNum('q_fmo');
   var downRaw = qNum('q_down');
   var down = ($('q_downt') && $('q_downt').value === 'pct') ? ftot * downRaw / 100 : downRaw;
-  var depSum = 0; for (var dpi = 1; dpi <= 12; dpi++){ var da = $('q_dp' + dpi + 'a'); if (da) depSum += (parseFloat(da.value) || 0); }
-  if (depSum > 0) down = Math.min(depSum, ftot);
+  // BETXT_V1 (Sebastian, 2026-12-08): the plan rows are NEVER summed into the down payment here —
+  // that cross-wire made every plan read as paid-in-full. The down payment is q_down, period.
   var bal = Math.max(0, ftot - down);
   var en = cur.lang === 'en';
   var outP = qOutPhrase(en);
@@ -3384,18 +3384,30 @@ function qMonthlyTxt(){
   // MONTHLY_ORIGTEXT_V1 (Sebastian, 2026-11-08): HIS verbatim template is
   // "$148 / mes · Sin correr credito · y sales del tiempo compartido" + blank line + "~Linx Legal";
   // the printed term added earlier today is removed, and the signature follows a blank line.
+  // BETXT_V1 (Sebastian, 2026-12-08): the "Precio total: ... pago completo, sin pagos mensuales"
+  // sentence is DELETED by his order. A true paid-in-full text is now just the signature + break-even.
+  var beTxt = '';
+  try {
+    var beMmo = qNum('q_mmo'), beMfMo = (qNum('q_mf') + qNum('q_ofees')) / 12, beEsc = qNum('q_esc') || 8;
+    if (fee > 0 && (beMmo > 0 || beMfMo > 0)){
+      var bec = 0, bem = 0;
+      while (bec < fee && bem < 600){ bem++; bec += beMmo + beMfMo * Math.pow(1 + beEsc / 100, Math.floor((bem - 1) / 12)); }
+      if (bem < 600) beTxt = en ? ('\u{1F501} Break-even: in ~' + bem + ' months they would have paid this same price just keeping it (mortgage + maintenance fees)') : ('\u{1F501} Break-even: en ~' + bem + ' meses ya habr\u00EDa pagado este mismo precio si se queda (hipoteca + mantenimiento)');
+    }
+  } catch(e){ beTxt = ''; }
+  var sigBE = '~Linx Legal' + (beTxt ? '\n' + beTxt : '');
   if (!(bal > 0) || !(fmo > 0)){
-    return en ? ('Total price: ' + fC(ftot) + ' — paid in full, no monthly payments · ' + outP + '\n\n~Linx Legal')
-              : ('Precio total: ' + fC(ftot) + ' — pago completo, sin pagos mensuales · ' + outP + '\n\n~Linx Legal');
+    return sigBE;
   }
   var mo = amort(bal, fapr, fmo);
+  if (typeof window !== 'undefined' && window.__depPmt > 0) mo = window.__depPmt; // BETXT_V1: con plan de cuotas activo, el texto usa el pago del plan (saldo / meses, 0%)
   // MONTHLY_NOCREDIT_V1 (Sebastian, 2026-11-08): "Sin correr credito" prints ONLY when the
   // financing term is 48 months; below 48 months the phrase is omitted entirely.
   var nc = fmo >= 48;
   // MONTHLY_DOWN_V1 (Sebastian, 2026-11-12): el down payment va EN LA LINEA, despues del pago
   // mensual — "$212.98 / mes · $299 de down payment · Sin correr credito · y sales de ..."
-  if (en) return fC(mo) + ' / month' + (down > 0 ? ' · ' + fC(down) + ' down payment' : '') + (nc ? ' · No credit check' : '') + ' · ' + outP + '\n\n~Linx Legal';
-  return fC(mo) + ' / mes' + (down > 0 ? ' · ' + fC(down) + ' de enganche' : '') + (nc ? ' · Sin correr credito' : '') + ' · ' + outP + '\n\n~Linx Legal';
+  if (en) return fC(mo) + ' / month' + (down > 0 ? ' · ' + fC(down) + ' down payment' : '') + (nc ? ' · No credit check' : '') + ' · ' + outP + '\n\n' + sigBE;
+  return fC(mo) + ' / mes' + (down > 0 ? ' · ' + fC(down) + ' de enganche' : '') + (nc ? ' · Sin correr credito' : '') + ' · ' + outP + '\n\n' + sigBE;
 }
 function qMonthlyTxtRender(){
   var el = $('q_monthlytxt_body'); if (!el) return;
