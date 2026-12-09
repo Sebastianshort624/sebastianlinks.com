@@ -595,6 +595,17 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
     <option value="qSplitQuoteHtml()">📄 COTIZACIÓN — SPLIT 70/30 INVERTIDO</option>
     <option value="qSplit6040Html()">🔄 DESCUENTO HOY — SPLIT 60/40</option>
   </select></div>
+  <!-- TEXTDROPDOWN_V1 (Sebastian, 2026-12-09): dropdown de textos; {Nombre}, {CA} y {Resort} se llenan del registro abierto -->
+  <div class="cfbar-row"><span class="cfbar-lab">TEXTO:</span><select id="textPick" onchange="qTextPick(this)" style="flex:0 1 380px;padding:7px 8px;font-weight:700;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff;min-width:200px">
+    <option value="">💬 Elegir texto…</option>
+    <option value="conf">✅ ¿Sigue en pie la cita o reprogramamos?</option>
+    <option value="recordatorio">⏰ Recordatorio de la cita</option>
+    <option value="noanswer">📞 No contestó — que me llame</option>
+    <option value="fu">🔁 Nueva cita — confirmación</option>
+    <option value="doc">📄 Documento enviado — revisar juntos</option>
+    <option value="gracias">🙏 Gracias por su tiempo</option>
+  </select><button type="button" class="cfchip" id="textCopyBtn" onclick="qTextCopy()" style="display:none;font-weight:800">📋 COPIAR TEXTO</button><a id="textSmsBtn" href="#" style="display:none;font-weight:800;font-size:13.5px;color:#0D547A;margin-left:10px">📱 ABRIR EN SMS</a></div>
+  <div class="cfbar-row" id="textOutRow" style="display:none"><textarea id="textOut" rows="3" style="flex:1;width:100%;padding:8px;font-family:inherit;font-size:14px;border:1px solid #9ca3af;border-radius:6px;background:#fff"></textarea></div>
 </div>
 
 
@@ -2145,6 +2156,45 @@ function dispoLoad(){
     var fn = ev.target.value; ev.target.value = '';
     if (fn && typeof window[fn.replace('()', '')] === 'function') window[fn.replace('()', '')]();
   });
+  /* TEXTDROPDOWN_V1 (Sebastian, 2026-12-09): plantillas de texto del dropdown TEXTO.
+     {Nombre} = primer nombre de cada cliente, {CA} = primer nombre del CA del registro,
+     {Resort} = resort del registro (sin la marca SIN VERIFICAR). */
+  var TEXT_TEMPLATES_V1 = {
+    conf: 'Hola {Nombre}. Soy Sebastian y trabajo con {CA} en Linx. Aun es buen momento para la cita, o quieren reprogramar?',
+    recordatorio: 'Hola {Nombre}, soy Sebastian de Linx Legal. Les recuerdo nuestra cita sobre su propiedad de {Resort}. Sigue en pie a la hora acordada?',
+    noanswer: 'Hola {Nombre}, soy Sebastian de Linx Legal. Intente comunicarme con ustedes sobre su caso de {Resort} y no logre contactarlos. A que hora les queda bien que los llame?',
+    fu: 'Hola {Nombre}, soy Sebastian de Linx Legal. Les confirmo la nueva cita de su caso de {Resort}. Ese dia nos comunicamos a la hora acordada.',
+    doc: 'Hola {Nombre}, soy Sebastian de Linx Legal. Ya les envie el documento de su caso de {Resort}. No lo firmen todavia, lo revisamos juntos en la llamada.',
+    gracias: 'Hola {Nombre}, soy Sebastian de Linx Legal. Gracias por su tiempo hoy con lo de {Resort}. Cualquier duda me escriben por aqui.'
+  };
+  function qTextFirstNames(){
+    var full = (cur && cur.name) || '';
+    var parts = full.split(/\s+y\s+|\s*&\s*/i);
+    var firsts = [];
+    for (var i = 0; i < parts.length; i++){ var w = (parts[i].trim().split(/\s+/)[0] || ''); if (w) firsts.push(w); }
+    return firsts.join(' y ');
+  }
+  function qTextFill(tpl){
+    var ca = ((cur && cur.ca) || '').split(/\s+/)[0] || '';
+    var resort = ((cur && cur.resort) || '').replace(/\s*[-\u2013]\s*SIN VERIFICAR/gi, '').trim();
+    return tpl.replace(/\{Nombre\}/g, qTextFirstNames()).replace(/\{CA\}/g, ca).replace(/\{Resort\}/g, resort);
+  }
+  function qTextPick(sel){
+    var key = sel.value; sel.value = '';
+    var row = $('textOutRow'), out = $('textOut'), cp = $('textCopyBtn'), sms = $('textSmsBtn');
+    if (!key || !TEXT_TEMPLATES_V1[key]){ if (row) row.style.display = 'none'; if (cp) cp.style.display = 'none'; if (sms) sms.style.display = 'none'; return; }
+    var txt = qTextFill(TEXT_TEMPLATES_V1[key]);
+    if (out) out.value = txt;
+    if (row) row.style.display = '';
+    if (cp) cp.style.display = '';
+    if (sms){ var ph = ((cur && cur.phone) || '').replace(/[^0-9]/g, ''); sms.href = 'sms:' + ph + '&body=' + encodeURIComponent(txt); sms.style.display = ph ? '' : 'none'; }
+  }
+  function qTextCopy(){
+    var out = $('textOut'); if (!out) return;
+    out.focus(); out.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value);
+    else document.execCommand('copy');
+  }
   function cfResSet(manual, outcome){
     if (!cur) return;
     var curMan = '';
