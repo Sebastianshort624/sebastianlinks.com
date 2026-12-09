@@ -873,7 +873,7 @@ sideApply();
     <option value="uga">UGA</option>
     <option value="inhouse">IN-HOUSE (Linx)</option>
   </select></label>
-  <label class="qf">ANTICIPO <span><select id="q_downt" onchange="qRecalc()" style="padding:4px;font-size:0.95em;font-family:inherit;"><option value="dol">$</option><option value="pct">%</option></select> <input id="q_down" type="number" min="0" oninput="qDownManual=true;qRecalc();qDepAutoIf()" style="width:90px"></span></label>
+  <label class="qf">ANTICIPO <span><select id="q_downt" onchange="qRecalc()" style="padding:4px;font-size:0.95em;font-family:inherit;"><option value="dol">$</option><option value="pct">%</option></select> <input id="q_down" type="number" min="0" oninput="qDownManual=true;var _df1=$('q_depFirst');if(_df1)_df1.value=this.value;var _dt1=$('q_depFirstT');if(_dt1)_dt1.value='dol';qRecalc();qDepAutoIf()" style="width:90px"></span></label>
   <div class="qsm" id="q_downpct" style="font-weight:700;color:#0b3d91"></div>
   <label class="qf">PAGO/MES <input id="q_pmt" type="number" min="0" oninput="qRecalc()"></label>
   <label class="qf" id="q_faprLab">APR FINANC. % <input id="q_fapr" type="number" min="0" oninput="qRecalc()"></label>
@@ -900,7 +900,7 @@ sideApply();
     <div>Comisión lista el <b id="q_cdate">—</b></div>
   </div>
   </div><div id="feeRight"><div id="q_depbox" style="display:none;margin-top:10px">
-    <div class="qsec" style="margin-top:0">PLAN PAGADO COMPLETO — CUOTAS EN EFECTIVO</div>\n    <div style="margin:2px 0 8px;padding:8px;border:2px solid #0D547A;border-radius:6px"><div style="font-size:1.05em">Tu saldo empieza en <b id="q_depBal">$0</b> <span class="qsm">(el total menos el anticipo de arriba)</span></div><div style="margin-top:6px">Down payment: <select id="q_depFirstT" onchange="qDepAsk()" style="padding:4px;font-family:inherit"><option value="dol">$</option><option value="pct">%</option></select> <input type="number" id="q_depFirst" min="0" style="width:100px" onchange="qDepAsk()"> <b id="q_depFirstEq" style="color:#0D547A"></b> <span class="qsm">(como TÚ lo pongas — el resto se suma parejo hasta el total; vacío = el anticipo de arriba)</span></div><div style="margin-top:6px">¿Cuántos pagos? <input type="number" id="q_depAskN" min="1" max="12" value="12" style="width:64px" onchange="qDepAsk()"> · ¿Empezando en qué fecha? <input type="date" id="q_depAskDate" onchange="qDepAsk()"> <b id="q_depTerm" style="color:#0D547A"></b></div></div>
+    <div class="qsec" style="margin-top:0">PLAN PAGADO COMPLETO — CUOTAS EN EFECTIVO</div>\n    <div style="margin:2px 0 8px;padding:8px;border:2px solid #0D547A;border-radius:6px"><div style="font-size:1.05em">Tu saldo empieza en <b id="q_depBal">$0</b> <span class="qsm">(el total menos el anticipo de arriba)</span></div><div style="margin-top:6px">Down payment: <select id="q_depFirstT" onchange="qDepAsk()" style="padding:4px;font-family:inherit"><option value="dol">$</option><option value="pct">%</option></select> <input type="number" id="q_depFirst" min="0" style="width:100px" onchange="qDepAsk()"> <b id="q_depFirstEq" style="color:#0D547A"></b> <span class="qsm">(como TÚ lo pongas — el resto se suma parejo hasta el total; vacío = el anticipo de arriba)</span></div><div style="margin-top:6px">Cuotas del anticipo: <select id="q_depDownN" onchange="qDepAsk()" style="padding:4px;font-family:inherit"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> <span class="qsm">(el anticipo se reparte parejo en esas cuotas, una al mes desde hoy)</span></div><div style="margin-top:6px">Pagos mensuales: <select id="q_depAskN" onchange="qDepAsk()" style="padding:4px;font-family:inherit"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12" selected>12</option></select> · ¿Empezando en qué fecha? <input type="date" id="q_depAskDate" onchange="qDepAsk()"> <b id="q_depTerm" style="color:#0D547A"></b></div></div>
     <label class="qf"><span id="q_dp1lab">PORCIÓN 1</span> <span><input type="date" id="q_dp1d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp1a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(1)" style="width:90px"></span></label>
     <label class="qf"><span id="q_dp2lab">PORCIÓN 2</span> <span><input type="date" id="q_dp2d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp2a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(2)" style="width:90px"></span></label>
     <label class="qf"><span id="q_dp3lab">PORCIÓN 3</span> <span><input type="date" id="q_dp3d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp3a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(3)" style="width:90px"></span></label>
@@ -1152,14 +1152,42 @@ function qDepBalSync(){
   el.textContent = f ? fmtD(Math.round((f.tot - qDepFirstVal(f)) * 100) / 100) : '$0';
 }
 function qDepLabels(){
+  var K = qDepK();
   var nL = parseInt(($('q_depAskN') || {}).value || '12', 10); if (!(nL >= 1 && nL <= 12)) nL = 12;
-  var l1 = $('q_dp1lab'); if (l1) l1.textContent = 'DOWN PAYMENT';
-  for (var lk = 2; lk <= 13; lk++){ var le = $('q_dp' + lk + 'lab'); if (le){ var j = lk - 1; le.textContent = 'PORCI\u00d3N ' + j + (j <= nL ? ' of ' + nL : ''); } }
+  for (var lk = 1; lk <= 13; lk++){ var le = $('q_dp' + lk + 'lab'); if (!le) continue;
+    if (lk <= K){ le.textContent = K === 1 ? 'DOWN PAYMENT' : ('ANTICIPO ' + lk + ' de ' + K); }
+    else { var j = lk - K; le.textContent = 'PORCI\u00d3N ' + j + (j <= nL ? ' of ' + nL : ''); } }
+}
+function qDepK(){ var k = parseInt(($('q_depDownN') || {}).value || '1', 10); if (!(k >= 1 && k <= 6)) k = 1; return k; }
+function qDepDownSum(){ var K = qDepK(), s = 0; for (var i = 1; i <= K; i++){ var v = parseFloat(($('q_dp' + i + 'a') || {}).value || ''); if (v > 0) s += v; } return Math.round(s * 100) / 100; }
+function qDepResplitMonthly(){
+  var f = qDepFigures(); if (!f) return;
+  var K = qDepK();
+  var downT = qDepDownSum();
+  var balR = Math.round((f.tot - downT) * 100) / 100;
+  var nA = parseInt(($('q_depAskN') || {}).value || '12', 10); if (!(nA >= 1 && nA <= 12)) nA = 12;
+  if (K + nA > 13) nA = 13 - K;
+  var isoD = function(dt){ return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); };
+  var addD = function(dt, days){ return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + days); };
+  var s0 = ($('q_depAskDate') || {}).value || '';
+  var start = null;
+  if (s0) start = new Date(s0 + 'T12:00:00');
+  if (!start || isNaN(start)){ var fe = $('q_dp' + (K + 1) + 'd'); if (fe && fe.value) start = new Date(fe.value + 'T12:00:00'); }
+  if (!start || isNaN(start)){ var ld = $('q_dp' + K + 'd'); var ldt = (ld && ld.value) ? new Date(ld.value + 'T12:00:00') : new Date(); start = addD(ldt, 30); }
+  start.setHours(0, 0, 0, 0);
+  var rowsM = [];
+  if (balR > 0){ var b = Math.floor(balR / nA * 100) / 100, ac = 0; for (var i = 0; i < nA; i++){ var am = (i === nA - 1) ? Math.round((balR - ac) * 100) / 100 : b; ac += am; rowsM.push({ a: am, d: isoD(addD(start, 30 * i)) }); } }
+  for (var k2 = K + 1; k2 <= 13; k2++){ var aE = $('q_dp' + k2 + 'a'), dE = $('q_dp' + k2 + 'd'); var rw = rowsM[k2 - K - 1]; if (aE) aE.value = rw && rw.a > 0 ? rw.a : ''; if (dE) dE.value = rw ? rw.d : ''; }
+  var fmEl = $('q_fmo'), pmEl = $('q_paym');
+  if (fmEl && pmEl && (pmEl.value === 'ach' || pmEl.value === 'cc')){ for (var oi = 0; oi < fmEl.options.length; oi++){ if (fmEl.options[oi].value === String(nA)) { fmEl.value = String(nA); break; } } }
+  window.__depPmt = balR > 0 ? Math.round(balR / nA * 100) / 100 : null;
+  qDepLabels(); qDepBalSync(); qRecalc(); qAutoSave();
 }
 function qDepAsk(){
-  // DEP_Q_V7 (Sebastian, 2026-12-08): PORCION 1 IS THE DOWN PAYMENT (row relabelled
-  // DOWN PAYMENT, due today); below it PORCION 1 of N .. N of N are the monthly payments
-  // of the saldo — dates every 30 days, monthly auto-populated = saldo / N.
+  // DEPDROP_V1 (Sebastian, 2026-12-09): TWO dropdowns run this plan — q_depDownN =
+  // cuotas del ANTICIPO (downpayment installments), q_depAskN = PAGOS MENSUALES del saldo.
+  // Rows 1..K are the anticipo installments (first due today, then every 30 days);
+  // rows K+1..K+N are the monthly porciones of the saldo.
   qDepBalSync();
   var f = qDepFigures(); if (!f) return;
   var downA = qDepFirstVal(f);
@@ -1173,17 +1201,23 @@ function qDepAsk(){
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var isoD = function(dt){ return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); };
   var ddEl = $('q_ddate'); if (ddEl) ddEl.value = isoD(today);
-  var nA = parseInt(($('q_depAskN') || {}).value || '12', 10); if (!(nA >= 1 && nA <= 12)) nA = 12;
-  var s0 = ($('q_depAskDate') || {}).value || '';
-  var start = s0 ? new Date(s0 + 'T12:00:00') : new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
-  start.setHours(0, 0, 0, 0);
   var addD = function(dt, days){ return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + days); };
-  var rowsA = [{ a: downA, d: isoD(today) }];
+  var K = qDepK();
+  var nA = parseInt(($('q_depAskN') || {}).value || '12', 10); if (!(nA >= 1 && nA <= 12)) nA = 12;
+  if (K + nA > 13){ nA = 13 - K; var nEl9 = $('q_depAskN'); if (nEl9) nEl9.value = String(nA); }
+  var rowsA = [];
+  if (downA > 0){
+    var bd = Math.floor(downA / K * 100) / 100, acd = 0;
+    for (var di = 0; di < K; di++){ var amD = (di === K - 1) ? Math.round((downA - acd) * 100) / 100 : bd; acd += amD; rowsA.push({ a: amD, d: isoD(addD(today, 30 * di)) }); }
+  } else { for (var dz = 0; dz < K; dz++) rowsA.push({ a: 0, d: '' }); }
+  var s0 = ($('q_depAskDate') || {}).value || '';
+  var start = s0 ? new Date(s0 + 'T12:00:00') : addD(today, 30 * K);
+  start.setHours(0, 0, 0, 0);
   if (balA > 0){
     var b = Math.floor(balA / nA * 100) / 100, ac = 0;
     for (var i = 0; i < nA; i++){ var am = (i === nA - 1) ? Math.round((balA - ac) * 100) / 100 : b; ac += am; rowsA.push({ a: am, d: isoD(addD(start, 30 * i)) }); }
   }
-  for (var k2 = 1; k2 <= 13; k2++){ var aE = $('q_dp' + k2 + 'a'), dE = $('q_dp' + k2 + 'd'); var rwA = rowsA[k2 - 1]; if (aE) aE.value = rwA && rwA.a > 0 ? rwA.a : ''; if (dE) dE.value = rwA ? rwA.d : ''; }
+  for (var k2 = 1; k2 <= 13; k2++){ var aE = $('q_dp' + k2 + 'a'), dE = $('q_dp' + k2 + 'd'); var rwA = rowsA[k2 - 1]; if (aE) aE.value = rwA && rwA.a > 0 ? rwA.a : ''; if (dE) dE.value = rwA ? (rwA.d || '') : ''; }
   var fmEl = $('q_fmo'), pmEl = $('q_paym');
   if (fmEl && pmEl && (pmEl.value === 'ach' || pmEl.value === 'cc')){ for (var oi = 0; oi < fmEl.options.length; oi++){ if (fmEl.options[oi].value === String(nA)) { fmEl.value = String(nA); break; } } }
   var tEl = $('q_depTerm');
@@ -1202,21 +1236,23 @@ function qDepMonthsSync(){
 }
 function qDepRebalanceRow(k){
   var f = qDepFigures(); if (!f) return;
-  if (k === 1){
-    // DEP_Q_V7: row 1 IS the down payment — editing it re-splits the monthly porciones
-    var nd = parseFloat(($('q_dp1a') || {}).value || '');
-    if (!(nd >= 0)) return;
-    var dfE = $('q_depFirst'); if (dfE) dfE.value = nd > 0 ? nd : '';
+  var K = qDepK();
+  if (k <= K){
+    // DEPDROP_V1: editing an anticipo installment — the anticipo total becomes the sum
+    // of the installment rows (his amounts are kept); only the monthly porciones re-split.
+    var tot = qDepDownSum();
+    var dfE = $('q_depFirst'); if (dfE) dfE.value = tot > 0 ? tot : '';
     var dftE = $('q_depFirstT'); if (dftE) dftE.value = 'dol';
-    qDepAsk();
+    var qdE = $('q_down'); if (qdE) qdE.value = tot > 0 ? tot : '';
+    qDepResplitMonthly();
     return;
   }
-  var downR = parseFloat(($('q_dp1a') || {}).value || '') || f.dn;
+  var downR = qDepDownSum() || f.dn;
   var balR = Math.round((f.tot - downR) * 100) / 100;
   var edited = parseFloat(($('q_dp' + k + 'a') || {}).value || '');
   if (!(edited > 0)) return;
   var others = [];
-  for (var i2 = 2; i2 <= 13; i2++){ if (i2 === k) continue; var e2 = $('q_dp' + i2 + 'a'); if (e2 && e2.value) others.push(i2); }
+  for (var i2 = K + 1; i2 <= 13; i2++){ if (i2 === k) continue; var e2 = $('q_dp' + i2 + 'a'); if (e2 && e2.value) others.push(i2); }
   var payCount = others.length + 1;
   var nEl5 = $('q_depAskN'); if (nEl5) nEl5.value = String(Math.min(payCount, 12));
   var fmEl3 = $('q_fmo'), pmEl3 = $('q_paym');
@@ -1233,9 +1269,11 @@ function qDepRebalanceRow(k){
 }
 function qDepRebalance(){ qDepRebalanceRow(1); }
 function qDepAutoIf(){
+  // DEPDROP_V1: monthly rows start after the K anticipo installments.
   qDepBalSync();
+  var K = qDepK();
   var cnt = 0, firstDate = '';
-  for (var k = 2; k <= 13; k++){ var e3 = $('q_dp' + k + 'a'); if (e3 && e3.value) { cnt++; if (!firstDate) { var dEl3 = $('q_dp' + k + 'd'); if (dEl3) firstDate = dEl3.value; } } }
+  for (var k = K + 1; k <= 13; k++){ var e3 = $('q_dp' + k + 'a'); if (e3 && e3.value) { cnt++; if (!firstDate) { var dEl3 = $('q_dp' + k + 'd'); if (dEl3) firstDate = dEl3.value; } } }
   if (!cnt){ window.__depPmt = null; return; }
   var nEl6 = $('q_depAskN'); if (nEl6) nEl6.value = String(cnt);
   var sdEl6 = $('q_depAskDate'); if (sdEl6 && firstDate) sdEl6.value = firstDate;
@@ -5200,8 +5238,14 @@ function qSync(c){
   $('q_loannote').value = c && c.loanNote ? c.loanNote : '';
   $('q_sheetfee').value = c && c.sheetFee ? c.sheetFee : ''; $('q_dbcyc').value = c && c.dbCyc !== undefined && c.dbCyc !== null && c.dbCyc !== '' ? c.dbCyc : 0; // DBCYC_ZERO_V1 (Sebastian, 2026-11-13): sin ciclos = 0, nunca en blanco
   $('q_padcomm').value = c && c.padComm ? c.padComm : 0; $('q_disc').value = c && c.disc ? c.disc : ''; $('q_discmode').value = c && c.discMode ? c.discMode : 'dol'; qDownManual = false; qDownAutoVal = null; qDbFeeKey = null; qDbFeeVal = null;
-  var dpn1 = $('q_dp1a'), dpd1 = $('q_dp1d'); if (dpn1) dpn1.value = c && c.down ? c.down : ''; if (dpd1) dpd1.value = c && c.downdate ? c.downdate : ''; // DEP_Q_V7: row 1 = the down payment
-  for (var dpi = 2; dpi <= 13; dpi++){ var dpn = $('q_dp' + dpi + 'a'), dpd = $('q_dp' + dpi + 'd'); var dpr = c && c.depPlan && c.depPlan[dpi - 2] ? c.depPlan[dpi - 2] : null; if (dpn) dpn.value = dpr && dpr.a ? dpr.a : ''; if (dpd) dpd.value = dpr && dpr.d ? dpr.d : ''; }
+  var _dd9 = (c && Array.isArray(c.depDown) && c.depDown.length) ? c.depDown : null;
+  var _K9 = _dd9 ? Math.min(_dd9.length, 6) : 1;
+  var dnEl9 = $('q_depDownN'); if (dnEl9) dnEl9.value = String(_K9);
+  for (var dpi = 1; dpi <= 13; dpi++){ var dpn = $('q_dp' + dpi + 'a'), dpd = $('q_dp' + dpi + 'd'); var dpr = null;
+    if (dpi <= _K9){ dpr = _dd9 ? _dd9[dpi - 1] : (dpi === 1 ? { a: c && c.down ? c.down : 0, d: c && c.downdate ? c.downdate : '' } : null); }
+    else { var _mi9 = dpi - _K9 - 1; dpr = c && c.depPlan && c.depPlan[_mi9] ? c.depPlan[_mi9] : null; }
+    if (dpn) dpn.value = dpr && dpr.a ? dpr.a : ''; if (dpd) dpd.value = dpr && dpr.d ? dpr.d : ''; }
+  qDepLabels();
   var dfEl9 = $('q_depFirst'); if (dfEl9) dfEl9.value = c && c.down ? c.down : ''; var dftEl9 = $('q_depFirstT'); if (dftEl9) dftEl9.value = 'dol'; var danEl9 = $('q_depAskN'); if (danEl9) danEl9.value = String(c && c.depPlan && c.depPlan.length ? Math.min(c.depPlan.length, 12) : 12); var dadEl9 = $('q_depAskDate'); if (dadEl9) dadEl9.value = c && c.depPlan && c.depPlan[0] ? (c.depPlan[0].d || '') : '';
   var psEl = $('q_paysched'); if (psEl){ if (c && c.paySchedule){ psEl.textContent = '🗓️ ' + c.paySchedule; psEl.style.display = ''; } else { psEl.textContent = ''; psEl.style.display = 'none'; } }
   qRenderContracts(c);
@@ -5886,7 +5930,7 @@ function qAutoSave(){
       c.sheetUrl = $('q_sheet').value.trim(); c.docusignUrl = $('q_dsurl').value.trim();
       c.folderPath = $('q_folder').value.trim(); c.loanNote = $('q_loannote').value.trim();
       c.sheetFee = qNum('q_sheetfee'); c.dbCyc = qNum('q_dbcyc'); c.padComm = qNum('q_padcomm'); c.disc = qNum('q_disc'); c.discMode = ($('q_discmode') || {}).value || 'dol'; // DISC_V1
-      c.depPlan = []; for (var dpi2 = 2; dpi2 <= 13; dpi2++){ var da2 = qNum('q_dp' + dpi2 + 'a'); var dd2 = ($('q_dp' + dpi2 + 'd') || {}).value || ''; if (da2 > 0 || dd2) c.depPlan.push({ d: dd2, a: da2 }); }
+      var _Kd = qDepK(); c.depDown = []; for (var dpi2 = 1; dpi2 <= _Kd; dpi2++){ var da2 = qNum('q_dp' + dpi2 + 'a'); var dd2 = ($('q_dp' + dpi2 + 'd') || {}).value || ''; if (da2 > 0 || dd2) c.depDown.push({ d: dd2, a: da2 }); } c.depPlan = []; for (var dpi3 = _Kd + 1; dpi3 <= 13; dpi3++){ var da3 = qNum('q_dp' + dpi3 + 'a'); var dd3 = ($('q_dp' + dpi3 + 'd') || {}).value || ''; if (da3 > 0 || dd3) c.depPlan.push({ d: dd3, a: da3 }); }
       c.ncontracts = qNC;
       c.c2 = { payoff: qNum('q2_payoff'), mmo: qNum('q2_mmo'), mf: qNum('q2_mf'), esc: qNum('q2_esc'), apr: qNum('q2_apr'), term: qNum('q2_term'), fee: qNum('q2_fee'), pdate: ($('q2_pdate').value || '').trim(), pyr: qNum('q2_pyr'), mfShared: !!($('q2_mfshared') && $('q2_mfshared').checked) };
       if (cs[ix].c2 && cs[ix].c2.poffVerified !== undefined) c.c2.poffVerified = cs[ix].c2.poffVerified;
@@ -6063,7 +6107,7 @@ function importScriptClients(input){
           tz: r.tz || '', phone2: r.phone2 || '', notes: r.notes || '',
           dtype: r.dtype || 'standard',
           mf: qNum2(r.mf != null ? r.mf : (inp.annualMF != null ? inp.annualMF : ans.mfAmount)),
-          ofees: qNum2(r.ofees), pnight: qNum2(r.pnight), padComm: qNum2(r.padComm), depPlan: Array.isArray(r.depPlan) ? r.depPlan : [], walkLog: Array.isArray(r.walkLog) ? r.walkLog : (ix >= 0 ? (cs[ix].walkLog || []) : []),
+          ofees: qNum2(r.ofees), pnight: qNum2(r.pnight), padComm: qNum2(r.padComm), depPlan: Array.isArray(r.depPlan) ? r.depPlan : [], depDown: Array.isArray(r.depDown) ? r.depDown : [], walkLog: Array.isArray(r.walkLog) ? r.walkLog : (ix >= 0 ? (cs[ix].walkLog || []) : []),
           esc: qNum2(r.esc) || 8,
           payoff: qNum2(r.payoff != null ? r.payoff : inp.loanBalance),
           apr: qNum2(r.apr != null ? r.apr : inp.interestRate),
@@ -6086,7 +6130,7 @@ function importScriptClients(input){
           c2: r.c2 || null, c3: r.c3 || null, cfin: qNum2(r.cfin), cyr: qNum2(r.cyr), cmonth: qNum2(r.cmonth),
           poffUnverified: !!r.poffUnverified, poffVerified: !!r.poffVerified, _upd: r._upd || 0
         };
-        if (ix >= 0){ var oldR = cs[ix]; if (oldR && oldR._upd && rec._upd && rec._upd < oldR._upd){ ['payoff','mmo','mf','ofees','pnight','padComm','dbCyc','depPlan','esc','apr','term','pyr','pmonth','cfin','fee','down','fapr','fmo','ncontracts','dtype','poffUnverified','poffVerified','cyr','cmonth','c2','c3','_upd'].forEach(function(k){ if (oldR[k] !== undefined) rec[k] = oldR[k]; }); } dbPriceHeal(rec, oldR); cs[ix] = rec; updated++; } else { cs.push(rec); added++; }
+        if (ix >= 0){ var oldR = cs[ix]; if (oldR && oldR._upd && rec._upd && rec._upd < oldR._upd){ ['payoff','mmo','mf','ofees','pnight','padComm','dbCyc','depPlan','depDown','esc','apr','term','pyr','pmonth','cfin','fee','down','fapr','fmo','ncontracts','dtype','poffUnverified','poffVerified','cyr','cmonth','c2','c3','_upd'].forEach(function(k){ if (oldR[k] !== undefined) rec[k] = oldR[k]; }); } dbPriceHeal(rec, oldR); cs[ix] = rec; updated++; } else { cs.push(rec); added++; }
       });
       localStorage.setItem('sl_clients', JSON.stringify(cs));
       try { cs.forEach(function(r){ syncPushRecord(r, true); }); } catch(e){}
