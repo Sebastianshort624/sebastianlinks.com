@@ -649,7 +649,7 @@ sideApply();
 <button class="apttab" id="tabL" onclick="aptToggle('L',true)" title="Mostrar citas de hoy">🗓</button>
 <button class="apttab" id="tabR" onclick="aptToggle('R',true)" title="Mostrar citas de hoy">🗓</button>
 
-<div class="client-line" style="margin:2px 0 5px">Cliente: <input id="clientSearch" type="text" placeholder="🔎 Buscar por cualquier nombre (ej. Lazaro)…" style="padding:3px 6px;font-family:inherit;border-radius:6px;border:2px solid #a16207;background:#ffd21f;color:#000;font-weight:700;min-width:220px" oninput="clientSearchGo(this.value,false)" onkeydown="if(event.key==='Enter'){clientSearchGo(this.value,true);event.preventDefault();}"> <select id="clientSel"><option value="">— seleccionar cliente —</option></select> <span id="clientSearchCt" style="margin-left:6px;color:#6b7280;font-size:.9em"></span>
+<div class="client-line" style="margin:2px 0 5px">Cliente: <input id="clientSearch" type="text" placeholder="🔎 Buscar por cualquier nombre (ej. Lazaro)…" style="padding:3px 6px;font-family:inherit;border-radius:6px;border:2px solid #111;background:#ffff00;color:#000;font-weight:700;min-width:220px" oninput="clientSearchGo(this.value,false)" onkeydown="if(event.key==='Enter'){clientSearchGo(this.value,true);event.preventDefault();}"> <select id="clientSel"><option value="">— seleccionar cliente —</option></select> <span id="clientSearchCt" style="margin-left:6px;color:#6b7280;font-size:.9em"></span>
 <button onclick="document.getElementById('s_impfile').click()" style="margin-left:8px;padding:3px 10px;font-size:0.85em;background:#0b3d91;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit">Importar JSON</button>
 <input type="file" id="s_impfile" accept=".json,application/json" style="display:none" onchange="importScriptClients(this)"></div>
 
@@ -2726,7 +2726,7 @@ function qQuoteBuild(L){
   // Si faltan APR / inicio del contrato vigente, se OMITEN con esta nota — nunca bloquean la cotización.
   var projOk = MG.status !== 'pending';
   var missLoan = projOk ? [] : qMissingLoan();
-  var projNote = projOk ? '' : '<p style="font-size:14px;color:#b45309;border:1px solid #f59e0b;background:#fffbeb;border-radius:8px;padding:10px 12px"><b>' + (en ? '🔴 Savings projections pending — missing: ' : '🔴 Proyecciones de ahorro pendientes — falta: ') + missLoan.join(', ') + (en ? '. They will be added once the current loan information is verified; the price above is quotable with the balance on file.' : '. Se agregan cuando se verifique la información del préstamo vigente; el precio de arriba sí es cotizable con el saldo registrado.') + '</b></p>';
+  var projNote = projOk ? '' : '<p style="font-size:14px;color:#000;border:1px solid #9a3412;background:#ff6a00;border-radius:8px;padding:10px 12px"><b>' + (en ? '🔴 Savings projections pending — missing: ' : '🔴 Proyecciones de ahorro pendientes — falta: ') + missLoan.join(', ') + (en ? '. They will be added once the current loan information is verified; the price above is quotable with the balance on file.' : '. Se agregan cuando se verifique la información del préstamo vigente; el precio de arriba sí es cotizable con el saldo registrado.') + '</b></p>';
   var down = qNum('q_down'), fmo = qNum('q_fmo'), paymQ = ($('q_paym') || {}).value || '';
   var moTxt = ($('q_mo') || {}).textContent || '';
   function moPart(y){ return qMortOver(MG, y); }
