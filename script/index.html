@@ -881,8 +881,8 @@ sideApply();
     <div>Comisión lista el <b id="q_cdate">—</b></div>
   </div>
   <div id="q_depbox" style="display:none;margin-top:10px">
-    <div class="qsec" style="margin-top:0">PLAN PAGADO COMPLETO — CUOTAS EN EFECTIVO</div>\n    <div style="margin:2px 0 8px;padding:8px;border:2px solid #0D547A;border-radius:6px"><div style="font-size:1.05em">Tu saldo empieza en <b id="q_depBal">$0</b> <span class="qsm">(el total menos el anticipo de arriba)</span></div><div style="margin-top:6px">Primer pago: $<input type="number" id="q_depFirst" min="0" style="width:100px" onchange="qDepAsk()"> <span class="qsm">(como TÚ lo pongas — el resto se suma parejo hasta el total; vacío = el anticipo de arriba)</span></div><div style="margin-top:6px">¿Cuántos pagos? <input type="number" id="q_depAskN" min="1" max="12" value="12" style="width:64px" onchange="qDepAsk()"> · ¿Empezando en qué fecha? <input type="date" id="q_depAskDate" onchange="qDepAsk()"> <b id="q_depTerm" style="color:#0D547A"></b></div></div>
-    <label class="qf">PORCIÓN 1 <span><input type="date" id="q_dp1d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp1a" min="0" oninput="qRecalc();qAutoSave();qDepRebalance()" style="width:90px"></span></label>
+    <div class="qsec" style="margin-top:0">PLAN PAGADO COMPLETO — CUOTAS EN EFECTIVO</div>\n    <div style="margin:2px 0 8px;padding:8px;border:2px solid #0D547A;border-radius:6px"><div style="font-size:1.05em">Tu saldo empieza en <b id="q_depBal">$0</b> <span class="qsm">(el total menos el anticipo de arriba)</span></div><div style="margin-top:6px">Down payment: $<input type="number" id="q_depFirst" min="0" style="width:100px" onchange="qDepAsk()"> <span class="qsm">(como TÚ lo pongas — el resto se suma parejo hasta el total; vacío = el anticipo de arriba)</span></div><div style="margin-top:6px">¿Cuántos pagos? <input type="number" id="q_depAskN" min="1" max="12" value="12" style="width:64px" onchange="qDepAsk()"> · ¿Empezando en qué fecha? <input type="date" id="q_depAskDate" onchange="qDepAsk()"> <b id="q_depTerm" style="color:#0D547A"></b></div></div>
+    <label class="qf">PORCIÓN 1 <span><input type="date" id="q_dp1d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp1a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(1)" style="width:90px"></span></label>
     <label class="qf">PORCIÓN 2 <span><input type="date" id="q_dp2d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp2a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(2)" style="width:90px"></span></label>
     <label class="qf">PORCIÓN 3 <span><input type="date" id="q_dp3d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp3a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(3)" style="width:90px"></span></label>
     <label class="qf">PORCIÓN 4 <span><input type="date" id="q_dp4d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp4a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(4)" style="width:90px"></span></label>
@@ -1126,47 +1126,35 @@ function qDepBalSync(){
   el.textContent = f ? fmtD(Math.round((f.tot - qDepFirstVal(f)) * 100) / 100) : '$0';
 }
 function qDepAsk(){
+  // DEP_Q_V4 (Sebastian, 2026-12-08): the DOWN PAYMENT sits ABOVE the plan and is DUE TODAY;
+  // the porciones are the MONTHLY payments only — N months shows N rows, dates every 30 days,
+  // monthly amount auto-populated = saldo / meses.
   qDepBalSync();
   var f = qDepFigures(); if (!f) return;
-  var firstA = qDepFirstVal(f);
-  var balA = Math.round((f.tot - firstA) * 100) / 100;
-  var fEl = $('q_depFirst'); if (fEl) fEl.value = firstA > 0 ? firstA : '';
-  var nA = parseInt(($('q_depAskN') || {}).value || '12', 10); if (!(nA >= 1 && nA <= 12)) nA = 12;
-  if (firstA > 0 && firstA < f.tot && nA > 11){ nA = 11; var nEl2 = $('q_depAskN'); if (nEl2) nEl2.value = '11'; }
-  var d0 = ($('q_ddate') || {}).value || '';
-  var base = d0 ? new Date(d0 + 'T12:00:00') : new Date(); base.setHours(0, 0, 0, 0);
-  var s0 = ($('q_depAskDate') || {}).value || '';
-  var start = s0 ? new Date(s0 + 'T12:00:00') : new Date(base.getFullYear(), base.getMonth() + 1, base.getDate());
-  start.setHours(0, 0, 0, 0);
+  var downA = qDepFirstVal(f);
+  var balA = Math.round((f.tot - downA) * 100) / 100;
+  var fEl = $('q_depFirst'); if (fEl) fEl.value = downA > 0 ? downA : '';
+  var today = new Date(); today.setHours(0, 0, 0, 0);
   var isoD = function(dt){ return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); };
-  var addM = function(dt, m){ return new Date(dt.getFullYear(), dt.getMonth() + m, dt.getDate()); };
+  var ddEl = $('q_ddate'); if (ddEl) ddEl.value = isoD(today); // down payment DUE TODAY
+  var nA = parseInt(($('q_depAskN') || {}).value || '12', 10); if (!(nA >= 1 && nA <= 12)) nA = 12;
+  var s0 = ($('q_depAskDate') || {}).value || '';
+  var start = s0 ? new Date(s0 + 'T12:00:00') : new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
+  start.setHours(0, 0, 0, 0);
+  var addD = function(dt, days){ return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + days); };
   var rowsA = [];
-  if (firstA > 0 && firstA < f.tot) rowsA.push({ a: firstA, d: isoD(base) });
-  else if (firstA >= f.tot && f.tot > 0) rowsA.push({ a: f.tot, d: isoD(base) });
-  if (balA > 0 && firstA < f.tot){
+  if (balA > 0){
     var b = Math.floor(balA / nA * 100) / 100, ac = 0;
-    for (var i = 0; i < nA; i++){ var am = (i === nA - 1) ? Math.round((balA - ac) * 100) / 100 : b; ac += am; rowsA.push({ a: am, d: isoD(addM(start, i)) }); }
+    for (var i = 0; i < nA; i++){ var am = (i === nA - 1) ? Math.round((balA - ac) * 100) / 100 : b; ac += am; rowsA.push({ a: am, d: isoD(addD(start, 30 * i)) }); }
   }
-  if (rowsA.length > 12) rowsA = rowsA.slice(0, 12);
   for (var k2 = 1; k2 <= 12; k2++){ var aE = $('q_dp' + k2 + 'a'), dE = $('q_dp' + k2 + 'd'); var rwA = rowsA[k2 - 1]; if (aE) aE.value = rwA ? rwA.a : ''; if (dE) dE.value = rwA ? rwA.d : ''; }
   var fmEl = $('q_fmo'), pmEl = $('q_paym');
   if (fmEl && pmEl && (pmEl.value === 'ach' || pmEl.value === 'cc')){ for (var oi = 0; oi < fmEl.options.length; oi++){ if (fmEl.options[oi].value === String(nA)) { fmEl.value = String(nA); break; } } }
   var tEl = $('q_depTerm');
-  if (tEl) tEl.textContent = balA > 0 ? ('\u2192 ' + nA + (nA === 1 ? ' mes' : ' meses') + ' \u00b7 \u00faltimo pago ' + isoD(addM(start, nA - 1))) : '';
+  if (tEl) tEl.textContent = balA > 0 ? ('\u2192 ' + nA + (nA === 1 ? ' mes' : ' meses') + ' \u00b7 \u00faltimo pago ' + isoD(addD(start, 30 * (nA - 1)))) : '';
   qRecalc(); qAutoSave();
 }
-function qDepRebalance(){
-  var f = qDepFigures(); if (!f) return;
-  var firstR = parseFloat(($('q_dp1a') || {}).value || '');
-  if (!(firstR > 0) || firstR >= f.tot) return;
-  var cnt = 0;
-  for (var k = 2; k <= 12; k++){ var e = $('q_dp' + k + 'a'); if (e && e.value) cnt++; }
-  if (!cnt) return;
-  var fEl3 = $('q_depFirst'); if (fEl3) fEl3.value = firstR;
-  var nEl3 = $('q_depAskN'); if (nEl3) nEl3.value = String(cnt);
-  var sdEl3 = $('q_depAskDate'); var d2El = $('q_dp2d'); if (sdEl3 && d2El && d2El.value) sdEl3.value = d2El.value;
-  qDepAsk();
-}
+function qDepAuto(){ qDepAsk(); }
 function qDepMonthsSync(){
   var pmEl2 = $('q_paym'), fmEl2 = $('q_fmo'); if (!pmEl2 || !fmEl2) return;
   if (!(pmEl2.value === 'ach' || pmEl2.value === 'cc')) return;
@@ -1176,39 +1164,31 @@ function qDepMonthsSync(){
 }
 function qDepRebalanceRow(k){
   var f = qDepFigures(); if (!f) return;
-  var firstR2 = parseFloat(($('q_dp1a') || {}).value || '') || 0;
+  var balR = Math.round((f.tot - qDepFirstVal(f)) * 100) / 100;
   var edited = parseFloat(($('q_dp' + k + 'a') || {}).value || '');
   if (!(edited > 0)) return;
   var others = [];
-  for (var i2 = 2; i2 <= 12; i2++){ if (i2 === k) continue; var e2 = $('q_dp' + i2 + 'a'); if (e2 && e2.value) others.push(i2); }
+  for (var i2 = 1; i2 <= 12; i2++){ if (i2 === k) continue; var e2 = $('q_dp' + i2 + 'a'); if (e2 && e2.value) others.push(i2); }
   var payCount = others.length + 1;
   var nEl5 = $('q_depAskN'); if (nEl5) nEl5.value = String(Math.min(payCount, 12));
   var fmEl3 = $('q_fmo'), pmEl3 = $('q_paym');
   if (fmEl3 && pmEl3 && (pmEl3.value === 'ach' || pmEl3.value === 'cc')){ for (var oi2 = 0; oi2 < fmEl3.options.length; oi2++){ if (fmEl3.options[oi2].value === String(payCount)) { fmEl3.value = String(payCount); break; } } }
   qDepBalSync();
   if (!others.length) return;
-  var rem = Math.round((f.tot - firstR2 - edited) * 100) / 100;
+  var rem = Math.round((balR - edited) * 100) / 100;
   if (rem < 0) rem = 0;
   var b2 = Math.floor(rem / others.length * 100) / 100, ac2 = 0;
   for (var j2 = 0; j2 < others.length; j2++){ var am2 = (j2 === others.length - 1) ? Math.round((rem - ac2) * 100) / 100 : b2; ac2 += am2; var oe = $('q_dp' + others[j2] + 'a'); if (oe) oe.value = am2; }
   qRecalc(); qAutoSave();
 }
-function qDepAuto(){ qDepAsk(); }
+function qDepRebalance(){ qDepRebalanceRow(1); }
 function qDepAutoIf(){
   qDepBalSync();
-  var cnt = 0;
-  for (var k = 1; k <= 12; k++){ var e2 = $('q_dp' + k + 'a'); if (e2 && e2.value) cnt++; }
+  var cnt = 0, firstDate = '';
+  for (var k = 1; k <= 12; k++){ var e3 = $('q_dp' + k + 'a'); if (e3 && e3.value) { cnt++; if (!firstDate) { var dEl3 = $('q_dp' + k + 'd'); if (dEl3) firstDate = dEl3.value; } } }
   if (!cnt) return;
-  var f = qDepFigures(); if (!f) return;
-  var dp1 = parseFloat(($('q_dp1a') || {}).value || '');
-  if (dp1 > 0){ var fEl2 = $('q_depFirst'); if (fEl2) fEl2.value = dp1; }
-  var hasDn = (dp1 > 0 && dp1 < f.tot) || (f.dn > 0 && f.dn < f.tot);
-  var payRows = hasDn ? cnt - 1 : cnt;
-  if (payRows >= 1 && payRows <= 12){
-    var nEl = $('q_depAskN'); if (nEl) nEl.value = String(payRows);
-    var dEl2 = $('q_dp' + (hasDn ? 2 : 1) + 'd');
-    if (dEl2 && dEl2.value){ var sdEl = $('q_depAskDate'); if (sdEl) sdEl.value = dEl2.value; }
-  }
+  var nEl6 = $('q_depAskN'); if (nEl6) nEl6.value = String(cnt);
+  var sdEl6 = $('q_depAskDate'); if (sdEl6 && firstDate) sdEl6.value = firstDate;
   qDepAsk();
 }
 function qDepSample(){ qDepAuto(); }
