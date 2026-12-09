@@ -31,6 +31,8 @@
   .fuin { font-size:13px; font-weight:700; padding:6px 8px; border:none; border-radius:8px; min-height:38px; background:#2470c2; color:#fff; color-scheme:dark; }
   .fubtn { background:#7b4fc9; color:#fff; border:none; border-radius:999px; font-size:13px; font-weight:700; padding:8px 14px; min-height:38px; cursor:pointer; }
   .fubtn:disabled { opacity:.6; }
+  .fuclear { background:#fff; color:#b03a2e; border:1px solid #b03a2e; border-radius:999px; font-size:13px; font-weight:700; padding:8px 12px; min-height:38px; cursor:pointer; }
+  .fuclear:disabled { opacity:.6; }
   .tags { display:flex; flex-direction:column; gap:6px; align-items:flex-end; }
   .chip { color:#fff; font-size:12px; font-weight:700; padding:4px 9px; border-radius:999px; white-space:nowrap; }
   .chip.new { background:#2470c2; } .chip.rs { background:#e07b24; }
@@ -95,7 +97,7 @@
 <body>
 <div class="wrap">
   <h1>☀️ Morning Board — Thursday, December 10, 2026</h1>
-  <div class="updated">Updated 12:04 AM ET · 2 appointments</div>
+  <div class="updated">Updated 12:07 AM ET · 2 appointments</div>
   <div class="nav">
   <a href="https://sebastianlinks.com/hotlist/" target="_blank" rel="noopener noreferrer">🔥 HOTLIST</a>
   <a href="https://sebastianlinks.com/board/" target="_blank" rel="noopener noreferrer">🗂️ Board</a>
@@ -144,7 +146,7 @@
     <div class="ca">CA: Eli Flores</div>
     <div class="money">💲 Mortgage $517/mo · Bal $28,438.95 · Price $13,765.31 @47% · Comm ~$1,295.34</div>
     <div class="flag">CB2 blank — price not landed</div>
-    <div class="furow"><span class="fuinfo">🔁 FU Sat Dec 5 · 9:30 AM</span><input type="datetime-local" class="fuin" data-rid="c-gomez-1204" value="2026-12-05T09:30" aria-label="Follow-up date and time for Mario Gomez / Lilien Fuentes"><button type="button" class="fubtn" data-rid="c-gomez-1204">Set FU</button></div>
+    <div class="furow"><span class="fuinfo">🔁 FU Sat Dec 5 · 9:30 AM</span><input type="datetime-local" class="fuin" data-rid="c-gomez-1204" value="2026-12-05T09:30" aria-label="Follow-up date and time for Mario Gomez / Lilien Fuentes"><button type="button" class="fubtn" data-rid="c-gomez-1204">Set FU</button><button type="button" class="fuclear" data-rid="c-gomez-1204">Clear</button></div>
   </div>
   <div class="tags"><select class="stsel" data-rid="c-gomez-1204" aria-label="Status for Mario Gomez / Lilien Fuentes"><option value="" selected disabled hidden>Status</option><option value="NEW">NEW</option><option value="RS">RS</option><option value="RS SET">RS SET</option><option value="FU">FU</option><option value="FU ST">FU ST</option><option value="SOLD">SOLD</option><option value="NA">NA</option><option value="NO">NO</option><option value="NO GO">NO GO</option><option value="NQ">NQ</option></select><span class="dt">MTG</span><span class="dt state">FL</span><a class="cf" href="https://sebastianlinks.com/casefile/?c=c-gomez-1204" target="_blank" rel="noopener noreferrer">📂 Case file</a></div>
 </div>
@@ -358,6 +360,37 @@ document.querySelectorAll('.fubtn').forEach(function(btn){
               if(sel){ setSel(sel,'FU ST'); saveLocal(rid,'FU ST'); persistStatus(rid,'FU ST'); }
             }
             setTimeout(function(){ btn.textContent='Set FU'; },2200);
+          })
+          .catch(function(){ btn.disabled=false; btn.textContent='✗ failed'; });
+      })
+      .catch(function(){ btn.disabled=false; btn.textContent='✗ failed'; });
+  });
+});
+// ===== FUCLEAR_V1 (Sebastian 2026-12-09): clear ALL the FU date + time on a
+// lead from /am — wipes fuDate/fuTime/taskDue/taskTitle on the cloud record.
+document.querySelectorAll('.fuclear').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var rid=btn.getAttribute('data-rid'); if(!rid) return;
+    var wrap=btn.closest?btn.closest('.furow'):null;
+    var inp=wrap?wrap.querySelector('.fuin'):null;
+    btn.disabled=true; btn.textContent='Clearing…';
+    fetch(BCFG.url+'/rest/v1/script_clients?select=data&client_id=eq.'+encodeURIComponent(rid),{headers:headers()})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(rows){
+        var rec=(rows&&rows[0]&&rows[0].data)?rows[0].data:null;
+        if(!rec){ btn.disabled=false; btn.textContent='✗ no record'; return; }
+        rec.fuDate=''; rec.fuTime=''; rec.taskDue=''; rec.taskTitle='';
+        rec._upd=Date.now();
+        var body=[{client_id:rid,data:rec,updated_at:new Date(rec._upd).toISOString()}];
+        fetch(BCFG.url+'/rest/v1/script_clients?on_conflict=client_id',{method:'POST',headers:headers({'Prefer':'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify(body)})
+          .then(function(r){
+            btn.disabled=false;
+            if(!r.ok){ btn.textContent='✗ failed'; return; }
+            btn.textContent='✓ cleared';
+            if(inp) inp.value='';
+            if(wrap){ var lab=wrap.querySelector('.fuinfo'); if(lab) lab.textContent='🔁 FU not set'; }
+            if(window.AMSYNC){ AMSYNC.rows[rid]=rec; AMSYNC.touched[rid]=Date.now(); }
+            setTimeout(function(){ btn.style.display='none'; },900);
           })
           .catch(function(){ btn.disabled=false; btn.textContent='✗ failed'; });
       })
