@@ -583,7 +583,8 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
     <option value="qWalkHtml()">✉️ EMAIL OUT</option>
     <option value="qStopayHtml()">✉️ SI DEJAS DE PAGAR</option>
     <option value="qIntroHtml()">📧 INTRO</option>
-    <option value="qSitioHtml()">🌐 SU SITIO PERSONAL</option>
+    <option value="qSitioHtml()">🌐 MI PERFIL — EMAIL</option>
+    <option value="qSmsHtml()">💬 MI PERFIL — SMS</option>
     <option value="qFuCortoHtml()">📧 FU CORTO — GERENTE DE CASO</option>
     <option value="qResearchHtml()">🔎 RESEARCH LINX LEGAL</option>
     <option value="qReviewsHtml()">⭐ REVIEWS / BBB</option>
@@ -2515,6 +2516,7 @@ window.__qDocRender = function(kind, L){
   if (kind === 'stopay') return qStopayBuild(L);
   if (kind === 'intro') return qIntroBuild(L);
   if (kind === 'sitio') return qSitioBuild(L);
+  if (kind === 'sms') return qSmsBuild(L);
   if (kind === 'research') return qResearchBuild(L);
   if (kind === 'reviews') return qReviewsBuild(L);
   if (kind === 'fucorto') return qFuCortoBuild(L);
@@ -3720,20 +3722,20 @@ function qSitioBuild(L){
   var siteUrl = 'https://sebastianlinks.com/' + slug + '/';
   var T = en ? {
     greet: 'Hi',
-    p1: 'I made you a personal site, just for you. It shows what the timeshare should have told you before signing.',
-    vtitle: 'Your very own site',
+    p1: 'I made your personal profile. It shows what the timeshare should have told you before signing.',
+    vtitle: 'Your profile',
     vsub: 'You can change the numbers and save them. The site keeps your changes.',
-    watch: '&#127760; OPEN MY SITE',
+    watch: '&#127760; OPEN MY PROFILE',
     close: 'Take your time looking at it, and tell me what you think.',
     sign: 'Best regards',
     subj: 'What they should have told you first',
     note: 'Copy the formatted email and paste it into your Gmail (sebastian.short@linxlegal.com). Nothing is sent automatically — review before sending.'
   } : {
     greet: 'Hola',
-    p1: 'Le hice un sitio personal, solo para usted. Ahí está lo que el timeshare debió decirle antes de firmar.',
-    vtitle: 'Su sitio personal',
+    p1: 'Le hice su perfil personal. Ahí está lo que el timeshare debió decirle antes de firmar.',
+    vtitle: 'Su perfil',
     vsub: 'Puede cambiar los números y guardarlos. El sitio guarda sus cambios.',
-    watch: '&#127760; ABRIR MI SITIO',
+    watch: '&#127760; ABRIR MI PERFIL',
     close: 'Mírelo con calma y me dice qué piensa.',
     sign: 'Un abrazo',
     subj: 'Lo que debieron decirle antes de firmar',
@@ -3749,8 +3751,8 @@ function qSitioBuild(L){
   e += '</td></tr>';
   e += '<tr><td style="padding:19px 30px;background:#f7f9fa;border-top:1px solid #e5ebed;font-size:13px;color:#536a72;line-height:1.55;">Sebastian Short<br><b>Senior Case Builder · Linx Legal Inc.</b><br><a href="mailto:sebastian.short@linxlegal.com" style="color:#1f7a8c;">sebastian.short@linxlegal.com</a> &nbsp;·&nbsp; (689) 326-8754<br><a href="https://investiganos.com/" style="color:#1f7a8c;">investiganos.com</a></td></tr>';
   e += '</table></td></tr></table>';
-  var h = '<!DOCTYPE html><html lang="' + (en ? 'en' : 'es') + '"><head><meta charset="utf-8"><title>' + 'SU SITIO — ' + escH(cur.name) + '</title></head><body style="margin:0;padding:20px 8px;background:#f2f5f6;font-family:Arial,Helvetica,sans-serif;color:#23323b;">';
-  h += '<div ' + QDOC_BAR + '><b>' + (en ? '&#127760; YOUR SITE' : '&#127760; SU SITIO') + '</b><span style="font-size:13px">' + (en ? 'To: ' : 'Para: ') + '<input id="emTo" value="' + escH(cur.email || '') + '" style="padding:5px;border-radius:4px;border:none;min-width:210px"> ' + (en ? 'Subject: ' : 'Asunto: ') + '<input id="emSubj" value="' + escH(T.subj) + '" style="padding:5px;border-radius:4px;border:none;min-width:300px"></span>' +
+  var h = '<!DOCTYPE html><html lang="' + (en ? 'en' : 'es') + '"><head><meta charset="utf-8"><title>' + 'MI PERFIL — ' + escH(cur.name) + '</title></head><body style="margin:0;padding:20px 8px;background:#f2f5f6;font-family:Arial,Helvetica,sans-serif;color:#23323b;">';
+  h += '<div ' + QDOC_BAR + '><b>' + (en ? '&#127760; MY PROFILE' : '&#127760; MI PERFIL') + '</b><span style="font-size:13px">' + (en ? 'To: ' : 'Para: ') + '<input id="emTo" value="' + escH(cur.email || '') + '" style="padding:5px;border-radius:4px;border:none;min-width:210px"> ' + (en ? 'Subject: ' : 'Asunto: ') + '<input id="emSubj" value="' + escH(T.subj) + '" style="padding:5px;border-radius:4px;border:none;min-width:300px"></span>' +
     '<button ' + QDOC_BTN + ' onclick="inCopy(this)">&#128203; COPY FORMATTED EMAIL</button>' +
     '<button ' + QDOC_BTN + ' onclick="inGmail()">&#9993;&#65039; OPEN IN GMAIL</button>' +
     qDocToggleBtn('sitio', en) +
@@ -3760,6 +3762,40 @@ function qSitioBuild(L){
   h += '<scr' + 'ipt>' +
     'function inCopy(b){ var n = document.getElementById("eml"); try { navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([n.innerHTML], { type: "text/html" }), "text/plain": new Blob([n.innerText], { type: "text/plain" }) })]).then(function(){ b.textContent = "✅ COPIADO"; }); } catch (err){ var r = document.createRange(); r.selectNode(n); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); b.textContent = "✅ COPIADO"; } }' +
     'function inGmail(){ var to = document.getElementById("emTo").value, su = document.getElementById("emSubj").value, tx = document.getElementById("eml").innerText; window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + encodeURIComponent(su) + "&body=" + encodeURIComponent(tx), "_blank"); }' +
+    '</scr' + 'ipt>';
+  h += qDocToggleJs(en);
+  h += '</body></html>';
+  return h;
+}
+function qSmsHtml(){
+  if (!cur){ alert('Selecciona un cliente primero.'); return; }
+  qDocOpen(qSmsBuild(qDocDefLang()));
+}
+/* SMS_V1 (Sebastian, 2026-12-08): texto corto con el enlace de MI PERFIL del cliente,
+   listo para copiar y pegar en un mensaje de texto. Mismo visor de documentos. */
+function qSmsBuild(L){
+  var en = (L === 'en');
+  var first = qWalkFirst();
+  var slug = (typeof _cpManifest !== 'undefined' && _cpManifest && _cpManifest[cur.id]) || cpSlugFallback();
+  var siteUrl = 'https://sebastianlinks.com/' + slug + '/';
+  var msg = en
+    ? 'Hi ' + first + ', I made your personal profile: ' + siteUrl + ' — it shows what the timeshare should have told you before signing. You can change the numbers and save them.'
+    : 'Hola ' + first + ', le hice su perfil personal: ' + siteUrl + ' — ahí está lo que el timeshare debió decirle antes de firmar. Puede cambiar los números y guardarlos.';
+  var note = en ? 'Copy the text and paste it into your text message. Nothing is sent automatically.'
+                : 'Copia el texto y pégalo en tu mensaje de texto. Nada se envía automáticamente.';
+  var e = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f6;"><tr><td align="center" style="padding:24px 8px;"><table role="presentation" width="640" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(20,50,60,.10);font-family:Arial,Helvetica,sans-serif;">';
+  e += '<tr><td style="background:#1a5968;padding:22px 30px;"><div style="font-size:25px;font-weight:800;color:#ffffff;">Linx Legal</div><div style="font-size:13px;color:#bfe3ea;">' + (en ? 'Text message — copy and paste' : 'Mensaje de texto — copiar y pegar') + '</div></td></tr>';
+  e += '<tr><td style="padding:26px 30px;font-size:16px;color:#23323b;line-height:1.65;"><p style="margin:0;">' + escH(msg) + '</p></td></tr>';
+  e += '</table></td></tr></table>';
+  var h = '<!DOCTYPE html><html lang="' + (en ? 'en' : 'es') + '"><head><meta charset="utf-8"><title>' + 'SMS MI PERFIL — ' + escH(cur.name) + '</title></head><body style="margin:0;padding:20px 8px;background:#f2f5f6;font-family:Arial,Helvetica,sans-serif;color:#23323b;">';
+  h += '<div ' + QDOC_BAR + '><b>' + (en ? '&#128172; SMS — MY PROFILE' : '&#128172; SMS — MI PERFIL') + '</b><span style="font-size:13px">' + (en ? 'To: ' : 'Para: ') + '<input id="emTo" value="' + escH(cur.email || '') + '" style="padding:5px;border-radius:4px;border:none;min-width:210px"> ' + '<input id="emSubj" value="" type="hidden"></span>' +
+    '<button ' + QDOC_BTN + ' onclick="inCopy(this)">&#128203; ' + (en ? 'COPY TEXT' : 'COPIAR TEXTO') + '</button>' +
+    qDocToggleBtn('sms', en) +
+    qDocRefreshBtn('sms', en) +
+    '<span style="font-size:12px;opacity:.85">' + note + '</span></div>';
+  h += '<div id="eml" contenteditable="true">' + e + '</div>';
+  h += '<scr' + 'ipt>' +
+    'function inCopy(b){ var n = document.getElementById("eml"); try { navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([n.innerHTML], { type: "text/html" }), "text/plain": new Blob([n.innerText], { type: "text/plain" }) })]).then(function(){ b.textContent = "✅ COPIADO"; }); } catch (err){ var r = document.createRange(); r.selectNode(n); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); b.textContent = "✅ COPIADO"; } }' +
     '</scr' + 'ipt>';
   h += qDocToggleJs(en);
   h += '</body></html>';
