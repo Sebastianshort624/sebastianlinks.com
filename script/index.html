@@ -416,7 +416,7 @@
   .eodbtn{font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.22);cursor:pointer;letter-spacing:.08em;opacity:.72;font-family:inherit;transition:all .15s ease}
 .eodbtn:hover{opacity:.92}
 .eodbtn.on{opacity:1;box-shadow:0 0 0 2px #fffdf8,0 0 0 4px #111827}
-</style>
+#q_depbox{display:none !important}</style>
 <style>
 @media screen {
 /* SIDEDOCK_V2 (Sebastian 2026-11-20): the bar is a SKINNY dock on the LEFT side - top of the screen fully clear */
@@ -5187,7 +5187,7 @@ function qSync(c){
   })();
   $('q_paym').value = c ? (c.paymethod || 'hfd') : 'hfd'; var dmEl = $('q_downm'); if (dmEl) dmEl.value = c ? (c.downMethod || 'ach') : 'ach'; // DEFAULT_UCFS_V1 (Sebastian, 2026-11-12): default financing is UCFS, not ACH
   qFmoMode();
-  $('q_fapr').value = (c && c.fapr > 0) ? c.fapr : 19.99; $('q_fmo').value = (c && c.fmo > 0) ? Math.min(c.fmo, 48) : 36; // FMO_CAP48_V1: stored 54/60 clamps to 48
+  $('q_fapr').value = (c && c.fapr != null && c.fapr !== '') ? c.fapr : 19.99; $('q_fmo').value = (c && c.fmo > 0) ? Math.min(c.fmo, 48) : 36; // FMO_CAP48_V1: stored 54/60 clamps to 48
   if (!$('q_fmo').value) $('q_fmo').value = '36';
   $('q_pmt').value = c ? (c.pmtmo || '') : '';
   $('q_downt').value = c ? (c.downt || 'dol') : 'dol';
@@ -5242,6 +5242,26 @@ function qSync(c){
   var ms3 = $('q3_mfshared'); if (ms3) ms3.checked = !!(seed3 && seed3.mfShared);
   qNCButtons();
   qRecalc();
+  // PANEL RESTORE (2026-12-09): load sub-passes (qFmoMode/qRecalc) can clobber the financing
+  // fields with defaults from the previously viewed record. Re-assert THIS record's own
+  // values LAST, then recompute once, so the panel always opens on the record's real terms.
+  if (c){
+    if (c.fee) $('q_fee').value = c.fee;
+    $('q_paym').value = c.paymethod || 'hfd'; var dmR = $('q_downm'); if (dmR) dmR.value = c.downMethod || 'ach';
+    var fmR = $('q_fmo'); if (fmR){ var want = (c.fmo > 0) ? Math.min(c.fmo, 48) : 36; var has = false; for (var oi = 0; oi < fmR.options.length; oi++) if (parseInt(fmR.options[oi].value, 10) === want) has = true; if (!has){ var op = document.createElement('option'); op.value = want; op.textContent = want; fmR.appendChild(op); } fmR.value = want; }
+    $('q_fapr').value = (c.fapr != null && c.fapr !== '') ? c.fapr : 19.99;
+    $('q_down').value = c.down || '';
+    window.__depPmt = null;
+    // Deed-back: back-fill the pad input from the record's own fee (lista + pad + $299 + MF cycles)
+    // so the recalc's DB formula reproduces the stored fee instead of dropping the pad.
+    if (typeof qIsDB === 'function' && qIsDB() && c.fee > 0 && c.sheetFee > 0){
+      var cycA = (typeof qDbCycAmt === 'function') ? (qDbCycAmt() || 0) : 0;
+      var padTot = c.fee - c.sheetFee - 299 - cycA;
+      var pcEl = $('q_padcomm');
+      if (pcEl && padTot >= 0 && padTot % 2 === 0) pcEl.value = padTot / 2;
+    }
+    qRecalc();
+  }
   qFinSnap = qFinCapture();
   qSaveState('💾 Datos guardados SOLO en este navegador (local). NO se sincroniza con Pipeline CRM.');
   qAuditRender();
