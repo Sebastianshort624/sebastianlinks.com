@@ -604,6 +604,7 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
     <option value="fu">🔁 Nueva cita — confirmación</option>
     <option value="doc">📄 Documento enviado — revisar juntos</option>
     <option value="gracias">🙏 Gracias por su tiempo</option>
+    <option value="split6040">💰 DESCUENTO HOY — SPLIT 60/40 (con números de la cotización)</option>
   </select><button type="button" class="cfchip" id="textCopyBtn" onclick="qTextCopy()" style="display:none;font-weight:800">📋 COPIAR TEXTO</button><a id="textSmsBtn" href="#" style="display:none;font-weight:800;font-size:13.5px;color:#0D547A;margin-left:10px">📱 ABRIR EN SMS</a></div>
   <div class="cfbar-row" id="textOutRow" style="display:none"><textarea id="textOut" rows="3" style="flex:1;width:100%;padding:8px;font-family:inherit;font-size:14px;border:1px solid #9ca3af;border-radius:6px;background:#fff"></textarea></div>
 </div>
@@ -2179,11 +2180,48 @@ function dispoLoad(){
     var resort = ((cur && cur.resort) || '').replace(/\s*[-\u2013]\s*SIN VERIFICAR/gi, '').trim();
     return tpl.replace(/\{Nombre\}/g, qTextFirstNames()).replace(/\{CA\}/g, ca).replace(/\{Resort\}/g, resort);
   }
+  /* TEXTSPLIT6040_V1 (Sebastian, 2026-12-09): version TEXTO del correo DESCUENTO HOY — SPLIT 60/40,
+     con los numeros reales del panel: precio anterior = cur.fee, precio de hoy = q_fee del panel,
+     enganche = q_down, mensualidad = la misma del panel (__depPmt si hay plan de cuotas, si no amort). */
+  function qTextSplit6040(){
+    if (typeof cur === 'undefined' || !cur) return '';
+    qRecalc();
+    var en = cur.lang === 'en';
+    var feeNow = qNum('q_fee');
+    if (!(feeNow > 0)) return '';
+    var feeWas = (+cur.fee > feeNow) ? +cur.fee : 0;
+    var fmt0 = function(v){ return '$' + Math.round(v).toLocaleString('en-US'); };
+    var first = qTextFirstNames();
+    var resort = ((cur.resort || '') + '').replace(/\s*[-\u2013]\s*SIN VERIFICAR/gi, '').trim();
+    var downRaw = qNum('q_down');
+    var down = ($('q_downt') && $('q_downt').value === 'pct') ? feeNow * downRaw / 100 : downRaw;
+    var bal = Math.max(0, feeNow - down);
+    var fmo = qNum('q_fmo'), fapr = qNum('q_fapr');
+    var mo = 0;
+    if (bal > 0 && fmo > 0){ mo = (typeof window !== 'undefined' && window.__depPmt > 0) ? window.__depPmt : amort(bal, fapr, fmo); }
+    var L = [];
+    if (en){
+      L.push('Hi ' + first + '. Good news: I got your price down today' + (resort ? ' on your ' + resort + ' case' : '') + '.');
+      L.push(feeWas > 0 ? ('Your price was ' + fmt0(feeWas) + ' and today it is ' + fmt0(feeNow) + '.') : ('Your price today is ' + fmt0(feeNow) + '.'));
+      L.push('To cut it this much, we adjusted the split of any money recovered from the developer: it was 70/30 (70% to you, 30% to the company) and now it is 60/40 (60% to you, 40% to the company). The company takes more if money is recovered, and that is what pays for today\u2019s discount.');
+      L.push('Keep in mind: that refund money is not guaranteed. The sure savings is today\u2019s discount.');
+      if (bal > 0 && mo > 0) L.push('And you can pay it like this: ' + fmt0(down) + ' down today and ' + fmtC(mo) + '/month x ' + fmo + ' months.');
+      else L.push('And it is paid in full today: ' + fmt0(feeNow) + '.');
+    } else {
+      L.push('Hola ' + first + '. Les tengo buenas noticias: logre bajar su precio hoy' + (resort ? ' en su caso de ' + resort : '') + '.');
+      L.push(feeWas > 0 ? ('Su precio era ' + fmt0(feeWas) + ' y hoy queda en ' + fmt0(feeNow) + '.') : ('Su precio de hoy queda en ' + fmt0(feeNow) + '.'));
+      L.push('Para poder bajarlo asi, ajustamos el reparto del dinero que se recupere del desarrollador: antes era 70/30 (70% para ustedes y 30% para la compania) y ahora queda 60/40 (60% para ustedes y 40% para la compania). La compania toma mas si se recupera algo, y por eso puede bajar tanto su precio hoy.');
+      L.push('Ojo: ese dinero de reembolso no es garantizado. El ahorro seguro es el descuento de hoy.');
+      if (bal > 0 && mo > 0) L.push('Y lo pueden pagar asi: ' + fmt0(down) + ' de enganche hoy y ' + fmtC(mo) + '/mes x ' + fmo + ' meses.');
+      else L.push('Y queda pagado por completo hoy: ' + fmt0(feeNow) + '.');
+    }
+    return L.join('\n\n');
+  }
   function qTextPick(sel){
     var key = sel.value; sel.value = '';
     var row = $('textOutRow'), out = $('textOut'), cp = $('textCopyBtn'), sms = $('textSmsBtn');
-    if (!key || !TEXT_TEMPLATES_V1[key]){ if (row) row.style.display = 'none'; if (cp) cp.style.display = 'none'; if (sms) sms.style.display = 'none'; return; }
-    var txt = qTextFill(TEXT_TEMPLATES_V1[key]);
+    if (!key || (!TEXT_TEMPLATES_V1[key] && key !== 'split6040')){ if (row) row.style.display = 'none'; if (cp) cp.style.display = 'none'; if (sms) sms.style.display = 'none'; return; }
+    var txt = (key === 'split6040') ? (qTextSplit6040() || '\u26a0\ufe0f Pon el precio ya rebajado en el panel de precio primero \u2014 este texto usa los n\u00fameros reales de tu cotizaci\u00f3n.') : qTextFill(TEXT_TEMPLATES_V1[key]);
     if (out) out.value = txt;
     if (row) row.style.display = '';
     if (cp) cp.style.display = '';
