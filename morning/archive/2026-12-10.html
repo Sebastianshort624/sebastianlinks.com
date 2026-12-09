@@ -20,6 +20,7 @@
   .mstat.sold { background:#1e9e57; } .mstat.na { background:#b03a2e; }
   .mstat.no { background:#5d6d7e; } .mstat.nogo { background:#7b1113; }
   .mstat.nq { background:#8a8f94; } .mstat.rsnew { background:#0e7c86; }
+  .mstatsel { appearance:none; -webkit-appearance:none; border:none; cursor:pointer; font-family:inherit; text-align:center; }
   .main { flex:1; min-width:0; }
   .client { font-size:16px; font-weight:600; line-height:1.3; }
   .client a { color:#0b5cad; text-decoration:none; }
@@ -97,7 +98,7 @@
 <body>
 <div class="wrap">
   <h1>☀️ Morning Board — Thursday, December 10, 2026</h1>
-  <div class="updated">Updated 12:07 AM ET · 2 appointments</div>
+  <div class="updated">Updated 12:09 AM ET · 2 appointments</div>
   <div class="nav">
   <a href="https://sebastianlinks.com/hotlist/" target="_blank" rel="noopener noreferrer">🔥 HOTLIST</a>
   <a href="https://sebastianlinks.com/board/" target="_blank" rel="noopener noreferrer">🗂️ Board</a>
@@ -128,7 +129,7 @@
   <div class="strip">💰 Estimated commission (price = 47% of payoff + admin): <b>$53,938.62</b> across 69 records<br>🛠 Systems check: <b>139 exceptions open</b></div>
   
   <div class="card">
-  <div class="time">9:30 AM<span class="mstat fu" title="Morning status — frozen for the day">FU</span></div>
+  <div class="time">9:30 AM<select class="mstat mstatsel fu" data-rid="c-garcia-1202" aria-label="Morning status for Clara e Garcia / Ramon Polanco Polanco" title="Morning status — tap to edit"><option value="NEW">NEW</option><option value="RS">RS</option><option value="RS SET">RS SET</option><option value="FU" selected>FU</option><option value="FU SET">FU SET</option><option value="FU ST">FU ST</option><option value="SOLD">SOLD</option><option value="NA">NA</option><option value="NO">NO</option><option value="NO GO">NO GO</option><option value="NQ">NQ</option><option value="RS-NEW">RS-NEW</option></select></div>
   <div class="main">
     <div class="phones">📞 <a href="tel:+13475743987">347-574-3987</a> · <a href="tel:+13473495170">347-349-5170</a></div>
     <div class="client"><a href="https://sebastianlinks.com/casefile/?c=c-garcia-1202" target="_blank" rel="noopener noreferrer">Clara e Garcia / Ramon Polanco Polanco</a> 🇪🇸</div>
@@ -139,7 +140,7 @@
   </div>
   <div class="tags"><select class="stsel" data-rid="c-garcia-1202" aria-label="Status for Clara e Garcia / Ramon Polanco Polanco"><option value="" selected disabled hidden>Status</option><option value="NEW">NEW</option><option value="RS">RS</option><option value="RS SET">RS SET</option><option value="FU">FU</option><option value="FU ST">FU ST</option><option value="SOLD">SOLD</option><option value="NA">NA</option><option value="NO">NO</option><option value="NO GO">NO GO</option><option value="NQ">NQ</option></select><span class="dt">MTG</span><span class="dt state">NY</span><a class="cf" href="https://sebastianlinks.com/casefile/?c=c-garcia-1202" target="_blank" rel="noopener noreferrer">📂 Case file</a></div>
 </div><div class="card">
-  <div class="time">9:30 PM<span class="mstat rsset" title="Morning status — frozen for the day">FU SET</span></div>
+  <div class="time">9:30 PM<select class="mstat mstatsel rsset" data-rid="c-gomez-1204" aria-label="Morning status for Mario Gomez / Lilien Fuentes" title="Morning status — tap to edit"><option value="NEW">NEW</option><option value="RS">RS</option><option value="RS SET">RS SET</option><option value="FU">FU</option><option value="FU SET" selected>FU SET</option><option value="FU ST">FU ST</option><option value="SOLD">SOLD</option><option value="NA">NA</option><option value="NO">NO</option><option value="NO GO">NO GO</option><option value="NQ">NQ</option><option value="RS-NEW">RS-NEW</option></select></div>
   <div class="main">
     <div class="phones">📞 <a href="tel:+17866915505">786-691-5505</a> · <a href="tel:+17865165571">786-516-5571</a></div>
     <div class="client"><a href="https://sebastianlinks.com/casefile/?c=c-gomez-1204" target="_blank" rel="noopener noreferrer">Mario Gomez / Lilien Fuentes</a> 🇪🇸</div>
@@ -174,6 +175,22 @@ document.querySelectorAll('.stsel').forEach(function(sel){
   fetch(BCFG.url+'/rest/v1/board_state?select=client_key,status_override',{headers:headers()}).then(function(r){ return r.ok?r.json():[]; }).then(function(rows){
     var byKey={}; rows.forEach(function(rw){ byKey[rw.client_key]=rw.status_override; });
     document.querySelectorAll('.stsel').forEach(function(sel){ var rid=sel.getAttribute('data-rid'); var ov=rid?byKey[rid]:null; var v=ov?FROM_OVR[ov]:null; if(v){ if(v==='RS'&&sel.value==='RS SET') return; setSel(sel,v); saveLocal(rid,v); } });
+  }).catch(function(){});
+})();
+var MCLS={'NEW':'new','RS':'rs','RS SET':'rsset','FU':'fu','FU SET':'rsset','FU ST':'fust','SOLD':'sold','NA':'na','NO':'no','NO GO':'nogo','NQ':'nq','RS-NEW':'rsnew'};
+// ===== MSTAT_EDIT_V1 (Sebastian 2026-12-09): the LEFT (morning/original)
+// column is editable right on /am. The choice is stored in board_state as
+// 'mstat:<rid>:<PAGE_DATE>'; the board builder folds it into the frozen
+// morning_status file, so the page, the file, LAP and CB count all agree.
+function persistMstat(rid,v){ var body={client_key:'mstat:'+rid+':'+PAGE_DATE,status_override:v,updated_at:new Date().toISOString()};
+  fetch(BCFG.url+'/rest/v1/board_state?on_conflict=client_key',{method:'POST',headers:headers({'Prefer':'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify(body)}).catch(function(){}); }
+function setMsel(sel,v){ sel.value=v; sel.className='mstat mstatsel '+(MCLS[v]||'new'); }
+document.querySelectorAll('.mstatsel').forEach(function(sel){
+  sel.addEventListener('change',function(){ var rid=sel.getAttribute('data-rid'); if(!rid||!sel.value) return; setMsel(sel,sel.value); persistMstat(rid,sel.value); });
+});
+(function(){
+  fetch(BCFG.url+'/rest/v1/board_state?select=client_key,status_override&client_key=like.mstat:*',{headers:headers()}).then(function(r){ return r.ok?r.json():[]; }).then(function(rows){
+    rows.forEach(function(rw){ var ck=rw.client_key||''; if(ck.indexOf('mstat:')!==0) return; if(ck.slice(-(PAGE_DATE.length+1))!==':'+PAGE_DATE) return; var rid=ck.slice(6, ck.length-PAGE_DATE.length-1); var v=rw.status_override; if(!rid||!v) return; var sel=document.querySelector('.mstatsel[data-rid="'+rid+'"]'); if(sel) setMsel(sel,v); });
   }).catch(function(){});
 })();
 var dgo=document.getElementById('dgo');
