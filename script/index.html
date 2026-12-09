@@ -857,8 +857,8 @@ sideApply();
   <label class="qf">ANTICIPO <span><select id="q_downt" onchange="qRecalc()" style="padding:4px;font-size:0.95em;font-family:inherit;"><option value="dol">$</option><option value="pct">%</option></select> <input id="q_down" type="number" min="0" oninput="qDownManual=true;qRecalc();qDepAutoIf()" style="width:90px"></span></label>
   <div class="qsm" id="q_downpct" style="font-weight:700;color:#0b3d91"></div>
   <label class="qf">PAGO/MES <input id="q_pmt" type="number" min="0" oninput="qRecalc()"></label>
-  <label class="qf">APR FINANC. % <input id="q_fapr" type="number" min="0" oninput="qRecalc()"></label>
-  <label class="qf"><span id="q_fmolab">MESES FINANC.</span> <select id="q_fmo" onchange="qRecalc()"><!-- FMO_PIF_V1 (Sebastian 2026-11-09): short PIF terms 1-6 --><option value="1">1 MONTH PIF</option><option value="2">2 MO PIF</option><option value="3">3 MO</option><option value="4">4 MO</option><option value="5">5 MO</option><option value="6">6</option><option value="12">12</option><option value="18">18</option><option value="24">24</option><option value="30">30</option><option value="36" selected>36</option><option value="42">42</option><option value="48">48</option></select></label>
+  <label class="qf" id="q_faprLab">APR FINANC. % <input id="q_fapr" type="number" min="0" oninput="qRecalc()"></label>
+  <label class="qf"><span id="q_fmolab">MESES FINANC.</span> <select id="q_fmo" onchange="qRecalc();qDepMonthsSync()"><!-- FMO_PIF_V1 (Sebastian 2026-11-09): short PIF terms 1-6 --><option value="1">1 MONTH PIF</option><option value="2">2 MO PIF</option><option value="3">3 MO</option><option value="4">4 MO</option><option value="5">5 MO</option><option value="6">6</option><option value="12">12</option><option value="18">18</option><option value="24">24</option><option value="30">30</option><option value="36" selected>36</option><option value="42">42</option><option value="48">48</option></select></label>
   <div class="qout">
     <div id="q_ccrow" style="display:none">Cargo tarjeta (3%) <b id="q_ccfee">—</b></div>
     <div>Total <b id="q_ftot">—</b></div>
@@ -881,19 +881,19 @@ sideApply();
     <div>Comisión lista el <b id="q_cdate">—</b></div>
   </div>
   <div id="q_depbox" style="display:none;margin-top:10px">
-    <div class="qsec" style="margin-top:0">PLAN PAGADO COMPLETO — CUOTAS EN EFECTIVO</div>\n    <div style="margin:2px 0 8px;padding:8px;border:2px solid #0D547A;border-radius:6px"><div style="font-size:1.05em">Tu saldo empieza en <b id="q_depBal">$0</b> <span class="qsm">(el total menos el anticipo de arriba)</span></div><div style="margin-top:6px">¿Cuántos pagos? <input type="number" id="q_depAskN" min="1" max="12" value="12" style="width:64px" onchange="qDepAsk()"> · ¿Empezando en qué fecha? <input type="date" id="q_depAskDate" onchange="qDepAsk()"> <b id="q_depTerm" style="color:#0D547A"></b></div></div>
-    <label class="qf">PORCIÓN 1 <span><input type="date" id="q_dp1d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp1a" min="0" oninput="qRecalc();qAutoSave()" style="width:90px"></span></label>
-    <label class="qf">PORCIÓN 2 <span><input type="date" id="q_dp2d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp2a" min="0" oninput="qRecalc();qAutoSave()" style="width:90px"></span></label>
-    <label class="qf">PORCIÓN 3 <span><input type="date" id="q_dp3d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp3a" min="0" oninput="qRecalc();qAutoSave()" style="width:90px"></span></label>
-    <label class="qf">PORCIÓN 4 <span><input type="date" id="q_dp4d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp4a" min="0" oninput="qRecalc();qAutoSave()" style="width:90px"></span></label>
-    <label class="qf">PORCIÓN 5 <span><input type="date" id="q_dp5d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp5a" min="0" oninput="qRecalc();qAutoSave()" style="width:90px"></span></label>
-    <label class="qf">PORCIÓN 6 <span><input type="date" id="q_dp6d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp6a" min="0" oninput="qRecalc();qAutoSave()" style="width:90px"></span></label>
-    <label class="qf">PORCIÓN 7 <span><input type="date" id="q_dp7d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp7a" min="0" oninput="qRecalc();qAutoSave()" style="width:90px"></span></label>
-    <label class="qf">PORCIÓN 8 <span><input type="date" id="q_dp8d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp8a" min="0" oninput="qRecalc();qAutoSave()" style="width:90px"></span></label>
-    <label class="qf">PORCIÓN 9 <span><input type="date" id="q_dp9d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp9a" min="0" oninput="qRecalc();qAutoSave()" style="width:90px"></span></label>
-    <label class="qf">PORCIÓN 10 <span><input type="date" id="q_dp10d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp10a" min="0" oninput="qRecalc();qAutoSave()" style="width:90px"></span></label>
-    <label class="qf">PORCIÓN 11 <span><input type="date" id="q_dp11d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp11a" min="0" oninput="qRecalc();qAutoSave()" style="width:90px"></span></label>
-    <label class="qf">PORCIÓN 12 <span><input type="date" id="q_dp12d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp12a" min="0" oninput="qRecalc();qAutoSave()" style="width:90px"></span></label>
+    <div class="qsec" style="margin-top:0">PLAN PAGADO COMPLETO — CUOTAS EN EFECTIVO</div>\n    <div style="margin:2px 0 8px;padding:8px;border:2px solid #0D547A;border-radius:6px"><div style="font-size:1.05em">Tu saldo empieza en <b id="q_depBal">$0</b> <span class="qsm">(el total menos el anticipo de arriba)</span></div><div style="margin-top:6px">Primer pago: $<input type="number" id="q_depFirst" min="0" style="width:100px" onchange="qDepAsk()"> <span class="qsm">(como TÚ lo pongas — el resto se suma parejo hasta el total; vacío = el anticipo de arriba)</span></div><div style="margin-top:6px">¿Cuántos pagos? <input type="number" id="q_depAskN" min="1" max="12" value="12" style="width:64px" onchange="qDepAsk()"> · ¿Empezando en qué fecha? <input type="date" id="q_depAskDate" onchange="qDepAsk()"> <b id="q_depTerm" style="color:#0D547A"></b></div></div>
+    <label class="qf">PORCIÓN 1 <span><input type="date" id="q_dp1d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp1a" min="0" oninput="qRecalc();qAutoSave();qDepRebalance()" style="width:90px"></span></label>
+    <label class="qf">PORCIÓN 2 <span><input type="date" id="q_dp2d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp2a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(2)" style="width:90px"></span></label>
+    <label class="qf">PORCIÓN 3 <span><input type="date" id="q_dp3d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp3a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(3)" style="width:90px"></span></label>
+    <label class="qf">PORCIÓN 4 <span><input type="date" id="q_dp4d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp4a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(4)" style="width:90px"></span></label>
+    <label class="qf">PORCIÓN 5 <span><input type="date" id="q_dp5d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp5a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(5)" style="width:90px"></span></label>
+    <label class="qf">PORCIÓN 6 <span><input type="date" id="q_dp6d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp6a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(6)" style="width:90px"></span></label>
+    <label class="qf">PORCIÓN 7 <span><input type="date" id="q_dp7d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp7a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(7)" style="width:90px"></span></label>
+    <label class="qf">PORCIÓN 8 <span><input type="date" id="q_dp8d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp8a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(8)" style="width:90px"></span></label>
+    <label class="qf">PORCIÓN 9 <span><input type="date" id="q_dp9d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp9a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(9)" style="width:90px"></span></label>
+    <label class="qf">PORCIÓN 10 <span><input type="date" id="q_dp10d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp10a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(10)" style="width:90px"></span></label>
+    <label class="qf">PORCIÓN 11 <span><input type="date" id="q_dp11d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp11a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(11)" style="width:90px"></span></label>
+    <label class="qf">PORCIÓN 12 <span><input type="date" id="q_dp12d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp12a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(12)" style="width:90px"></span></label>
     <div class="qsm" style="margin:6px 0">Las porciones salen de la pregunta de arriba: el saldo se reparte PAREJO entre los pagos, uno al mes, al 0% de interés — la suma es el total exacto. Edita montos y fechas a mano cuando quieras.</div>Las cuotas son al 0% de interés: la suma es el total exacto.</div>
     <div class="qsm" id="q_deptot" style="font-weight:700"></div>
   </div>
@@ -1116,15 +1116,23 @@ function qDepFigures(){
   if (!(dnF > 0)) dnF = 0; if (dnF > totF) dnF = totF;
   return { tot: totF, dn: dnF, bal: Math.round((totF - dnF) * 100) / 100 };
 }
+function qDepFirstVal(f){
+  var fv = parseFloat(($('q_depFirst') || {}).value || '');
+  if (fv > 0) return Math.min(fv, f.tot);
+  return f.dn;
+}
 function qDepBalSync(){
   var f = qDepFigures(); var el = $('q_depBal'); if (!el) return;
-  el.textContent = f ? fmtD(f.bal) : '$0';
+  el.textContent = f ? fmtD(Math.round((f.tot - qDepFirstVal(f)) * 100) / 100) : '$0';
 }
 function qDepAsk(){
   qDepBalSync();
   var f = qDepFigures(); if (!f) return;
+  var firstA = qDepFirstVal(f);
+  var balA = Math.round((f.tot - firstA) * 100) / 100;
+  var fEl = $('q_depFirst'); if (fEl) fEl.value = firstA > 0 ? firstA : '';
   var nA = parseInt(($('q_depAskN') || {}).value || '12', 10); if (!(nA >= 1 && nA <= 12)) nA = 12;
-  if (f.dn > 0 && f.dn < f.tot && nA > 11){ nA = 11; var nEl2 = $('q_depAskN'); if (nEl2) nEl2.value = '11'; }
+  if (firstA > 0 && firstA < f.tot && nA > 11){ nA = 11; var nEl2 = $('q_depAskN'); if (nEl2) nEl2.value = '11'; }
   var d0 = ($('q_ddate') || {}).value || '';
   var base = d0 ? new Date(d0 + 'T12:00:00') : new Date(); base.setHours(0, 0, 0, 0);
   var s0 = ($('q_depAskDate') || {}).value || '';
@@ -1133,15 +1141,56 @@ function qDepAsk(){
   var isoD = function(dt){ return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); };
   var addM = function(dt, m){ return new Date(dt.getFullYear(), dt.getMonth() + m, dt.getDate()); };
   var rowsA = [];
-  if (f.dn > 0 && f.dn < f.tot) rowsA.push({ a: f.dn, d: isoD(base) });
-  if (f.bal > 0){
-    var b = Math.floor(f.bal / nA * 100) / 100, ac = 0;
-    for (var i = 0; i < nA; i++){ var am = (i === nA - 1) ? Math.round((f.bal - ac) * 100) / 100 : b; ac += am; rowsA.push({ a: am, d: isoD(addM(start, i)) }); }
+  if (firstA > 0 && firstA < f.tot) rowsA.push({ a: firstA, d: isoD(base) });
+  else if (firstA >= f.tot && f.tot > 0) rowsA.push({ a: f.tot, d: isoD(base) });
+  if (balA > 0 && firstA < f.tot){
+    var b = Math.floor(balA / nA * 100) / 100, ac = 0;
+    for (var i = 0; i < nA; i++){ var am = (i === nA - 1) ? Math.round((balA - ac) * 100) / 100 : b; ac += am; rowsA.push({ a: am, d: isoD(addM(start, i)) }); }
   }
   if (rowsA.length > 12) rowsA = rowsA.slice(0, 12);
   for (var k2 = 1; k2 <= 12; k2++){ var aE = $('q_dp' + k2 + 'a'), dE = $('q_dp' + k2 + 'd'); var rwA = rowsA[k2 - 1]; if (aE) aE.value = rwA ? rwA.a : ''; if (dE) dE.value = rwA ? rwA.d : ''; }
+  var fmEl = $('q_fmo'), pmEl = $('q_paym');
+  if (fmEl && pmEl && (pmEl.value === 'ach' || pmEl.value === 'cc')){ for (var oi = 0; oi < fmEl.options.length; oi++){ if (fmEl.options[oi].value === String(nA)) { fmEl.value = String(nA); break; } } }
   var tEl = $('q_depTerm');
-  if (tEl) tEl.textContent = f.bal > 0 ? ('\u2192 ' + nA + (nA === 1 ? ' mes' : ' meses') + ' \u00b7 \u00faltimo pago ' + isoD(addM(start, nA - 1))) : '';
+  if (tEl) tEl.textContent = balA > 0 ? ('\u2192 ' + nA + (nA === 1 ? ' mes' : ' meses') + ' \u00b7 \u00faltimo pago ' + isoD(addM(start, nA - 1))) : '';
+  qRecalc(); qAutoSave();
+}
+function qDepRebalance(){
+  var f = qDepFigures(); if (!f) return;
+  var firstR = parseFloat(($('q_dp1a') || {}).value || '');
+  if (!(firstR > 0) || firstR >= f.tot) return;
+  var cnt = 0;
+  for (var k = 2; k <= 12; k++){ var e = $('q_dp' + k + 'a'); if (e && e.value) cnt++; }
+  if (!cnt) return;
+  var fEl3 = $('q_depFirst'); if (fEl3) fEl3.value = firstR;
+  var nEl3 = $('q_depAskN'); if (nEl3) nEl3.value = String(cnt);
+  var sdEl3 = $('q_depAskDate'); var d2El = $('q_dp2d'); if (sdEl3 && d2El && d2El.value) sdEl3.value = d2El.value;
+  qDepAsk();
+}
+function qDepMonthsSync(){
+  var pmEl2 = $('q_paym'), fmEl2 = $('q_fmo'); if (!pmEl2 || !fmEl2) return;
+  if (!(pmEl2.value === 'ach' || pmEl2.value === 'cc')) return;
+  var f = qDepFigures(); if (!f) return;
+  var nEl4 = $('q_depAskN'); if (nEl4) nEl4.value = fmEl2.value;
+  qDepAsk();
+}
+function qDepRebalanceRow(k){
+  var f = qDepFigures(); if (!f) return;
+  var firstR2 = parseFloat(($('q_dp1a') || {}).value || '') || 0;
+  var edited = parseFloat(($('q_dp' + k + 'a') || {}).value || '');
+  if (!(edited > 0)) return;
+  var others = [];
+  for (var i2 = 2; i2 <= 12; i2++){ if (i2 === k) continue; var e2 = $('q_dp' + i2 + 'a'); if (e2 && e2.value) others.push(i2); }
+  var payCount = others.length + 1;
+  var nEl5 = $('q_depAskN'); if (nEl5) nEl5.value = String(Math.min(payCount, 12));
+  var fmEl3 = $('q_fmo'), pmEl3 = $('q_paym');
+  if (fmEl3 && pmEl3 && (pmEl3.value === 'ach' || pmEl3.value === 'cc')){ for (var oi2 = 0; oi2 < fmEl3.options.length; oi2++){ if (fmEl3.options[oi2].value === String(payCount)) { fmEl3.value = String(payCount); break; } } }
+  qDepBalSync();
+  if (!others.length) return;
+  var rem = Math.round((f.tot - firstR2 - edited) * 100) / 100;
+  if (rem < 0) rem = 0;
+  var b2 = Math.floor(rem / others.length * 100) / 100, ac2 = 0;
+  for (var j2 = 0; j2 < others.length; j2++){ var am2 = (j2 === others.length - 1) ? Math.round((rem - ac2) * 100) / 100 : b2; ac2 += am2; var oe = $('q_dp' + others[j2] + 'a'); if (oe) oe.value = am2; }
   qRecalc(); qAutoSave();
 }
 function qDepAuto(){ qDepAsk(); }
@@ -1151,7 +1200,9 @@ function qDepAutoIf(){
   for (var k = 1; k <= 12; k++){ var e2 = $('q_dp' + k + 'a'); if (e2 && e2.value) cnt++; }
   if (!cnt) return;
   var f = qDepFigures(); if (!f) return;
-  var hasDn = (f.dn > 0 && f.dn < f.tot);
+  var dp1 = parseFloat(($('q_dp1a') || {}).value || '');
+  if (dp1 > 0){ var fEl2 = $('q_depFirst'); if (fEl2) fEl2.value = dp1; }
+  var hasDn = (dp1 > 0 && dp1 < f.tot) || (f.dn > 0 && f.dn < f.tot);
   var payRows = hasDn ? cnt - 1 : cnt;
   if (payRows >= 1 && payRows <= 12){
     var nEl = $('q_depAskN'); if (nEl) nEl.value = String(payRows);
@@ -4954,19 +5005,24 @@ function qDbTouch(){ qDbFeeKey = null; } // FIELDSUBMIT_V1 (Sebastian, 2026-11-2
 function qDbCycN(){ return Math.max(0, Math.round(qNum('q_dbcyc') || 0)); }
 function qDbCycAmt(){ var n = qDbCycN(); if (!n) return 0; var mf = qNum('q_mf'), esc = qNum('q_esc') || 8, s = 0; for (var k = 0; k < n; k++) s += mf * Math.pow(1 + esc / 100, k); return Math.round(s); }
 function qFmoMode(){
-  // FMO_CAP48_V1 (Sebastian, 2026-11-08): financing months NEVER above 48 — the option list is
-  // capped here and any stored/current value above 48 clamps to 48 instead of staying selectable.
+  // FMO_CAP48_V1 + DEP_Q_V2 (Sebastian, 2026-12-08): ACH o CC = SIN INTERES — la tasa desaparece
+  // y los meses van de 1 a 14 para que pueda experimentar con los meses.
   var pm = $('q_paym'), fm = $('q_fmo'); if (!pm || !fm) return;
-  var lab = $('q_fmolab'); if (lab) lab.textContent = 'MESES FINANC.';
-  if (fm.getAttribute('data-mode') === 'm') return;
+  var lab = $('q_fmolab');
+  var cash = (pm.value === 'ach' || pm.value === 'cc');
+  var aprLab = $('q_faprLab'); if (aprLab) aprLab.style.display = cash ? 'none' : '';
+  if (cash){ var fa0 = $('q_fapr'); if (fa0) fa0.value = ''; }
+  var mode = cash ? 'cash' : 'm';
+  if (lab) lab.textContent = cash ? 'MESES' : 'MESES FINANC.';
+  if (fm.getAttribute('data-mode') === mode) return;
   var curV = parseInt(fm.value || '0', 10);
-  if (curV > 48) curV = 48;
-  var opts = [6, 12, 18, 24, 30, 36, 42, 48];
+  var opts = cash ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] : [6, 12, 18, 24, 30, 36, 42, 48];
+  if (!cash && curV > 48) curV = 48;
   var h = '';
   for (var i = 0; i < opts.length; i++) h += '<option value="' + opts[i] + '">' + opts[i] + '</option>';
   fm.innerHTML = h;
-  fm.value = opts.indexOf(curV) >= 0 ? String(curV) : '36';
-  fm.setAttribute('data-mode', 'm');
+  fm.value = opts.indexOf(curV) >= 0 ? String(curV) : (cash ? '12' : '36');
+  fm.setAttribute('data-mode', mode);
 }
 function qPaymChange(){ qDownManual = false; var pm = $('q_paym'); if (pm && (pm.value === 'inhouse' || pm.value === 'ucfs')){ var fa = $('q_fapr'); if (fa) fa.value = 19.99; } qFmoMode(); qRecalc(); }
 function qSync(c){
