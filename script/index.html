@@ -822,6 +822,12 @@ sideApply();
   </div></div>
   <div class="cpanel cpanel-fee" id="ds-fee">
   <div class="qsec" style="margin-top:0">💰 MI FEE Y PAGOS</div>
+<style>
+/* FEESPLIT_V1 (Sebastian, 2026-12-08): the fee panel is cut vertically down the middle — PRICE on the left, PAYMENTS on the right */
+#feeSplit{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media (max-width:950px){#feeSplit{grid-template-columns:1fr}}
+</style>
+<div id="feeSplit"><div id="feeLeft">
   <div id="q_sheetfeebox" style="display:none;background:#fef2f2;border:1px solid #f0b4b4;border-radius:6px;padding:10px 12px;margin-bottom:10px">
     <div class="qsec" style="margin-top:0;color:#b91c1c">🔴 FEE DEED-BACK — DESDE LA HOJA PRE-CALL</div>
     <label class="qf">PRECIO DE LA LISTA (MÍN) <input id="q_sheetfee" type="number" min="0" oninput="qDbTouch();qRecalc()"></label>
@@ -880,7 +886,7 @@ sideApply();
     <label class="qf">FECHA 1ER PAGO <input id="q_pdate" type="date" onchange="qRecalc()"></label>
     <div>Comisión lista el <b id="q_cdate">—</b></div>
   </div>
-  <div id="q_depbox" style="display:none;margin-top:10px">
+  </div><div id="feeRight"><div id="q_depbox" style="display:none;margin-top:10px">
     <div class="qsec" style="margin-top:0">PLAN PAGADO COMPLETO — CUOTAS EN EFECTIVO</div>\n    <div style="margin:2px 0 8px;padding:8px;border:2px solid #0D547A;border-radius:6px"><div style="font-size:1.05em">Tu saldo empieza en <b id="q_depBal">$0</b> <span class="qsm">(el total menos el anticipo de arriba)</span></div><div style="margin-top:6px">Down payment: <select id="q_depFirstT" onchange="qDepAsk()" style="padding:4px;font-family:inherit"><option value="dol">$</option><option value="pct">%</option></select> <input type="number" id="q_depFirst" min="0" style="width:100px" onchange="qDepAsk()"> <b id="q_depFirstEq" style="color:#0D547A"></b> <span class="qsm">(como TÚ lo pongas — el resto se suma parejo hasta el total; vacío = el anticipo de arriba)</span></div><div style="margin-top:6px">¿Cuántos pagos? <input type="number" id="q_depAskN" min="1" max="12" value="12" style="width:64px" onchange="qDepAsk()"> · ¿Empezando en qué fecha? <input type="date" id="q_depAskDate" onchange="qDepAsk()"> <b id="q_depTerm" style="color:#0D547A"></b></div></div>
     <label class="qf"><span id="q_dp1lab">PORCIÓN 1</span> <span><input type="date" id="q_dp1d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp1a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(1)" style="width:90px"></span></label>
     <label class="qf"><span id="q_dp2lab">PORCIÓN 2</span> <span><input type="date" id="q_dp2d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp2a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(2)" style="width:90px"></span></label>
@@ -899,6 +905,7 @@ sideApply();
     <div class="qsm" id="q_deptot" style="font-weight:700"></div>
     <div id="q_depTally" style="font-weight:800;font-size:1.02em;margin:4px 0;color:#15803d"></div>
   </div>
+  </div></div>
 
 
   </div>
