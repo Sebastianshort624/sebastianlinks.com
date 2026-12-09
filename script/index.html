@@ -858,7 +858,7 @@ sideApply();
   <div class="qsm" id="q_downpct" style="font-weight:700;color:#0b3d91"></div>
   <label class="qf">PAGO/MES <input id="q_pmt" type="number" min="0" oninput="qRecalc()"></label>
   <label class="qf" id="q_faprLab">APR FINANC. % <input id="q_fapr" type="number" min="0" oninput="qRecalc()"></label>
-  <label class="qf"><span id="q_fmolab">MESES FINANC.</span> <select id="q_fmo" onchange="qRecalc();qDepMonthsSync()"><!-- FMO_PIF_V1 (Sebastian 2026-11-09): short PIF terms 1-6 --><option value="1">1 MONTH PIF</option><option value="2">2 MO PIF</option><option value="3">3 MO</option><option value="4">4 MO</option><option value="5">5 MO</option><option value="6">6</option><option value="12">12</option><option value="18">18</option><option value="24">24</option><option value="30">30</option><option value="36" selected>36</option><option value="42">42</option><option value="48">48</option></select></label>
+  <label class="qf"><span id="q_fmolab">MESES FINANC.</span> <select id="q_fmo" onchange="window.__depPmt=null;qRecalc();qDepMonthsSync()"><!-- FMO_PIF_V1 (Sebastian 2026-11-09): short PIF terms 1-6 --><option value="1">1 MONTH PIF</option><option value="2">2 MO PIF</option><option value="3">3 MO</option><option value="4">4 MO</option><option value="5">5 MO</option><option value="6">6</option><option value="12">12</option><option value="18">18</option><option value="24">24</option><option value="30">30</option><option value="36" selected>36</option><option value="42">42</option><option value="48">48</option></select></label>
   <div class="qout">
     <div id="q_ccrow" style="display:none">Cargo tarjeta (3%) <b id="q_ccfee">—</b></div>
     <div>Total <b id="q_ftot">—</b></div>
@@ -881,7 +881,7 @@ sideApply();
     <div>Comisión lista el <b id="q_cdate">—</b></div>
   </div>
   <div id="q_depbox" style="display:none;margin-top:10px">
-    <div class="qsec" style="margin-top:0">PLAN PAGADO COMPLETO — CUOTAS EN EFECTIVO</div>\n    <div style="margin:2px 0 8px;padding:8px;border:2px solid #0D547A;border-radius:6px"><div style="font-size:1.05em">Tu saldo empieza en <b id="q_depBal">$0</b> <span class="qsm">(el total menos el anticipo de arriba)</span></div><div style="margin-top:6px">Down payment: $<input type="number" id="q_depFirst" min="0" style="width:100px" onchange="qDepAsk()"> <span class="qsm">(como TÚ lo pongas — el resto se suma parejo hasta el total; vacío = el anticipo de arriba)</span></div><div style="margin-top:6px">¿Cuántos pagos? <input type="number" id="q_depAskN" min="1" max="12" value="12" style="width:64px" onchange="qDepAsk()"> · ¿Empezando en qué fecha? <input type="date" id="q_depAskDate" onchange="qDepAsk()"> <b id="q_depTerm" style="color:#0D547A"></b></div></div>
+    <div class="qsec" style="margin-top:0">PLAN PAGADO COMPLETO — CUOTAS EN EFECTIVO</div>\n    <div style="margin:2px 0 8px;padding:8px;border:2px solid #0D547A;border-radius:6px"><div style="font-size:1.05em">Tu saldo empieza en <b id="q_depBal">$0</b> <span class="qsm">(el total menos el anticipo de arriba)</span></div><div style="margin-top:6px">Down payment: <select id="q_depFirstT" onchange="qDepAsk()" style="padding:4px;font-family:inherit"><option value="dol">$</option><option value="pct">%</option></select> <input type="number" id="q_depFirst" min="0" style="width:100px" onchange="qDepAsk()"> <b id="q_depFirstEq" style="color:#0D547A"></b> <span class="qsm">(como TÚ lo pongas — el resto se suma parejo hasta el total; vacío = el anticipo de arriba)</span></div><div style="margin-top:6px">¿Cuántos pagos? <input type="number" id="q_depAskN" min="1" max="12" value="12" style="width:64px" onchange="qDepAsk()"> · ¿Empezando en qué fecha? <input type="date" id="q_depAskDate" onchange="qDepAsk()"> <b id="q_depTerm" style="color:#0D547A"></b></div></div>
     <label class="qf">PORCIÓN 1 <span><input type="date" id="q_dp1d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp1a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(1)" style="width:90px"></span></label>
     <label class="qf">PORCIÓN 2 <span><input type="date" id="q_dp2d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp2a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(2)" style="width:90px"></span></label>
     <label class="qf">PORCIÓN 3 <span><input type="date" id="q_dp3d" onchange="qRecalc();qAutoSave()"> <input type="number" id="q_dp3a" min="0" oninput="qRecalc();qAutoSave();qDepRebalanceRow(3)" style="width:90px"></span></label>
@@ -1118,7 +1118,11 @@ function qDepFigures(){
 }
 function qDepFirstVal(f){
   var fv = parseFloat(($('q_depFirst') || {}).value || '');
-  if (fv > 0) return Math.min(fv, f.tot);
+  if (fv > 0){
+    // DEP_Q_V6: the plan down payment is HIS choice — a % of the total or a $ amount he edits
+    if (($('q_depFirstT') || {}).value === 'pct') return Math.min(Math.round(f.tot * fv / 100), f.tot);
+    return Math.min(fv, f.tot);
+  }
   return f.dn;
 }
 function qDepBalSync(){
@@ -1133,7 +1137,14 @@ function qDepAsk(){
   var f = qDepFigures(); if (!f) return;
   var downA = qDepFirstVal(f);
   var balA = Math.round((f.tot - downA) * 100) / 100;
-  var fEl = $('q_depFirst'); if (fEl) fEl.value = downA > 0 ? downA : '';
+  var pctMode = (($('q_depFirstT') || {}).value === 'pct');
+  var fEl = $('q_depFirst'); if (fEl && !pctMode) fEl.value = downA > 0 ? downA : '';
+  var eqEl = $('q_depFirstEq'); if (eqEl) eqEl.textContent = downA > 0 ? ('= ' + (pctMode ? fmtD(downA) : (Math.round(downA / f.tot * 1000) / 10) + '% del total')) : '';
+  // DEP_Q_V6: HIS down (% or $) becomes THE anticipo of the whole page — synced into
+  // ANTICIPO as a $ amount and marked manual, so no auto-down rule can overwrite it.
+  var qdEl = $('q_down'); if (qdEl) qdEl.value = downA > 0 ? downA : '';
+  var qtEl = $('q_downt'); if (qtEl) qtEl.value = 'dol';
+  qDownManual = true;
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var isoD = function(dt){ return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2); };
   var ddEl = $('q_ddate'); if (ddEl) ddEl.value = isoD(today); // down payment DUE TODAY
@@ -1152,6 +1163,7 @@ function qDepAsk(){
   if (fmEl && pmEl && (pmEl.value === 'ach' || pmEl.value === 'cc')){ for (var oi = 0; oi < fmEl.options.length; oi++){ if (fmEl.options[oi].value === String(nA)) { fmEl.value = String(nA); break; } } }
   var tEl = $('q_depTerm');
   if (tEl) tEl.textContent = balA > 0 ? ('\u2192 ' + nA + (nA === 1 ? ' mes' : ' meses') + ' \u00b7 \u00faltimo pago ' + isoD(addD(start, 30 * (nA - 1)))) : '';
+  window.__depPmt = balA > 0 ? Math.round(balA / nA * 100) / 100 : null; // DEP_Q_V6: PAGO/MES follows the plan
   qRecalc(); qAutoSave();
 }
 function qDepAuto(){ qDepAsk(); }
@@ -1186,7 +1198,7 @@ function qDepAutoIf(){
   qDepBalSync();
   var cnt = 0, firstDate = '';
   for (var k = 1; k <= 12; k++){ var e3 = $('q_dp' + k + 'a'); if (e3 && e3.value) { cnt++; if (!firstDate) { var dEl3 = $('q_dp' + k + 'd'); if (dEl3) firstDate = dEl3.value; } } }
-  if (!cnt) return;
+  if (!cnt){ window.__depPmt = null; return; }
   var nEl6 = $('q_depAskN'); if (nEl6) nEl6.value = String(cnt);
   var sdEl6 = $('q_depAskDate'); if (sdEl6 && firstDate) sdEl6.value = firstDate;
   qDepAsk();
@@ -5004,7 +5016,7 @@ function qFmoMode(){
   fm.value = opts.indexOf(curV) >= 0 ? String(curV) : (cash ? '12' : '36');
   fm.setAttribute('data-mode', mode);
 }
-function qPaymChange(){ qDownManual = false; var pm = $('q_paym'); if (pm && (pm.value === 'inhouse' || pm.value === 'ucfs')){ var fa = $('q_fapr'); if (fa) fa.value = 19.99; } qFmoMode(); qRecalc(); }
+function qPaymChange(){ window.__depPmt = null; qDownManual = false; var pm = $('q_paym'); if (pm && (pm.value === 'inhouse' || pm.value === 'ucfs')){ var fa = $('q_fapr'); if (fa) fa.value = 19.99; } qFmoMode(); qRecalc(); }
 function qSync(c){
   if (c && c.id) dbPriceHealById(c); // DBPRICE_HEAL_V2: ninguna ruta de llenado muestra la lista en blanco si alguna copia la trae
   qDtype = (c && c.dtype === 'DB') ? 'DB' : 'MTG';
@@ -5380,13 +5392,13 @@ function qRecalc(){
   }
   var ftot = feeKnown && paym === 'cc' ? fee * 1.03 : fee;
   // ANTICIPO REQUERIDO por forma de pago (Sebastian 2026-10-29): UCFS $0 (opcional) / UGA 25%.
-  // Se auto-calcula en el campo ANTICIPO salvo que Sebastian lo haya tecleado el mismo.
+  // DEP_Q_V6: solo llena un ANTICIPO EN BLANCO — un valor que el puso (o que el record traia) NUNCA se sobrescribe.
   var downReq = null;
   if (feeKnown && paym === 'uga') downReq = Math.round(ftot * 0.25);
   if (!qDownManual){
     var dEl = $('q_down');
-    if (downReq !== null){ if (qNum('q_down') !== downReq || $('q_downt').value !== 'dol'){ dEl.value = downReq; $('q_downt').value = 'dol'; } qDownAutoVal = downReq; }
-    else if (qDownAutoVal !== null){ dEl.value = ''; qDownAutoVal = null; }
+    if (downReq !== null){ if (dEl.value === ''){ dEl.value = downReq; $('q_downt').value = 'dol'; qDownAutoVal = downReq; } }
+    else if (qDownAutoVal !== null && qNum('q_down') === qDownAutoVal){ dEl.value = ''; qDownAutoVal = null; }
   }
   // INHOUSE_AUTO_V1 (Sebastian, 2026-11-08) — SUPERSEDES the old in-house "30% a 48 meses" auto-down:
   // IN-HOUSE selected + ANTICIPO blank ⇒ auto-fill FLAT $299 (PRECIO TOTAL < $10,000) or $399
@@ -5404,12 +5416,15 @@ function qRecalc(){
   var depSum = 0, depCum = 0, dep25Date = '', depLastDate = '';
   for (var dpi3 = 1; dpi3 <= 12; dpi3++){ var da3 = qNum('q_dp' + dpi3 + 'a'); var dd3 = ($('q_dp' + dpi3 + 'd') || {}).value || ''; if (da3 > 0){ depSum += da3; depCum += da3; if (dd3){ if (!depLastDate || dd3 > depLastDate) depLastDate = dd3; if (!dep25Date && feeKnown && depCum >= ftot * 0.25) dep25Date = dd3; } } }
   var depBox = $('q_depbox'); if (depBox) depBox.style.display = ''; // Plan de cuotas visible SIEMPRE (MTG y deed-back; sirve para el anticipo y para pago completo) — Sebastian 2026-10-30
-  var dpctEl = $('q_downpct'); if (dpctEl) dpctEl.textContent = feeKnown ? ('Anticipo: 25% = ' + fmtD(Math.round(ftot * 0.25)) + ' · 30% = ' + fmtD(Math.round(ftot * 0.30))) : '';
+  var dpctEl = $('q_downpct'); if (dpctEl){ var drH = qNum('q_down'); var dnH = ($('q_downt').value === 'pct') ? Math.round(ftot * drH / 100) : drH; dpctEl.textContent = (feeKnown && drH > 0) ? ('Anticipo: ' + fmtD(dnH) + ' = ' + (ftot > 0 ? Math.round(dnH / ftot * 1000) / 10 : 0) + '% del total') : ''; }
   var depTotEl = $('q_deptot');
   if (depTotEl){ if (depSum > 0 && feeKnown){ var depFmt = function(s){ var pp = s.split('-'); return pp.length === 3 ? (parseInt(pp[1], 10) + '/' + parseInt(pp[2], 10) + '/' + pp[0]) : s; }; var depMsg = depSum >= ftot ? ('✅ PAGADO COMPLETO: porciones ' + fmtD(depSum) + ' de ' + fmtD(ftot) + (depLastDate ? ' — última porción el ' + depFmt(depLastDate) : '')) : ('Porciones: ' + fmtD(depSum) + ' de ' + fmtD(ftot) + ' · faltan ' + fmtD(ftot - depSum)); if (depLastDate){ var dw = (new Date(depLastDate + 'T12:00:00') - new Date()) / 604800000; if (dw > 24.3) depMsg += ' · ⚠️ la última cuota pasa de 24 semanas'; } depTotEl.textContent = depMsg; } else depTotEl.textContent = ''; }
   var downRaw = qNum('q_down');
   var down = $('q_downt').value === 'pct' ? ftot * downRaw / 100 : downRaw;
-  if (depSum > 0) down = Math.min(depSum, ftot); // las porciones SON el depósito (pagado completo directo, nunca UGA)
+  // DEP_Q_V6 (Sebastian, 2026-12-08): the porciones are the MONTHLY payments of the saldo now
+  // (the down payment sits above the plan, due today) — their sum must NEVER replace the
+  // anticipo here. The old rule (porciones = the deposit) made bal = the anticipo itself,
+  // so PAGO/MES was being calculated on the down payment instead of the saldo.
   $('q_down').style.border = (downReq !== null && feeKnown && !downRaw) ? '2px solid #d99a17' : '';
   var bal = feeKnown ? Math.max(0, ftot - down) : 0;
   var s10 = feeKnown && t10 !== null ? t10 - ftot : 0;
@@ -5461,7 +5476,13 @@ function qRecalc(){
   // the $334. The field locks read-only in this mode; to change the monthly, change MESES
   // FINANC. — the payment follows. The autosave then persists the derived value, healing the
   // saved record on the next save.
-  if (feeKnown && finNow && bal > 0 && fmo > 0){
+  if (feeKnown && window.__depPmt > 0 && bal > 0){
+    // DEP_Q_V6 (Sebastian, 2026-12-08): while the plan box is in use, PAGO/MES = saldo / meses
+    // DEL PLAN — never the UCFS/UGA amortized number. Cleared when he changes FORMA DE PAGO
+    // or MESES FINANC. by hand.
+    pmtEl.value = window.__depPmt; window.__qPmtMir = window.__depPmt; pmtEl.readOnly = true;
+    pmtEl.title = 'Del plan de cuotas: saldo / meses del plan. Cambia FORMA DE PAGO o MESES FINANC. para volver al calculo normal.';
+  } else if (feeKnown && finNow && bal > 0 && fmo > 0){
     var realP = Math.round(pmtF * 100) / 100;
     pmtEl.value = realP; window.__qPmtMir = realP; pmtEl.readOnly = true;
     pmtEl.title = 'Calculado: (precio \u2212 anticipo) @ APR financiamiento / meses. Para cambiar el pago, cambia MESES FINANC.';
