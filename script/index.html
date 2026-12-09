@@ -710,7 +710,7 @@ sideApply();
   <label class="qf">MF <input id="q_mf" type="number" min="0" oninput="qRecalc()"></label>
   <label class="qf">OTROS GASTOS <input id="q_ofees" type="number" min="0" value="0" oninput="qRecalc()"></label>
   <label class="qf">NOCHES <input id="q_nights" type="number" min="0" value="5" oninput="qNightsDef=false;qRecalc()"></label>
-  <label class="qf">$ POR NOCHE <input id="q_pnight" type="number" min="0" value="0" oninput="qRecalc()"></label>
+  <label class="qf">$ POR NOCHE <input id="q_pnight" type="number" min="0" value="0" readonly tabindex="-1" style="background:#eef2f7;color:#536a72" title="Calculado: costo total anual / noches"></label>
   <label class="qf mtgOnly">PLAZO (MESES) <input id="q_term" type="number" min="0" value="120" oninput="qTermDef=false;qRecalc()"></label>
   <label class="qf mtgOnly" style="color:#c62828;font-weight:700">SALDO (PAYOFF) <input id="q_payoff" type="number" min="0" oninput="qRecalc()" style="border:2px solid #c62828;color:#c62828;font-weight:700"></label>
   <label class="qf">ELEVACIÓN ANUAL % <input id="q_esc" type="number" min="0" oninput="qRecalc()"></label>
@@ -5196,6 +5196,7 @@ function qRecalc(){
   $('q_xtotyr').textContent = fmtD(totyr);
   var nightsV = qNightsDef ? 0 : qNum('q_nights'); // PNNIGHT_BASIS_V1 (2026-11-22): costo por noche SOLO con base real — las noches del registro o un NOCHES tecleado por Sebastian (qNightsDef=false). El default de despliegue (5) NUNCA es base: sin base registrada se omite (—), nunca se inventa.
   $('q_xnight').textContent = nightsV > 0 ? fmtC(totyr / nightsV) : '—'; try{ pnSync(); }catch(e){}
+  pnight = nightsV > 0 ? (totyr / nightsV) : 0; var pnBox = $('q_pnight'); if (pnBox) pnBox.value = pnight ? (Math.round(pnight * 100) / 100) : 0; // PNIGHT_CALC_V1 (Sebastian, 2026-12-08): $ POR NOCHE is SET CALCULATED — total yearly cost / NOCHES box. Never typed, never a dropdown.
   $('q_xpnightyr').textContent = (pnight > 0 && nightsV > 0) ? fmtC(pnight * nightsV) : '—';
   $('q_xmo10').textContent = fmtD(mo10);
   var xsEl = $('q_xsch'); if (xsEl) xsEl.textContent = mmo > 0 ? fmtD(mmo) + ' × ' + term + ' meses = ' + fmtD(mmo * term) : '—';
