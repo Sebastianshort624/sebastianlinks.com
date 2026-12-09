@@ -176,7 +176,7 @@
   .cschecks input { margin-right: 5px; transform: scale(1.15); }
   @media print {
     body { padding: 0; max-width: none; }
-    #pegbar, .calcside, .sideboxes, #lock, .cbar, .stage, .csprint, #clientSel, #clientSearch { display: none !important; }
+    #pegbar, .calcside, .sideboxes, #lock, .cbar, .stage, .csprint, #clientSel, #clientSearch, #qpToday, #qpRecent { display: none !important; }
     .coversheet { border: 1px solid #000; margin: 0; }
   }
   .qtasks label { display: block; font-size: 0.85em; margin-bottom: 7px; cursor: pointer; line-height: 1.4; }
@@ -664,6 +664,8 @@ sideApply();
 <div class="client-line" style="margin:2px 0 5px">Cliente: <input id="clientSearch" type="text" placeholder="🔎 Buscar por cualquier nombre (ej. Lazaro)…" style="padding:3px 6px;font-family:inherit;border-radius:6px;border:2px solid #111;background:#ffff00;color:#000;font-weight:700;min-width:220px" oninput="clientSearchGo(this.value,false)" onkeydown="if(event.key==='Enter'){clientSearchGo(this.value,true);event.preventDefault();}"> <select id="clientSel"><option value="">— seleccionar cliente —</option></select> <span id="clientSearchCt" style="margin-left:6px;color:#6b7280;font-size:.9em"></span>
 <button onclick="document.getElementById('s_impfile').click()" style="margin-left:8px;padding:3px 10px;font-size:0.85em;background:#0b3d91;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit">Importar JSON</button>
 <input type="file" id="s_impfile" accept=".json,application/json" style="display:none" onchange="importScriptClients(this)"></div>
+<div id="qpToday" style="margin:3px 0 2px"></div>
+<div id="qpRecent" style="margin:0 0 5px"></div>
 
 <!-- NUMBERED_LAYOUT_V1 (Sebastian 2026-11-25): his numbered order — 1 identity (ds-identity; the CONFIRMED banner renders inside ibL, attached above the name), 2 SITUACION ACTUAL x2 (ds-trapgrid), 3 COMISIÓN/FEE (ds-fee), 4 Hoja de cierre (coversheet), 5 NOTAS + DISPOSICION (notesSection) at the very bottom. (NOTESDOWN_V1 2026-11-29: Sebastian moved NOTAS/DISPOSICION way down and both current-situation panels up top.) -->
 <div id="ds-lead">
@@ -2326,6 +2328,7 @@ function pickClient(id){
   cur = c;
   if (!c){ $('cbar').style.display = 'none'; var bsx = $('barStrip'); if (bsx) bsx.style.display = 'none'; resetFills(); qSync(null); notesBadge(); return; }
   dbPriceHealById(c); // DBPRICE_HEAL_V2: la lista llena llega a la copia que SÍ se muestra
+  try{ qpRecentPush(c.id != null ? c.id : c.name); }catch(e){} // QUICKPICK_V1
   qSync(c); notesBadge(); dispoLoad(); soldRender(); try{ histTrackOpen(c); }catch(e){}
 }
 // CONFBANNER_V1 (Sebastian, 2026-11-19): confirmation status at the TOP of the case file, current as of 10 min before the appointment.
@@ -5956,6 +5959,77 @@ function clientSearchGo(q, force){
   var sel = document.getElementById('clientSel'); if (sel) sel.value = v;
   pickClient(v);
 }
+/* QUICKPICK_V1 (Sebastian, 2026-12-09): filas de acceso rápido bajo el buscador —
+   📅 HOY: clientes con cita hoy (appt de hoy + FU con fuDate de hoy), en orden de hora.
+   🕘 RECIENTES: los últimos 10 clientes abiertos (localStorage sl_recent). */
+var _qpMap = [];
+function qpFmtTime(hhmm){
+  if (!hhmm) return '';
+  var p = String(hhmm).split(':'); var h = +p[0], m = p[1] || '00';
+  var ap = h >= 12 ? 'PM' : 'AM'; var h12 = h % 12; if (h12 === 0) h12 = 12;
+  return h12 + ':' + m + ' ' + ap;
+}
+function qpTodayEntries(){
+  var now = new Date();
+  var mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][now.getMonth()];
+  var day = now.getDate();
+  var ymd = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  var cs = slClients(), out = [], seen = {};
+  var re = /(\w{3})[a-z]*\s+(\d{1,2})\s+(\d{1,2}):(\d{2})\s*(AM|PM)/i;
+  for (var i = 0; i < cs.length; i++){
+    var c = cs[i]; if (!c) continue;
+    var ps = String(c.pstatus || '').toUpperCase();
+    if (ps === 'NO' || ps === 'NG' || ps === 'NO GO') continue;
+    var v = (c.id != null ? c.id : c.name); if (seen[v]) continue;
+    var m = c.appt ? String(c.appt).match(re) : null;
+    if (m && m[1].toLowerCase() === mon.toLowerCase() && +m[2] === day){
+      var h = +m[3] % 12; if (m[5].toUpperCase() === 'PM') h += 12;
+      out.push({ v: v, name: c.name, t: String(h).padStart(2, '0') + ':' + m[4], fu: false });
+      seen[v] = 1; continue;
+    }
+    if (c.fuDate && String(c.fuDate).slice(0, 10) === ymd){
+      out.push({ v: v, name: c.name, t: c.fuTime || '', fu: true });
+      seen[v] = 1;
+    }
+  }
+  out.sort(function(a, b){ var x = a.t || '99:99', y = b.t || '99:99'; return x < y ? -1 : (x > y ? 1 : 0); });
+  return out;
+}
+function qpRecentGet(){ try { var r = JSON.parse(localStorage.getItem('sl_recent') || '[]'); return Array.isArray(r) ? r : []; } catch(e){ return []; } }
+function qpRecentPush(v){
+  if (v == null || v === '') return;
+  var r = qpRecentGet().filter(function(x){ return String(x) !== String(v); });
+  r.unshift(v); r = r.slice(0, 10);
+  try { localStorage.setItem('sl_recent', JSON.stringify(r)); } catch(e){}
+  qpRender();
+}
+function qpRecentClear(){ try { localStorage.removeItem('sl_recent'); } catch(e){} qpRender(); }
+function qpGo(i){ var v = _qpMap[i]; if (v == null) return; var sel = document.getElementById('clientSel'); if (sel) sel.value = v; pickClient(v); }
+function qpRender(){
+  var tEl = document.getElementById('qpToday'), rEl = document.getElementById('qpRecent');
+  if (!tEl || !rEl) return;
+  _qpMap = [];
+  var chip = 'display:inline-block;margin:0 5px 4px 0;padding:3px 10px;border-radius:12px;font-family:inherit;font-size:.85em;font-weight:700;cursor:pointer;';
+  var curV = (typeof cur !== 'undefined' && cur) ? (cur.id != null ? cur.id : cur.name) : null;
+  var tod = qpTodayEntries(), th = '', i, e;
+  for (i = 0; i < tod.length; i++){
+    e = tod[i]; _qpMap.push(e.v);
+    var lbl = (e.t ? qpFmtTime(e.t) + ' · ' : '') + e.name + (e.fu ? ' 🔁' : '');
+    th += '<button style="' + chip + 'background:#0b3d91;color:#fff;border:2px solid #0b3d91" onclick="qpGo(' + (_qpMap.length - 1) + ')">' + escH(lbl) + '</button>';
+  }
+  tEl.innerHTML = tod.length ? '<span style="font-weight:800;font-size:.85em;margin-right:4px">📅 HOY (' + tod.length + '):</span>' + th : '';
+  var cs = slClients(), byV = {}, j, cc;
+  for (j = 0; j < cs.length; j++){ cc = cs[j]; if (cc) byV[cc.id != null ? cc.id : cc.name] = cc; }
+  var rec = qpRecentGet(), rh = '', k, rc;
+  for (k = 0; k < rec.length; k++){
+    rc = byV[rec[k]]; if (!rc) continue;
+    _qpMap.push(rec[k]);
+    var on = String(rec[k]) === String(curV);
+    rh += '<button style="' + chip + 'background:' + (on ? '#ffff00' : '#fff') + ';color:#000;border:2px solid #111" onclick="qpGo(' + (_qpMap.length - 1) + ')">' + escH(rc.name) + '</button>';
+  }
+  rEl.innerHTML = rh ? '<span style="font-weight:800;font-size:.85em;margin-right:4px">🕘 RECIENTES:</span>' + rh + '<button style="background:none;border:none;color:#6b7280;font-size:.8em;cursor:pointer;font-family:inherit" onclick="qpRecentClear()">✕ limpiar</button>' : '';
+}
+try { document.addEventListener('DOMContentLoaded', function(){ try { qpRender(); } catch(e){} }); } catch(e){}
 function refreshClientSel(){
   var sel = document.getElementById('clientSel'), keep = sel.value, cs = slClients();
   sel.innerHTML = '<option value="">— seleccionar cliente —</option>';
