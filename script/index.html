@@ -1599,7 +1599,7 @@ function qMortgageVals(payoff, mmo, apr, term, verified){
   return { status: 'pending', months: 0, mmo: mmo, payoff: payoff };
 }
 // Per-contract price: service = payoff x pct (floored at the $3,500 Linx minimum) + admin ($299 < $10K service, else $399).
-function qPriceVals(payoff, pct){ var s = Math.max((payoff || 0) * pct / 100, 3500); var adm = s < 10000 ? 299 : 399; return { service: s, admin: adm, total: s + adm, manual: false }; }
+function qPriceVals(payoff, pct){ var s = Math.max((payoff || 0) * pct / 100, 3500); var adm = qAdminForService(s); return { service: s, admin: adm, total: s + adm, manual: false }; }
 function qContractCalc(which){ // which: 1, 2, 3
   var px = which === 1 ? 'q_' : 'q' + which + '_';
   var payoff = qNum(px + 'payoff'), mf = qNum(px + 'mf'), esc = qNum(px + 'esc') || 8;
@@ -2895,7 +2895,7 @@ function qQuoteBuild(L){
   // QUOTE_LAYOUT_V3 (Sebastian, 2026-11-12): pagina gris, hoja blanca, letra GRANDE, mas azul
   // claro, menos palabras y separacion clara entre NUESTRA PROPUESTA y OPCIONES DE PAGO.
   var isDBq = qIsDB() && !(payoff > 0);
-  var adminQ = isDBq ? 299 : (fee >= 10399 ? 399 : 299);
+  var adminQ = isDBq ? 299 : qAdminFor(fee); // ADMINAUTO_V1: deed-back admin stays $299 (lista + $299); mortgage tiers auto
   var ccQ = (paymQ === 'cc' && fee > 0) ? Math.round(fee * 3) / 100 : 0;
   var finQ = fee + ccQ;
   var subQ = Math.max(0, fee - adminQ);
@@ -4696,17 +4696,26 @@ function qTextsHtml(){
   qDocOpen(qTextsBuild());
 }
 function qTextsBuild(){
-  var BTN = 'style="background:#1a5968;color:#fff;border:none;border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px;margin-top:10px"';
-  var HD = 'style="font-size:16px;font-weight:700;color:#1a5968;margin:0 0 8px"';
-  var PRE = 'style="background:#edf5f6;border:1px solid #cfe0e3;border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.55;color:#23323b;white-space:pre-wrap;word-break:break-word;font-family:Arial,Helvetica,sans-serif;margin:0"';
-  function block(id, title, txt){
-    return '<div style="margin-bottom:26px"><div ' + HD + '>' + title + '</div>' +
+  // TEXTSOUT_PROMO_V1 style (Sebastian, 2026-12-10): HOY 0% stands out modestly — first,
+  // sky-blue #00b0ff accent, slightly larger title. Every other card is compact.
+  var BTN = 'style="background:#1a5968;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-weight:700;cursor:pointer;font-family:inherit;font-size:12px;margin-top:8px"';
+  var HD = 'style="font-size:13px;font-weight:700;color:#1a5968;margin:0 0 6px"';
+  var PRE = 'style="background:#edf5f6;border:1px solid #cfe0e3;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;color:#23323b;white-space:pre-wrap;word-break:break-word;font-family:Arial,Helvetica,sans-serif;margin:0"';
+  function block(id, title, txt, big){
+    if (big){
+      return '<div style="margin-bottom:22px;border:3px solid #00b0ff;border-radius:12px;padding:14px 16px;background:#eaf8ff"><div style="font-size:18px;font-weight:900;color:#000;margin:0 0 8px">' + title + '</div>' +
+        '<pre id="' + id + '" style="background:#fff;border:1px solid #00b0ff;border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.55;color:#23323b;white-space:pre-wrap;word-break:break-word;font-family:Arial,Helvetica,sans-serif;margin:0">' + escH(txt) + '</pre>' +
+        '<button style="background:#00b0ff;color:#000;border:none;border-radius:6px;padding:8px 16px;font-weight:800;cursor:pointer;font-family:inherit;font-size:14px;margin-top:10px" onclick="txCopy(\'' + id + '\',this)">&#128203; COPIAR TEXTO</button>' + '<button ' + BTN + ' onclick="txSent(this)">✔ YA LO ENVIÉ</button></div>';
+    }
+    return '<div style="margin-bottom:16px"><div ' + HD + '>' + title + '</div>' +
       '<pre id="' + id + '" ' + PRE + '>' + escH(txt) + '</pre>' +
       '<button ' + BTN + ' onclick="txCopy(\'' + id + '\',this)">&#128203; COPIAR TEXTO</button>' + '<button ' + BTN + ' onclick="txSent(this)">✔ YA LO ENVIÉ</button></div>';
   }
   var h = '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>TEXTS OUT — textos para RingCentral</title></head><body style="margin:0;padding:20px 8px;background:#f2f5f6;font-family:Arial,Helvetica,sans-serif;color:#23323b;">';
   h += '<div style="max-width:720px;margin:0 auto;">';
   h += '<div ' + QDOC_BAR + '><b>&#128172; TEXTS OUT</b><span style="font-size:12px;opacity:.85">Textos para pegar en RingCentral — se copian como texto plano, sin formato.</span></div>';
+  h += block('tx8', '🚀 HOY 0% INTERÉS 12 MESES — PLAZOS 12 A 48 MESES — ' + (typeof cur !== 'undefined' && cur ? escH(cur.name) : ''), qTextPromo48() || 'Selecciona un cliente primero para ver su texto HOY 0%', true);
+  h += block('tx9', '🔄 DESCUENTO HOY — SUBIMOS NUESTRO % (60/40) — ' + (typeof cur !== 'undefined' && cur ? escH(cur.name) : ''), qTextSplit6040() || 'Pon el precio ya rebajado en el panel primero — este texto usa los números reales de tu cotización');
   h += block('tx1', 'CADA LUNES — SALIDAS DE LA SEMANA', TEXTS_OUT_T1);
   h += block('tx2', 'NO CONTESTÓ — PRIMERA VEZ', TEXTS_OUT_T2);
   h += block('tx3', 'PLAN DE PAGOS — NÚMEROS DEL CLIENTE', qTextsPlan() || TEXTS_OUT_T3_PH);
@@ -4715,6 +4724,8 @@ function qTextsBuild(){
   // copy-paste ALSO lives here in TEXTS OUT — the place he looks for copy-paste texts — not only deep in the
   // calculator under PRECIO TOTAL. Same single hook line qMonthlyTxt() builds from the live panel values.
   h += block('tx7', '&#128172; PAGO MENSUAL EXACTO \u2014 ' + (typeof cur !== 'undefined' && cur ? escH(cur.name) : ''), qMonthlyTxt() || 'Selecciona un cliente con precio para ver su pago mensual exacto');
+  // TEXTSOUT_PROMO_V1 (Sebastian, 2026-12-10): the two new templates live in TEXTS OUT too,
+  // auto-populated from the picked client (same bodies as the TEXTO dropdown).
   h += block('tx4', 'TEXT 4 — ANTES DE LA LLAMADA (ES)', TEXTS_OUT_T4);
   h += block('tx5', 'TEXT 5 — BEFORE THE CALL (EN)', TEXTS_OUT_T5);
   h += '</div>';
@@ -5222,12 +5233,17 @@ function qRenderContracts(c){
   h += '<div class="qsm" style="margin-bottom:8px">Cada contrato se cobra POR SEPARADO: los campos de abajo son el Contrato 1; carga los demás en las secciones CONTRATO 2/3 y el PRECIO TOTAL es la suma de cada contrato.</div>';
   box.innerHTML = h; box.style.display = '';
 }
-function qAdminFor(fee){ if (!(fee > 0)) return 0; var s1 = fee - 299; if (s1 > 0 && s1 < 10000) return 299; var s2 = fee - 399; if (s2 >= 10000) return 399; return s1 >= 10000 ? 399 : 299; }
+// ADMINAUTO_V1 (Sebastian, 2026-12-10: "this should calc 299 or 399 automatically"):
+// admin = $399 when Cost of Service (fee - admin) >= $10,000, else $299.
+// From a TOTAL fee: fee >= $10,399 -> $399, else $299 (fee $10,398 -> $299).
+// From a SERVICE amount: service >= $10,000 -> $399, else $299.
+function qAdminFor(fee){ if (!(fee > 0)) return 0; return fee >= 10399 ? 399 : 299; }
+function qAdminForService(svc){ return svc >= 10000 ? 399 : 299; }
 function qFeeApply(){
   if (!cur || qIsDB()) return false;
   var payoff = qNum('q_payoff'); if (!(payoff > 0)) return false;
   var pct = parseFloat(($('q_feepct') || {}).value || '47') || 47;
-  var svc = payoff * pct / 100; if (svc < 3500) svc = 3500; var adm = svc < 10000 ? 299 : 399;
+  var svc = payoff * pct / 100; if (svc < 3500) svc = 3500; var adm = qAdminForService(svc); // ADMINAUTO_V1
   $('q_fee').value = Math.round(svc + adm);
   return true;
 }
@@ -5290,7 +5306,7 @@ function qSync(c){
     var want = null;
     if (c.feepct > 0) want = String(c.feepct);
     else if (c.payoff > 0 && c.fee > 0){
-      var svcA = c.fee - 299; if (svcA >= 10000) svcA = c.fee - 399;
+      var svcA = c.fee - qAdminFor(c.fee); // ADMINAUTO_V1
       var imp = svcA / c.payoff * 100, snap = Math.round(imp * 2) / 2;
       if (Math.abs(imp - snap) < 0.02 && snap >= 30 && snap <= 80) want = String(snap);
       else if (imp >= 30 && imp <= 80) want = String(Math.round(imp * 100) / 100); // fee was not priced on a dropdown step (deal price / manual): show its EXACT implied % so the % always matches the dollar amount
@@ -5635,7 +5651,7 @@ function qRecalc(){
   var sugEl = $('q_feesug');
   if (sugEl){
     if (qIsDB()) sugEl.innerHTML = sheetFeeActive ? 'Fee activo (deed-back): lista + pad = subtotal, + $299 admin al final = precio final (automático).' : 'Deed-back: el fee sale de la hoja PRE-CALL \u2014 ingr\u00e9salo en el recuadro rojo.';
-    else if (payoff > 0){ var pctS = parseFloat(($('q_feepct') || {}).value || '47') || 47; var s47 = payoff * pctS / 100; if (s47 < 3500) s47 = 3500; var adm = s47 < 10000 ? 299 : 399; var mcN = ''; var ccN = ''; if (($('q_paym') || {}).value === 'cc'){ var ccS = (s47 + adm) * 0.03; ccN = ' + cargo CC 3% = ' + fmtD(ccS) + ' = <b>' + fmtD(s47 + adm + ccS) + '</b> con tarjeta'; } sugEl.innerHTML = 'F\u00f3rmula: payoff \u00d7 ' + pctS + '% = ' + fmtD(s47) + ' + admin ' + fmtD(adm) + ' = <b>' + fmtD(s47 + adm) + '</b>' + ccN + mcN + ' <a href="#" onclick="document.getElementById(\'q_fee\').value=' + Math.round(s47 + adm) + ';qRecalc();return false;">Usar</a>'; }
+    else if (payoff > 0){ var pctS = parseFloat(($('q_feepct') || {}).value || '47') || 47; var s47 = payoff * pctS / 100; if (s47 < 3500) s47 = 3500; var adm = qAdminForService(s47); var admF = qDisc.active ? qAdminFor(fee) : adm; var svcF = qDisc.active ? Math.max(0, fee - admF) : s47; var mcN = ''; var ccN = ''; if (($('q_paym') || {}).value === 'cc'){ var ccBase = qDisc.active ? fee : s47 + adm; var ccS = ccBase * 0.03; ccN = ' + cargo CC 3% = ' + fmtD(ccS) + ' = <b>' + fmtD(ccBase + ccS) + '</b> con tarjeta'; } sugEl.innerHTML = 'F\u00f3rmula: payoff \u00d7 ' + pctS + '% = ' + fmtD(s47) + ' + admin ' + fmtD(adm) + ' = <b>' + fmtD(s47 + adm) + '</b>' + (qDisc.active ? ' \u00b7 DESCUENTO \u2212' + fmtD(qDisc.amt) + ' \u2192 ' + fmtD(svcF) + ' + admin ' + fmtD(admF) + ' = <b>' + fmtD(fee) + '</b>' : '') + ccN + mcN + ' <a href="#" onclick="document.getElementById(\'q_fee\').value=' + Math.round(s47 + adm) + ';qRecalc();return false;">Usar</a>'; }
     else sugEl.textContent = '';
     if (COMBO){ var cAct2 = COMBO.filter(function(cc){ return cc.active; }); if (cAct2.length > 1){ var cTot2 = 0; COMBO.forEach(function(cc){ cTot2 += cc.price.total; }); sugEl.innerHTML += '<br><b>PRECIO COMBINADO (' + cAct2.length + ' contratos, cada uno cobrado por separado): ' + fmtD(cTot2) + '</b> <a href="#" onclick="document.getElementById(\'q_fee\').value=' + Math.round(cTot2) + ';qRecalc();return false;">Usar precio combinado</a>'; } }
   }
