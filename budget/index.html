@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Budget</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0f1419;color:#f2f5f7;padding:18px 14px 60px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:34px;margin:4px 0 2px;letter-spacing:.5px}
+  .sub{color:#9fb0bc;font-size:15px;margin-bottom:18px}
+  .sub b{color:#00b0ff}
+  .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+  .card{background:#1a222b;border:1px solid #2b3742;border-radius:16px;padding:14px 12px;text-align:center}
+  .card .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#9fb0bc}
+  .card .big{font-size:30px;font-weight:900;margin-top:4px}
+  .card input{width:100%;background:transparent;border:0;color:#fff;font-size:30px;font-weight:900;text-align:center;outline:none;padding:2px 0}
+  #leftCard{background:#00b0ff;color:#000;border-color:#00b0ff}
+  #leftCard .lbl{color:#00344d}
+  #leftCard.neg{background:#ff6a00;border-color:#ff6a00}
+  .bar{height:14px;background:#232e38;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+  .bar i{display:block;height:100%;background:#00b0ff;border-radius:99px;transition:width .25s}
+  .barlbl{display:flex;justify-content:space-between;color:#9fb0bc;font-size:13px;margin-bottom:16px}
+  .row{display:flex;align-items:center;gap:10px;background:#1a222b;border:1px solid #2b3742;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+  .row.paid{opacity:.45}
+  .row.paid .nm{text-decoration:line-through}
+  .dot{width:16px;height:16px;border-radius:50%;flex:0 0 auto;cursor:pointer;border:2px solid rgba(255,255,255,.25)}
+  .chk{width:30px;height:30px;flex:0 0 auto;border-radius:9px;border:2px solid #3d4c59;background:transparent;color:#000;font-size:19px;font-weight:900;cursor:pointer;line-height:1}
+  .row.paid .chk{background:#34a853;border-color:#34a853;color:#fff}
+  .nm{flex:1;min-width:0;background:transparent;border:0;color:#fff;font-size:19px;font-weight:700;outline:none;padding:6px 0}
+  .amt{display:flex;align-items:center;color:#9fb0bc;font-size:19px;font-weight:800}
+  .amt input{width:96px;background:#11181f;border:1px solid #2b3742;border-radius:10px;color:#fff;font-size:19px;font-weight:800;text-align:right;outline:none;padding:8px}
+  .amt input:focus{border-color:#00b0ff}
+  .del{flex:0 0 auto;background:transparent;border:0;color:#5c6d79;font-size:22px;cursor:pointer;padding:4px 2px}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+  button.act{background:#232e38;color:#fff;border:1px solid #35434f;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:800;cursor:pointer}
+  button.act.primary{background:#ffff00;color:#000;border-color:#ffff00}
+  .notes{background:#1a222b;border:1px solid #2b3742;border-radius:16px;padding:14px;margin-top:8px}
+  .notes .lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#9fb0bc;margin-bottom:8px}
+  .notes textarea{width:100%;min-height:110px;background:#11181f;border:1px solid #2b3742;border-radius:12px;color:#fff;font-size:17px;padding:12px;outline:none;resize:vertical}
+  #saved{color:#7d8f9c;font-size:13px;text-align:center;margin-top:16px}
+  @media(max-width:560px){.card .big,.card input{font-size:23px}.nm{font-size:17px}.amt input{width:82px;font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💰 BUDGET</h1>
+  <div class="sub">Tap any number. It saves itself. <b>✓ = paid</b></div>
+
+  <div class="cards">
+    <div class="card"><div class="lbl">INCOME</div><input id="income" inputmode="decimal" value="4800"></div>
+    <div class="card"><div class="lbl">EXPENSES</div><div class="big" id="expenses">$0</div></div>
+    <div class="card" id="leftCard"><div class="lbl">LEFT</div><div class="big" id="left">$0</div></div>
+  </div>
+  <div class="bar"><i id="barfill" style="width:0%"></i></div>
+  <div class="barlbl"><span id="paidLbl">Paid $0</span><span id="dueLbl">Still due $0</span><span id="pctLbl">0%</span></div>
+
+  <div id="rows"></div>
+
+  <div class="tools">
+    <button class="act primary" id="addBtn">+ ADD</button>
+    <button class="act" id="hideBtn">HIDE $0</button>
+    <button class="act" id="resetPaidBtn">NEW MONTH</button>
+    <button class="act" id="csvBtn">COPY CSV</button>
+  </div>
+
+  <div class="notes">
+    <div class="lbl">NOTES</div>
+    <textarea id="notes"></textarea>
+  </div>
+  <div id="saved">Loading…</div>
+</div>
+
+<script>
+var COLORS=['#b39ddb','#c8e6c9','#00e5ee','#ffcdd2','#ce93d8','#ff1744','#ffe082','#90caf9','#f8bbd0'];
+var SEED={income:4800,notes:'CS\nmisc\n1.\n2. irs 15th\n3. medical payment plan\nEVER COLLEGE',items:[
+ ['rent',1000,0],['evy',1000,1],['gym',50,1],['internet',80,1],['HOME power',150,1],
+ ['WATER 21st',0,1],['YMca (direct) 15th',0,1],['SPOT (direct) 26th',0,1],['trash',0,1],
+ ['apple (applecash)',150,1],['TMOB (direct) 19th',150,1],['GROC',700,2],['LAWN',0,3],
+ ['therapy',0,3],['meds',250,3],['clothing',20,3],['shopping',50,3],['entertain',0,3],
+ ['MISC',75,3],['petty cash',0,4],['ever encore',0,4],['savings',0,5],['CAR',650,6],
+ ['ADT (direct) 9',0,0],['allowance (direct)',0,7],['s loan (direct) 3',0,0],['Loan 8th',0,7],
+ ['health ins',60,7],['Ever Piano',0,7],['Ever Encore',0,7],['church',0,7],
+ ['gas car',120,8],['CONTACTs',0,0],['cces',0,0],['car insurance',200,0],['debt',0,5]
+].map(function(a){return{n:a[0],a:a[1],c:a[2],p:false};})};
+
+var LS='budget_v1', state=null, hideZero=false, saveTimer=null;
+var SB='https://onyrfjftvtvuwtxozgcc.supabase.co', KEY='sb_publishable_0Rl80iGMOWJHINvcCYKU_w_9aTg89Jz', ROW='budget:sebastian';
+function $(id){return document.getElementById(id);}
+function money(n){return '$'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0});}
+function num(v){var n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n;}
+
+function render(){
+  $('income').value=state.income;
+  if(document.activeElement!==$('notes')) $('notes').value=state.notes||'';
+  var box=$('rows'); box.innerHTML='';
+  state.items.forEach(function(it,i){
+    if(hideZero && !num(it.a)) return;
+    var d=document.createElement('div'); d.className='row'+(it.p?' paid':'');
+    d.innerHTML='<button class="chk" title="Paid">'+(it.p?'✓':'')+'</button>'+
+      '<span class="dot" title="Color" style="background:'+COLORS[it.c%COLORS.length]+'"></span>'+
+      '<input class="nm" value="">'+
+      '<span class="amt">$<input inputmode="decimal"></span>'+
+      '<button class="del" title="Delete">×</button>';
+    var nm=d.querySelector('.nm'), am=d.querySelector('.amt input');
+    nm.value=it.n; am.value=it.a;
+    d.querySelector('.chk').onclick=function(){it.p=!it.p;render();save();};
+    d.querySelector('.dot').onclick=function(){it.c=(it.c+1)%COLORS.length;render();save();};
+    d.querySelector('.del').onclick=function(){if(confirm('Delete '+it.n+'?')){state.items.splice(i,1);render();save();}};
+    nm.oninput=function(){it.n=nm.value;save();};
+    am.oninput=function(){it.a=num(am.value);totals();save();};
+    am.onblur=function(){render();};
+    box.appendChild(d);
+  });
+  totals();
+}
+function totals(){
+  var exp=0,paid=0;
+  state.items.forEach(function(it){exp+=num(it.a); if(it.p)paid+=num(it.a);});
+  var left=num(state.income)-exp;
+  $('expenses').textContent=money(exp);
+  $('left').textContent=money(left);
+  $('leftCard').className='card'+(left<0?' neg':'');
+  var pct=state.income>0?Math.min(100,Math.round(exp/state.income*100)):0;
+  $('barfill').style.width=pct+'%';
+  $('barfill').style.background=pct>100?'#ff6a00':'#00b0ff';
+  $('paidLbl').textContent='Paid '+money(paid);
+  $('dueLbl').textContent='Still due '+money(exp-paid);
+  $('pctLbl').textContent=pct+'% of income';
+}
+function save(){
+  try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}
+  $('saved').textContent='Saving…';
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){
+    fetch(SB+'/rest/v1/board_state?on_conflict=client_key',{method:'POST',
+      headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify({client_key:ROW,na_marks:{budget:state},updated_at:new Date().toISOString()})
+    }).then(function(r){
+      $('saved').textContent=r.ok?('Saved ✓ '+new Date().toLocaleTimeString()):'Saved on this phone ✓';
+    }).catch(function(){$('saved').textContent='Saved on this phone ✓';});
+  },600);
+}
+
+$('income').oninput=function(){state.income=num(this.value);totals();save();};
+$('notes').oninput=function(){state.notes=this.value;save();};
+$('addBtn').onclick=function(){state.items.push({n:'new',a:0,c:1,p:false});hideZero=false;$('hideBtn').textContent='HIDE $0';render();save();
+  var rows=document.querySelectorAll('.nm'); if(rows.length){rows[rows.length-1].focus();rows[rows.length-1].select();}};
+$('hideBtn').onclick=function(){hideZero=!hideZero;this.textContent=hideZero?'SHOW $0':'HIDE $0';render();};
+$('resetPaidBtn').onclick=function(){if(confirm('Uncheck everything for a new month?')){state.items.forEach(function(it){it.p=false;});render();save();}};
+$('csvBtn').onclick=function(){
+  var lines=['name,amount,paid'].concat(state.items.map(function(it){return '"'+String(it.n).replace(/"/g,'""')+'",'+num(it.a)+','+(it.p?'yes':'no');}));
+  var txt=lines.join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){$('saved').textContent='CSV copied ✓';});}
+  else prompt('Copy:',txt);
+};
+
+(function init(){
+  var local=null;
+  try{local=JSON.parse(localStorage.getItem(LS)||'null');}catch(e){}
+  state=(local&&local.items)?local:JSON.parse(JSON.stringify(SEED));
+  render();
+  fetch(SB+'/rest/v1/board_state?select=na_marks&client_key=eq.'+encodeURIComponent(ROW),
+    {headers:{'apikey':KEY,'Authorization':'Bearer '+KEY}})
+  .then(function(r){return r.ok?r.json():[];})
+  .then(function(rows){
+    var cloud=rows&&rows[0]&&rows[0].na_marks&&rows[0].na_marks.budget;
+    if(cloud&&cloud.items){state=cloud;try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}render();$('saved').textContent='Loaded ✓';}
+    else{$('saved').textContent='Ready ✓';save();}
+  }).catch(function(){$('saved').textContent='Ready ✓';});
+})();
+</script>
+</body>
+</html>
