@@ -2207,7 +2207,7 @@ function dispoLoad(){
     var bal = Math.max(0, feeNow - down);
     var fmo = qNum('q_fmo'), fapr = qNum('q_fapr');
     var mo = 0;
-    if (bal > 0 && fmo > 0){ mo = (typeof window !== 'undefined' && window.__depPmt > 0) ? window.__depPmt : amort(bal, fapr, fmo); }
+    var pmS6 = ($('q_paym') || {}).value || ''; if (bal > 0 && fmo > 0){ mo = (typeof window !== 'undefined' && window.__depPmt > 0 && (pmS6 === 'ach' || pmS6 === 'cc' || pmS6 === 'check')) ? window.__depPmt : amort(bal, fapr, fmo); } // PMTCALC_V1
     var L = [];
     if (en){
       L.push('Hi ' + first + '. Good news: I got your price down today' + (resort ? ' on your ' + resort + ' case' : '') + '.');
@@ -3577,7 +3577,7 @@ function qMonthlyTxt(){
     return sigBE;
   }
   var mo = amort(bal, fapr, fmo);
-  if (typeof window !== 'undefined' && window.__depPmt > 0) mo = window.__depPmt; // BETXT_V1: con plan de cuotas activo, el texto usa el pago del plan (saldo / meses, 0%)
+  if (typeof window !== 'undefined' && window.__depPmt > 0 && (paym === 'ach' || paym === 'cc' || paym === 'check')) mo = window.__depPmt; // PMTCALC_V1: plan solo en efectivo; financiamiento = amort(precio - anticipo)
   // MONTHLY_NOCREDIT_V1 (Sebastian, 2026-11-08): "Sin correr credito" prints ONLY when the
   // financing term is 48 months; below 48 months the phrase is omitted entirely.
   var nc = fmo >= 48;
@@ -5351,7 +5351,7 @@ function qFmoMode(){
   fm.value = opts.indexOf(curV) >= 0 ? String(curV) : (cash ? '12' : '36');
   fm.setAttribute('data-mode', mode);
 }
-function qPaymChange(){ window.__depPmt = null; qDownManual = false; var pm = $('q_paym'); if (pm && (pm.value === 'inhouse' || pm.value === 'ucfs')){ var fa = $('q_fapr'); if (fa) fa.value = 19.99; } if (pm && pm.value === 'hfd'){ var fmG = $('q_fmo'); if (fmG) fmG.value = 48; } if (pm && pm.value === 'inhouse48'){ var fa8 = $('q_fapr'); if (fa8) fa8.value = 0; var fm8 = $('q_fmo'); if (fm8) fm8.value = 48; } qFmoMode(); qRecalc(); }
+/* PMTCALC_V1: APR financiamiento 19.99 tambien UGA/HFD */ function qPaymChange(){ window.__depPmt = null; qDownManual = false; var pm = $('q_paym'); if (pm && (pm.value === 'inhouse' || pm.value === 'ucfs' || pm.value === 'uga' || pm.value === 'hfd')){ var fa = $('q_fapr'); if (fa) fa.value = 19.99; } if (pm && pm.value === 'hfd'){ var fmG = $('q_fmo'); if (fmG) fmG.value = 48; } if (pm && pm.value === 'inhouse48'){ var fa8 = $('q_fapr'); if (fa8) fa8.value = 0; var fm8 = $('q_fmo'); if (fm8) fm8.value = 48; } qFmoMode(); qRecalc(); }
 function qSync(c){
   if (c && c.id) dbPriceHealById(c); // DBPRICE_HEAL_V2: ninguna ruta de llenado muestra la lista en blanco si alguna copia la trae
   qDtype = (c && c.dtype === 'DB') ? 'DB' : 'MTG';
@@ -5657,9 +5657,11 @@ function qRecalc(){
   // completo y despues $0 — sin hipoteca y sin mantenimiento.
   (function(){
     var feeC = qNum('q_fee'), fmoC = qNum('q_fmo'), faprC = qNum('q_fapr');
+    var downRawC = qNum('q_down'); var downC = (($('q_downt') || {}).value === 'pct') ? feeC * downRawC / 100 : downRawC; // PMTCALC_V1: propuesto financia precio - anticipo, igual que el panel
+    var balC = Math.max(0, feeC - downC);
     var pmtC = 0;
-    if (feeC > 0){ var rrC = faprC / 100 / 12; pmtC = (fmoC > 0) ? (rrC > 0 ? feeC * rrC / (1 - Math.pow(1 + rrC, -fmoC)) : feeC / fmoC) : feeC; }
-    function prop(m){ if (!(feeC > 0)) return null; if (!(fmoC > 0)) return feeC; return pmtC * Math.min(m, fmoC); }
+    if (feeC > 0){ var rrC = faprC / 100 / 12; pmtC = (fmoC > 0) ? (rrC > 0 ? balC * rrC / (1 - Math.pow(1 + rrC, -fmoC)) : balC / fmoC) : balC; }
+    function prop(m){ if (!(feeC > 0)) return null; if (!(fmoC > 0)) return feeC; return downC + pmtC * Math.min(m, fmoC); }
     var A = { '1mo': w30, '3mo': w90, '1yr': t1, '3yr': t3, '5yr': t5, '10yr': t10 };
     var MS = { '1mo': 1, '3mo': 3, '1yr': 12, '3yr': 36, '5yr': 60, '10yr': 120 };
     ['1mo', '3mo', '1yr', '3yr', '5yr', '10yr'].forEach(function(k){
@@ -5733,8 +5735,8 @@ function qRecalc(){
   // (select value AND this pass's fmo, so the financing math below uses 48 immediately).
   // Switching AWAY from in-house never reverts the months — this only ever sets, never unsets.
   if (paym === 'inhouse'){ var fmEl2 = $('q_fmo'); if (fmEl2 && fmEl2.value !== '48') fmEl2.value = '48'; if (fmo !== 48) fmo = 48; }
-  var cpS = $('q_commpay'); if (cpS) cpS.value = (paym === 'inhouse') ? 'uga' : (paym === 'check' || paym === 'equity') ? 'ach' : paym; // COMMPAY_REFLECT_V1: dropdown mirrors FORMA DE PAGO (in-house rides the 4% UGA bucket — no in-house option exists)
-  var isFin = paym === 'ucfs' || paym === 'equity' || paym === 'uga' || paym === 'inhouse';
+  var cpS = $('q_commpay'); if (cpS) cpS.value = (paym === 'inhouse' || paym === 'inhouse48') ? 'uga' : (paym === 'check' || paym === 'equity' || paym === 'hfd') ? 'ach' : paym; // PMTCALC_V1: hfd/inhouse48 no existen en el dropdown de comision — sin mapa quedaba en blanco // COMMPAY_REFLECT_V1: dropdown mirrors FORMA DE PAGO (in-house rides the 4% UGA bucket — no in-house option exists)
+  var isFin = paym === 'ucfs' || paym === 'equity' || paym === 'uga' || paym === 'inhouse' || paym === 'hfd' || paym === 'inhouse48'; // PMTCALC_V1
   var feeKnown = fee > 0;
   var mwEl = $('q_minwarn');
   var mlEl = $('q_minline');
@@ -5838,7 +5840,7 @@ function qRecalc(){
   else if (feeKnown && bal <= 0){ $('q_ftpay').textContent = fmtC(ftot); $('q_ftint').textContent = fmtC(0); }
   else { $('q_ftpay').textContent = '—'; $('q_ftint').textContent = '—'; }
   var pmtEl = $('q_pmt');
-  var finNow = (paym === 'ucfs' || paym === 'uga' || paym === 'inhouse' || paym === 'equity');
+  var finNow = (paym === 'ucfs' || paym === 'uga' || paym === 'inhouse' || paym === 'equity' || paym === 'hfd' || paym === 'inhouse48'); // PMTCALC_V1 (Sebastian, 2026-12-10): HFD es el default e IN-HOUSE 48 faltaban — PAGO/MES caia al fantasma $299/$399 en vez de amortizar (precio - anticipo)
   // PMT_LOCK_V1 (Sebastian, 2026-11-14 — the Yeny $334 misquote): when a financing method is
   // active and price/balance/term are known, PAGO/MES is ALWAYS the amortized payment for the
   // CURRENT inputs — never a typed or saved value. The old mirror only overwrote the field when
@@ -5847,7 +5849,7 @@ function qRecalc(){
   // the $334. The field locks read-only in this mode; to change the monthly, change MESES
   // FINANC. — the payment follows. The autosave then persists the derived value, healing the
   // saved record on the next save.
-  if (feeKnown && window.__depPmt > 0 && bal > 0){
+  if (feeKnown && window.__depPmt > 0 && bal > 0 && (paym === 'ach' || paym === 'cc' || paym === 'check')){ // PMTCALC_V1: el plan de cuotas nunca pisa el mensual de un financiamiento (UCFS/UGA/HFD/in-house amortizan precio - anticipo)
     // DEP_Q_V6 (Sebastian, 2026-12-08): while the plan box is in use, PAGO/MES = saldo / meses
     // DEL PLAN — never the UCFS/UGA amortized number. Cleared when he changes FORMA DE PAGO
     // or MESES FINANC. by hand.
