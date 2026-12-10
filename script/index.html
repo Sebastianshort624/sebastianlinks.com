@@ -593,7 +593,7 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
     <option value="qGhostHtml()">👻 FANTASMA — IBA A PAGAR</option>
     <option value="qSplitHtml()">🔄 DESCUENTO — SPLIT 70/30 INVERTIDO</option>
     <option value="qSplitQuoteHtml()">📄 COTIZACIÓN — SPLIT 70/30 INVERTIDO</option>
-    <option value="qPromo48Html()">🚀 HOY 0% INTERÉS 12 MESES — PLAZOS 12 A 48 MESES</option>
+    <option value="qPromo48Html()">🚀 HOY 0% INTERÉS 12 MESES</option>
     <option value="qSplit6040Html()">🔄 DESCUENTO HOY — SUBIMOS NUESTRO % (60/40)</option>
     <option value="qAprobadoHtml()">✅ PODRÍA ESTAR APROBADO — HOY 0%</option>
   </select></div>
@@ -606,7 +606,7 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
     <option value="fu">🔁 Nueva cita — confirmación</option>
     <option value="doc">📄 Documento enviado — revisar juntos</option>
     <option value="gracias">🙏 Gracias por su tiempo</option>
-    <option value="promo48">🚀 HOY 0% INTERÉS 12 MESES — PLAZOS 12 A 48 MESES (con números)</option>
+    <option value="promo48">🚀 HOY 0% INTERÉS 12 MESES (con números)</option>
     <option value="split6040">🔄 DESCUENTO HOY — SUBIMOS NUESTRO % (60/40) (con números de la cotización)</option>
     <option value="aprobado">✅ PODRÍA ESTAR APROBADO — HOY 0%</option>
   </select><button type="button" class="cfchip" id="textCopyBtn" onclick="qTextCopy()" style="display:none;font-weight:800">📋 COPIAR TEXTO</button><a id="textSmsBtn" href="#" style="display:none;font-weight:800;font-size:13.5px;color:#0D547A;margin-left:10px">📱 ABRIR EN SMS</a></div>
@@ -2239,16 +2239,17 @@ function dispoLoad(){
     qRecalc();
     var precio = qNum('q_fee');
     if (!(precio > 0) && $('q_sheetfee') && qNum('q_sheetfee') > 0) precio = qNum('q_sheetfee') + 299;
+    var maxTerm = ((typeof qIsDB === 'function' && qIsDB()) || cur.dtype === 'DB') ? 36 : 48; /* DBTERM_V1: deed-back max 36, mortgage 48 */
     var mmo = qNum('q_mmo'), mf = qNum('q_mf');
     var anual = mmo * 12 + mf;
     var fmt0 = function(v){ return '$' + Math.round(v).toLocaleString('en-US'); };
     return {
       first: qTextFirstNames(),
       resort: ((cur.resort || '') + '').replace(/\s*[-\u2013]\s*SIN VERIFICAR/gi, '').trim(),
-      precio: precio, pago: precio > 0 ? Math.round(precio / 48) : 0,
+      precio: precio, maxTerm: maxTerm, pago: precio > 0 ? Math.round(precio / maxTerm) : 0,
       mmo: mmo, mf: mf, anual: anual, fmt0: fmt0,
       precioTxt: precio > 0 ? fmt0(precio) : '$[PRECIO]',
-      pagoTxt: precio > 0 ? fmt0(Math.round(precio / 48)) : '$[PAGO]'
+      pagoTxt: precio > 0 ? fmt0(Math.round(precio / maxTerm)) : '$[PAGO]'
     };
   }
   function qTextPromo48(){
@@ -2257,17 +2258,17 @@ function dispoLoad(){
     var L = [];
     if (en){
       L.push('Hi, ' + d.first + '! This is Sebastian.');
-      L.push('Today\u2019s promotion offers 0% interest for the first 12 months, with terms up to 48 months and payments from ' + d.pagoTxt + '/month.');
+      L.push('Today\u2019s promotion offers 0% interest for the first 12 months, with terms up to ' + d.maxTerm + ' months and payments from ' + d.pagoTxt + '/month.');
       if (d.resort) L.push(d.resort + ' \u2013 Guaranteed exit!');
-      L.push('Your total exit price: ' + d.precioTxt + '\nMonthly payment from: ' + d.pagoTxt + '/month\nTerms from 12 to 48 months');
+      L.push('Your total exit price: ' + d.precioTxt + '\nMonthly payment from: ' + d.pagoTxt + '/month\nTerms from 12 to ' + d.maxTerm + ' months');
       L.push('Compare it with your current contractual commitment:\n\u2022 In 3 years you would pay: ' + d.fmt0(d.anual * 3) + '\n\u2022 In 5 years you would pay: ' + d.fmt0(d.anual * 5) + '\n\u2022 In 10 years you would pay: ' + d.fmt0(d.anual * 10));
       L.push('With us you pay once and you are out. Without exiting, you keep paying year after year.');
       L.push('Shall I reserve today\u2019s promotion for you?');
     } else {
       L.push('\u00a1Hola, ' + d.first + '! Soy Sebastian.');
-      L.push('La promoci\u00f3n de hoy ofrece 0% de inter\u00e9s durante los primeros 12 meses, con plazos de hasta 48 meses y pagos desde ' + d.pagoTxt + '/mes.');
+      L.push('La promoci\u00f3n de hoy ofrece 0% de inter\u00e9s durante los primeros 12 meses, con plazos de hasta ' + d.maxTerm + ' meses y pagos desde ' + d.pagoTxt + '/mes.');
       if (d.resort) L.push(d.resort + ' \u2013 \u00a1Salida asegurada!');
-      L.push('Su precio total de salida: ' + d.precioTxt + '\nPago mensual desde: ' + d.pagoTxt + '/mes\nT\u00e9rminos de 12 a 48 meses');
+      L.push('Su precio total de salida: ' + d.precioTxt + '\nPago mensual desde: ' + d.pagoTxt + '/mes\nT\u00e9rminos de 12 a ' + d.maxTerm + ' meses');
       L.push('Comp\u00e1relo con su compromiso contractual actual:\n\u2022 En 3 a\u00f1os usted pagar\u00eda: ' + d.fmt0(d.anual * 3) + '\n\u2022 En 5 a\u00f1os usted pagar\u00eda: ' + d.fmt0(d.anual * 5) + '\n\u2022 En 10 a\u00f1os usted pagar\u00eda: ' + d.fmt0(d.anual * 10));
       L.push('Con nosotros paga una sola vez y sale. Sin salir, sigue pagando a\u00f1o tras a\u00f1o.');
       L.push('\u00bfLe reservo la promoci\u00f3n de hoy?');
@@ -2280,9 +2281,11 @@ function dispoLoad(){
      numeros en las otras plantillas). Solo auto-popula nombre + resort. Sin firma. */
   function qAprobadoData(){
     if (typeof cur === 'undefined' || !cur) return null;
+    var pd = qPromo48Data() || {};
     return {
       first: qTextFirstNames(),
-      resort: ((cur.resort || '') + '').replace(/\s*[-\u2013]\s*SIN VERIFICAR/gi, '').trim()
+      resort: ((cur.resort || '') + '').replace(/\s*[-\u2013]\s*SIN VERIFICAR/gi, '').trim(),
+      pagoTxt: pd.pagoTxt || '$[PAGO]', maxTerm: pd.maxTerm || 48
     };
   }
   function qTextAprobado(){
@@ -2291,15 +2294,19 @@ function dispoLoad(){
     var L = [];
     if (en){
       L.push('Hi, ' + d.first + '! This is Sebastian.');
-      L.push('You may be approved for today\u2019s promotion: 0% interest for the first 12 months, with terms from 12 to 48 months.');
+      L.push('Look what I found for you:');
+      L.push('0% interest for the first 12 months, with terms from 12 to ' + d.maxTerm + ' months.');
+      L.push('Payments as low as ' + d.pagoTxt + '/month');
       if (d.resort) L.push(d.resort + ' \u2013 Guaranteed exit!');
-      L.push('Without exiting, you keep paying mortgage and maintenance year after year. With us, one plan and it ends.');
+      L.push('With us, one plan and it ends.');
       L.push('Shall I reserve today\u2019s promotion for you?');
     } else {
       L.push('\u00a1Hola, ' + d.first + '! Soy Sebastian.');
-      L.push('Podr\u00eda estar aprobado para la promoci\u00f3n de hoy: 0% de inter\u00e9s durante los primeros 12 meses, con plazos de 12 a 48 meses.');
+      L.push('Mira lo que te encontr\u00e9:');
+      L.push('0% de inter\u00e9s durante los primeros 12 meses, con plazos de 12 a ' + d.maxTerm + ' meses.');
+      L.push('Pagos desde ' + d.pagoTxt + '/mes');
       if (d.resort) L.push(d.resort + ' \u2013 \u00a1Salida asegurada!');
-      L.push('Sin salir, sigue pagando hipoteca y mantenimiento a\u00f1o tras a\u00f1o. Con nosotros, un solo plan y termina.');
+      L.push('Con nosotros, un solo plan y termina.');
       L.push('\u00bfLe reservo la promoci\u00f3n de hoy?');
     }
     return L.join('\n\n');
@@ -4649,14 +4656,14 @@ function qPromo48Build(L){
   e += '<tr><td style="padding:26px 30px 26px;font-size:15px;color:#23323b;line-height:1.6;">';
   e += '<p style="margin:0 0 12px;">' + (en ? 'Hi, <b>' : '\u00a1Hola, <b>') + escH(d.first) + (en ? '</b>! This is Sebastian.' : '</b>! Soy Sebastian.') + '</p>';
   e += '<p style="margin:0 0 12px;">' + (en
-    ? 'Today\u2019s promotion offers 0% interest for the first 12 months, with terms up to 48 months and payments from <b>' + d.pagoTxt + '/month</b>.'
-    : 'La promoci\u00f3n de hoy ofrece 0% de inter\u00e9s durante los primeros 12 meses, con plazos de hasta 48 meses y pagos desde <b>' + d.pagoTxt + '/mes</b>.') + '</p>';
+    ? 'Today\u2019s promotion offers 0% interest for the first 12 months, with terms up to ' + d.maxTerm + ' months and payments from <b>' + d.pagoTxt + '/month</b>.'
+    : 'La promoci\u00f3n de hoy ofrece 0% de inter\u00e9s durante los primeros 12 meses, con plazos de hasta ' + d.maxTerm + ' meses y pagos desde <b>' + d.pagoTxt + '/mes</b>.') + '</p>';
   if (d.resort) e += '<p style="margin:0 0 12px;font-weight:800;">' + escH(d.resort) + (en ? ' \u2013 Guaranteed exit!' : ' \u2013 \u00a1Salida asegurada!') + '</p>';
   e += '<div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:16px 20px;margin-top:14px">';
   e += '<div style="font-size:17px;font-weight:800;color:#14532d">' + (en ? 'YOUR EXIT PRICE' : 'SU PRECIO DE SALIDA') + '</div>';
   e += row(en ? 'Total price:' : 'Precio total:', d.precioTxt, true);
   e += row(en ? 'Monthly payment from:' : 'Pago mensual desde:', d.pagoTxt + (en ? '/month' : '/mes'), false);
-  e += row(en ? 'Terms:' : 'T\u00e9rminos:', en ? '12 to 48 months' : '12 a 48 meses', false);
+  e += row(en ? 'Terms:' : 'T\u00e9rminos:', en ? ('12 to ' + d.maxTerm + ' months') : ('12 a ' + d.maxTerm + ' meses'), false);
   e += '</div>';
   e += '<div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:12px;padding:16px 20px;margin-top:14px">';
   e += '<div style="font-size:17px;font-weight:800;color:#991b1b">' + (en ? 'YOUR CURRENT CONTRACTUAL COMMITMENT' : 'SU COMPROMISO CONTRACTUAL ACTUAL') + (d.resort ? (en ? ' WITH ' : ' CON ') + escH(d.resort.toUpperCase()) : '') + '</div>';
@@ -4700,20 +4707,22 @@ function qAprobadoHtml(){
 }
 function qAprobadoBuild(L){
   var en = (L === 'en');
-  var d = qAprobadoData() || { first: '', resort: '' };
-  var subj = en ? 'You may be approved \u2014 today\u2019s promotion'
-                : 'Podr\u00eda estar aprobado \u2014 promoci\u00f3n de hoy';
+  var d = qAprobadoData() || { first: '', resort: '', pagoTxt: '$[PAGO]', maxTerm: 48 };
+  var subj = en ? 'Look what I found for you \u2014 today\u2019s promotion'
+                : 'Mira lo que te encontr\u00e9 \u2014 promoci\u00f3n de hoy';
   var e = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f6;"><tr><td align="center" style="padding:24px 8px;"><table role="presentation" width="640" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(20,50,60,.10);font-family:Arial,Helvetica,sans-serif;">';
   e += '<tr><td style="background:#1a5968;padding:22px 30px;"><div style="font-size:25px;font-weight:800;color:#ffffff;">Linx Legal</div><div style="font-size:13px;color:#bfe3ea;">' + (en ? 'Timeshare cancellation' : 'Cancelaci\u00f3n de tiempos compartidos') + '</div></td></tr>';
   e += '<tr><td style="padding:26px 30px 26px;font-size:16px;color:#23323b;line-height:1.65;">';
   e += '<p style="margin:0 0 14px;">' + (en ? 'Hi, <b>' : '\u00a1Hola, <b>') + escH(d.first) + (en ? '</b>! This is Sebastian.' : '</b>! Soy Sebastian.') + '</p>';
+  e += '<p style="margin:0 0 14px;">' + (en ? 'Look what I found for you:' : 'Mira lo que te encontr\u00e9:') + '</p>';
   e += '<p style="margin:0 0 14px;">' + (en
-    ? 'You may be approved for today\u2019s promotion: <b>0% interest for the first 12 months</b>, with terms from 12 to 48 months.'
-    : 'Podr\u00eda estar aprobado para la promoci\u00f3n de hoy: <b>0% de inter\u00e9s durante los primeros 12 meses</b>, con plazos de 12 a 48 meses.') + '</p>';
+    ? '<b>0% interest for the first 12 months</b>, with terms from 12 to ' + d.maxTerm + ' months.'
+    : '<b>0% de inter\u00e9s durante los primeros 12 meses</b>, con plazos de 12 a ' + d.maxTerm + ' meses.') + '</p>';
+  e += '<p style="margin:0 0 14px;font-weight:800;">' + (en ? 'Payments as low as ' : 'Pagos desde ') + escH(d.pagoTxt) + (en ? '/month' : '/mes') + '</p>';
   if (d.resort) e += '<p style="margin:0 0 14px;font-weight:800;">' + escH(d.resort) + (en ? ' \u2013 Guaranteed exit!' : ' \u2013 \u00a1Salida asegurada!') + '</p>';
   e += '<p style="margin:0 0 14px;">' + (en
-    ? 'Without exiting, you keep paying mortgage and maintenance year after year. With us, one plan and it ends.'
-    : 'Sin salir, sigue pagando hipoteca y mantenimiento a\u00f1o tras a\u00f1o. Con nosotros, un solo plan y termina.') + '</p>';
+    ? 'With us, one plan and it ends.'
+    : 'Con nosotros, un solo plan y termina.') + '</p>';
   e += '<p style="margin:0;">' + (en ? 'Shall I reserve today\u2019s promotion for you?' : '\u00bfLe reservo la promoci\u00f3n de hoy?') + '</p>';
   e += '</td></tr></table></td></tr></table>';
   var h = '<!DOCTYPE html><html lang="' + (en ? 'en' : 'es') + '"><head><meta charset="utf-8"><title>' + (en ? 'YOU MAY BE APPROVED \u2014 TODAY 0%' : 'PODR\u00cdA ESTAR APROBADO \u2014 HOY 0%') + ' \u2014 ' + escH(cur.name) + '</title></head><body style="margin:0;padding:20px 8px;background:#f2f5f6;font-family:Arial,Helvetica,sans-serif;color:#23323b;">';
@@ -4790,7 +4799,7 @@ function qTextsBuild(){
   var h = '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>TEXTS OUT — textos para RingCentral</title></head><body style="margin:0;padding:20px 8px;background:#f2f5f6;font-family:Arial,Helvetica,sans-serif;color:#23323b;">';
   h += '<div style="max-width:720px;margin:0 auto;">';
   h += '<div ' + QDOC_BAR + '><b>&#128172; TEXTS OUT</b><span style="font-size:12px;opacity:.85">Textos para pegar en RingCentral — se copian como texto plano, sin formato.</span></div>';
-  h += block('tx8', '🚀 HOY 0% INTERÉS 12 MESES — PLAZOS 12 A 48 MESES — ' + (typeof cur !== 'undefined' && cur ? escH(cur.name) : ''), qTextPromo48() || 'Selecciona un cliente primero para ver su texto HOY 0%', true);
+  h += block('tx8', '🚀 HOY 0% INTERÉS 12 MESES — ' + (typeof cur !== 'undefined' && cur ? escH(cur.name) : ''), qTextPromo48() || 'Selecciona un cliente primero para ver su texto HOY 0%', true);
   h += block('tx9', '🔄 DESCUENTO HOY — SUBIMOS NUESTRO % (60/40) — ' + (typeof cur !== 'undefined' && cur ? escH(cur.name) : ''), qTextSplit6040() || 'Pon el precio ya rebajado en el panel primero — este texto usa los números reales de tu cotización');
   h += block('tx10', '✅ PODRÍA ESTAR APROBADO — HOY 0% — ' + (typeof cur !== 'undefined' && cur ? escH(cur.name) : ''), qTextAprobado() || 'Selecciona un cliente primero para ver su texto APROBADO');
   h += block('tx1', 'CADA LUNES — SALIDAS DE LA SEMANA', TEXTS_OUT_T1);
