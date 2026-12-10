@@ -595,6 +595,7 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
     <option value="qSplitQuoteHtml()">📄 COTIZACIÓN — SPLIT 70/30 INVERTIDO</option>
     <option value="qPromo48Html()">🚀 HOY 0% INTERÉS 12 MESES — PLAZOS 12 A 48 MESES</option>
     <option value="qSplit6040Html()">🔄 DESCUENTO HOY — SUBIMOS NUESTRO % (60/40)</option>
+    <option value="qAprobadoHtml()">✅ PODRÍA ESTAR APROBADO — HOY 0%</option>
   </select></div>
   <!-- TEXTDROPDOWN_V1 (Sebastian, 2026-12-09): dropdown de textos; {Nombre}, {CA} y {Resort} se llenan del registro abierto -->
   <div class="cfbar-row"><span class="cfbar-lab">TEXTO:</span><select id="textPick" onchange="qTextPick(this)" style="flex:0 1 380px;padding:7px 8px;font-weight:700;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff;min-width:200px">
@@ -607,6 +608,7 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
     <option value="gracias">🙏 Gracias por su tiempo</option>
     <option value="promo48">🚀 HOY 0% INTERÉS 12 MESES — PLAZOS 12 A 48 MESES (con números)</option>
     <option value="split6040">🔄 DESCUENTO HOY — SUBIMOS NUESTRO % (60/40) (con números de la cotización)</option>
+    <option value="aprobado">✅ PODRÍA ESTAR APROBADO — HOY 0%</option>
   </select><button type="button" class="cfchip" id="textCopyBtn" onclick="qTextCopy()" style="display:none;font-weight:800">📋 COPIAR TEXTO</button><a id="textSmsBtn" href="#" style="display:none;font-weight:800;font-size:13.5px;color:#0D547A;margin-left:10px">📱 ABRIR EN SMS</a></div>
   <div class="cfbar-row" id="textOutRow" style="display:none"><textarea id="textOut" rows="3" style="flex:1;width:100%;padding:8px;font-family:inherit;font-size:14px;border:1px solid #9ca3af;border-radius:6px;background:#fff"></textarea></div>
 </div>
@@ -2272,11 +2274,41 @@ function dispoLoad(){
     }
     return L.join('\n\n');
   }
+
+  /* APROBADO_V1 (Sebastian, 2026-12-10): "you may be approved for..." — plantilla
+     texto + correo sobre la promo HOY 0%, SIN montos en dolares (ya hay suficientes
+     numeros en las otras plantillas). Solo auto-popula nombre + resort. Sin firma. */
+  function qAprobadoData(){
+    if (typeof cur === 'undefined' || !cur) return null;
+    return {
+      first: qTextFirstNames(),
+      resort: ((cur.resort || '') + '').replace(/\s*[-\u2013]\s*SIN VERIFICAR/gi, '').trim()
+    };
+  }
+  function qTextAprobado(){
+    var d = qAprobadoData(); if (!d) return '';
+    var en = cur.lang === 'en';
+    var L = [];
+    if (en){
+      L.push('Hi, ' + d.first + '! This is Sebastian.');
+      L.push('You may be approved for today\u2019s promotion: 0% interest for the first 12 months, with terms from 12 to 48 months.');
+      if (d.resort) L.push(d.resort + ' \u2013 Guaranteed exit!');
+      L.push('Without exiting, you keep paying mortgage and maintenance year after year. With us, one plan and it ends.');
+      L.push('Shall I reserve today\u2019s promotion for you?');
+    } else {
+      L.push('\u00a1Hola, ' + d.first + '! Soy Sebastian.');
+      L.push('Podr\u00eda estar aprobado para la promoci\u00f3n de hoy: 0% de inter\u00e9s durante los primeros 12 meses, con plazos de 12 a 48 meses.');
+      if (d.resort) L.push(d.resort + ' \u2013 \u00a1Salida asegurada!');
+      L.push('Sin salir, sigue pagando hipoteca y mantenimiento a\u00f1o tras a\u00f1o. Con nosotros, un solo plan y termina.');
+      L.push('\u00bfLe reservo la promoci\u00f3n de hoy?');
+    }
+    return L.join('\n\n');
+  }
   function qTextPick(sel){
     var key = sel.value; sel.value = '';
     var row = $('textOutRow'), out = $('textOut'), cp = $('textCopyBtn'), sms = $('textSmsBtn');
-    if (!key || (!TEXT_TEMPLATES_V1[key] && key !== 'split6040' && key !== 'promo48')){ if (row) row.style.display = 'none'; if (cp) cp.style.display = 'none'; if (sms) sms.style.display = 'none'; return; }
-    var txt = (key === 'promo48') ? (qTextPromo48() || '\u26a0\ufe0f Selecciona un cliente primero.') : (key === 'split6040') ? (qTextSplit6040() || '\u26a0\ufe0f Pon el precio ya rebajado en el panel de precio primero \u2014 este texto usa los n\u00fameros reales de tu cotizaci\u00f3n.') : qTextFill(TEXT_TEMPLATES_V1[key]);
+    if (!key || (!TEXT_TEMPLATES_V1[key] && key !== 'split6040' && key !== 'promo48' && key !== 'aprobado')){ if (row) row.style.display = 'none'; if (cp) cp.style.display = 'none'; if (sms) sms.style.display = 'none'; return; }
+    var txt = (key === 'aprobado') ? (qTextAprobado() || '\u26a0\ufe0f Selecciona un cliente primero.') : (key === 'promo48') ? (qTextPromo48() || '\u26a0\ufe0f Selecciona un cliente primero.') : (key === 'split6040') ? (qTextSplit6040() || '\u26a0\ufe0f Pon el precio ya rebajado en el panel de precio primero \u2014 este texto usa los n\u00fameros reales de tu cotizaci\u00f3n.') : qTextFill(TEXT_TEMPLATES_V1[key]);
     if (out) out.value = txt;
     if (row) row.style.display = '';
     if (cp) cp.style.display = '';
@@ -2822,6 +2854,7 @@ window.__qDocRender = function(kind, L){
   if (kind === 'splitquote') return qSplitQuoteBuild(L);
   if (kind === 'split6040') return qSplit6040Build(L);
   if (kind === 'promo48') return qPromo48Build(L);
+  if (kind === 'aprobado') return qAprobadoBuild(L);
   if (kind === 'combo') return qComboBuild(L);
   return null;
 };
@@ -4658,6 +4691,49 @@ function qPromo48Build(L){
   return h;
 }
 
+
+// ===== PODRIA ESTAR APROBADO — HOY 0% EMAIL (APROBADO_V1, Sebastian 2026-12-10):
+// mismo gancho que el texto, SIN montos en dolares y SIN FIRMA. Nada se envia solo.
+function qAprobadoHtml(){
+  if (!cur){ alert('Selecciona un cliente primero.'); return; }
+  qDocOpen(qAprobadoBuild(qDocDefLang()));
+}
+function qAprobadoBuild(L){
+  var en = (L === 'en');
+  var d = qAprobadoData() || { first: '', resort: '' };
+  var subj = en ? 'You may be approved \u2014 today\u2019s promotion'
+                : 'Podr\u00eda estar aprobado \u2014 promoci\u00f3n de hoy';
+  var e = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f6;"><tr><td align="center" style="padding:24px 8px;"><table role="presentation" width="640" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(20,50,60,.10);font-family:Arial,Helvetica,sans-serif;">';
+  e += '<tr><td style="background:#1a5968;padding:22px 30px;"><div style="font-size:25px;font-weight:800;color:#ffffff;">Linx Legal</div><div style="font-size:13px;color:#bfe3ea;">' + (en ? 'Timeshare cancellation' : 'Cancelaci\u00f3n de tiempos compartidos') + '</div></td></tr>';
+  e += '<tr><td style="padding:26px 30px 26px;font-size:16px;color:#23323b;line-height:1.65;">';
+  e += '<p style="margin:0 0 14px;">' + (en ? 'Hi, <b>' : '\u00a1Hola, <b>') + escH(d.first) + (en ? '</b>! This is Sebastian.' : '</b>! Soy Sebastian.') + '</p>';
+  e += '<p style="margin:0 0 14px;">' + (en
+    ? 'You may be approved for today\u2019s promotion: <b>0% interest for the first 12 months</b>, with terms from 12 to 48 months.'
+    : 'Podr\u00eda estar aprobado para la promoci\u00f3n de hoy: <b>0% de inter\u00e9s durante los primeros 12 meses</b>, con plazos de 12 a 48 meses.') + '</p>';
+  if (d.resort) e += '<p style="margin:0 0 14px;font-weight:800;">' + escH(d.resort) + (en ? ' \u2013 Guaranteed exit!' : ' \u2013 \u00a1Salida asegurada!') + '</p>';
+  e += '<p style="margin:0 0 14px;">' + (en
+    ? 'Without exiting, you keep paying mortgage and maintenance year after year. With us, one plan and it ends.'
+    : 'Sin salir, sigue pagando hipoteca y mantenimiento a\u00f1o tras a\u00f1o. Con nosotros, un solo plan y termina.') + '</p>';
+  e += '<p style="margin:0;">' + (en ? 'Shall I reserve today\u2019s promotion for you?' : '\u00bfLe reservo la promoci\u00f3n de hoy?') + '</p>';
+  e += '</td></tr></table></td></tr></table>';
+  var h = '<!DOCTYPE html><html lang="' + (en ? 'en' : 'es') + '"><head><meta charset="utf-8"><title>' + (en ? 'YOU MAY BE APPROVED \u2014 TODAY 0%' : 'PODR\u00cdA ESTAR APROBADO \u2014 HOY 0%') + ' \u2014 ' + escH(cur.name) + '</title></head><body style="margin:0;padding:20px 8px;background:#f2f5f6;font-family:Arial,Helvetica,sans-serif;color:#23323b;">';
+  h += '<div ' + QDOC_BAR + '><b>' + (en ? '\u2705 YOU MAY BE APPROVED \u2014 TODAY 0%' : '\u2705 PODR\u00cdA ESTAR APROBADO \u2014 HOY 0%') + '</b><span style="font-size:13px">' + (en ? 'To: ' : 'Para: ') + '<input id="emTo" value="' + escH(cur.email || '') + '" style="padding:5px;border-radius:4px;border:none;min-width:210px"> ' + (en ? 'Subject: ' : 'Asunto: ') + '<input id="emSubj" value="' + escH(subj) + '" style="padding:5px;border-radius:4px;border:none;min-width:300px"></span>' +
+    '<button ' + QDOC_BTN + ' onclick="inCopy(this)">\U0001F4CB COPY FORMATTED EMAIL</button>' +
+    '<button ' + QDOC_BTN + ' onclick="inGmail()">\u2709\uFE0F OPEN IN GMAIL</button>' +
+    qSentBtn('EMAIL \u2014 APROBADO 0%', en) +
+    qDocToggleBtn('aprobado', en) +
+    qDocRefreshBtn('aprobado', en) +
+    '<span style="font-size:12px;opacity:.85">' + (en ? 'No dollar amounts. No signature. Nothing is sent automatically.' : 'Sin montos en d\u00f3lares. Sin firma. Nada se env\u00eda autom\u00e1ticamente.') + '</span></div>';
+  h += '<div id="eml" contenteditable="true">' + e + '</div>';
+  h += '<scr' + 'ipt>' +
+    'function inCopy(b){ var n = document.getElementById("eml"); try { navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([n.innerHTML], { type: "text/html" }), "text/plain": new Blob([n.innerText], { type: "text/plain" }) })]).then(function(){ b.textContent = "\\u2705 COPIADO"; }); } catch (err){ var r = document.createRange(); r.selectNode(n); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); b.textContent = "\\u2705 COPIADO"; } }' +
+    'function inGmail(){ var to = document.getElementById("emTo").value, su = document.getElementById("emSubj").value, tx = document.getElementById("eml").innerText; window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + encodeURIComponent(su) + "&body=" + encodeURIComponent(tx), "_blank"); }' +
+    '</scr' + 'ipt>';
+  h += qDocToggleJs(en);
+  h += '</body></html>';
+  return h;
+}
+
 // ===== TEXTS OUT (TEXTS_OUT_V1) (Sebastian, 2026-11-03): copyable SMS texts for RingCentral — PLAIN TEXT
 // only (no HTML formatting), one block per text, each with its own COPIAR button. TEXTS 1-2 are FIXED
 // (his exact words) and do NOT depend on the selected client: TEXT 2 keeps the literal [Nombre]
@@ -4716,6 +4792,7 @@ function qTextsBuild(){
   h += '<div ' + QDOC_BAR + '><b>&#128172; TEXTS OUT</b><span style="font-size:12px;opacity:.85">Textos para pegar en RingCentral — se copian como texto plano, sin formato.</span></div>';
   h += block('tx8', '🚀 HOY 0% INTERÉS 12 MESES — PLAZOS 12 A 48 MESES — ' + (typeof cur !== 'undefined' && cur ? escH(cur.name) : ''), qTextPromo48() || 'Selecciona un cliente primero para ver su texto HOY 0%', true);
   h += block('tx9', '🔄 DESCUENTO HOY — SUBIMOS NUESTRO % (60/40) — ' + (typeof cur !== 'undefined' && cur ? escH(cur.name) : ''), qTextSplit6040() || 'Pon el precio ya rebajado en el panel primero — este texto usa los números reales de tu cotización');
+  h += block('tx10', '✅ PODRÍA ESTAR APROBADO — HOY 0% — ' + (typeof cur !== 'undefined' && cur ? escH(cur.name) : ''), qTextAprobado() || 'Selecciona un cliente primero para ver su texto APROBADO');
   h += block('tx1', 'CADA LUNES — SALIDAS DE LA SEMANA', TEXTS_OUT_T1);
   h += block('tx2', 'NO CONTESTÓ — PRIMERA VEZ', TEXTS_OUT_T2);
   h += block('tx3', 'PLAN DE PAGOS — NÚMEROS DEL CLIENTE', qTextsPlan() || TEXTS_OUT_T3_PH);
