@@ -2292,22 +2292,15 @@ function dispoLoad(){
     var d = qAprobadoData(); if (!d) return '';
     var en = cur.lang === 'en';
     var L = [];
+    /* APROBADOFINAL_V1 (Sebastian, 2026-12-10 12:52 PM): forma final exacta. */
     if (en){
       L.push('Hi, ' + d.first + '! This is Sebastian.');
       L.push('Look what I found for you:');
-      L.push('0% interest for the first 12 months, with terms from 12 to ' + d.maxTerm + ' months.');
-      L.push('Payments as low as ' + d.pagoTxt + '/month');
-      if (d.resort) L.push(d.resort + ' \u2013 Guaranteed exit!');
-      L.push('With us, one plan and it ends.');
-      L.push('Shall I reserve today\u2019s promotion for you?');
+      L.push('Possible refund from ' + (d.resort || '[RESORT]') + '\nGuaranteed exit!\n0% interest \u2014 first 12 months\nTerms 12 to ' + d.maxTerm + ' months\nPayments as low as ' + d.pagoTxt + '/month');
     } else {
       L.push('\u00a1Hola, ' + d.first + '! Soy Sebastian.');
       L.push('Mira lo que te encontr\u00e9:');
-      L.push('0% de inter\u00e9s durante los primeros 12 meses, con plazos de 12 a ' + d.maxTerm + ' meses.');
-      L.push('Pagos desde ' + d.pagoTxt + '/mes');
-      if (d.resort) L.push(d.resort + ' \u2013 \u00a1Salida asegurada!');
-      L.push('Con nosotros, un solo plan y termina.');
-      L.push('\u00bfLe reservo la promoci\u00f3n de hoy?');
+      L.push('Posible reembolso de ' + (d.resort || '[RESORT]') + '\n\u00a1Salida asegurada!\n0% de inter\u00e9s \u2014 primeros 12 meses\nPlazos de 12 a ' + d.maxTerm + ' meses\nPagos desde ' + d.pagoTxt + '/mes');
     }
     return L.join('\n\n');
   }
@@ -4715,15 +4708,9 @@ function qAprobadoBuild(L){
   e += '<tr><td style="padding:26px 30px 26px;font-size:16px;color:#23323b;line-height:1.65;">';
   e += '<p style="margin:0 0 14px;">' + (en ? 'Hi, <b>' : '\u00a1Hola, <b>') + escH(d.first) + (en ? '</b>! This is Sebastian.' : '</b>! Soy Sebastian.') + '</p>';
   e += '<p style="margin:0 0 14px;">' + (en ? 'Look what I found for you:' : 'Mira lo que te encontr\u00e9:') + '</p>';
-  e += '<p style="margin:0 0 14px;">' + (en
-    ? '<b>0% interest for the first 12 months</b>, with terms from 12 to ' + d.maxTerm + ' months.'
-    : '<b>0% de inter\u00e9s durante los primeros 12 meses</b>, con plazos de 12 a ' + d.maxTerm + ' meses.') + '</p>';
-  e += '<p style="margin:0 0 14px;font-weight:800;">' + (en ? 'Payments as low as ' : 'Pagos desde ') + escH(d.pagoTxt) + (en ? '/month' : '/mes') + '</p>';
-  if (d.resort) e += '<p style="margin:0 0 14px;font-weight:800;">' + escH(d.resort) + (en ? ' \u2013 Guaranteed exit!' : ' \u2013 \u00a1Salida asegurada!') + '</p>';
-  e += '<p style="margin:0 0 14px;">' + (en
-    ? 'With us, one plan and it ends.'
-    : 'Con nosotros, un solo plan y termina.') + '</p>';
-  e += '<p style="margin:0;">' + (en ? 'Shall I reserve today\u2019s promotion for you?' : '\u00bfLe reservo la promoci\u00f3n de hoy?') + '</p>';
+  e += '<p style="margin:0;line-height:1.65;">' + (en
+    ? 'Possible refund from ' + escH(d.resort || '[RESORT]') + '<br>Guaranteed exit!<br>0% interest \u2014 first 12 months<br>Terms 12 to ' + d.maxTerm + ' months<br>Payments as low as ' + escH(d.pagoTxt) + '/month'
+    : 'Posible reembolso de ' + escH(d.resort || '[RESORT]') + '<br>\u00a1Salida asegurada!<br>0% de inter\u00e9s \u2014 primeros 12 meses<br>Plazos de 12 a ' + d.maxTerm + ' meses<br>Pagos desde ' + escH(d.pagoTxt) + '/mes') + '</p>';
   e += '</td></tr></table></td></tr></table>';
   var h = '<!DOCTYPE html><html lang="' + (en ? 'en' : 'es') + '"><head><meta charset="utf-8"><title>' + (en ? 'YOU MAY BE APPROVED \u2014 TODAY 0%' : 'PODR\u00cdA ESTAR APROBADO \u2014 HOY 0%') + ' \u2014 ' + escH(cur.name) + '</title></head><body style="margin:0;padding:20px 8px;background:#f2f5f6;font-family:Arial,Helvetica,sans-serif;color:#23323b;">';
   h += '<div ' + QDOC_BAR + '><b>' + (en ? '\u2705 YOU MAY BE APPROVED \u2014 TODAY 0%' : '\u2705 PODR\u00cdA ESTAR APROBADO \u2014 HOY 0%') + '</b><span style="font-size:13px">' + (en ? 'To: ' : 'Para: ') + '<input id="emTo" value="' + escH(cur.email || '') + '" style="padding:5px;border-radius:4px;border:none;min-width:210px"> ' + (en ? 'Subject: ' : 'Asunto: ') + '<input id="emSubj" value="' + escH(subj) + '" style="padding:5px;border-radius:4px;border:none;min-width:300px"></span>' +
