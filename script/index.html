@@ -2413,6 +2413,7 @@ function pickClient(id){
   var cs = slClients(), c = null;
   for (var i = 0; i < cs.length; i++) if (cs[i].id === id || (cs[i].id == null && cs[i].name === id)) c = cs[i];
   cur = c;
+  try { var _sel = document.getElementById('clientSel'); if (_sel && c) _sel.value = (c.id != null ? c.id : c.name); } catch(e){} // DEEPLINK_V3: dropdown shows the picked client
   if (!c){ $('cbar').style.display = 'none'; var bsx = $('barStrip'); if (bsx) bsx.style.display = 'none'; resetFills(); qSync(null); notesBadge(); return; }
   dbPriceHealById(c); // DBPRICE_HEAL_V2: la lista llena llega a la copia que SÍ se muestra
   try{ qpRecentPush(c.id != null ? c.id : c.name); }catch(e){} // QUICKPICK_V1
@@ -6840,7 +6841,7 @@ function lcCalc(){
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ notesClose(); lcClose(); } });
 (function initClientSel(){
   refreshClientSel();
-  syncPullAll();
+  try { syncPullAll(); } catch(e){} // DEEPLINK_V3 (2026-12-11): a sync failure must never kill the ?c= deeplink registration below
   document.getElementById('clientSel').addEventListener('change', function(){ pickClient(this.value); });
   // CFIX_V1 (2026-11-10): los paneles inferiores (lcModal, qt_*, st*, ph*) estan en el HTML
   // DESPUES de este bloque: cuando init corre, el parser aun no llega a ellos. Antes, la linea
@@ -6872,6 +6873,7 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ notes
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cfInitLate);
   else cfInitLate();
+  window.addEventListener('load', cfInitLate); // DEEPLINK_V3: second chance if DOMContentLoaded raced
 })();
 </script>
 
