@@ -530,5 +530,54 @@ document.querySelectorAll('.fuclear').forEach(function(btn){
   });
 });
 </script>
+<script>
+// ===== DAYNAV_APPTONLY_V1 (Sebastian 2026-12-12): left/right day arrows
+// (yesterday/tomorrow across morning/archive/<date>.html; arrow disabled
+// when that day's board does not exist) + a toggle that hides ALL tasks
+// and non-appointments, leaving appointments only. Keyboard ArrowLeft /
+// ArrowRight navigate too (never while typing in a field).
+(function(){
+  if(document.getElementById('daybar')) return;
+  var css=document.createElement('style');
+  css.textContent='.daybar{display:flex;gap:8px;align-items:stretch;margin:0 0 14px}'
+    +'.dayarrow{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:10px 8px;background:#1c2733;color:#fff;font-size:17px;font-weight:800;text-decoration:none;border-radius:10px;text-align:center}'
+    +'.dayarrow.off{opacity:.35;pointer-events:none}'
+    +'#apptonly{flex:1.4;min-height:52px;padding:10px 8px;background:#ff6a00;color:#fff;font-size:15px;font-weight:800;border:none;border-radius:10px;cursor:pointer;font-family:inherit}'
+    +'body.apptonly .nav,body.apptonly .tasks,body.apptonly .mentions,body.apptonly .strip,body.apptonly .refl,body.apptonly .lap,body.apptonly .search,body.apptonly .archnote{display:none !important}';
+  document.head.appendChild(css);
+  function shift(dstr,n){ var p=dstr.split('-'); var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n)); return d.toISOString().slice(0,10); }
+  function label(dstr){ var p=dstr.split('-'); var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])); return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}); }
+  var prev=shift(PAGE_DATE,-1), next=shift(PAGE_DATE,1);
+  var bar=document.createElement('div'); bar.className='daybar'; bar.id='daybar';
+  bar.innerHTML='<a class="dayarrow" id="dayprev" href="/morning/archive/'+prev+'.html" aria-label="Yesterday">&#8592; '+label(prev)+'</a>'
+    +'<button type="button" id="apptonly"></button>'
+    +'<a class="dayarrow" id="daynext" href="/morning/archive/'+next+'.html" aria-label="Tomorrow">'+label(next)+' &#8594;</a>';
+  var upd=document.querySelector('.updated');
+  if(upd&&upd.parentNode) upd.parentNode.insertBefore(bar,upd.nextSibling);
+  else { var w=document.querySelector('.wrap'); if(w) w.insertBefore(bar,w.firstChild); }
+  [['dayprev',prev],['daynext',next]].forEach(function(pair){
+    var a=document.getElementById(pair[0]); if(!a) return;
+    fetch('/morning/archive/'+pair[1]+'.html',{method:'HEAD'}).then(function(r){
+      if(!r.ok){ a.classList.add('off'); a.removeAttribute('href'); a.title='No board for '+pair[1]; }
+    }).catch(function(){});
+  });
+  var btn=document.getElementById('apptonly');
+  function apply(on){
+    document.body.classList.toggle('apptonly',on);
+    btn.textContent=on?'\uD83D\uDC41 Show all':'\uD83D\uDE48 Hide tasks & non-apts';
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    try{ localStorage.setItem('am_apptonly_v1',on?'1':'0'); }catch(e){}
+  }
+  var start=false; try{ start=localStorage.getItem('am_apptonly_v1')==='1'; }catch(e){}
+  apply(start);
+  btn.addEventListener('click',function(){ apply(!document.body.classList.contains('apptonly')); });
+  document.addEventListener('keydown',function(e){
+    var t=e.target, tag=t&&t.tagName;
+    if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA'||(t&&t.isContentEditable)) return;
+    if(e.key==='ArrowLeft'){ var a=document.getElementById('dayprev'); if(a&&a.getAttribute('href')) location.href=a.getAttribute('href'); }
+    if(e.key==='ArrowRight'){ var b=document.getElementById('daynext'); if(b&&b.getAttribute('href')) location.href=b.getAttribute('href'); }
+  });
+})();
+</script>
 </body>
 </html>
