@@ -1454,8 +1454,20 @@ function qOrigLoan(){
 function qUpgradeIndicated(c){
   if (!c) return false;
   if (c.upgrade) return true;
-  var n = String(c.notes || '');
-  return /upgrade|actualizaci|renovaci|refinanc|nuevo contrato|nueva hipoteca|segundo pr[ée]stamo|segunda hipoteca|volvi[óo] a firmar/i.test(n);
+  // UPGRADE_REGEX_V2 (2026-12-12, Oscar Cardenas: PAYOFF EXACTO dash on a sold deal): the old
+  // bare keyword scan read the sales lie "TOLD HE COULD REFINANCE" as a completed refinance, so
+  // qContractStart resolved null, MESES never filled, and payoff blanked. Same false positive on
+  // 24 records: "ACTUALIZACION <date>" update headings, "sin/no upgrade", "never upgraded",
+  // "podia refinanciar", "presion de upgrade", "se negaron". An upgrade counts only in a segment
+  // that states it HAPPENED — negated, promised/modal, pressure/offer and meta segments do not.
+  var KW = /upgrade|actualizaci[oó]n de (?:contrato|compra|puntos)|renovaci[oó]n de (?:contrato|compra)|refinanc|nuevo contrato|nueva hipoteca|segundo pr[ée]stamo|segunda hipoteca|volvi[óo] a firmar/i;
+  var NEG = /\b(sin|no|nunca|never|not|didn't|did not|doesn't)\b[^.;\n]{0,30}\b(upgrade|refinanc)|se negaron|no he vuelto|no ha vuelto|no volvieron|never upgraded|did not upgrade|no upgrade/i;
+  var MODAL = /\b(could|can|would|pod[ií]a|podr[ií]a|puede|pueden)\b[^.;\n]{0,40}\b(refinanc|upgrade)|refinanc\w*[^.;\n]{0,30}\b(angle|[áa]ngulo)|presi[oó]n de upgrade|presionaba[^.;\n]{0,40}upgrade|promet\w*[^.;\n]{0,60}(upgrade|refinanc)|le dijeron[^.;\n]{0,60}(refinanc|upgrade)|les dijeron[^.;\n]{0,60}(refinanc|upgrade)|told (?:he|she|they|him|her|them)[^.;\n]{0,40}(refinanc|upgrade)|oferta[^.;\n]{0,40}upgrade|offer[^.;\n]{0,40}upgrade/i;
+  var segs = String(c.notes || '').split(/[\n;·]/);
+  for (var i = 0; i < segs.length; i++){
+    if (KW.test(segs[i]) && !NEG.test(segs[i]) && !MODAL.test(segs[i])) return true;
+  }
+  return false;
 }
 var qStartSrc = null; // 'contract' | 'purchase' | null — how the active client's contract start resolved (set in qSync)
 // CONTRACT START RESOLUTION: (1) the contract start on file in the RECORD (cyr+cmonth — data only,
