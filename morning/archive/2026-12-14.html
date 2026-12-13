@@ -24,6 +24,8 @@
   .main { flex:1; min-width:0; }
   .client { font-size:16px; font-weight:600; line-height:1.3; }
   .client a { color:#0b5cad; text-decoration:none; }
+  .client.newname a, .client.newname { background:#ffff00; color:#000; }
+  .client.newname { display:inline-block; padding:2px 8px; border-radius:6px; }
   .flag { color:#9a3412; font-size:13px; margin-top:3px; line-height:1.35; }
   .money { color:#1c2733; font-size:14px; font-weight:600; margin-top:3px; line-height:1.4; }
   .ca { color:#5a6b7a; font-size:13px; font-weight:600; margin-top:2px; }
@@ -99,7 +101,7 @@
 <body>
 <div class="wrap">
   <h1>☀️ Morning Board — Monday, December 14, 2026</h1>
-  <div class="updated">Updated 7:44 AM ET · 1 appointments</div>
+  <div class="updated">Updated 11:03 AM ET · 1 appointments</div>
   <div class="nav">
   <a href="https://sebastianlinks.com/hotlist/" target="_blank" rel="noopener noreferrer">🔥 HOTLIST</a>
   <a href="https://sebastianlinks.com/board/" target="_blank" rel="noopener noreferrer">🗂️ Board</a>
@@ -133,7 +135,7 @@
   <div class="time">7:00 PM<select class="mstat mstatsel new" data-rid="c-gonzalez-1214" aria-label="Morning status for Evelyn R Gonzalez / Jimmy Serrano / Yolanda Sanchez / Marcelino Valentin" title="Morning status — tap to edit"><option value="NEW" selected>NEW</option><option value="RS">RS</option><option value="RS SET">RS SET</option><option value="FU">FU</option><option value="FU SET">FU SET</option><option value="FU ST">FU ST</option><option value="SOLD">SOLD</option><option value="NA">NA</option><option value="NO">NO</option><option value="NO GO">NO GO</option><option value="NQ">NQ</option><option value="RS-NEW">RS-NEW</option></select></div>
   <div class="main">
     <div class="phones">📞 <a href="tel:+17873797776">787-379-7776</a> · <a href="tel:+18136799652">813-679-9652</a></div>
-    <div class="client"><a href="https://sebastianlinks.com/casefile/?c=c-gonzalez-1214" target="_blank" rel="noopener noreferrer">Evelyn R Gonzalez / Jimmy Serrano / Yolanda Sanchez / Marcelino Valentin</a> 🇪🇸</div>
+    <div class="client newname"><a href="https://sebastianlinks.com/casefile/?c=c-gonzalez-1214" target="_blank" rel="noopener noreferrer">Evelyn R Gonzalez / Jimmy Serrano / Yolanda Sanchez / Marcelino Valentin</a> 🇪🇸</div>
     <div class="ca">CA: Natalie Quiles-Burgos</div>
     <div class="fapt">1st apt: Mon Dec 14, 2026 · this one ✓</div>
     <div class="money">💲 Mortgage $196/mo · Bal $11,020.84 · Price $5,478.79 @47% · Comm ~$501.54</div>
@@ -175,7 +177,7 @@ var MCLS={'NEW':'new','RS':'rs','RS SET':'rsset','FU':'fu','FU SET':'rsset','FU 
 // morning_status file, so the page, the file, LAP and CB count all agree.
 function persistMstat(rid,v){ var body={client_key:'mstat:'+rid+':'+PAGE_DATE,status_override:v,updated_at:new Date().toISOString()};
   fetch(BCFG.url+'/rest/v1/board_state?on_conflict=client_key',{method:'POST',headers:headers({'Prefer':'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify(body)}).catch(function(){}); }
-function setMsel(sel,v){ sel.value=v; sel.className='mstat mstatsel '+(MCLS[v]||'new'); }
+function setMsel(sel,v){ sel.value=v; sel.className='mstat mstatsel '+(MCLS[v]||'new'); var card=sel.closest?sel.closest('.card'):null; var cl=card?card.querySelector('.client'):null; if(cl) cl.classList.toggle('newname', v==='NEW'||v==='RS-NEW'); } // NEWNAME_V1
 document.querySelectorAll('.mstatsel').forEach(function(sel){
   sel.addEventListener('change',function(){ var rid=sel.getAttribute('data-rid'); if(!rid||!sel.value) return; setMsel(sel,sel.value); persistMstat(rid,sel.value); });
 });
