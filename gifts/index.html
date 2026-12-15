@@ -93,7 +93,7 @@ function bind(scope){
 }
 bind(document);
 function load(p){return JSON.parse(localStorage.getItem('gifts-'+p)||'[]')}
-function draw(p){let el=document.getElementById('list-'+p);el.innerHTML=load(p).map((x,i)=>{
+function draw(p){let el=document.getElementById('list-'+p);if(!el)return;el.innerHTML=load(p).map((x,i)=>{
  let id=p.toLowerCase()+'-added-'+x.ts;
  let opts=BUYERS.map(b=>'<option value="'+b+'">'+(b||'— who bought it')+'</option>').join('');
  let link=x.u&&x.u.startsWith('http')?'<a class=go href="'+x.u+'" target="_blank" rel="noopener">Open &#8599;</a>':'';
