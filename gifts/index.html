@@ -20,7 +20,7 @@ input[type=text],.inside>input{width:100%;font-size:16px;padding:11px;border-rad
 button.add{font-size:15px;padding:10px 20px;border:0;border-radius:999px;background:#8f1220;color:#fff;font-weight:700;cursor:pointer}
 .del{background:none;border:0;color:#b91c2e;font-size:16px;cursor:pointer}.wish{background:#eaf5ec;border-color:#14532d}
 footer{text-align:center;color:#e8c87a;margin-top:18px}footer a{color:#fff}
-.giver{margin-top:9px;font-family:sans-serif}.giver summary{font-size:15px;font-weight:700;padding:9px 12px;color:#14532d;background:#eaf5ec;border:1px solid #b9d8c0;border-radius:10px}.giverbox{display:flex;gap:8px;align-items:center;margin-top:8px}.giverbox input{flex:1;width:auto!important;margin:0!important}.giversaved{color:#14532d;font-size:13px;min-width:54px;font-weight:700}
+.santa{display:inline-block;margin-top:9px;padding:7px 12px;border-radius:999px;background:#7a1220;color:#fff8ec;font-family:sans-serif;font-size:14px;font-weight:700}.giver{margin-top:9px;font-family:sans-serif}.giver summary{font-size:15px;font-weight:700;padding:9px 12px;color:#14532d;background:#eaf5ec;border:1px solid #b9d8c0;border-radius:10px}.giverbox{display:flex;gap:8px;align-items:center;margin-top:8px}.giverbox input{flex:1;width:auto!important;margin:0!important}.giversaved{color:#14532d;font-size:13px;min-width:54px;font-weight:700}
 </style></head><body><main><div class=card>
 <div class=holly>🎄 ✨ 🎄</div><h1>Merry Christmas</h1><p class=sub>Family gift lists — tap a name to open</p>
 <button id=music onclick="toggleMusic()">🎄 Music</button>
@@ -62,7 +62,7 @@ function pullRemote(){
  .then(r=>r.ok?r.json():[]).then(rows=>{
   let d=rows&&rows[0]&&rows[0].task_done; if(!d)return;
   if(d.bought){mergeState(d.bought);
-   localStorage.setItem('gifts-bought-v1',JSON.stringify(state)); bind(document);}
+   localStorage.setItem('gifts-bought-v1',JSON.stringify(state)); bind(document); drawSanta();}
   if(d.added){PEOPLE.forEach(p=>{let remote=d.added[p]||[];
    // Remote list governs (so deletions stick); keep only local items
    // added after the last shared update that have not pushed yet.
@@ -70,7 +70,7 @@ function pullRemote(){
    localStorage.setItem('gifts-'+p,JSON.stringify(remote.concat(fresh))); draw(p);});}
  }).catch(()=>{});
 }
-function save(){localStorage.setItem('gifts-bought-v1',JSON.stringify(state));pushRemote()}
+function save(){localStorage.setItem('gifts-bought-v1',JSON.stringify(state));drawSanta();pushRemote()}
 function stamp(id,patch){state[id]=Object.assign({},state[id],patch,{_ts:Date.now()});save()}
 function bind(scope){
  scope.querySelectorAll('.bought').forEach(c=>{let s=state[c.dataset.id];if(s&&document.activeElement!==c)c.checked=!!s.bought;
@@ -100,7 +100,20 @@ function draw(p){let el=document.getElementById('list-'+p);if(!el)return;el.inne
  return '<div class=row><div class=main><b>'+x.n+'</b>'+(x.u?'<br><small>'+x.u+'</small>':'')+'<div class=controls><label class=buy><input type=checkbox class=bought data-id="'+id+'"> Bought</label><select class=buyer data-id="'+id+'">'+opts+'</select></div><details class=giver><summary>Who gave you this gift?</summary><div class=giverbox><input class=givername data-id="'+id+'" value="To be confirmed" aria-label="Who gave you this gift?"><span class=giversaved></span></div></details></div>'+link+'<button class=del onclick="del(\''+p+'\','+i+')">✕</button></div>'}).join('');bind(el)}
 function add(p){let n=document.getElementById('n-'+p).value.trim();if(!n)return;let a=load(p);a.push({n:n,u:document.getElementById('u-'+p).value.trim(),ts:Date.now()});localStorage.setItem('gifts-'+p,JSON.stringify(a));pushRemote();document.getElementById('n-'+p).value='';document.getElementById('u-'+p).value='';draw(p)}
 function del(p,i){let a=load(p);a.splice(i,1);localStorage.setItem('gifts-'+p,JSON.stringify(a));pushRemote();draw(p)}
+function esc(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function drawSanta(){
+ let el=document.getElementById('santa-list'); if(!el||!window.SANTA_PERSON)return;
+ let items=(window.SANTA_ITEMS||[]).concat(load(window.SANTA_PERSON).map(x=>({
+  id:window.SANTA_PERSON.toLowerCase()+'-added-'+x.ts,name:x.n,detail:''})));
+ el.innerHTML=items.length?items.map(it=>{
+  let st=state[it.id];let b=st&&('bought' in st)?st.bought:it.claimed;
+  return '<div class=row><div class=main><b>'+esc(it.name)+'</b>'+
+   (it.detail?'<br><small>'+esc(it.detail)+'</small>':'')+
+   '<div><span class=santa>'+(b?'\uD83C\uDF85 From Santa':'\uD83D\uDCCB Checking the naughty list')+'</span></div></div></div>';
+ }).join(''):'<div class=row><div class=main>Nothing here yet.</div></div>';
+}
 PEOPLE.forEach(draw);
+drawSanta();
 pullRemote();
 setInterval(pullRemote,8000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullRemote()});
