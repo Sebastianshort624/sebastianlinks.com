@@ -1397,7 +1397,7 @@ window.DECK_TEXT_ES_MTG = {
    "panel": null,
    "sentences": [
     {
-     "x": "Tú eres el que puede firmar esto.",
+     "x": "Usted es el que puede firmar esto.",
      "s": 1049.23,
      "d": 3.6
     },
