@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SebastianLinks — Secure Sign-In</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0d2b3e;margin:0;padding:24px;color:#122}
+.card{max-width:420px;margin:8vh auto;background:#fff;border-radius:14px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#5b7183;font-size:14px;margin-bottom:18px}
+label{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 4px}
+input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #9ca3af;border-radius:8px;font:inherit}
+button{width:100%;padding:12px;margin-top:16px;border:0;border-radius:8px;background:#0d666a;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+button.sec{background:#eef2f7;color:#0d2b3e}
+#status{margin-top:14px;font-size:14px;line-height:1.5}
+.ok{color:#137333;font-weight:700}.bad{color:#b3261e;font-weight:700}
+</style></head><body>
+<div class="card">
+<h1>🔐 SebastianLinks</h1>
+<div class="sub">Secure sign-in — Supabase Auth. Session expires automatically; nothing is stored beyond this browser session.</div>
+<div id="signedIn" style="display:none">
+  <div id="who" class="ok"></div>
+  <button onclick="goBack()">Continue</button>
+  <button class="sec" onclick="signOut()">Sign out</button>
+</div>
+<div id="form">
+  <label>Email</label><input id="email" type="email" autocomplete="username" placeholder="sebastian.short@linxlegal.com">
+  <label>Password</label><input id="password" type="password" autocomplete="current-password">
+  <button onclick="signIn()">Sign in</button>
+  <button class="sec" onclick="signUp()">Create account (first time)</button>
+</div>
+<div id="status"></div>
+</div>
+<script>
+const SB='https://onyrfjftvtvuwtxozgcc.supabase.co';
+const KEY='sb_publishable_0Rl80iGMOWJHINvcCYKU_w_9aTg89Jz';
+const $=id=>document.getElementById(id);
+function setStatus(m,bad){$('status').innerHTML='<span class="'+(bad?'bad':'ok')+'">'+m+'</span>';}
+function session(){try{return JSON.parse(sessionStorage.getItem('sbSession')||'null')}catch(e){return null}}
+function saveSession(d){
+  sessionStorage.setItem('sbSession',JSON.stringify({
+    access_token:d.access_token,refresh_token:d.refresh_token,
+    expires_at:Date.now()+(d.expires_in||3600)*1000,
+    email:(d.user&&d.user.email)||$('email').value.trim()}));
+}
+function render(){
+  let s=session();
+  if(s&&s.expires_at>Date.now()){
+    $('form').style.display='none';$('signedIn').style.display='';
+    $('who').textContent='✅ Signed in as '+s.email+' · session expires '+new Date(s.expires_at).toLocaleTimeString();
+  }else{
+    sessionStorage.removeItem('sbSession');
+    $('form').style.display='';$('signedIn').style.display='none';
+  }
+}
+async function auth(path){
+  let email=$('email').value.trim(),password=$('password').value;
+  if(!email||!password)return setStatus('Enter email and password.',true);
+  setStatus('Working…');
+  try{
+    let r=await fetch(SB+'/auth/v1/'+path,{method:'POST',
+      headers:{apikey:KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,password:password})});
+    let d=await r.json();
+    if(!r.ok)throw new Error(d.msg||d.message||d.error_description||('HTTP '+r.status));
+    if(d.access_token){saveSession(d);render();setStatus('✅ Authenticated.');}
+    else setStatus('Account created — check your email to confirm, then sign in.');
+  }catch(e){setStatus(e.message,true);}
+}
+function signIn(){auth('token?grant_type=password');}
+function signUp(){auth('signup');}
+async function signOut(){
+  let s=session();
+  try{if(s)await fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+s.access_token}});}catch(e){}
+  sessionStorage.removeItem('sbSession');render();setStatus('Signed out.');
+}
+function goBack(){
+  let q=new URLSearchParams(location.search);
+  location.href=q.get('next')||'/docusign/';
+}
+render();
+</script></body></html>
