@@ -624,6 +624,180 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
 </div>
 
 
+<!-- DPCALC_V1 (Sebastian, 2026-12-15): calculadora de enganche en cuotas + estado DocuSign -->
+<style>
+#ds-dpcalc{background:#fff;border:2px solid #0d666a;border-radius:10px;padding:12px 14px;margin:0 0 10px}
+#ds-dpcalc .dpc-grid{display:flex;flex-wrap:wrap;gap:8px 14px}
+#ds-dpcalc label{font-size:12px;font-weight:800;color:#0d2b3e;display:flex;flex-direction:column;gap:3px}
+#ds-dpcalc input,#ds-dpcalc select{font:inherit;font-weight:700;padding:6px 8px;border:1px solid #9ca3af;border-radius:6px;min-width:120px}
+#dpcTable{border-collapse:collapse;width:100%;margin-top:10px;background:#fff}
+#dpcTable th,#dpcTable td{border:1px solid #b9c4d8;padding:5px 8px;font-size:13.5px;text-align:right}
+#dpcTable th{background:#0d2b3e;color:#fff;text-align:center}
+#dpcTable input{width:110px;text-align:right;padding:4px 6px}
+#dpcWarn{display:none;background:#fdecea;border:2px solid #c62828;color:#7f1d1d;border-radius:8px;padding:8px 10px;margin-top:8px;font-weight:700}
+#ds-dsstatus{background:#eef3ff;border:1.5px solid #0b3d91;border-radius:10px;padding:10px 14px;margin:0 0 10px;font-size:14px;line-height:1.6}
+</style>
+<div id="ds-dpcalc">
+  <div class="qsec" style="margin-top:0">💳 CALCULADORA DE ENGANCHE EN CUOTAS — DOWN PAYMENT INSTALLMENTS</div>
+  <div class="dpc-grid">
+    <label>PRECIO DEL SERVICIO $<input id="dpc_cos" type="number" min="0" step="0.01" oninput="dpcRecalc()"></label>
+    <label>ADMIN FEE $<input id="dpc_admin" type="number" min="0" step="0.01" oninput="dpcRecalc()"></label>
+    <label>PROCESAMIENTO TARJETA $<input id="dpc_proc" type="number" min="0" step="0.01" oninput="dpcRecalc()"></label>
+    <label>COSTO TOTAL AL CLIENTE $<input id="dpc_total" type="number" readonly style="background:#eef2f7"></label>
+    <label>ENGANCHE TOTAL $<input id="dpc_dp" type="number" min="0" step="0.01" oninput="dpcRecalc(true)"></label>
+    <label>Nº DE CUOTAS DEL ENGANCHE<select id="dpc_n" onchange="dpcRecalc(true)"></select></label>
+    <label>PRIMERA CUOTA<input id="dpc_first" type="date" onchange="dpcRecalc(true)"></label>
+    <label>FRECUENCIA<select id="dpc_freq" onchange="dpcRecalc(true)"><option value="monthly">Mensual</option><option value="biweekly">Cada 2 semanas</option><option value="weekly">Semanal</option></select></label>
+    <label>MÉTODO<select id="dpc_method" onchange="dpcRecalc()"><option value="ACH">ACH</option><option value="CC">Tarjeta de crédito</option><option value="Debit">Débito</option><option value="Check">Cheque</option><option value="Zelle">Zelle</option></select></label>
+    <label>SALDO A FINANCIAR $<input id="dpc_fin" type="number" readonly style="background:#eef2f7"></label>
+    <label>INTERÉS FINANCIAMIENTO %<input id="dpc_apr" type="number" min="0" step="0.01" oninput="dpcRecalc()"></label>
+    <label>PLAZO (MESES)<input id="dpc_term" type="number" min="0" oninput="dpcRecalc()"></label>
+    <label>PAGO MENSUAL REGULAR $<input id="dpc_pmt" type="number" min="0" step="0.01" oninput="dpcRecalc()"></label>
+    <label>PRIMER PAGO MENSUAL<input id="dpc_pmtfirst" type="date" onchange="dpcRecalc()"></label>
+  </div>
+  <table id="dpcTable"><thead><tr><th>#</th><th>Saldo pendiente</th><th>Cantidad</th><th>Fecha de procesamiento</th></tr></thead><tbody id="dpcRows"></tbody>
+  <tfoot><tr><th colspan="2">TOTAL</th><th id="dpcSum" style="text-align:right">—</th><th></th></tr></tfoot></table>
+  <div id="dpcWarn"></div>
+  <div style="font-size:12.5px;color:#44546e;margin-top:6px">El enganche en cuotas es independiente del financiamiento mensual. Edita cualquier cantidad o fecha: las cuotas restantes se recalculan solas.</div>
+</div>
+<div id="ds-dsstatus"><b>📄 DOCUSIGN:</b> <span id="dsStatusBody">Sin crear</span></div>
+<script>
+/* DPCALC_V1 */
+var dpcClientId = null, dpcRowsState = [];
+(function(){ var sel = document.getElementById('dpc_n'); for (var i = 1; i <= 10; i++){ var o = document.createElement('option'); o.value = i; o.textContent = i; sel.appendChild(o); } })();
+function dpcNum(id){ var e = document.getElementById(id); var v = parseFloat(e ? e.value : ''); return isNaN(v) ? 0 : v; }
+function dpcMoney(v){ return '$' + Number(v || 0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+function dpcAddDate(iso, freq, k){
+  if (!iso) return '';
+  var p = iso.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  if (freq === 'weekly') d.setDate(d.getDate() + 7 * k);
+  else if (freq === 'biweekly') d.setDate(d.getDate() + 14 * k);
+  else { var day = d.getDate(); d.setMonth(d.getMonth() + k); if (d.getDate() < day) d.setDate(0); }
+  function z(x){ return (x < 10 ? '0' : '') + x; }
+  return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+}
+/* Pure schedule math — tested standalone. overrides: {index: amount}. */
+function dpcSchedule(total, n, first, freq, overrides){
+  total = Math.round((+total || 0) * 100) / 100; n = Math.max(1, Math.min(10, +n || 1));
+  overrides = overrides || {};
+  var fixed = 0, fixedCount = 0, i;
+  for (i = 0; i < n; i++) if (overrides[i] != null && overrides[i] !== ''){ fixed += +overrides[i]; fixedCount++; }
+  var rest = Math.round((total - fixed) * 100) / 100, restCount = n - fixedCount;
+  var each = restCount > 0 ? Math.floor((rest / restCount) * 100) / 100 : 0;
+  var rows = [], bal = total, assigned = 0, restSeen = 0;
+  for (i = 0; i < n; i++){
+    var amt;
+    if (overrides[i] != null && overrides[i] !== '') amt = Math.round(+overrides[i] * 100) / 100;
+    else { restSeen++; amt = (restSeen === restCount) ? Math.round((rest - each * (restCount - 1)) * 100) / 100 : each; }
+    rows.push({n: i + 1, balance: Math.round(bal * 100) / 100, amount: amt, date: dpcAddDate(first, freq, i)});
+    bal = Math.round((bal - amt) * 100) / 100; assigned = Math.round((assigned + amt) * 100) / 100;
+  }
+  return {rows: rows, sum: assigned, ok: Math.abs(assigned - total) < 0.005};
+}
+function dpcRender(rows){
+  var tb = document.getElementById('dpcRows'); if (!tb) return;
+  tb.innerHTML = rows.map(function(r, i){
+    return '<tr><td style="text-align:center">' + r.n + '</td><td>' + dpcMoney(r.balance) + '</td>'
+      + '<td><input type="number" min="0" step="0.01" id="dpc_amt' + i + '" value="' + r.amount.toFixed(2) + '" onchange="dpcOverride(' + i + ')"></td>'
+      + '<td><input type="date" id="dpc_date' + i + '" value="' + r.date + '" onchange="dpcDateOverride(' + i + ')"></td></tr>';
+  }).join('');
+}
+function dpcOverrides(){
+  var o = {};
+  dpcRowsState.forEach(function(r, i){ if (r.override) o[i] = r.amount; });
+  return o;
+}
+function dpcRecalc(rebuild){
+  var cos = dpcNum('dpc_cos'), admin = dpcNum('dpc_admin'), proc = dpcNum('dpc_proc');
+  var total = Math.round((cos + admin + proc) * 100) / 100;
+  document.getElementById('dpc_total').value = total.toFixed(2);
+  var dp = dpcNum('dpc_dp'), n = +document.getElementById('dpc_n').value || 1;
+  var first = document.getElementById('dpc_first').value, freq = document.getElementById('dpc_freq').value;
+  var sched = dpcSchedule(dp, n, first, freq, rebuild ? {} : dpcOverrides());
+  if (!rebuild) sched.rows.forEach(function(r, i){ if (dpcRowsState[i] && dpcRowsState[i].dateOverride) r.date = dpcRowsState[i].date; });
+  dpcRowsState = sched.rows.map(function(r, i){
+    var prev = rebuild ? null : dpcRowsState[i];
+    return {n: r.n, balance: r.balance, amount: r.amount, date: r.date,
+            override: !!(prev && prev.override), dateOverride: !!(prev && prev.dateOverride)};
+  });
+  dpcRender(dpcRowsState);
+  document.getElementById('dpcSum').textContent = dpcMoney(sched.sum);
+  var warn = document.getElementById('dpcWarn');
+  if (!sched.ok){ warn.style.display = ''; warn.textContent = '⚠️ Las cuotas suman ' + dpcMoney(sched.sum) + ' y el enganche acordado es ' + dpcMoney(dp) + ' — diferencia de ' + dpcMoney(Math.abs(sched.sum - dp)) + '.'; }
+  else warn.style.display = 'none';
+  var fin = Math.max(0, Math.round((total - dp) * 100) / 100);
+  document.getElementById('dpc_fin').value = fin.toFixed(2);
+  var term = dpcNum('dpc_term'), apr = dpcNum('dpc_apr');
+  if (fin > 0 && term > 0 && !document.getElementById('dpc_pmt').dataset.manual){
+    var r = apr / 100 / 12;
+    var pmt = r > 0 ? fin * r / (1 - Math.pow(1 + r, -term)) : fin / term;
+    document.getElementById('dpc_pmt').value = (Math.round(pmt * 100) / 100).toFixed(2);
+  }
+  if (typeof qAutoSave === 'function' && dpcClientId && !window.__dpcLoading) qAutoSave();
+}
+function dpcOverride(i){
+  var v = parseFloat(document.getElementById('dpc_amt' + i).value);
+  if (isNaN(v)) return;
+  dpcRowsState[i].amount = v; dpcRowsState[i].override = true;
+  dpcRecalc(false);
+}
+function dpcDateOverride(i){
+  dpcRowsState[i].date = document.getElementById('dpc_date' + i).value;
+  dpcRowsState[i].dateOverride = true;
+  if (typeof qAutoSave === 'function' && dpcClientId) qAutoSave();
+}
+function dpcCollect(){
+  if (!dpcClientId) return null;
+  return {cos: dpcNum('dpc_cos'), admin: dpcNum('dpc_admin'), proc: dpcNum('dpc_proc'),
+    total: dpcNum('dpc_total'), dpTotal: dpcNum('dpc_dp'), n: +document.getElementById('dpc_n').value || 1,
+    first: document.getElementById('dpc_first').value, freq: document.getElementById('dpc_freq').value,
+    method: document.getElementById('dpc_method').value, financed: dpcNum('dpc_fin'),
+    apr: dpcNum('dpc_apr'), term: dpcNum('dpc_term'), pmt: dpcNum('dpc_pmt'),
+    pmtFirst: document.getElementById('dpc_pmtfirst').value,
+    installments: dpcRowsState.map(function(r){ return {balance: r.balance, amount: r.amount, date: r.date, override: !!r.override}; })};
+}
+function dpcLoad(c){
+  if (!c) return;
+  dpcClientId = c.id || null;
+  var d = c.dpCalc || {};
+  var admin = d.admin != null ? d.admin : ((c.fee || 0) >= 10399 ? 399 : 299);
+  var cos = d.cos != null ? d.cos : Math.max(0, (c.fee || 0) - admin);
+  function set(id, v){ var e = document.getElementById(id); if (e) e.value = (v == null || v === '') ? '' : v; }
+  set('dpc_cos', cos || ''); set('dpc_admin', admin); set('dpc_proc', d.proc != null ? d.proc : '');
+  set('dpc_dp', d.dpTotal != null ? d.dpTotal : (c.down || ''));
+  document.getElementById('dpc_n').value = d.n || ((c.depPlan && c.depPlan.length) ? Math.min(10, c.depPlan.length + 1) : 1);
+  set('dpc_first', d.first || c.downdate || new Date().toISOString().slice(0, 10));
+  document.getElementById('dpc_freq').value = d.freq || 'monthly';
+  document.getElementById('dpc_method').value = d.method || (String(c.downMethod || 'ach').toUpperCase() === 'CC' ? 'CC' : 'ACH');
+  set('dpc_apr', d.apr != null ? d.apr : (c.fapr || ''));
+  set('dpc_term', d.term != null ? d.term : (c.fmo || ''));
+  var pmtEl = document.getElementById('dpc_pmt');
+  set('dpc_pmt', d.pmt != null ? d.pmt : (c.pmtmo || ''));
+  if (d.pmt != null) pmtEl.dataset.manual = '1'; else delete pmtEl.dataset.manual;
+  set('dpc_pmtfirst', d.pmtFirst || c.pmtdate || '');
+  window.__dpcLoading = true;
+  dpcRowsState = (d.installments || []).map(function(r, i){ return {n: i + 1, balance: r.balance, amount: r.amount, date: r.date, override: !!r.override, dateOverride: !!r.override}; });
+  dpcRecalc(false);
+  window.__dpcLoading = false;
+  dsStatusRender(c);
+}
+function dsStatusRender(c){
+  var el = document.getElementById('dsStatusBody'); if (!el || !c) return;
+  var hist = c.docusignHistory || [];
+  var last = hist.length ? hist[hist.length - 1] : (c.docusignEnvelopeId ? {id: c.docusignEnvelopeId, status: c.docusignStatus, template: c.docusignTemplate, created: c.docusignAt} : null);
+  if (!last){ el.textContent = 'Sin crear — usa GENERATE DOCUSIGN arriba.'; return; }
+  var map = {created: 'Draft', sent: 'Sent', delivered: 'Delivered', completed: 'Completed', declined: 'Declined', voided: 'Voided'};
+  el.innerHTML = '<b>' + (map[last.status] || last.status || '—') + '</b> · Envelope ' + last.id
+    + (last.template ? ' · ' + last.template : '')
+    + (last.created ? ' · creado ' + String(last.created).slice(0, 10) : '')
+    + (last.sent ? ' · enviado ' + String(last.sent).slice(0, 10) : '')
+    + (last.completed ? ' · completado ' + String(last.completed).slice(0, 10) : '')
+    + (last.signers ? '<br>' + last.signers : '')
+    + ' · <a href="/docusign/?c=' + encodeURIComponent(c.id) + '" target="_blank">Abrir / refrescar estado</a>'
+    + (hist.length > 1 ? ' · ' + hist.length + ' sobres en el historial' : '');
+}
+</script>
+
 <!-- DOCUSIGN_LEGEND_V1 (Sebastian, 2026-11-25) -->
 <style>.dltable{border-collapse:collapse;width:100%;background:#fff}.dltable th,.dltable td{border:1px solid #b9c4d8;padding:6px 8px;vertical-align:top;font-size:13px;text-align:left}.dltable th{background:#0b3d91;color:#fff}.dltable .dlw{font-weight:700;white-space:nowrap}#docuLegend{margin:0 0 10px;background:#eef3ff;border:1.5px solid #0b3d91;border-radius:10px;padding:7px 10px}#docuLegend summary{font-weight:800;font-size:14.5px;color:#0b3d91;cursor:pointer}.dl-note{font-size:12.5px;color:#44546e;margin:6px 0}</style>
 <details id="docuLegend"><summary>📜 LEYENDA DOCUSIGN — cuándo usar cada regla (ES · EN)</summary><div class="dl-note">El documento es EL MISMO acuerdo de servicio en ambos idiomas — lo que cambia es el GUIÓN DE REVISIÓN: cliente en español → revisión ES · cliente en inglés → revisión EN. / The document is the SAME service agreement in both languages — what changes is the REVIEW SCRIPT: Spanish client → ES review · English client → EN review.</div><table class="dltable"><thead><tr><th>CUÁNDO / WHEN</th><th>REGLA — ES</th><th>RULE — EN</th><th>DÓNDE / WHERE</th></tr></thead><tbody><tr><td class="dlw">1 · Antes de enviar / Before you send</td><td>La semillita va ANTES: la garantía de devolución se planta temprano en la llamada, no cuando llega el documento.</td><td>Plant the seed FIRST: the money-back guarantee goes in early in the call, not when the document arrives.</td><td class="dlw">La llamada / The call</td></tr><tr><td class="dlw">2 · El envío / The send</td><td>Es «el acuerdo de servicio» — NUNCA digas «DocuSign». Firmado por ellos y por ti = la potestad de representarlos en la cancelación.</td><td>It&#x27;s “the service agreement” — NEVER say “DocuSign”. Signed by them and by you = the power to represent them in the cancellation.</td><td class="dlw">—</td></tr><tr><td class="dlw">3 · Abrir / Opening</td><td>Botón verde que dice «revisar documento» dentro del email. Al hacer clic ya están viendo el acuerdo.</td><td>The green “review document” button inside the email. Click it and they&#x27;re already looking at the agreement.</td><td class="dlw">El email / The email</td></tr><tr><td class="dlw">4 · Firmar / Signing</td><td>El lapicito (azul/morado): dibujan su firma o eligen el estilo automático. Solo ellos pueden firmar desde su dispositivo — una cara feliz no funciona.</td><td>The little pencil (blue/purple): they draw their signature or pick the auto style. Only they can sign from their device — a happy face doesn&#x27;t work.</td><td class="dlw">Todo el documento / Throughout</td></tr><tr><td class="dlw">5 · La revisión / Who leads</td><td>Tú diriges la revisión y señalas SOLO las áreas que importan — nunca lees el documento entero con el cliente. Ellos preguntan dónde está X o Y: la semillita trabajando.</td><td>You direct the review and point ONLY to the areas that matter — never read the whole document with the client. They ask where X or Y is: the seed working.</td><td class="dlw">—</td></tr><tr><td class="dlw">6 · No divulgar / Non-disclosure</td><td>No pueden vender nuestros secretos comerciales ni tácticas a otra compañía — somos la #1 y así se mantiene.</td><td>They can&#x27;t sell our trade secrets or tactics to another company — we&#x27;re #1 and it stays that way.</td><td class="dlw">Págs. 1–2 / Pages 1–2</td></tr><tr><td class="dlw">7 · No desacreditar / Non-disparagement</td><td>Nada negativo del timeshare en redes DURANTE el proceso; cuando se cancele, lo que quieran. Incluye el consentimiento de videollamada/grabación si el caso lo necesita.</td><td>Nothing negative about the timeshare on social media DURING the process; once it&#x27;s cancelled, whatever they want. Includes video-call / recording consent if the case needs it.</td><td class="dlw">Págs. 1–2 / Pages 1–2</td></tr><tr><td class="dlw">8 · La advertencia / The warning</td><td>El resort VA a llamar y ofrecer tratos: CERO comunicación — no contestar y bloquear durante el proceso.</td><td>The resort WILL call and offer deals: ZERO communication — don&#x27;t answer, and block them during the process.</td><td class="dlw">Pág. 4 / Page 4</td></tr><tr><td class="dlw">9 · Cláusulas 1, 2, 3… / Clauses 1, 2, 3…</td><td>Es toda la llamada escrita en el documento. Si preguntan, respondes — pero tú los llevas a la 7.</td><td>It&#x27;s the whole call written into the document. If they ask, you answer — but you move them to the 7.</td><td class="dlw">Cláusulas 1–6 / Clauses 1–6</td></tr><tr><td class="dlw">10 · Salta la 8 / Skip the 8</td><td>NUNCA pares en la 8. El salto es 7 → 21.</td><td>NEVER stop at the 8. The jump is 7 → 21.</td><td class="dlw">Cláusula 8 / Clause 8</td></tr><tr><td class="dlw">11 · El reembolso / Money-back</td><td>La política de devolución: si no ganamos el caso, se devuelve el dinero. Punto de control: «cuando lleguen a la 7 me avisan» — así sabes si están leyendo.</td><td>The money-back policy: if we don&#x27;t win the case, the money comes back. Checkpoint: “when you get to number 7, let me know” — that&#x27;s how you know they&#x27;re reading.</td><td class="dlw">Cláusula 7 · Pág. 7 / Clause 7 · Page 7</td></tr><tr><td class="dlw">12 · Los tiempos / The timeline</td><td>La cancelación toma 5–6 meses; puede llegar a 8 meses, un año o más según el caso (pocas compras = meses; muchas propiedades = años). El acuerdo es general porque cubre a miles de clientes.</td><td>Cancellation takes 5–6 months; it can run 8 months, a year or more depending on the case (few purchases = months; many properties = years). The agreement is general because it covers thousands of clients.</td><td class="dlw">—</td></tr><tr><td class="dlw">13 · Gerente de caso / Case manager</td><td>Recibirán la llamada inicial de su gerente de caso — lo que ya les explicaste.</td><td>They&#x27;ll receive the initial call from their case manager — what you already explained to them.</td><td class="dlw">Cláusula 21 / Clause 21</td></tr><tr><td class="dlw">14 · Página financiera + Finalizar / Financial page + Finish</td><td>Ahí ven los pagos divididos como se los explicaste. Al final, botón verde «Finalizar»: tú recibes el documento, lo firmas, y ambos reciben la copia firmada — esa copia es la que te permite representarlos.</td><td>That&#x27;s where they see the payments divided just as you explained. At the end, the green “Finish” button: you receive the document, you sign it, and both sides get the signed copy — that copy is what lets you represent them.</td><td class="dlw">Página financiera / Financial page</td></tr><tr><td class="dlw">15 · El documento no se queda / The document doesn&#x27;t stay</td><td>Si no firman, el documento NO se queda con el cliente: las cláusulas de la compañía son confidenciales. Al colgar sin firmar, lo anulas. La revisión es solo con un representante en la llamada.</td><td>If they don&#x27;t sign, the document does NOT stay with the client: the company&#x27;s clauses are confidential. If they hang up unsigned, you annul it. Review only with a company rep on the call.</td><td class="dlw">Solo plantilla EN / EN template only</td></tr><tr><td class="dlw">16 · Defensa del 200% / Defending the 200%</td><td>Esa cláusula está para protegerlos a ELLOS: si ignoran la advertencia, hablan con el resort y caen en otra estafa, la cláusula responde.</td><td>That clause is there to protect THEM: if they ignore the warning, talk to the resort and fall into another scam, the clause answers for it.</td><td class="dlw">Solo plantilla EN / EN template only</td></tr><tr><td class="dlw">17 · El abogado / A lawyer cannot help</td><td>Un abogado no puede ayudar: la cancelación no es área de un abogado — hasta clientes abogados nos contratan. Y si algún día hiciera falta la colaboración de uno (nunca pasa), ese profesional ya está en nuestro equipo.</td><td>A lawyer cannot help: cancellation is not a lawyer&#x27;s area — even lawyer clients hire us. And if a lawyer&#x27;s collaboration were ever needed (it never happens), that professional is already on our team.</td><td class="dlw">Solo plantilla EN / EN template only</td></tr></tbody></table><div class="dl-note">Filas 15–17 están en la plantilla EN de Yaz; la plantilla ES termina en la página financiera. / Rows 15–17 are in Yaz&#x27;s EN template; the ES template ends at the financial page.</div></details>
@@ -2450,7 +2624,7 @@ function pickClient(id){
   if (!c){ $('cbar').style.display = 'none'; var bsx = $('barStrip'); if (bsx) bsx.style.display = 'none'; resetFills(); qSync(null); notesBadge(); return; }
   dbPriceHealById(c); // DBPRICE_HEAL_V2: la lista llena llega a la copia que SÍ se muestra
   try{ qpRecentPush(c.id != null ? c.id : c.name); }catch(e){} // QUICKPICK_V1
-  qSync(c); notesBadge(); dispoLoad(); soldRender(); try{ histTrackOpen(c); }catch(e){}
+  qSync(c); try{ dpcLoad(c); }catch(e){} notesBadge(); dispoLoad(); soldRender(); try{ histTrackOpen(c); }catch(e){}
 }
 // CONFBANNER_V1 (Sebastian, 2026-11-19): confirmation status at the TOP of the case file, current as of 10 min before the appointment.
 function confBannerHtml(c){
@@ -6225,6 +6399,7 @@ function qAutoSave(){
       if (cs[ix].c2 && cs[ix].c2.poffVerified !== undefined) c.c2.poffVerified = cs[ix].c2.poffVerified;
       c.c3 = { resort: (($('q3_resort') || {}).value || '').trim(), payoff: qNum('q3_payoff'), mmo: qNum('q3_mmo'), mf: qNum('q3_mf'), esc: qNum('q3_esc'), apr: qNum('q3_apr'), term: qNum('q3_term'), fee: qNum('q3_fee'), pdate: ($('q3_pdate').value || '').trim(), pyr: qNum('q3_pyr'), mfShared: !!($('q3_mfshared') && $('q3_mfshared').checked) };
       if (cs[ix].c3 && cs[ix].c3.poffVerified !== undefined) c.c3.poffVerified = cs[ix].c3.poffVerified;
+      try{ if (typeof dpcCollect === 'function' && dpcClientId === cid){ var _dpc = dpcCollect(); if (_dpc) c.dpCalc = _dpc; } }catch(e){} // DPCALC_V1
       if (bfBlocked(c)) return; // BLANKFIX_V1: no sellar ni subir una copia vacia sobre un registro poblado
       c._upd = Date.now();
       localStorage.setItem('sl_clients', JSON.stringify(cs));
