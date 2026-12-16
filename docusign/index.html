@@ -63,6 +63,7 @@ Tokens stay in this browser tab session only (8-hour access token + refresh). No
 <button class="send" onclick="generate('sent')">✉️ SEND envelope</button>
 <button class="sec" onclick="checkEnvelope()">Check envelope status</button>
 <div class="card" id="envCard" style="display:none"></div>
+<p><a href="/login/?next=/docusign/"><button class="sec">🔐 Secure sign-in</button></a></p>
 <h2>Setup checklist</h2>
 <div class="card" id="checkCard"></div>
 <h2>Install 10-cuotas template</h2>
@@ -613,7 +614,8 @@ function renderChecklist(){
     ['Install template "2026 — Linx Monthly Payment Service Agreement — Spanish — 10 DP Installments"','AWAITING AUTHORIZATION'],
     ['Linx approval: 10-row form + page-7 addendum','AWAITING AUTHORIZATION'],
     ['Fictitious end-to-end draft envelope in DocuSign','NOT TESTED'],
-    ['Secure backend (auth, RLS, server tokens, webhooks)','AWAITING AUTHORIZATION'],
+    ['Secure sign-in (Supabase Auth)', (function(){try{let x=JSON.parse(sessionStorage.getItem('sbSession')||'null');return x&&x.expires_at>Date.now()?'COMPLETE':'ACTION REQUIRED'}catch(e){return 'ACTION REQUIRED'}})()],
+    ['Secure backend (RLS, server tokens, webhooks)','AWAITING AUTHORIZATION'],
     ['DocuSign production go-live approval (if plan requires)','NOT TESTED']
   ];
   let color={COMPLETE:'#137333','ACTION REQUIRED':'#b3261e','AWAITING AUTHORIZATION':'#b26a00','NOT TESTED':'#5b7183',FAILED:'#b3261e'};
