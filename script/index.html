@@ -573,6 +573,8 @@ body.ds-move .ds-sec .ds-handle { pointer-events: auto !important; }
   <div class="cfbar-row"><span class="cfbar-lab">1ª CITA:</span><span id="cf_firstApt" style="font-weight:800;color:#0D547A"></span><span class="cfbar-lab" style="min-width:0;margin-left:14px">ÚLTIMA COTIZACIÓN:</span><span id="cf_lastQuote" style="font-weight:800;color:#0D547A"></span><span class="cfbar-lab" style="min-width:0;margin-left:14px">FICO:</span><input type="number" id="cf_fico" min="300" max="850" placeholder="—" style="width:84px;font-weight:800;color:#0D547A" onchange="cfFicoSet()"></div>
   <!-- CLIENTPAGE_V1 (Sebastian, 2026-12-08): boton de la pagina del cliente, justo debajo de SET TIME -->
   <div class="cfbar-row"><span class="cfbar-lab">PÁGINA:</span><button type="button" class="cfchip" onclick="qClientPage()" style="background:#0D547A;color:#fff;border-color:#0D547A;font-weight:800">🌐 PÁGINA DEL CLIENTE</button><span id="cpUrl" style="font-size:12.5px;color:#44546e;margin-left:6px"></span><label style="margin-left:14px;font-size:13px;font-weight:700;color:#0D547A;cursor:pointer"><input type="checkbox" id="cf_showquote" onchange="cfShowQuote()"> 📋 COTIZACIÓN EN SU PÁGINA</label></div>
+  <!-- APNAV_V1 (Sebastian, 2026-12-15): CLIENT 1 AP / CLIENT 2 AP / GENERATE DOCUSIGN permanentes en cada case file -->
+  <div class="cfbar-row"><span class="cfbar-lab">APLICACIÓN:</span><button type="button" class="cfchip" onclick="cfApGo(1)" style="background:#0d666a;color:#fff;border-color:#0d666a;font-weight:800">CLIENT 1 AP</button><button type="button" class="cfchip" onclick="cfApGo(2)" style="background:#0d666a;color:#fff;border-color:#0d666a;font-weight:800">CLIENT 2 AP</button><button type="button" class="cfchip" onclick="cfDsGo()" style="background:#b3261e;color:#fff;border-color:#b3261e;font-weight:800">GENERATE DOCUSIGN</button></div>
   <div class="cfbar-row"><span class="cfbar-lab">RESULTADO:</span><button type="button" class="cfchip sold" data-manual="SOLD" onclick="cfResSet('SOLD','SOLD')">SOLD</button><button type="button" class="cfchip" data-manual="RS" onclick="cfResSet('RS','RS')">RS</button><button type="button" class="cfchip" data-manual="FU" onclick="cfResSet('FU','FU')">FU</button><button type="button" class="cfchip fuh" data-manual="HOTTEST FU" onclick="cfResSet('HOTTEST FU','FU')">HOTTEST FU</button><button type="button" class="cfchip neg" data-manual="NA" onclick="cfResSet('NA','NA')">NA</button><button type="button" class="cfchip neg" data-manual="NO GO" onclick="cfResSet('NO GO','NO GO')">NO &middot; NG</button><button type="button" class="cfchip neg" data-manual="NQ" onclick="cfResSet('NQ','NQ')">NQ</button>  <select id="emailPick" style="margin-left:auto;flex:0 1 380px;padding:7px 8px;font-weight:700;font-family:inherit;border:1px solid #9ca3af;border-radius:6px;background:#fff;min-width:200px">
     <option value="">📧 Elegir correo…</option>
     <option value="qQuoteHtml()">📄 Cotización</option>
@@ -746,6 +748,7 @@ sideApply();
   <div class="cpanel" id="ds-prestamo">
   <div id="q_c2box" style="display:none;border-top:3px solid #0b3d91;margin-top:14px;padding-top:8px">
     <div class="qsec" style="margin-top:0">📄 CONTRATO 2</div>
+    <label class="qf">RESORT <input id="q2_resort" type="text" oninput="qRecalc()"></label>
     <label class="qf"><span>MF COMPARTIDO CON CONTRATO 1 (NO SE DUPLICA)</span><input id="q2_mfshared" type="checkbox" style="width:auto" onchange="qRecalc()"></label>
     <div id="q2_status" style="font-size:.92em;line-height:1.5;margin:0 0 8px"></div>
     <label class="qf">SALDO <input id="q2_payoff" type="number" min="0" oninput="qRecalc()"></label>
@@ -765,6 +768,7 @@ sideApply();
   </div>
   <div id="q_c3box" style="display:none;border-top:3px solid #0b3d91;margin-top:14px;padding-top:8px">
     <div class="qsec" style="margin-top:0">📄 CONTRATO 3</div>
+    <label class="qf">RESORT <input id="q3_resort" type="text" oninput="qRecalc()"></label>
     <label class="qf"><span>MF COMPARTIDO CON CONTRATO 1 (NO SE DUPLICA)</span><input id="q3_mfshared" type="checkbox" style="width:auto" onchange="qRecalc()"></label>
     <div id="q3_status" style="font-size:.92em;line-height:1.5;margin:0 0 8px"></div>
     <label class="qf">SALDO <input id="q3_payoff" type="number" min="0" oninput="qRecalc()"></label>
@@ -2434,6 +2438,10 @@ function dispoLoad(){
   }
   fillsInit();
 
+/* APNAV_V1: abre la aplicacion/DocuSign del cliente abierto, sin buscarlo otra vez */
+function cfCurId(){ if (typeof cur !== 'undefined' && cur && cur.id) return cur.id; try { return new URLSearchParams(location.search).get('c') || ''; } catch(e){ return ''; } }
+function cfApGo(ap){ var id = cfCurId(); window.open('/app/?ap=' + ap + (id ? '&c=' + encodeURIComponent(id) : ''), '_blank'); }
+function cfDsGo(){ var id = cfCurId(); window.open('/docusign/' + (id ? '?c=' + encodeURIComponent(id) : ''), '_blank'); }
 function pickClient(id){
   var cs = slClients(), c = null;
   for (var i = 0; i < cs.length; i++) if (cs[i].id === id || (cs[i].id == null && cs[i].name === id)) c = cs[i];
@@ -5537,7 +5545,7 @@ function qSync(c){
   qAddedLoad();
   if (qCxHasData(seed3) || qAdded[3]) qNC = 3;
   else if (qCxHasData(seed2) || qAdded[2]) qNC = 2;
-  function qFillCx(px, o){ ['payoff','mmo','mf','esc','apr','term','fee','pdate','pyr'].forEach(function(f){ var el = $(px + f); if (el) el.value = o && o[f] ? o[f] : ''; }); var es2 = $(px + 'esc'); if (es2 && !(o && o.esc)) es2.value = 8; }
+  function qFillCx(px, o){ ['resort','payoff','mmo','mf','esc','apr','term','fee','pdate','pyr'].forEach(function(f){ var el = $(px + f); if (el) el.value = o && o[f] ? o[f] : ''; }); var es2 = $(px + 'esc'); if (es2 && !(o && o.esc)) es2.value = 8; }
   qFillCx('q2_', seed2); qFillCx('q3_', seed3);
   var ms2 = $('q2_mfshared'); if (ms2) ms2.checked = !!(seed2 && seed2.mfShared);
   var ms3 = $('q3_mfshared'); if (ms3) ms3.checked = !!(seed3 && seed3.mfShared);
@@ -6213,9 +6221,9 @@ function qAutoSave(){
       c.sheetFee = qNum('q_sheetfee'); c.dbCyc = qNum('q_dbcyc'); c.padComm = qNum('q_padcomm'); c.disc = qNum('q_disc'); c.discMode = ($('q_discmode') || {}).value || 'dol'; // DISC_V1
       c.downMethod = ($('q_downm') || {}).value || 'ach'; c.depPlan = []; for (var dpi2 = 2; dpi2 <= 13; dpi2++){ var da2 = qNum('q_dp' + dpi2 + 'a'); var dd2 = ($('q_dp' + dpi2 + 'd') || {}).value || ''; if (da2 > 0 || dd2) c.depPlan.push({ d: dd2, a: da2 }); }
       c.ncontracts = qNC;
-      c.c2 = { payoff: qNum('q2_payoff'), mmo: qNum('q2_mmo'), mf: qNum('q2_mf'), esc: qNum('q2_esc'), apr: qNum('q2_apr'), term: qNum('q2_term'), fee: qNum('q2_fee'), pdate: ($('q2_pdate').value || '').trim(), pyr: qNum('q2_pyr'), mfShared: !!($('q2_mfshared') && $('q2_mfshared').checked) };
+      c.c2 = { resort: (($('q2_resort') || {}).value || '').trim(), payoff: qNum('q2_payoff'), mmo: qNum('q2_mmo'), mf: qNum('q2_mf'), esc: qNum('q2_esc'), apr: qNum('q2_apr'), term: qNum('q2_term'), fee: qNum('q2_fee'), pdate: ($('q2_pdate').value || '').trim(), pyr: qNum('q2_pyr'), mfShared: !!($('q2_mfshared') && $('q2_mfshared').checked) };
       if (cs[ix].c2 && cs[ix].c2.poffVerified !== undefined) c.c2.poffVerified = cs[ix].c2.poffVerified;
-      c.c3 = { payoff: qNum('q3_payoff'), mmo: qNum('q3_mmo'), mf: qNum('q3_mf'), esc: qNum('q3_esc'), apr: qNum('q3_apr'), term: qNum('q3_term'), fee: qNum('q3_fee'), pdate: ($('q3_pdate').value || '').trim(), pyr: qNum('q3_pyr'), mfShared: !!($('q3_mfshared') && $('q3_mfshared').checked) };
+      c.c3 = { resort: (($('q3_resort') || {}).value || '').trim(), payoff: qNum('q3_payoff'), mmo: qNum('q3_mmo'), mf: qNum('q3_mf'), esc: qNum('q3_esc'), apr: qNum('q3_apr'), term: qNum('q3_term'), fee: qNum('q3_fee'), pdate: ($('q3_pdate').value || '').trim(), pyr: qNum('q3_pyr'), mfShared: !!($('q3_mfshared') && $('q3_mfshared').checked) };
       if (cs[ix].c3 && cs[ix].c3.poffVerified !== undefined) c.c3.poffVerified = cs[ix].c3.poffVerified;
       if (bfBlocked(c)) return; // BLANKFIX_V1: no sellar ni subir una copia vacia sobre un registro poblado
       c._upd = Date.now();
