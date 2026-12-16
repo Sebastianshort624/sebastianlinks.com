@@ -1197,7 +1197,7 @@ window.DECK_TEXT_ES_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "Tú eres el que puede firmar esto.",
+     "x": "Usted es el que puede firmar esto.",
      "s": 917.36,
      "d": 3.6
     },
