@@ -51,13 +51,13 @@ window.DECK_TEXT_EN_DB = {
      "d": 9.79
     },
     {
-     "x": "We are only taking cases where we can guarantee one hundred percent success on the cancellation.",
+     "x": "We are only taking the cases where we can guarantee the cancellation.",
      "s": 35.36,
-     "d": 8.24
+     "d": 6.18
     }
    ],
    "start": 25.57,
-   "dur": 18.03,
+   "dur": 15.97,
    "img": 1035
   },
   {
@@ -66,12 +66,17 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "If at any point I tell you that I can help you, consider yourselves fortunate, because that means your cancellation is guaranteed.",
-     "s": 43.6,
-     "d": 11.33
+     "x": "I just have a couple of little questions that will help me determine whether your case is one of them.",
+     "s": 41.54,
+     "d": 10.3
+    },
+    {
+     "x": "Yes?",
+     "s": 51.84,
+     "d": 1.03
     }
    ],
-   "start": 43.6,
+   "start": 41.54,
    "dur": 11.33,
    "img": 1016
   },
@@ -81,19 +86,34 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
+     "x": "If at any point I tell you that I can help you, consider yourselves fortunate, because that means your cancellation is guaranteed.",
+     "s": 52.87,
+     "d": 11.33
+    }
+   ],
+   "start": 52.87,
+   "dur": 11.33,
+   "img": 1060
+  },
+  {
+   "sec": "OPENING",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
      "x": "We have been doing cancellations for seventeen years, it is the only thing we have done for seventeen years.",
-     "s": 54.93,
+     "s": 64.2,
      "d": 9.79
     },
     {
      "x": "We are professionals in timeshare cancellation, the first ones who started doing this in the United States.",
-     "s": 64.72,
+     "s": 73.99,
      "d": 8.76
     }
    ],
-   "start": 54.93,
+   "start": 64.2,
    "dur": 18.55,
-   "img": 1060
+   "img": 1048
   },
   {
    "sec": "OPENING",
@@ -102,18 +122,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "You are in good hands.",
-     "s": 73.48,
+     "s": 82.75,
      "d": 2.58
     },
     {
      "x": "The objective of my questions will be to determine whether, at the moment of the presentation, the salesperson was lying to you, whether they were using deceptive sales tactics.",
-     "s": 76.06,
+     "s": 85.33,
      "d": 14.94
     }
    ],
-   "start": 73.48,
+   "start": 82.75,
    "dur": 17.52,
-   "img": 1048
+   "img": 1029
   },
   {
    "sec": "OPENING",
@@ -122,18 +142,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "I have here all the information Natalie gave me, and I also have the questionnaire you filled out.",
-     "s": 91.0,
+     "s": 100.27,
      "d": 9.27
     },
     {
      "x": "Natalie's role: she is a case analyst.",
-     "s": 100.27,
+     "s": 109.54,
      "d": 3.6
     }
    ],
-   "start": 91.0,
+   "start": 100.27,
    "dur": 12.87,
-   "img": 1029
+   "img": 164
   },
   {
    "sec": "OPENING",
@@ -142,18 +162,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Her job is to determine whether your case has the required weight, whether it is strong enough for us to continue with the process.",
-     "s": 103.87,
+     "s": 113.14,
      "d": 12.36
     },
     {
      "x": "And because she believed your case did have the required weight, she sent it to me.",
-     "s": 116.23,
+     "s": 125.5,
      "d": 8.24
     }
    ],
-   "start": 103.87,
+   "start": 113.14,
    "dur": 20.6,
-   "img": 164
+   "img": 1040
   },
   {
    "sec": "OPENING",
@@ -162,13 +182,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "And now my job is to build the case we are going to be fighting with.",
-     "s": 124.47,
+     "s": 133.74,
      "d": 8.24
     }
    ],
-   "start": 124.47,
+   "start": 133.74,
    "dur": 8.24,
-   "img": 1040
+   "img": 1018
   },
   {
    "sec": "OPENING",
@@ -177,13 +197,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "To build the case, I have to have a basically exact idea of what your point of view and your position were throughout the entire experience you have had up to this moment.",
-     "s": 132.71,
+     "s": 141.98,
      "d": 17.0
     }
    ],
-   "start": 132.71,
+   "start": 141.98,
    "dur": 17.0,
-   "img": 1018
+   "img": 1036
   },
   {
    "sec": "CONFIRM NUMBERS AND COST BUILD-UP",
@@ -192,41 +212,41 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Now tell me: for maintenance fees, you are paying {{MFYR}} per year.",
-     "s": 149.71,
+     "s": 158.98,
      "d": 6.18
     },
     {
      "x": "Had you already done that math?",
-     "s": 155.89,
+     "s": 165.16,
      "d": 3.09
     },
     {
      "x": "In ten years, in maintenance fees alone, you will end up paying thousands and thousands of dollars, and rising every year.",
-     "s": 158.98,
+     "s": 168.25,
      "d": 10.81
     }
    ],
-   "start": 149.71,
+   "start": 158.98,
    "dur": 20.08,
-   "img": 1036
+   "img": 1039
   },
   {
    "sec": "CONFIRM NUMBERS AND COST BUILD-UP",
    "kind": "text",
    "panel": "paidtotal",
    "sentences": [],
-   "start": 169.79,
+   "start": 179.06,
    "dur": 6.0,
-   "img": 1039
+   "img": 1041
   },
   {
    "sec": "CONFIRM NUMBERS AND COST BUILD-UP",
    "kind": "text",
    "panel": "refund",
    "sentences": [],
-   "start": 175.79,
+   "start": 185.06,
    "dur": 6.0,
-   "img": 1041
+   "img": 1044
   },
   {
    "sec": "DISCOVERY",
@@ -235,23 +255,23 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Folks, about the maintenance fees, what information did they give you?",
-     "s": 181.79,
+     "s": 191.06,
      "d": 5.67
     },
     {
      "x": "An eternal financial connection to the timeshare.",
-     "s": 187.46,
+     "s": 196.73,
      "d": 3.6
     },
     {
      "x": "And do you know that every year the maintenance fees go up in price?",
-     "s": 191.06,
+     "s": 200.33,
      "d": 7.21
     }
    ],
-   "start": 181.79,
+   "start": 191.06,
    "dur": 16.48,
-   "img": 1044
+   "img": 1050
   },
   {
    "sec": "DISCOVERY",
@@ -260,18 +280,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "On top of being financially connected to them forever, you will make payments every year that keep going up.",
-     "s": 198.27,
+     "s": 207.54,
      "d": 9.79
     },
     {
      "x": "Every year your debt will be bigger.",
-     "s": 208.06,
+     "s": 217.33,
      "d": 3.6
     }
    ],
-   "start": 198.27,
+   "start": 207.54,
    "dur": 13.39,
-   "img": 1050
+   "img": 1054
   },
   {
    "sec": "DISCOVERY",
@@ -280,13 +300,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "When you bought this, did they make you think it was a cheap option for vacationing, that you would not spend that much money, or did you think it was a good investment, that you would be able to make money, that you could rent it out?",
-     "s": 211.66,
+     "s": 220.93,
      "d": 24.21
     }
    ],
-   "start": 211.66,
+   "start": 220.93,
    "dur": 24.21,
-   "img": 1054
+   "img": 1015
   },
   {
    "sec": "DISCOVERY",
@@ -295,13 +315,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "What was it that caught your attention?",
-     "s": 235.87,
+     "s": 245.14,
      "d": 3.6
     }
    ],
-   "start": 235.87,
+   "start": 245.14,
    "dur": 3.6,
-   "img": 1015
+   "img": 1047
   },
   {
    "sec": "DISCOVERY",
@@ -310,13 +330,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "When you bought this, did they make you think you would have some exclusive use, some exclusivity in the use, or did they explain to you that they are simply hotels like any other?",
-     "s": 239.47,
+     "s": 248.74,
      "d": 17.51
     }
    ],
-   "start": 239.47,
+   "start": 248.74,
    "dur": 17.51,
-   "img": 1047
+   "img": 1035
   },
   {
    "sec": "DISCOVERY",
@@ -325,18 +345,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Okay folks, that is a lie.",
-     "s": 256.98,
+     "s": 266.25,
      "d": 3.09
     },
     {
      "x": "Those rooms you are using are the same hotel rooms, the same resorts, the same villas that any other person who is not an owner can use.",
-     "s": 260.07,
+     "s": 269.34,
      "d": 13.91
     }
    ],
-   "start": 256.98,
+   "start": 266.25,
    "dur": 17.0,
-   "img": 1035
+   "img": 1016
   },
   {
    "sec": "DISCOVERY",
@@ -345,13 +365,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "The only difference is that you are paying thousands and thousands of dollars more and you do not even have availability, because the people who are not owners are the ones who have priority.",
-     "s": 273.98,
+     "s": 283.25,
      "d": 17.51
     }
    ],
-   "start": 273.98,
+   "start": 283.25,
    "dur": 17.51,
-   "img": 1016
+   "img": 1060
   },
   {
    "sec": "DISCOVERY",
@@ -360,13 +380,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Okay folks, about the timeshare being an inheritance, about it being hereditary, did they tell you anything?",
-     "s": 291.49,
+     "s": 300.76,
      "d": 8.76
     }
    ],
-   "start": 291.49,
+   "start": 300.76,
    "dur": 8.76,
-   "img": 1060
+   "img": 1048
   },
   {
    "sec": "DISCOVERY",
@@ -375,13 +395,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Here is how this inheritance really works: they make it look like a benefit, like something positive for you, but in reality, when the contract holder is no longer alive, by the law of life and nature, that debt, that responsibility, now becomes the obligation of your heirs.",
-     "s": 300.25,
+     "s": 309.52,
      "d": 24.72
     }
    ],
-   "start": 300.25,
+   "start": 309.52,
    "dur": 24.72,
-   "img": 1048
+   "img": 1029
   },
   {
    "sec": "DISCOVERY",
@@ -390,18 +410,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "If you have children, your children are the ones left with this debt.",
-     "s": 324.97,
+     "s": 334.24,
      "d": 6.7
     },
     {
      "x": "Imagine, you sound young, ten, twenty, thirty years from now, when your children inherit this debt, how much are those maintenance payments going to be?",
-     "s": 331.67,
+     "s": 340.94,
      "d": 12.88
     }
    ],
-   "start": 324.97,
+   "start": 334.24,
    "dur": 19.58,
-   "img": 1029
+   "img": 164
   },
   {
    "sec": "DISCOVERY",
@@ -410,18 +430,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "They are going to be insane.",
-     "s": 344.55,
+     "s": 353.82,
      "d": 3.09
     },
     {
      "x": "If you were to have no children, they always find a relative, a cousin, an uncle, a nephew, someone they can pass this debt to.",
-     "s": 347.64,
+     "s": 356.91,
      "d": 12.88
     }
    ],
-   "start": 344.55,
+   "start": 353.82,
    "dur": 15.97,
-   "img": 164
+   "img": 1040
   },
   {
    "sec": "DISCOVERY",
@@ -430,18 +450,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Did they explain it to you that way?",
-     "s": 360.52,
+     "s": 369.79,
      "d": 4.12
     },
     {
      "x": "Now I need to know how the contract signing and review process went, that you did not realize what you were signing is totally different from what they were telling you verbally.",
-     "s": 364.64,
+     "s": 373.91,
      "d": 16.48
     }
    ],
-   "start": 360.52,
+   "start": 369.79,
    "dur": 20.6,
-   "img": 1040
+   "img": 1018
   },
   {
    "sec": "DISCOVERY",
@@ -450,18 +470,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "I understand you, it is not like you thought they were going to scam you at that moment.",
-     "s": 381.12,
+     "s": 390.39,
      "d": 9.27
     },
     {
      "x": "I understand.",
-     "s": 390.39,
+     "s": 399.66,
      "d": 1.03
     }
    ],
-   "start": 381.12,
+   "start": 390.39,
    "dur": 10.3,
-   "img": 1018
+   "img": 1036
   },
   {
    "sec": "RESET — IF THEY ARE NOT TALKING",
@@ -470,13 +490,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Folks, remember how I told you at the beginning of the call, I am here to determine whether I can help you, because you made me think this is a priority for you, that you want to cancel this timeshare.",
-     "s": 391.42,
+     "s": 400.69,
      "d": 20.6
     }
    ],
-   "start": 391.42,
+   "start": 400.69,
    "dur": 20.6,
-   "img": 1036
+   "img": 1039
   },
   {
    "sec": "RESET — IF THEY ARE NOT TALKING",
@@ -485,13 +505,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "I am not going to take a case that I do not know I can cancel.",
-     "s": 412.02,
+     "s": 421.29,
      "d": 8.24
     }
    ],
-   "start": 412.02,
+   "start": 421.29,
    "dur": 8.24,
-   "img": 1039
+   "img": 1041
   },
   {
    "sec": "RESET — IF THEY ARE NOT TALKING",
@@ -500,13 +520,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "For me to have the certainty that we will succeed with this case, I need you to talk to me, to tell me what happened to you, because I was not there.",
-     "s": 420.26,
+     "s": 429.53,
      "d": 16.48
     }
    ],
-   "start": 420.26,
+   "start": 429.53,
    "dur": 16.48,
-   "img": 1041
+   "img": 1044
   },
   {
    "sec": "RESET — IF THEY ARE NOT TALKING",
@@ -515,13 +535,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "The ones who were there were you, the ones who got scammed were you.",
-     "s": 436.74,
+     "s": 446.01,
      "d": 7.21
     }
    ],
-   "start": 436.74,
+   "start": 446.01,
    "dur": 7.21,
-   "img": 1044
+   "img": 1050
   },
   {
    "sec": "RESET — IF THEY ARE NOT TALKING",
@@ -530,13 +550,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "I know how the presentations work, I know how timeshares work because I have been doing this for years, but I do not know the specific details of your experience, and that is precisely what I need.",
-     "s": 443.95,
+     "s": 453.22,
      "d": 19.05
     }
    ],
-   "start": 443.95,
+   "start": 453.22,
    "dur": 19.05,
-   "img": 1050
+   "img": 1054
   },
   {
    "sec": "RESET — IF THEY ARE NOT TALKING",
@@ -545,18 +565,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "I am going to prod you a little.",
-     "s": 463.0,
+     "s": 472.27,
      "d": 4.12
     },
     {
      "x": "I need to hear it in your own words.",
-     "s": 467.12,
+     "s": 476.39,
      "d": 4.63
     }
    ],
-   "start": 463.0,
+   "start": 472.27,
    "dur": 8.75,
-   "img": 1054
+   "img": 1015
   },
   {
    "sec": "PRICE PER NIGHT — ONLY IF THEY ARE ALREADY COMPLAINING",
@@ -565,18 +585,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Per year you are paying {{TOTYR}}, but let's remember that the use of the timeshare is only one week, it is seven days.",
-     "s": 471.75,
+     "s": 481.02,
      "d": 11.85
     },
     {
      "x": "I personally cannot take seven days of vacation.",
-     "s": 483.6,
+     "s": 492.87,
      "d": 4.12
     }
    ],
-   "start": 471.75,
+   "start": 481.02,
    "dur": 15.97,
-   "img": 1015
+   "img": 1047
   },
   {
    "sec": "PRICE PER NIGHT — ONLY IF THEY ARE ALREADY COMPLAINING",
@@ -585,13 +605,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "If you could take seven days, that means you are paying more than a thousand dollars per night.",
-     "s": 487.72,
+     "s": 496.99,
      "d": 9.27
     }
    ],
-   "start": 487.72,
+   "start": 496.99,
    "dur": 9.27,
-   "img": 1047
+   "img": 1035
   },
   {
    "sec": "PRICE PER NIGHT — ONLY IF THEY ARE ALREADY COMPLAINING",
@@ -600,32 +620,12 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Then you are paying {{TOTYR}} for three days of vacation, just for the stay, because you have to pay for food, you have to pay for transportation.",
-     "s": 496.99,
+     "s": 506.26,
      "d": 13.91
     }
    ],
-   "start": 496.99,
+   "start": 506.26,
    "dur": 13.91,
-   "img": 1035
-  },
-  {
-   "sec": "CASE ACCEPTANCE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Okay folks, I think it goes without saying, after everything you told me, after all the bad experiences, that we can indeed take your case.",
-     "s": 510.9,
-     "d": 12.88
-    },
-    {
-     "x": "This is definitely a case where we can guarantee the cancellation one hundred percent.",
-     "s": 523.78,
-     "d": 7.21
-    }
-   ],
-   "start": 510.9,
-   "dur": 20.09,
    "img": 1016
   },
   {
@@ -634,13 +634,18 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "Before I move on to explain the cancellation process and how we can help you, is there anything else you would like to add, that you have not mentioned up to this moment and that is relevant?",
-     "s": 530.99,
-     "d": 19.05
+     "x": "Okay folks, I think it goes without saying, after everything you told me, after all the bad experiences, that we can indeed take your case.",
+     "s": 520.17,
+     "d": 12.88
+    },
+    {
+     "x": "This is definitely a case where we can guarantee the cancellation one hundred percent.",
+     "s": 533.05,
+     "d": 7.21
     }
    ],
-   "start": 530.99,
-   "dur": 19.05,
+   "start": 520.17,
+   "dur": 20.09,
    "img": 1060
   },
   {
@@ -649,14 +654,29 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
+     "x": "Before I move on to explain the cancellation process and how we can help you, is there anything else you would like to add, that you have not mentioned up to this moment and that is relevant?",
+     "s": 540.26,
+     "d": 19.05
+    }
+   ],
+   "start": 540.26,
+   "dur": 19.05,
+   "img": 1048
+  },
+  {
+   "sec": "CASE ACCEPTANCE",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
      "x": "Anything that bothers you in particular that you would like to tell me about?",
-     "s": 550.04,
+     "s": 559.31,
      "d": 7.21
     }
    ],
-   "start": 550.04,
+   "start": 559.31,
    "dur": 7.21,
-   "img": 1048
+   "img": 1029
   },
   {
    "sec": "CANCELLATION PROCESS",
@@ -665,23 +685,23 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Okay folks, look.",
-     "s": 557.25,
+     "s": 566.52,
      "d": 1.54
     },
     {
      "x": "The type of cancellation we do is a legitimate cancellation.",
-     "s": 558.79,
+     "s": 568.06,
      "d": 5.15
     },
     {
      "x": "A legitimate cancellation means we remove the property from your name and give it back to the timeshare, to the resort.",
-     "s": 563.94,
+     "s": 573.21,
      "d": 10.81
     }
    ],
-   "start": 557.25,
+   "start": 566.52,
    "dur": 17.5,
-   "img": 1029
+   "img": 164
   },
   {
    "sec": "CANCELLATION PROCESS",
@@ -690,18 +710,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Once the cancellation is one hundred percent completed, {{RESORT}} becomes the owner of this property again, as if you had never signed that contract.",
-     "s": 574.75,
+     "s": 584.02,
      "d": 12.36
     },
     {
      "x": "Obviously the maintenance fees disappear immediately.",
-     "s": 587.11,
+     "s": 596.38,
      "d": 3.09
     }
    ],
-   "start": 574.75,
+   "start": 584.02,
    "dur": 15.45,
-   "img": 164
+   "img": 1040
   },
   {
    "sec": "CANCELLATION PROCESS",
@@ -710,18 +730,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "{{RESORT}} issues a cancellation notice in which they admit the sale was fraudulent and that is why you no longer have a connection.",
-     "s": 590.2,
+     "s": 599.47,
      "d": 11.85
     },
     {
      "x": "We assign a cancellation team to every case.",
-     "s": 602.05,
+     "s": 611.32,
      "d": 4.12
     }
    ],
-   "start": 590.2,
+   "start": 599.47,
    "dur": 15.97,
-   "img": 1040
+   "img": 1018
   },
   {
    "sec": "CANCELLATION PROCESS",
@@ -730,18 +750,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "You spoke with Natalie, then you spoke with me.",
-     "s": 606.17,
+     "s": 615.44,
      "d": 4.63
     },
     {
      "x": "I send your case to our company's administration department and there a case manager is assigned to you.",
-     "s": 610.8,
+     "s": 620.07,
      "d": 9.27
     }
    ],
-   "start": 606.17,
+   "start": 615.44,
    "dur": 13.9,
-   "img": 1018
+   "img": 1036
   },
   {
    "sec": "CANCELLATION PROCESS",
@@ -750,13 +770,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "The case manager assigned to you is the person who does the cancellation with the case I built, communicates with the timeshare, and represents you throughout the entire process.",
-     "s": 620.07,
+     "s": 629.34,
      "d": 14.94
     }
    ],
-   "start": 620.07,
+   "start": 629.34,
    "dur": 14.94,
-   "img": 1036
+   "img": 1039
   },
   {
    "sec": "CANCELLATION PROCESS",
@@ -765,13 +785,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Your case manager will contact you by email to explain how the process will begin and to ask for your explanatory letter, where you tell, in your own words, what they offered you, how you made the decision to buy, and why.",
-     "s": 635.01,
+     "s": 644.28,
      "d": 21.63
     }
    ],
-   "start": 635.01,
+   "start": 644.28,
    "dur": 21.63,
-   "img": 1039
+   "img": 1041
   },
   {
    "sec": "CANCELLATION PROCESS",
@@ -780,13 +800,13 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Do not spend time thinking you have to give a professional version: the case manager helps you with the drafting and returns it to you so you can confirm it truly reflects your experience.",
-     "s": 656.64,
+     "s": 665.91,
      "d": 17.51
     }
    ],
-   "start": 656.64,
+   "start": 665.91,
    "dur": 17.51,
-   "img": 1041
+   "img": 1044
   },
   {
    "sec": "CANCELLATION PROCESS",
@@ -795,18 +815,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "With your approval, we can move forward.",
-     "s": 674.15,
+     "s": 683.42,
      "d": 3.6
     },
     {
      "x": "Apart from the cancellation, we also want to get a refund of the money you have already paid, such as the initial payment and the maintenance fees.",
-     "s": 677.75,
+     "s": 687.02,
      "d": 13.91
     }
    ],
-   "start": 674.15,
+   "start": 683.42,
    "dur": 17.51,
-   "img": 1044
+   "img": 1050
   },
   {
    "sec": "CANCELLATION PROCESS",
@@ -815,18 +835,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "The refund is not guaranteed one hundred percent the way the cancellation is.",
-     "s": 691.66,
+     "s": 700.93,
      "d": 6.7
     },
     {
      "x": "In some cases a complete refund is obtained and in other cases only part of the refund.",
-     "s": 698.36,
+     "s": 707.63,
      "d": 8.76
     }
    ],
-   "start": 691.66,
+   "start": 700.93,
    "dur": 15.46,
-   "img": 1050
+   "img": 1054
   },
   {
    "sec": "QUESTIONS",
@@ -835,18 +855,18 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Okay folks, now, do you have any question, any doubt for me?",
-     "s": 707.12,
+     "s": 716.39,
      "d": 6.18
     },
     {
      "x": "Maybe something I did not explain well and you did not understand.",
-     "s": 713.3,
+     "s": 722.57,
      "d": 6.18
     }
    ],
-   "start": 707.12,
+   "start": 716.39,
    "dur": 12.36,
-   "img": 1054
+   "img": 1015
   },
   {
    "sec": "PRICE",
@@ -855,31 +875,31 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Okay folks, the cost for the cancellation service, from start to finish, has no additional costs, it is {{PRICE}}.",
-     "s": 719.48,
+     "s": 728.75,
      "d": 9.79
     }
    ],
-   "start": 719.48,
+   "start": 728.75,
    "dur": 9.79,
-   "img": 1015
+   "img": 1047
   },
   {
    "sec": "PRICE",
    "kind": "text",
    "panel": "price",
    "sentences": [],
-   "start": 729.27,
+   "start": 738.54,
    "dur": 6.0,
-   "img": 1047
+   "img": 1035
   },
   {
    "sec": "SILENCE",
    "kind": "break",
    "panel": "stop",
    "sentences": [],
-   "start": 735.27,
+   "start": 744.54,
    "dur": 2.0,
-   "img": 1035,
+   "img": 1029,
    "note": "Wait for them to talk. When they talk, move to the next screen — or answer their question.",
    "stop": true
   },
@@ -888,28 +908,8 @@ window.DECK_TEXT_EN_DB = {
    "kind": "text",
    "panel": "pricenote",
    "sentences": [],
-   "start": 737.27,
+   "start": 746.54,
    "dur": 6.0,
-   "img": 1029
-  },
-  {
-   "sec": "OBJECTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Sir, I still do not know whether I can help you.",
-     "s": 743.27,
-     "d": 5.67
-    },
-    {
-     "x": "I am still doing the calculations to see how much you owe and for how long, because you do not have that information correct.",
-     "s": 748.94,
-     "d": 12.36
-    }
-   ],
-   "start": 743.27,
-   "dur": 18.03,
    "img": 164
   },
   {
@@ -918,18 +918,18 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "I have a series of questions that will help me determine whether we can take your case.",
-     "s": 761.3,
-     "d": 8.76
+     "x": "Sir, I still do not know whether I can help you.",
+     "s": 752.54,
+     "d": 5.67
     },
     {
-     "x": "It depends on your financial situation.",
-     "s": 770.06,
-     "d": 3.09
+     "x": "I am still doing the calculations to see how much you owe and for how long, because you do not have that information correct.",
+     "s": 758.21,
+     "d": 12.36
     }
    ],
-   "start": 761.3,
-   "dur": 11.85,
+   "start": 752.54,
+   "dur": 18.03,
    "img": 1040
   },
   {
@@ -938,18 +938,18 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "Some clients can pay everything up front and some clients cannot and need payment plans that fit their finances.",
-     "s": 773.15,
-     "d": 9.79
+     "x": "I have a series of questions that will help me determine whether we can take your case.",
+     "s": 770.57,
+     "d": 8.76
     },
     {
-     "x": "Let me see if I can get you in... tomorrow I have no availability.",
-     "s": 782.94,
-     "d": 7.21
+     "x": "It depends on your financial situation.",
+     "s": 779.33,
+     "d": 3.09
     }
    ],
-   "start": 773.15,
-   "dur": 17.0,
+   "start": 770.57,
+   "dur": 11.85,
    "img": 1018
   },
   {
@@ -958,18 +958,18 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "I will see between now and that date whether I find something that fits what you can afford.",
-     "s": 790.15,
-     "d": 9.27
+     "x": "Some clients can pay everything up front and some clients cannot and need payment plans that fit their finances.",
+     "s": 782.42,
+     "d": 9.79
     },
     {
-     "x": "We are the number one timeshare cancellation company in the United States, the first one ever created to cancel timeshares.",
-     "s": 799.42,
-     "d": 10.3
+     "x": "Let me see if I can get you in... tomorrow I have no availability.",
+     "s": 792.21,
+     "d": 7.21
     }
    ],
-   "start": 790.15,
-   "dur": 19.57,
+   "start": 782.42,
+   "dur": 17.0,
    "img": 1036
   },
   {
@@ -978,33 +978,18 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "Whose door are you going to go knock on?",
-     "s": 809.72,
-     "d": 4.63
+     "x": "I will see between now and that date whether I find something that fits what you can afford.",
+     "s": 799.42,
+     "d": 9.27
     },
     {
-     "x": "Cheap ends up expensive.",
-     "s": 814.35,
-     "d": 2.06
-    },
-    {
-     "x": "No, no, no.",
-     "s": 816.41,
-     "d": 1.54
-    },
-    {
-     "x": "You did not understand correctly.",
-     "s": 817.95,
-     "d": 2.58
-    },
-    {
-     "x": "What is it that does not let you move forward?",
-     "s": 820.53,
-     "d": 5.15
+     "x": "We are the number one timeshare cancellation company in the United States, the first one ever created to cancel timeshares.",
+     "s": 808.69,
+     "d": 10.3
     }
    ],
-   "start": 809.72,
-   "dur": 15.96,
+   "start": 799.42,
+   "dur": 19.57,
    "img": 1039
   },
   {
@@ -1013,27 +998,32 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "What is it that you have to think about?",
+     "x": "Whose door are you going to go knock on?",
+     "s": 818.99,
+     "d": 4.63
+    },
+    {
+     "x": "Cheap ends up expensive.",
+     "s": 823.62,
+     "d": 2.06
+    },
+    {
+     "x": "No, no, no.",
      "s": 825.68,
-     "d": 4.63
+     "d": 1.54
     },
     {
-     "x": "What is it that does not give you security?",
-     "s": 830.31,
-     "d": 4.63
+     "x": "You did not understand correctly.",
+     "s": 827.22,
+     "d": 2.58
     },
     {
-     "x": "Nobody.",
-     "s": 834.94,
-     "d": 1.03
-    },
-    {
-     "x": "Those others who are offering you that are lying to you.",
-     "s": 835.97,
-     "d": 5.67
+     "x": "What is it that does not let you move forward?",
+     "s": 829.8,
+     "d": 5.15
     }
    ],
-   "start": 825.68,
+   "start": 818.99,
    "dur": 15.96,
    "img": 1041
   },
@@ -1043,18 +1033,28 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "You can look on Google, ask ChatGPT, ask whoever you want to ask, who was the first company that started doing timeshare cancellations.",
-     "s": 841.64,
-     "d": 11.85
+     "x": "What is it that you have to think about?",
+     "s": 834.95,
+     "d": 4.63
     },
     {
-     "x": "You are going to see the name of our company.",
-     "s": 853.49,
-     "d": 5.15
+     "x": "What is it that does not give you security?",
+     "s": 839.58,
+     "d": 4.63
+    },
+    {
+     "x": "Nobody.",
+     "s": 844.21,
+     "d": 1.03
+    },
+    {
+     "x": "Those others who are offering you that are lying to you.",
+     "s": 845.24,
+     "d": 5.67
     }
    ],
-   "start": 841.64,
-   "dur": 17.0,
+   "start": 834.95,
+   "dur": 15.96,
    "img": 1044
   },
   {
@@ -1063,13 +1063,18 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "If we are the real deal, whose door are you going to go knock on?",
-     "s": 858.64,
-     "d": 7.73
+     "x": "You can look on Google, ask ChatGPT, ask whoever you want to ask, who was the first company that started doing timeshare cancellations.",
+     "s": 850.91,
+     "d": 11.85
+    },
+    {
+     "x": "You are going to see the name of our company.",
+     "s": 862.76,
+     "d": 5.15
     }
    ],
-   "start": 858.64,
-   "dur": 7.73,
+   "start": 850.91,
+   "dur": 17.0,
    "img": 1050
   },
   {
@@ -1078,13 +1083,13 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "I am not going to move anything forward if you do not have forty minutes to an hour to be here with me and pay attention to what I am telling you.",
-     "s": 866.37,
-     "d": 16.48
+     "x": "If we are the real deal, whose door are you going to go knock on?",
+     "s": 867.91,
+     "d": 7.73
     }
    ],
-   "start": 866.37,
-   "dur": 16.48,
+   "start": 867.91,
+   "dur": 7.73,
    "img": 1054
   },
   {
@@ -1093,18 +1098,13 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "If you are in a hurry, I cannot talk with you.",
-     "s": 882.85,
-     "d": 5.67
-    },
-    {
-     "x": "I am very busy with clients who do have this as a priority.",
-     "s": 888.52,
-     "d": 6.7
+     "x": "I am not going to move anything forward if you do not have forty minutes to an hour to be here with me and pay attention to what I am telling you.",
+     "s": 875.64,
+     "d": 16.48
     }
    ],
-   "start": 882.85,
-   "dur": 12.37,
+   "start": 875.64,
+   "dur": 16.48,
    "img": 1015
   },
   {
@@ -1113,19 +1113,39 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
+     "x": "If you are in a hurry, I cannot talk with you.",
+     "s": 892.12,
+     "d": 5.67
+    },
+    {
+     "x": "I am very busy with clients who do have this as a priority.",
+     "s": 897.79,
+     "d": 6.7
+    }
+   ],
+   "start": 892.12,
+   "dur": 12.37,
+   "img": 1047
+  },
+  {
+   "sec": "OBJECTIONS",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
      "x": "When this is a priority for you, you call me and we will see whether I can help you.",
-     "s": 895.22,
+     "s": 904.49,
      "d": 9.79
     },
     {
      "x": "Okay folks, yes, you were approved, but for one thing and another they are asking us for a down payment here.",
-     "s": 905.01,
+     "s": 914.28,
      "d": 10.81
     }
    ],
-   "start": 895.22,
+   "start": 904.49,
    "dur": 20.6,
-   "img": 1047
+   "img": 1029
   },
   {
    "sec": "PAYMENT OPTIONS",
@@ -1134,11 +1154,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "So, we have clients who can make the complete payment of the cost of the service with a credit card, or a debit card,",
-     "s": 915.82,
+     "s": 925.09,
      "d": 12.36
     }
    ],
-   "start": 915.82,
+   "start": 925.09,
    "dur": 12.36,
    "img": 1029
   },
@@ -1149,21 +1169,21 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "or with funds you have set aside.",
-     "s": 928.18,
+     "s": 937.45,
      "d": 3.6
     },
     {
      "x": "Now, there are clients who need a little more financial assistance.",
-     "s": 931.78,
+     "s": 941.05,
      "d": 5.67
     },
     {
      "x": "What position do you feel you are in?",
-     "s": 937.45,
+     "s": 946.72,
      "d": 4.12
     }
    ],
-   "start": 928.18,
+   "start": 937.45,
    "dur": 13.39,
    "img": 164
   },
@@ -1174,16 +1194,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "— No, we could not make the complete payment.",
-     "s": 941.57,
+     "s": 950.84,
      "d": 4.63
     },
     {
      "x": "Do you have any payment method with which you could settle this complete payment?",
-     "s": 946.2,
+     "s": 955.47,
      "d": 7.21
     }
    ],
-   "start": 941.57,
+   "start": 950.84,
    "dur": 11.84,
    "img": 1040
   },
@@ -1194,21 +1214,21 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "— No, we could not.",
-     "s": 953.41,
+     "s": 962.68,
      "d": 2.58
     },
     {
      "x": "Ok.",
-     "s": 955.99,
+     "s": 965.26,
      "d": 1.03
     },
     {
      "x": "As for more flexible options for the clients who need it, we can offer you financing.",
-     "s": 957.02,
+     "s": 966.29,
      "d": 8.24
     }
    ],
-   "start": 953.41,
+   "start": 962.68,
    "dur": 11.85,
    "img": 1018
   },
@@ -1219,11 +1239,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "We have been working for years with a finance company called UCFS.",
-     "s": 965.26,
+     "s": 974.53,
      "d": 6.18
     }
    ],
-   "start": 965.26,
+   "start": 974.53,
    "dur": 6.18,
    "img": 1036
   },
@@ -1234,11 +1254,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "With UCFS we do an application, and if they accept it, the installment payments can go up to 36 months.",
-     "s": 971.44,
+     "s": 980.71,
      "d": 10.3
     }
    ],
-   "start": 971.44,
+   "start": 980.71,
    "dur": 10.3,
    "img": 1039
   },
@@ -1249,11 +1269,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Now, if you want more time or less time, obviously it would be more or less the installment payment.",
-     "s": 981.74,
+     "s": 991.01,
      "d": 9.79
     }
    ],
-   "start": 981.74,
+   "start": 991.01,
    "dur": 9.79,
    "img": 1041
   },
@@ -1264,11 +1284,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "For 36 months it would be {{PMT36}}, what do you think?",
-     "s": 991.53,
+     "s": 1000.8,
      "d": 5.67
     }
    ],
-   "start": 991.53,
+   "start": 1000.8,
    "dur": 5.67,
    "img": 1044
   },
@@ -1279,11 +1299,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "The next step: I am going to be sending you the service agreement.",
-     "s": 997.2,
+     "s": 1006.47,
      "d": 6.7
     }
    ],
-   "start": 997.2,
+   "start": 1006.47,
    "dur": 6.7,
    "img": 1050
   },
@@ -1294,11 +1314,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "In the service agreement, the cancellation process and the service we are going to be providing you are explained from beginning to end.",
-     "s": 1003.9,
+     "s": 1013.17,
      "d": 11.85
     }
    ],
-   "start": 1003.9,
+   "start": 1013.17,
    "dur": 11.85,
    "img": 1054
   },
@@ -1309,11 +1329,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "And this service agreement, once signed by you the clients and by me in representation of the company,",
-     "s": 1015.75,
+     "s": 1025.02,
      "d": 9.27
     }
    ],
-   "start": 1015.75,
+   "start": 1025.02,
    "dur": 9.27,
    "img": 1015
   },
@@ -1324,16 +1344,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "gives us the power to represent you obviously in the cancellation process.",
-     "s": 1025.02,
+     "s": 1034.29,
      "d": 6.18
     },
     {
      "x": "When you receive that email, click.",
-     "s": 1031.2,
+     "s": 1040.47,
      "d": 3.09
     }
    ],
-   "start": 1025.02,
+   "start": 1034.29,
    "dur": 9.27,
    "img": 1047
   },
@@ -1344,11 +1364,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "You are going to receive an email from me, Sebastian Short.",
-     "s": 1034.29,
+     "s": 1043.56,
      "d": 5.67
     }
    ],
-   "start": 1034.29,
+   "start": 1043.56,
    "dur": 5.67,
    "img": 1035
   },
@@ -1359,11 +1379,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "When you click on this email, inside you are going to see a green button that says review document.",
-     "s": 1039.96,
+     "s": 1049.23,
      "d": 9.79
     }
    ],
-   "start": 1039.96,
+   "start": 1049.23,
    "dur": 9.79,
    "img": 1016
   },
@@ -1374,11 +1394,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "When you click on review document, you are already going to be seeing the service agreement.",
-     "s": 1049.75,
+     "s": 1059.02,
      "d": 8.24
     }
    ],
-   "start": 1049.75,
+   "start": 1059.02,
    "dur": 8.24,
    "img": 1060
   },
@@ -1387,7 +1407,7 @@ window.DECK_TEXT_EN_DB = {
    "kind": "break",
    "panel": null,
    "sentences": [],
-   "start": 1057.99,
+   "start": 1067.26,
    "dur": 2.0,
    "img": 1048
   },
@@ -1398,16 +1418,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "It is a non-disclosure and non-disparagement agreement, are you seeing it?",
-     "s": 1059.99,
+     "s": 1069.26,
      "d": 5.67
     },
     {
      "x": "— Yes, yes, I see it here.",
-     "s": 1065.66,
+     "s": 1074.93,
      "d": 3.6
     }
    ],
-   "start": 1059.99,
+   "start": 1069.26,
    "dur": 9.27,
    "img": 1029
   },
@@ -1418,11 +1438,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Ok guys, so you know, in the whole service agreement there are some little buttons, a little pencil comes up, dark blue or purple.",
-     "s": 1069.26,
+     "s": 1078.53,
      "d": 12.36
     }
    ],
-   "start": 1069.26,
+   "start": 1078.53,
    "dur": 12.36,
    "img": 164
   },
@@ -1433,11 +1453,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "When you click on this pencil, it is going to give you the option to draw your signature, to select your signature style as you wish.",
-     "s": 1081.62,
+     "s": 1090.89,
      "d": 13.39
     }
    ],
-   "start": 1081.62,
+   "start": 1090.89,
    "dur": 13.39,
    "img": 1040
   },
@@ -1448,16 +1468,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "If you draw a happy face there, it does not work, because this is something that only you can sign.",
-     "s": 1095.01,
+     "s": 1104.28,
      "d": 10.3
     },
     {
      "x": "I cannot do anything with this.",
-     "s": 1105.31,
+     "s": 1114.58,
      "d": 3.09
     }
    ],
-   "start": 1095.01,
+   "start": 1104.28,
    "dur": 13.39,
    "img": 1018
   },
@@ -1468,16 +1488,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "You are the one who can sign this.",
-     "s": 1108.4,
+     "s": 1117.67,
      "d": 4.12
     },
     {
      "x": "So you do not start with that I put the signature wrong.",
-     "s": 1112.52,
+     "s": 1121.79,
      "d": 6.18
     }
    ],
-   "start": 1108.4,
+   "start": 1117.67,
    "dur": 10.3,
    "img": 1036
   },
@@ -1488,11 +1508,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Hey, even if you draw me a dancing dot there, it works for me.",
-     "s": 1118.7,
+     "s": 1127.97,
      "d": 7.21
     }
    ],
-   "start": 1118.7,
+   "start": 1127.97,
    "dur": 7.21,
    "img": 1039
   },
@@ -1503,11 +1523,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "When you click, it is going to give you the option to put the style as automatic, or you can draw it by hand.",
-     "s": 1125.91,
+     "s": 1135.18,
      "d": 12.36
     }
    ],
-   "start": 1125.91,
+   "start": 1135.18,
    "dur": 12.36,
    "img": 1041
   },
@@ -1518,11 +1538,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Any signature that you draw there is going to work, because this is a movement that only you, from your phone device, can make.",
-     "s": 1138.27,
+     "s": 1147.54,
      "d": 12.36
     }
    ],
-   "start": 1138.27,
+   "start": 1147.54,
    "dur": 12.36,
    "img": 1044
   },
@@ -1533,11 +1553,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Ok guys, I am going to explain to you how we do the review of the contract, more enjoyable.",
-     "s": 1150.63,
+     "s": 1159.9,
      "d": 9.79
     }
    ],
-   "start": 1150.63,
+   "start": 1159.9,
    "dur": 9.79,
    "img": 1050
   },
@@ -1548,16 +1568,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Normally I do it this way with all my clients.",
-     "s": 1160.42,
+     "s": 1169.69,
      "d": 5.15
     },
     {
      "x": "I told you before: in this contract everything I have told you is seen.",
-     "s": 1165.57,
+     "s": 1174.84,
      "d": 7.21
     }
    ],
-   "start": 1160.42,
+   "start": 1169.69,
    "dur": 12.36,
    "img": 1054
   },
@@ -1568,11 +1588,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "There are also areas of the document that it matters to me that you know,",
-     "s": 1172.78,
+     "s": 1182.05,
      "d": 7.73
     }
    ],
-   "start": 1172.78,
+   "start": 1182.05,
    "dur": 7.73,
    "img": 1015
   },
@@ -1583,11 +1603,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "so that tomorrow you cannot say that I did not tell you, because they are the most important areas of the document.",
-     "s": 1180.51,
+     "s": 1189.78,
      "d": 11.33
     }
    ],
-   "start": 1180.51,
+   "start": 1189.78,
    "dur": 11.33,
    "img": 1047
   },
@@ -1598,11 +1618,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "In the non-disclosure and non-disparagement agreement, you are going to be signing, number one,",
-     "s": 1191.84,
+     "s": 1201.11,
      "d": 7.21
     }
    ],
-   "start": 1191.84,
+   "start": 1201.11,
    "dur": 7.21,
    "img": 1035
   },
@@ -1613,11 +1633,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "that during the cancellation process you are going to learn many sales tactics, commercial tactics of our company and of how we do the cancellation.",
-     "s": 1199.05,
+     "s": 1208.32,
      "d": 12.88
     }
    ],
-   "start": 1199.05,
+   "start": 1208.32,
    "dur": 12.88,
    "img": 1016
   },
@@ -1628,11 +1648,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "You agree, you are signing that you agree not to sell these trade secrets to any other company.",
-     "s": 1211.93,
+     "s": 1221.2,
      "d": 9.27
     }
    ],
-   "start": 1211.93,
+   "start": 1221.2,
    "dur": 9.27,
    "img": 1060
   },
@@ -1643,11 +1663,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Remember when I told you that we are the only company that is doing legitimate cancellations and we are number one — well,",
-     "s": 1221.2,
+     "s": 1230.47,
      "d": 11.85
     }
    ],
-   "start": 1221.2,
+   "start": 1230.47,
    "dur": 11.85,
    "img": 1048
   },
@@ -1658,21 +1678,21 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "we want to keep it that way.",
-     "s": 1233.05,
+     "s": 1242.32,
      "d": 3.6
     },
     {
      "x": "We make all our clients sign that they cannot disclose it.",
-     "s": 1236.65,
+     "s": 1245.92,
      "d": 5.67
     },
     {
      "x": "Now, on this first and second page,",
-     "s": 1242.32,
+     "s": 1251.59,
      "d": 3.6
     }
    ],
-   "start": 1233.05,
+   "start": 1242.32,
    "dur": 12.87,
    "img": 1029
   },
@@ -1683,11 +1703,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "also the next thing you are going to be signing is that during the cancellation process you cannot say anything negative about the timeshare.",
-     "s": 1245.92,
+     "s": 1255.19,
      "d": 12.36
     }
    ],
-   "start": 1245.92,
+   "start": 1255.19,
    "dur": 12.36,
    "img": 164
   },
@@ -1698,21 +1718,21 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "If you use Twitter, Instagram, Facebook, you cannot be saying anything.",
-     "s": 1258.28,
+     "s": 1267.55,
      "d": 5.67
     },
     {
      "x": "When the timeshare is cancelled, do whatever you wish, but during the process, no.",
-     "s": 1263.95,
+     "s": 1273.22,
      "d": 7.21
     },
     {
      "x": "Ok.",
-     "s": 1271.16,
+     "s": 1280.43,
      "d": 1.03
     }
    ],
-   "start": 1258.28,
+   "start": 1267.55,
    "dur": 13.91,
    "img": 1040
   },
@@ -1723,16 +1743,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Nothing about Facebook.",
-     "s": 1272.19,
+     "s": 1281.46,
      "d": 1.54
     },
     {
      "x": "On the third page it says here that you are signing,",
-     "s": 1273.73,
+     "s": 1283.0,
      "d": 5.67
     }
    ],
-   "start": 1272.19,
+   "start": 1281.46,
    "dur": 7.21,
    "img": 1018
   },
@@ -1743,11 +1763,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "you agree: if we were to need to meet with you by videocall or record something for the case,",
-     "s": 1279.4,
+     "s": 1288.67,
      "d": 9.79
     }
    ],
-   "start": 1279.4,
+   "start": 1288.67,
    "dur": 9.79,
    "img": 1036
   },
@@ -1758,11 +1778,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "for the wellbeing of the case and the help of the cancellation, you agree.",
-     "s": 1289.19,
+     "s": 1298.46,
      "d": 7.21
     }
    ],
-   "start": 1289.19,
+   "start": 1298.46,
    "dur": 7.21,
    "img": 1039
   },
@@ -1773,11 +1793,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Currently we are not using many tools, because it is true, we are no longer recording the cases, nor calling anyone by videocall,",
-     "s": 1296.4,
+     "s": 1305.67,
      "d": 11.85
     }
    ],
-   "start": 1296.4,
+   "start": 1305.67,
    "dur": 11.85,
    "img": 1041
   },
@@ -1788,11 +1808,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "but if it were to become necessary to meet with you by videocall, well, we agree, both parties, that this, ok, is no problem.",
-     "s": 1308.25,
+     "s": 1317.52,
      "d": 12.36
     }
    ],
-   "start": 1308.25,
+   "start": 1317.52,
    "dur": 12.36,
    "img": 1044
   },
@@ -1803,11 +1823,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "As the heading says, and in the whole service agreement there are headings to help the clients' understanding.",
-     "s": 1320.61,
+     "s": 1329.88,
      "d": 9.27
     }
    ],
-   "start": 1320.61,
+   "start": 1329.88,
    "dur": 9.27,
    "img": 1050
   },
@@ -1818,16 +1838,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Do you realize that it is a simple agreement?",
-     "s": 1329.88,
+     "s": 1339.15,
      "d": 4.63
     },
     {
      "x": "Ok, here the service contract.",
-     "s": 1334.51,
+     "s": 1343.78,
      "d": 2.58
     }
    ],
-   "start": 1329.88,
+   "start": 1339.15,
    "dur": 7.21,
    "img": 1054
   },
@@ -1838,16 +1858,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Here, Capital Vacation, which is who we are going to be doing the cancellation with.",
-     "s": 1337.09,
+     "s": 1346.36,
      "d": 7.73
     },
     {
      "x": "Now, real big on that page it says WARNING.",
-     "s": 1344.82,
+     "s": 1354.09,
      "d": 4.63
     }
    ],
-   "start": 1337.09,
+   "start": 1346.36,
    "dur": 12.36,
    "img": 1015
   },
@@ -1858,11 +1878,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Very important that you know, guys: during the cancellation process, the timeshare is going to want to communicate with you.",
-     "s": 1349.45,
+     "s": 1358.72,
      "d": 10.3
     }
    ],
-   "start": 1349.45,
+   "start": 1358.72,
    "dur": 10.3,
    "img": 1047
   },
@@ -1873,11 +1893,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "They are going to want to call you, they are going to want to offer you deals.",
-     "s": 1359.75,
+     "s": 1369.02,
      "d": 8.76
     }
    ],
-   "start": 1359.75,
+   "start": 1369.02,
    "dur": 8.76,
    "img": 1035
   },
@@ -1888,11 +1908,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "We recommend that you have zero communication, that you do not answer the call and, if possible, that you block them during the process.",
-     "s": 1368.51,
+     "s": 1377.78,
      "d": 12.36
     }
    ],
-   "start": 1368.51,
+   "start": 1377.78,
    "dur": 12.36,
    "img": 1016
   },
@@ -1903,11 +1923,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "That is the information I was asking you for before: the name of both, the address, phone number, when the last purchase was, etcetera.",
-     "s": 1380.87,
+     "s": 1390.14,
      "d": 12.36
     }
    ],
-   "start": 1380.87,
+   "start": 1390.14,
    "dur": 12.36,
    "img": 1060
   },
@@ -1918,11 +1938,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "From here on, in the 1, 2, 3, they are clauses of all the explanation I have given you, guys.",
-     "s": 1393.23,
+     "s": 1402.5,
      "d": 10.3
     }
    ],
-   "start": 1393.23,
+   "start": 1402.5,
    "dur": 10.3,
    "img": 1048
   },
@@ -1933,11 +1953,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "A call of practically one hour is now seen written in a document.",
-     "s": 1403.53,
+     "s": 1412.8,
      "d": 6.7
     }
    ],
-   "start": 1403.53,
+   "start": 1412.8,
    "dur": 6.7,
    "img": 1029
   },
@@ -1948,11 +1968,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "If you have any question about these clauses that you are not understanding, you can ask me.",
-     "s": 1410.23,
+     "s": 1419.5,
      "d": 8.76
     }
    ],
-   "start": 1410.23,
+   "start": 1419.5,
    "dur": 8.76,
    "img": 164
   },
@@ -1961,7 +1981,7 @@ window.DECK_TEXT_EN_DB = {
    "kind": "break",
    "panel": null,
    "sentences": [],
-   "start": 1418.99,
+   "start": 1428.26,
    "dur": 2.0,
    "img": 1040
   },
@@ -1972,11 +1992,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "The other area that I would say is quite important, that the client wants to see, would be the 21, in the communication policy.",
-     "s": 1420.99,
+     "s": 1430.26,
      "d": 12.36
     }
    ],
-   "start": 1420.99,
+   "start": 1430.26,
    "dur": 12.36,
    "img": 1018
   },
@@ -1987,11 +2007,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "The client understands that he will receive an initial call from his case manager.",
-     "s": 1433.35,
+     "s": 1442.62,
      "d": 7.21
     }
    ],
-   "start": 1433.35,
+   "start": 1442.62,
    "dur": 7.21,
    "img": 1036
   },
@@ -2002,16 +2022,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "This is what I explained to you before, that your case manager is going to communicate with you.",
-     "s": 1440.56,
+     "s": 1449.83,
      "d": 9.27
     },
     {
      "x": "And well guys, that would be everything.",
-     "s": 1449.83,
+     "s": 1459.1,
      "d": 3.6
     }
    ],
-   "start": 1440.56,
+   "start": 1449.83,
    "dur": 12.87,
    "img": 1039
   },
@@ -2022,11 +2042,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "If you have any question about something, you tell me: in the area, on page such and such, is the financial area,",
-     "s": 1453.43,
+     "s": 1462.7,
      "d": 11.33
     }
    ],
-   "start": 1453.43,
+   "start": 1462.7,
    "dur": 11.33,
    "img": 1041
   },
@@ -2037,11 +2057,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "where you are going to see how I was dividing all the payments, as I was explaining to you.",
-     "s": 1464.76,
+     "s": 1474.03,
      "d": 9.79
     }
    ],
-   "start": 1464.76,
+   "start": 1474.03,
    "dur": 9.79,
    "img": 1044
   },
@@ -2052,11 +2072,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "When you finish signing the document, at the end there will be a green button that says finish.",
-     "s": 1474.55,
+     "s": 1483.82,
      "d": 9.27
     }
    ],
-   "start": 1474.55,
+   "start": 1483.82,
    "dur": 9.27,
    "img": 1050
   },
@@ -2067,11 +2087,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "When you click on finish, then I receive the document, I sign it.",
-     "s": 1483.82,
+     "s": 1493.09,
      "d": 6.7
     }
    ],
-   "start": 1483.82,
+   "start": 1493.09,
    "dur": 6.7,
    "img": 1054
   },
@@ -2082,11 +2102,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "And once it is signed by both parties, you receive a copy of the document signed by both.",
-     "s": 1490.52,
+     "s": 1499.79,
      "d": 9.27
     }
    ],
-   "start": 1490.52,
+   "start": 1499.79,
    "dur": 9.27,
    "img": 1015
   },
@@ -2097,11 +2117,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "And this is the copy of the document that makes it possible for us to represent you.",
-     "s": 1499.79,
+     "s": 1509.06,
      "d": 8.76
     }
    ],
-   "start": 1499.79,
+   "start": 1509.06,
    "dur": 8.76,
    "img": 1047
   },
@@ -2112,16 +2132,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Perfect guys, I understand that you want to think it over.",
-     "s": 1508.55,
+     "s": 1517.82,
      "d": 5.67
     },
     {
      "x": "Now, I recommend that you read the document at this moment,",
-     "s": 1514.22,
+     "s": 1523.49,
      "d": 5.67
     }
    ],
-   "start": 1508.55,
+   "start": 1517.82,
    "dur": 11.34,
    "img": 1035
   },
@@ -2132,11 +2152,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "because in our service agreement there are very specific clauses about how we do our cancellation,",
-     "s": 1519.89,
+     "s": 1529.16,
      "d": 8.24
     }
    ],
-   "start": 1519.89,
+   "start": 1529.16,
    "dur": 8.24,
    "img": 1016
   },
@@ -2147,11 +2167,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "clauses and commercial information that is totally confidential of the company.",
-     "s": 1528.13,
+     "s": 1537.4,
      "d": 5.67
     }
    ],
-   "start": 1528.13,
+   "start": 1537.4,
    "dur": 5.67,
    "img": 1060
   },
@@ -2162,11 +2182,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "We do not leave our documents in the possession of a client if he is not going to be our client.",
-     "s": 1533.8,
+     "s": 1543.07,
      "d": 10.81
     }
    ],
-   "start": 1533.8,
+   "start": 1543.07,
    "dur": 10.81,
    "img": 1048
   },
@@ -2177,11 +2197,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "If you are not going to sign the document, I recommend that you at least read it, because once we hang up the call,",
-     "s": 1544.61,
+     "s": 1553.88,
      "d": 12.36
     }
    ],
-   "start": 1544.61,
+   "start": 1553.88,
    "dur": 12.36,
    "img": 1029
   },
@@ -2192,16 +2212,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "I annul this document.",
-     "s": 1556.97,
+     "s": 1566.24,
      "d": 2.06
     },
     {
      "x": "I cannot leave the document in your possession.",
-     "s": 1559.03,
+     "s": 1568.3,
      "d": 4.12
     }
    ],
-   "start": 1556.97,
+   "start": 1566.24,
    "dur": 6.18,
    "img": 164
   },
@@ -2212,11 +2232,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "For you to be able to review this document, you have to have a representative of the company on the call.",
-     "s": 1563.15,
+     "s": 1572.42,
      "d": 10.81
     }
    ],
-   "start": 1563.15,
+   "start": 1572.42,
    "dur": 10.81,
    "img": 1040
   },
@@ -2227,16 +2247,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "— Oh, it is that now I do not have time.",
-     "s": 1573.96,
+     "s": 1583.23,
      "d": 5.67
     },
     {
      "x": "Well, we can schedule a call.",
-     "s": 1579.63,
+     "s": 1588.9,
      "d": 3.09
     }
    ],
-   "start": 1573.96,
+   "start": 1583.23,
    "dur": 8.76,
    "img": 1018
   },
@@ -2247,11 +2267,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Here in my calendar I could talk with you tomorrow or the day after.",
-     "s": 1582.72,
+     "s": 1591.99,
      "d": 7.21
     }
    ],
-   "start": 1582.72,
+   "start": 1591.99,
    "dur": 7.21,
    "img": 1036
   },
@@ -2262,16 +2282,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "We meet, I send you the document again, we review it and see what happens.",
-     "s": 1589.93,
+     "s": 1599.2,
      "d": 7.73
     },
     {
      "x": "But you cannot keep the document.",
-     "s": 1597.66,
+     "s": 1606.93,
      "d": 3.09
     }
    ],
-   "start": 1589.93,
+   "start": 1599.2,
    "dur": 10.82,
    "img": 1039
   },
@@ -2282,11 +2302,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Guys, the 200% what it means is that if we start the cancellation process and we are working with you,",
-     "s": 1600.75,
+     "s": 1610.02,
      "d": 10.3
     }
    ],
-   "start": 1600.75,
+   "start": 1610.02,
    "dur": 10.3,
    "img": 1041
   },
@@ -2297,11 +2317,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "and that here or there you want to stop continuing to work with us — you do not want to work with us,",
-     "s": 1611.05,
+     "s": 1620.32,
      "d": 11.85
     }
    ],
-   "start": 1611.05,
+   "start": 1620.32,
    "dur": 11.85,
    "img": 1044
   },
@@ -2312,11 +2332,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "and we let you go, ok, well the ties between you and us are undone — and afterwards the cancellation or a refund arrives to you,",
-     "s": 1622.9,
+     "s": 1632.17,
      "d": 13.39
     }
    ],
-   "start": 1622.9,
+   "start": 1632.17,
    "dur": 13.39,
    "img": 1050
   },
@@ -2327,16 +2347,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "that is because we did that.",
-     "s": 1636.29,
+     "s": 1645.56,
      "d": 3.09
     },
     {
      "x": "You would be returning the 200% to us.",
-     "s": 1639.38,
+     "s": 1648.65,
      "d": 4.12
     }
    ],
-   "start": 1636.29,
+   "start": 1645.56,
    "dur": 7.21,
    "img": 1054
   },
@@ -2347,11 +2367,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Basically that is there so that you do not go fall into traps with the timeshare again.",
-     "s": 1643.5,
+     "s": 1652.77,
      "d": 8.76
     }
    ],
-   "start": 1643.5,
+   "start": 1652.77,
    "dur": 8.76,
    "img": 1015
   },
@@ -2362,11 +2382,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "You realize: during the whole service agreement, everything has to do with that — that the warning is above, that you do not talk to them;",
-     "s": 1652.26,
+     "s": 1661.53,
      "d": 13.39
     }
    ],
-   "start": 1652.26,
+   "start": 1661.53,
    "dur": 13.39,
    "img": 1047
   },
@@ -2377,11 +2397,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "here is the consequence if you talk to them.",
-     "s": 1665.65,
+     "s": 1674.92,
      "d": 4.63
     }
    ],
-   "start": 1665.65,
+   "start": 1674.92,
    "dur": 4.63,
    "img": 1035
   },
@@ -2392,11 +2412,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "I understand that you think, because you do not have the knowledge, that a lawyer can help you.",
-     "s": 1670.28,
+     "s": 1679.55,
      "d": 9.27
     }
    ],
-   "start": 1670.28,
+   "start": 1679.55,
    "dur": 9.27,
    "img": 1016
   },
@@ -2407,11 +2427,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "The cancellation of a timeshare does not belong to a lawyer's professional area.",
-     "s": 1679.55,
+     "s": 1688.82,
      "d": 6.7
     }
    ],
-   "start": 1679.55,
+   "start": 1688.82,
    "dur": 6.7,
    "img": 1060
   },
@@ -2422,11 +2442,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "We have clients who are lawyers and they buy and buy timeshares, and we help them do the cancellation of the timeshare that they buy,",
-     "s": 1686.25,
+     "s": 1695.52,
      "d": 12.88
     }
    ],
-   "start": 1686.25,
+   "start": 1695.52,
    "dur": 12.88,
    "img": 1048
   },
@@ -2437,16 +2457,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "because this has nothing to do with lawyers.",
-     "s": 1699.13,
+     "s": 1708.4,
      "d": 4.12
     },
     {
      "x": "Lawyers do not have knowledge about how to do the cancellation of a timeshare.",
-     "s": 1703.25,
+     "s": 1712.52,
      "d": 7.21
     }
    ],
-   "start": 1699.13,
+   "start": 1708.4,
    "dur": 11.33,
    "img": 1029
   },
@@ -2457,11 +2477,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "What you need is a specialist company, specialized, and that only does timeshare cancellation.",
-     "s": 1710.46,
+     "s": 1719.73,
      "d": 7.21
     }
    ],
-   "start": 1710.46,
+   "start": 1719.73,
    "dur": 7.21,
    "img": 164
   },
@@ -2472,11 +2492,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "And for your luck, we are number one in the United States in timeshare cancellation.",
-     "s": 1717.67,
+     "s": 1726.94,
      "d": 7.73
     }
    ],
-   "start": 1717.67,
+   "start": 1726.94,
    "dur": 7.73,
    "img": 1040
   },
@@ -2487,11 +2507,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "When we started this, nobody was doing it in the United States.",
-     "s": 1725.4,
+     "s": 1734.67,
      "d": 6.18
     }
    ],
-   "start": 1725.4,
+   "start": 1734.67,
    "dur": 6.18,
    "img": 1018
   },
@@ -2502,11 +2522,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "We are the company with the most experience and we have been doing only this type of service for 17 years.",
-     "s": 1731.58,
+     "s": 1740.85,
      "d": 10.81
     }
    ],
-   "start": 1731.58,
+   "start": 1740.85,
    "dur": 10.81,
    "img": 1036
   },
@@ -2517,11 +2537,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Authorization to sign the name.",
-     "s": 1742.39,
+     "s": 1751.66,
      "d": 2.58
     }
    ],
-   "start": 1742.39,
+   "start": 1751.66,
    "dur": 2.58,
    "img": 1039
   },
@@ -2532,11 +2552,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Ok, tomorrow your case manager is going to communicate with you by email and is going to ask you to write a letter of the experience",
-     "s": 1744.97,
+     "s": 1754.24,
      "d": 13.39
     }
    ],
-   "start": 1744.97,
+   "start": 1754.24,
    "dur": 13.39,
    "img": 1041
   },
@@ -2547,16 +2567,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "that you have had.",
-     "s": 1758.36,
+     "s": 1767.63,
      "d": 2.06
     },
     {
      "x": "In the company we call it the explanatory letter.",
-     "s": 1760.42,
+     "s": 1769.69,
      "d": 4.63
     }
    ],
-   "start": 1758.36,
+   "start": 1767.63,
    "dur": 6.69,
    "img": 1044
   },
@@ -2567,11 +2587,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Once you send this explanatory letter to your case manager, and your case manager starts the cancellation process, we,",
-     "s": 1765.05,
+     "s": 1774.32,
      "d": 9.79
     }
    ],
-   "start": 1765.05,
+   "start": 1774.32,
    "dur": 9.79,
    "img": 1050
   },
@@ -2582,11 +2602,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "the first communication from us to the timeshare, we make it as if we were you.",
-     "s": 1774.84,
+     "s": 1784.11,
      "d": 8.24
     }
    ],
-   "start": 1774.84,
+   "start": 1784.11,
    "dur": 8.24,
    "img": 1054
   },
@@ -2597,11 +2617,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "For that, an email is going to be created for you, and from that email that we are going to create for you we send this",
-     "s": 1783.08,
+     "s": 1792.35,
      "d": 13.39
     }
    ],
-   "start": 1783.08,
+   "start": 1792.35,
    "dur": 13.39,
    "img": 1015
   },
@@ -2612,11 +2632,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "explanatory letter, because we know that the start of the process has greater success when the first point of contact with the timeshare is made as",
-     "s": 1796.47,
+     "s": 1805.74,
      "d": 13.39
     }
    ],
-   "start": 1796.47,
+   "start": 1805.74,
    "dur": 13.39,
    "img": 1047
   },
@@ -2627,16 +2647,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "if it came from the client.",
-     "s": 1809.86,
+     "s": 1819.13,
      "d": 3.09
     },
     {
      "x": "Ok.",
-     "s": 1812.95,
+     "s": 1822.22,
      "d": 1.03
     }
    ],
-   "start": 1809.86,
+   "start": 1819.13,
    "dur": 4.12,
    "img": 1035
   },
@@ -2647,11 +2667,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "If you were to finish paying the financing, which in this case we are doing for three years, before the cancellation,",
-     "s": 1813.98,
+     "s": 1823.25,
      "d": 10.81
     }
    ],
-   "start": 1813.98,
+   "start": 1823.25,
    "dur": 10.81,
    "img": 1016
   },
@@ -2662,11 +2682,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "I do not think your cancellation is going to take three years, ok.",
-     "s": 1824.79,
+     "s": 1834.06,
      "d": 6.7
     }
    ],
-   "start": 1824.79,
+   "start": 1834.06,
    "dur": 6.7,
    "img": 1060
   },
@@ -2677,11 +2697,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "As I explained to you, we estimate that the cancellation be from 5 to 6 months, and in cases where it takes longer,",
-     "s": 1831.49,
+     "s": 1840.76,
      "d": 11.85
     }
    ],
-   "start": 1831.49,
+   "start": 1840.76,
    "dur": 11.85,
    "img": 1048
   },
@@ -2692,16 +2712,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "from 8 to a year more or less.",
-     "s": 1843.34,
+     "s": 1852.61,
      "d": 4.12
     },
     {
      "x": "I do not think it is going to reach three years; this I do not think will happen.",
-     "s": 1847.46,
+     "s": 1856.73,
      "d": 9.27
     }
    ],
-   "start": 1843.34,
+   "start": 1852.61,
    "dur": 13.39,
    "img": 1029
   },
@@ -2712,16 +2732,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "It is for clients who have bigger debts and who can take more time doing the cancellation, you know?",
-     "s": 1856.73,
+     "s": 1866.0,
      "d": 9.79
     },
     {
      "x": "This does not apply to you.",
-     "s": 1866.52,
+     "s": 1875.79,
      "d": 3.09
     }
    ],
-   "start": 1856.73,
+   "start": 1866.0,
    "dur": 12.88,
    "img": 164
   },
@@ -2732,11 +2752,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Guys, we are here reading this document because you want a cancellation process with the timeshare.",
-     "s": 1869.61,
+     "s": 1878.88,
      "d": 8.24
     }
    ],
-   "start": 1869.61,
+   "start": 1878.88,
    "dur": 8.24,
    "img": 1040
   },
@@ -2747,11 +2767,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "In other clauses it has already been explained that we do not stop our cancellation process until we have completed the process.",
-     "s": 1877.85,
+     "s": 1887.12,
      "d": 11.33
     }
    ],
-   "start": 1877.85,
+   "start": 1887.12,
    "dur": 11.33,
    "img": 1018
   },
@@ -2762,11 +2782,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "The 42 is simply saying that if you, the clients, without any serious or forceful reason,",
-     "s": 1889.18,
+     "s": 1898.45,
      "d": 8.24
     }
    ],
-   "start": 1889.18,
+   "start": 1898.45,
    "dur": 8.24,
    "img": 1036
   },
@@ -2777,11 +2797,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "want to cancel our cancellation process — the service we are offering you — there is a cancellation cost of $7000.",
-     "s": 1897.42,
+     "s": 1906.69,
      "d": 10.81
     }
    ],
-   "start": 1897.42,
+   "start": 1906.69,
    "dur": 10.81,
    "img": 1039
   },
@@ -2792,11 +2812,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Now, this is another clause that is also there to protect you from making another bad decision.",
-     "s": 1908.23,
+     "s": 1917.5,
      "d": 8.76
     }
    ],
-   "start": 1908.23,
+   "start": 1917.5,
    "dur": 8.76,
    "img": 1041
   },
@@ -2807,11 +2827,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "You can get in communication with the timeshare, they put a lie like this on you: if you buy from me again,",
-     "s": 1916.99,
+     "s": 1926.26,
      "d": 11.33
     }
    ],
-   "start": 1916.99,
+   "start": 1926.26,
    "dur": 11.33,
    "img": 1044
   },
@@ -2822,11 +2842,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "we are going to lower it for you, and it is a lie, like all the ones they have said.",
-     "s": 1928.32,
+     "s": 1937.59,
      "d": 10.3
     }
    ],
-   "start": 1928.32,
+   "start": 1937.59,
    "dur": 10.3,
    "img": 1050
   },
@@ -2837,11 +2857,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "But then they want you to cancel with us and fall into another scam again.",
-     "s": 1938.62,
+     "s": 1947.89,
      "d": 7.73
     }
    ],
-   "start": 1938.62,
+   "start": 1947.89,
    "dur": 7.73,
    "img": 1054
   },
@@ -2852,16 +2872,16 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "When you read this clause of the $7000, you stay with us and never in another scam.",
-     "s": 1946.35,
+     "s": 1955.62,
      "d": 8.76
     },
     {
      "x": "The $7000 is a cancellation fee.",
-     "s": 1955.11,
+     "s": 1964.38,
      "d": 3.09
     }
    ],
-   "start": 1946.35,
+   "start": 1955.62,
    "dur": 11.85,
    "img": 1015
   },
@@ -2872,11 +2892,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "If they want to cancel with us without a reason, they have to pay us $7000.",
-     "s": 1958.2,
+     "s": 1967.47,
      "d": 8.24
     }
    ],
-   "start": 1958.2,
+   "start": 1967.47,
    "dur": 8.24,
    "img": 1047
   },
@@ -2887,11 +2907,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "Guys, what we would start the process would be today, and yes it is ideal to start the process as soon as possible,",
-     "s": 1966.44,
+     "s": 1975.71,
      "d": 11.85
     }
    ],
-   "start": 1966.44,
+   "start": 1975.71,
    "dur": 11.85,
    "img": 1035
   },
@@ -2902,11 +2922,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "since today is when we can offer you the service that I have explained to you.",
-     "s": 1978.29,
+     "s": 1987.56,
      "d": 8.24
     }
    ],
-   "start": 1978.29,
+   "start": 1987.56,
    "dur": 8.24,
    "img": 1016
   },
@@ -2917,11 +2937,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "I do not know from here to a month, or when you come back, how the service we can offer you will be.",
-     "s": 1986.53,
+     "s": 1995.8,
      "d": 11.85
     }
    ],
-   "start": 1986.53,
+   "start": 1995.8,
    "dur": 11.85,
    "img": 1060
   },
@@ -2932,11 +2952,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "But as I tell you, the payment options are quite flexible: the first installment payment would be until next month,",
-     "s": 1998.38,
+     "s": 2007.65,
      "d": 10.3
     }
    ],
-   "start": 1998.38,
+   "start": 2007.65,
    "dur": 10.3,
    "img": 1048
   },
@@ -2947,11 +2967,11 @@ window.DECK_TEXT_EN_DB = {
    "sentences": [
     {
      "x": "however we start the cancellation process immediately.",
-     "s": 2008.68,
+     "s": 2017.95,
      "d": 3.6
     }
    ],
-   "start": 2008.68,
+   "start": 2017.95,
    "dur": 3.6,
    "img": 1029
   },
@@ -2960,7 +2980,7 @@ window.DECK_TEXT_EN_DB = {
    "kind": "break",
    "panel": null,
    "sentences": [],
-   "start": 2012.28,
+   "start": 2021.55,
    "dur": 2.0,
    "img": 164
   }
