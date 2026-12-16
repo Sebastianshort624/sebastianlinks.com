@@ -4,31 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presentación — Linx Legal</title>
+<!-- HDNATURE_V1 2026-12-16: HD nature backgrounds only, bigger font, mobile sizing -->
+<link rel="preload" as="image" href="img/nature-moraine.jpg">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body { font-family: Georgia, 'Times New Roman', serif; color: #fff; overflow: hidden; background: #0d1526; }
-  /* ---------- watercolor montage background — FULL BLEED (Sebastian,
-     2026-11-23): the rolling montage IS the stage. No card/page covers it;
-     the words sit directly on the background. Readability comes ONLY from
-     this soft full-frame scrim + text shadows, never from a boxed page. */
-  #bg { position: fixed; inset: 0; z-index: 0; }
-  .bglayer { position: absolute; inset: -4%; background-size: cover; background-position: center;
-    filter: saturate(1.55) contrast(1.06) brightness(1.03) blur(1px);
-    opacity: 0; transition: opacity 2.4s ease; animation: kenburns 26s ease-in-out infinite alternate; }
+  /* HDNATURE_V1: HD nature only (2560px, sharp, no blur filter).
+     Dark scrim + text-shadow give white type strong contrast. */
+  #bg { position: fixed; inset: 0; z-index: 0; background: #07101f; }
+  .bglayer { position: absolute; inset: 0; background-size: cover; background-position: center;
+    filter: saturate(1.12) contrast(1.05);
+    opacity: 0; transition: opacity 2.4s ease; animation: kenburns 28s ease-in-out infinite alternate; will-change: transform, opacity; }
   .bglayer.on { opacity: 1; }
-  @keyframes kenburns { from { transform: scale(1) translate(0,0); } to { transform: scale(1.13) translate(-1.5%, 1.5%); } }
-  /* ---------- background VIDEO (Sebastian, 2026-11-23): the rolling
-     watercolor montage from the downloaded karaoke video, as a real
-     <video> layer over the photo layers. It fades in only once it can
-     actually play ('on'); if it errors or never starts, it hides and
-     the folk-photo rotation underneath carries on untouched. The veil
-     scrim above it is unchanged. */
-  #bgvid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    filter: saturate(1.55) contrast(1.06) brightness(1.03) blur(1px);
-    opacity: 0; transition: opacity 1.6s ease; }
-  #bgvid.on { opacity: 1; }
-  #veil { position: fixed; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(9,17,34,.46), rgba(9,17,34,.34) 38%, rgba(9,17,34,.40) 62%, rgba(9,17,34,.58)); }
+  @keyframes kenburns { from { transform: scale(1.03) translate(0,0); } to { transform: scale(1.12) translate(-1.2%, 1.2%); } }
+  #veil { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      radial-gradient(ellipse at center, rgba(3,9,20,.30) 0%, rgba(3,9,20,.22) 55%, rgba(3,9,20,.44) 100%),
+      linear-gradient(180deg, rgba(3,9,20,.42), rgba(3,9,20,.28) 38%, rgba(3,9,20,.32) 62%, rgba(3,9,20,.52)); }
   /* ---------- header ---------- */
   header { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; gap: 10px;
     padding: 10px 16px; }
@@ -39,17 +32,16 @@
     border: 1px solid #0b3d91; background: rgba(255,255,255,.9); color: #0b3d91; cursor: pointer; }
   .langbtn.act { background: #0b3d91; color: #fff; }
   /* ---------- stage ---------- */
-  #stage { position: fixed; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 64px 18px 108px; }
-  /* NO CARD (Sebastian, 2026-11-23): .card is now just a transparent text
-     column — no background, no box, no shadow. The words live on the video. */
+  #stage { position: fixed; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 58px 16px 138px; }
+  /* NO CARD: transparent text column — words sit on the HD nature. */
   .card { background: transparent; box-shadow: none;
-    max-width: 880px; width: 100%; max-height: 100%; overflow-y: auto; padding: 34px 42px 28px; text-align: center;
-    animation: slidein .45s ease; }
+    max-width: min(1240px, 97vw); width: 100%; max-height: 100%; overflow-y: auto; padding: 16px 28px 10px; text-align: center;
+ } /* HDNATURE_V1: no fade-in — words at full contrast instantly */
   @keyframes slidein { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .sec { font-size: 12.5px; font-weight: 700; letter-spacing: 3px; color: #ffd968; text-transform: uppercase; margin-bottom: 6px; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
-  .ref { font-size: 12px; color: rgba(255,255,255,.8); letter-spacing: 1.5px; margin-bottom: 16px; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
-  .txt { font-size: clamp(22.7px, 3.4vw, 31.7px); line-height: 1.5; color: #fff;
-    text-shadow: 0 2px 14px rgba(0,0,0,.62), 0 1px 3px rgba(0,0,0,.7); }
+  .sec { font-size: 16px; font-weight: 700; letter-spacing: 3px; color: #ffd968; text-transform: uppercase; margin-bottom: 6px; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .ref { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 1.5px; margin-bottom: 14px; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+  .txt { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.32; font-weight: 600; color: #fff;
+    text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
   /* HIGHLIGHT RULE (Sebastian, 2026-11-23): every word of the slide is in the
      DOM from the moment the slide appears and NEVER changes — the highlight
      below only restyles (dimmed white → bold fluorescent-green highlight).
@@ -65,26 +57,21 @@
      lit half is #39FF14 text on a translucent rgba(57,255,20,.20)
      wash, bold, same restyle behavior. */
   .txt .w { transition: background .3s, color .3s; border-radius: 6px; padding: 0 2px; color: rgba(255,255,255,.6); }
-  .txt .w.cur { color: #39FF14; background: rgba(57,255,20,.20); font-weight: 700; text-shadow: 0 2px 14px rgba(0,0,0,.62), 0 1px 3px rgba(0,0,0,.7); }
+  .txt .w.cur { color: #39FF14; background: rgba(57,255,20,.20); font-weight: 700; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
   .txt .w.done { color: rgba(255,255,255,.95); }
-  .qtxt { font-size: clamp(23.7px, 3.6vw, 33.7px); line-height: 1.5; font-weight: 700; color: #fff;
-    text-shadow: 0 2px 14px rgba(0,0,0,.62), 0 1px 3px rgba(0,0,0,.7); }
-  .noans { margin-top: 20px; font-size: clamp(21.7px, 2.9vw, 27.7px); color: rgba(255,255,255,.88); font-style: italic; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
-  .perf { margin-top: 6px; font-size: clamp(21.7px, 2.9vw, 27.7px); color: #ffd968; font-weight: 700; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .qtxt { font-size: clamp(36px, 4.8vw, 56px); line-height: 1.3; font-weight: 700; color: #fff;
+    text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
+  .noans { margin-top: 20px; font-size: clamp(28px, 3.8vw, 42px); color: rgba(255,255,255,.88); font-style: italic; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .perf { margin-top: 6px; font-size: clamp(28px, 3.8vw, 42px); color: #ffd968; font-weight: 700; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
   body.auto .noans, body.auto .perf { opacity: .62; }
   .noans.cur, .perf.cur { opacity: 1; background: rgba(57,255,20,.20); color: #39FF14; text-shadow: 0 1px 8px rgba(0,0,0,.65); border-radius: 6px; }
-  .qtxt.cur { background: rgba(57,255,20,.20); color: #39FF14; text-shadow: 0 2px 14px rgba(0,0,0,.62), 0 1px 3px rgba(0,0,0,.7); border-radius: 6px; }
+  .qtxt.cur { background: rgba(57,255,20,.20); color: #39FF14; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); border-radius: 6px; }
   /* NO HIGHLIGHT FOR ENGLISH (Sebastian, 2026-11-25 — "lets try english
      without the highlight as you go"): with body.nohl every word sits at
      full white from the start; the chunk classes still toggle underneath
      but restyle nothing. Spanish keeps the fluorescent-green highlight. */
   body.nohl .txt .w, body.nohl .txt .w.cur, body.nohl .txt .w.done { color: #fff; background: none; font-weight: inherit; }
   body.nohl .qtxt.cur, body.nohl .noans.cur, body.nohl .perf.cur { background: none; color: inherit; }
-  /* SECTION DRAWING (Sebastian, 2026-11-23): one classy gold-line drawing
-     per section sits under the words, directly on the background — thin
-     gold frame, no white card, no grayscale stock photo. */
-  .drawimg { margin: 22px auto 4px; display: block; width: min(430px, 80%); height: 190px; object-fit: cover;
-    border-radius: 10px; box-shadow: 0 10px 28px rgba(0,0,0,.45); border: 1px solid rgba(255,217,104,.55); }
   /* ---------- BIG MANUAL CONTROLS (Sebastian, 2026-11-23): clients
      interject and expound, so the pitch runs MANUAL — a big play/pause
      flanked by the highlight steppers sits in flow BETWEEN the words
@@ -96,43 +83,42 @@
      stepping lives on the small ◀/▶ buttons and the keyboard. */
   #bigctl { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 20px auto 2px; }
   .bbtn { font-family: inherit; border-radius: 50%; border: 1px solid rgba(255,217,104,.55);
-    background: rgba(8,17,36,.55); color: #ffd968; cursor: pointer; line-height: 1;
+    background: rgba(4,11,24,.78); color: #ffd968; cursor: pointer; line-height: 1;
     width: 68px; height: 68px; font-size: 26px;
-    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
     text-shadow: 0 1px 5px rgba(0,0,0,.55); }
   .bbtn.main { width: 84px; height: 84px; font-size: 34px; background: rgba(11,61,145,.82); color: #fff;
     border-color: rgba(255,255,255,.5); }
   .bbtn:active { transform: scale(.94); }
-  .titlecard h1 { font-size: clamp(30px, 5.4vw, 52px); line-height: 1.2; color: #fff; margin: 8px 0 10px; text-shadow: 0 2px 18px rgba(0,0,0,.65), 0 1px 4px rgba(0,0,0,.7); }
-  .titlecard .sub { font-size: clamp(17px, 2.6vw, 23px); color: rgba(255,255,255,.92); text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .titlecard h1 { font-size: clamp(44px, 6.5vw, 78px); line-height: 1.2; color: #fff; margin: 8px 0 10px; text-shadow: 0 2px 18px rgba(0,0,0,.65), 0 1px 4px rgba(0,0,0,.7); }
+  .titlecard .sub { font-size: clamp(22px, 3.2vw, 32px); line-height: 1.35; color: rgba(255,255,255,.92); text-shadow: 0 1px 8px rgba(0,0,0,.65); }
   .titlecard .rule { width: 74px; height: 3px; background: #ffd968; margin: 20px auto; border-radius: 2px; }
-  .breakcard .bigsec { font-size: clamp(26px, 4.6vw, 44px); color: #fff; line-height: 1.25; text-shadow: 0 2px 18px rgba(0,0,0,.65), 0 1px 4px rgba(0,0,0,.7); }
+  .breakcard .bigsec { font-size: clamp(38px, 5.8vw, 66px); color: #fff; line-height: 1.25; text-shadow: 0 2px 18px rgba(0,0,0,.65), 0 1px 4px rgba(0,0,0,.7); }
   /* STOPCARD_V1 (Sebastian, 2026-11-23): post-price silence slide — red octagon stop sign */
   .stopcard .stopsign { width: clamp(128px, 24vw, 200px); height: clamp(128px, 24vw, 200px); margin: 12px auto 10px;
     background: #c0272d; clip-path: polygon(29% 0%, 71% 0%, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0% 71%, 0% 29%);
     display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 10px 26px rgba(0,0,0,.55)); }
   .stopcard .stopsign span { color: #fff; font-weight: 900; letter-spacing: .14em; font-size: clamp(24px, 4.2vw, 40px);
     border: 3px solid #fff; border-radius: 8px; padding: 3px 12px 5px; }
-  .stopcard .stopnote { color: #fff; font-size: clamp(16px, 2.6vw, 23px); line-height: 1.45; max-width: 660px; margin: 10px auto 0;
+  .stopcard .stopnote { color: #fff; font-size: clamp(22px, 3.2vw, 32px); line-height: 1.4; max-width: 900px; margin: 10px auto 0;
     text-shadow: 0 2px 14px rgba(0,0,0,.65), 0 1px 4px rgba(0,0,0,.7); }
-  /* ---------- panels — translucent dark glass over the video (not a page):
+  /* ---------- panels — translucent dark glass over the nature (not a page):
      the numbers float on the background like the words do ---------- */
-  .panel { margin: 24px auto 6px; max-width: 620px; text-align: left; background: rgba(8,17,36,.55); border: 1px solid rgba(255,255,255,.35);
-    border-radius: 12px; padding: 16px 20px; color: #fff; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  .panel { margin: 22px auto 6px; max-width: 840px; text-align: left; background: rgba(4,11,24,.78); border: 1px solid rgba(255,255,255,.45);
+    border-radius: 14px; padding: 18px 24px; color: #fff;
     text-shadow: 0 1px 5px rgba(0,0,0,.55); }
-  .panel h3 { text-align: center; font-size: 13px; letter-spacing: 2.5px; color: #ffd968; text-transform: uppercase; margin-bottom: 10px; }
-  .panel table { width: 100%; border-collapse: collapse; font-size: clamp(15px, 2.2vw, 19px); }
+  .panel h3 { text-align: center; font-size: 16px; letter-spacing: 2.5px; color: #ffd968; text-transform: uppercase; margin-bottom: 10px; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: clamp(20px, 2.8vw, 27px); line-height: 1.35; }
   .panel td { padding: 5px 4px; border-bottom: 1px solid rgba(255,255,255,.22); }
   .panel td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
   .panel tr:last-child td { border-bottom: none; }
   .panel .tot td { border-top: 2px solid #ffd968; font-weight: 700; }
   .pricepanel { background: rgba(11,61,145,.82); border-color: rgba(255,255,255,.35); color: #fff; text-align: center; }
   .pricepanel h3 { color: #ffd968; }
-  .pricepanel .amt { font-size: clamp(30px, 5vw, 46px); font-weight: 900; line-height: 1.15; }
-  .pricepanel .lbl { font-size: 12.5px; letter-spacing: 2.5px; text-transform: uppercase; opacity: .85; }
+  .pricepanel .amt { font-size: clamp(44px, 6vw, 68px); font-weight: 900; line-height: 1.15; }
+  .pricepanel .lbl { font-size: 15px; letter-spacing: 2.5px; text-transform: uppercase; opacity: .85; }
   .pricepanel .row2 { display: flex; gap: 12px; margin-top: 12px; }
   .pricepanel .row2 > div { flex: 1; background: rgba(255,255,255,.1); border-radius: 10px; padding: 10px 6px; }
-  .pricestrip { text-align: center; font-size: clamp(15px, 2.2vw, 19px); }
+  .pricestrip { text-align: center; font-size: clamp(20px, 2.8vw, 27px); line-height: 1.4; }
   .pricestrip b { color: #ffd968; }
   /* ---------- side rail (Sebastian, 2026-11-23): the client's key data,
      always on screen on the RIGHT of the stage, values editable in
@@ -140,8 +126,8 @@
      Under 900px it collapses to a slim toggleable strip. ---------- */
   body.rail-on #stage { padding-right: 316px; }
   #rail { position: fixed; top: 60px; right: 14px; bottom: 148px; width: 276px; z-index: 4;
-    background: rgba(8,17,36,.55); border: 1px solid rgba(255,255,255,.35); border-radius: 12px;
-    padding: 14px 16px; color: #fff; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    background: rgba(4,11,24,.78); border: 1px solid rgba(255,255,255,.35); border-radius: 12px;
+    padding: 14px 16px; color: #fff;
     text-shadow: 0 1px 5px rgba(0,0,0,.55); overflow-y: auto; }
   #railtoggle { display: none; }
   /* Sebastian 2026-11-23 22:41: the numbers in the video's data menu (this
@@ -154,7 +140,7 @@
   .rrow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 4px 0;
     border-bottom: 1px solid rgba(255,255,255,.14); }
   .rlab2 { font-size: 15px; color: #ffd968; letter-spacing: .4px; }
-  .rval { font-size: 19px; font-weight: 700; text-align: right; white-space: nowrap; }
+  .rval { font-size: 18px; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
   .rval.ed { cursor: pointer; border-bottom: 1px dashed rgba(255,217,104,.55); }
   .rval.ed:hover { color: #ffe45e; }
   .rval.warn { color: #ff9d7a; }
@@ -167,7 +153,7 @@
     #rail { width: 38px; padding: 8px 3px; overflow: visible; }
     #railbody { display: none; }
     #railtoggle { display: block; width: 100%; font-family: inherit; font-size: 16px; padding: 6px 0;
-      border-radius: 8px; border: 1px solid rgba(255,217,104,.55); background: rgba(8,17,36,.55); color: #ffd968; cursor: pointer; }
+      border-radius: 8px; border: 1px solid rgba(255,217,104,.55); background: rgba(4,11,24,.78); color: #ffd968; cursor: pointer; }
     #rail.open { width: min(262px, 84vw); padding: 14px 16px; overflow-y: auto; }
     #rail.open #railbody { display: block; }
     #rail.open #railtoggle { margin-bottom: 10px; }
@@ -190,8 +176,7 @@
   .rlab { position: absolute; transform: translateX(-50%); font-family: inherit; font-size: 10.5px; font-weight: 700;
     letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; max-width: 132px; overflow: hidden;
     text-overflow: ellipsis; padding: 2px 7px; border-radius: 999px; cursor: pointer;
-    border: 1px solid rgba(255,217,104,.4); background: rgba(8,17,36,.55); color: #ffd968;
-    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); text-shadow: 0 1px 5px rgba(0,0,0,.55); }
+    border: 1px solid rgba(255,217,104,.4); background: rgba(4,11,24,.78); color: #ffd968; text-shadow: 0 1px 5px rgba(0,0,0,.55); }
   .rdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; } /* RULERDOTS_20261125 */
   .rlab.row0 { bottom: 16px; }
   .rlab.row1 { bottom: 43px; }
@@ -207,13 +192,13 @@
   /* narration mute + volume (YouTube-style, show page only) */
   #mutebtn { font-size: 19px; flex: none; }
   #volslider { width: 92px; accent-color: #ffd968; cursor: pointer; flex: none; }
-  #counter { font-size: 13.5px; color: rgba(255,255,255,.88); letter-spacing: 1px; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
-  #secname { font-size: 13.5px; color: #ffd968; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  #counter { font-size: 16px; font-weight: 700; color: #fff; white-space: nowrap; letter-spacing: 1px; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+  #secname { font-size: 16px; color: #ffd968; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
   #toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 9; background: #14213d; color: #fff;
     padding: 11px 18px; border-radius: 10px; font-size: 14.5px; max-width: 86vw; text-align: center; display: none;
     box-shadow: 0 12px 30px rgba(0,0,0,.3); }
-  .notice { font-size: clamp(18px, 2.8vw, 24px); line-height: 1.5; color: rgba(255,255,255,.94); text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .notice { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.4; color: rgba(255,255,255,.94); text-shadow: 0 1px 8px rgba(0,0,0,.65); }
   /* ---------- objections menu (Sebastian, 2026-11-23): full-screen over
      the show, SAME visual language — background image + scrim, words on
      the background, translucent dark-glass rows. NO white card. Opening
@@ -223,55 +208,111 @@
     border: 1px solid #0b3d91; background: #0b3d91; color: #fff; cursor: pointer; letter-spacing: .6px; white-space: nowrap; }
   #obj { position: fixed; inset: 0; z-index: 20; display: none; }
   #obj.open { display: block; }
-  #objbg { position: absolute; inset: -4%; background-size: cover; background-position: center;
-    filter: saturate(1.55) contrast(1.06) brightness(1.03) blur(1px); }
-  #objveil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,17,34,.55), rgba(9,17,34,.45) 38%, rgba(9,17,34,.5) 62%, rgba(9,17,34,.66)); }
+  #objbg { position: absolute; inset: 0; background-size: cover; background-position: center;
+    filter: saturate(1.12) contrast(1.05); }
+  #objveil { position: absolute; inset: 0; background:
+      radial-gradient(ellipse at center, rgba(3,9,20,.42) 0%, rgba(3,9,20,.34) 55%, rgba(3,9,20,.56) 100%),
+      linear-gradient(180deg, rgba(3,9,20,.52), rgba(3,9,20,.40) 38%, rgba(3,9,20,.44) 62%, rgba(3,9,20,.64)); }
   .objwrap { position: relative; z-index: 2; height: 100%; overflow-y: auto; padding: 26px 18px 48px;
     display: flex; flex-direction: column; align-items: center; }
-  .objnav { width: 100%; max-width: 760px; display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .objnav { width: 100%; max-width: 980px; display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
   .objnav .sp { flex: 1; }
   .objpill { font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 9px 15px; border-radius: 999px;
-    border: 1px solid rgba(255,255,255,.55); background: rgba(8,17,36,.55); color: #fff; cursor: pointer;
-    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
-  .objtitle { width: 100%; max-width: 760px; text-align: center; font-size: 12.5px; font-weight: 700;
+    border: 1px solid rgba(255,255,255,.55); background: rgba(4,11,24,.78); color: #fff; cursor: pointer; }
+  .objtitle { width: 100%; max-width: 980px; text-align: center; font-size: 15px; font-weight: 700;
     letter-spacing: 3px; color: #ffd968; text-transform: uppercase; margin-bottom: 6px; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
-  .objhead { width: 100%; max-width: 760px; text-align: center; font-size: clamp(23px, 4vw, 34px); font-weight: 700;
-    line-height: 1.25; color: #fff; margin-bottom: 22px; text-shadow: 0 2px 14px rgba(0,0,0,.62), 0 1px 3px rgba(0,0,0,.7); }
-  .objlist { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 12px; }
-  .objitem { font-family: inherit; width: 100%; text-align: left; background: rgba(8,17,36,.55);
+  .objhead { width: 100%; max-width: 980px; text-align: center; font-size: clamp(32px, 5vw, 48px); font-weight: 700;
+    line-height: 1.25; color: #fff; margin-bottom: 22px; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
+  .objlist { width: 100%; max-width: 980px; display: flex; flex-direction: column; gap: 12px; }
+  .objitem { font-family: inherit; width: 100%; text-align: left; background: rgba(4,11,24,.78);
     border: 1px solid rgba(255,255,255,.35); border-radius: 12px; padding: 16px 20px; color: #fff;
-    font-size: clamp(17px, 2.6vw, 22px); line-height: 1.4; cursor: pointer;
-    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); text-shadow: 0 1px 5px rgba(0,0,0,.55); }
+    font-size: clamp(22px, 3.2vw, 30px); line-height: 1.35; cursor: pointer; text-shadow: 0 1px 5px rgba(0,0,0,.55); }
   .objitem:hover, .objitem:active { border-color: #ffd968; }
   .objitem .cnt { float: right; color: #ffd968; font-weight: 700; }
-  .objq { width: 100%; max-width: 820px; text-align: center; font-size: clamp(20px, 3.2vw, 27px); font-weight: 700;
+  .objq { width: 100%; max-width: 1040px; text-align: center; font-size: clamp(28px, 4.2vw, 40px); font-weight: 700;
     color: #ffd968; line-height: 1.35; margin-bottom: 18px; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
-  .objreb { width: 100%; max-width: 820px; text-align: center; font-size: clamp(19px, 2.9vw, 26px);
-    line-height: 1.55; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.62), 0 1px 3px rgba(0,0,0,.7); }
+  .objreb { width: 100%; max-width: 1040px; text-align: center; font-size: clamp(26px, 3.8vw, 36px);
+    line-height: 1.55; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
   /* ---------- DocuSign legend view (DOCUSIGN_LEGEND_V1, Sebastian, 2026-11-25) */
   .doctable { width: 100%; max-width: 980px; border-collapse: collapse; }
-  .doctable th, .doctable td { border: 1px solid rgba(255,255,255,.28); padding: 7px 9px; vertical-align: top; font-size: 13.5px; text-align: left; color: #eef2ff; }
+  .doctable th, .doctable td { border: 1px solid rgba(255,255,255,.35); padding: 9px 11px; vertical-align: top; font-size: 16px; line-height: 1.4; text-align: left; color: #eef2ff; }
   .doctable th { background: rgba(11,61,145,.85); color: #fff; font-size: 12.5px; letter-spacing: .04em; }
   .doctable .dlw { font-weight: 700; white-space: nowrap; color: #ffd968; }
   .docnote { width: 100%; max-width: 980px; font-size: 13px; color: #c9d4ee; margin: 4px 0 10px; text-align: left; }
   /* ---------- reputation view (Sebastian, 2026-11-25): two groups —
      ONLINE REPUTATION (the videos, each opens in a new window) and the
      verbatim reputation SCRIPT passages. Same dark glass, no white card. */
-  .repsec { width: 100%; max-width: 760px; text-align: center; font-size: 12.5px; font-weight: 700;
+  .repsec { width: 100%; max-width: 980px; text-align: center; font-size: 12.5px; font-weight: 700;
     letter-spacing: 3px; color: #ffd968; text-transform: uppercase; margin: 20px 0 12px;
     text-shadow: 0 1px 8px rgba(0,0,0,.65); }
   .repsec:first-of-type { margin-top: 2px; }
   a.objitem { display: block; text-decoration: none; box-sizing: border-box; }
-  .reptext { width: 100%; max-width: 760px; box-sizing: border-box; text-align: left;
-    background: rgba(8,17,36,.55); border: 1px solid rgba(255,255,255,.35); border-radius: 12px;
-    padding: 16px 20px; color: #fff; font-size: clamp(16px, 2.4vw, 20px); line-height: 1.5;
-    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); text-shadow: 0 1px 5px rgba(0,0,0,.55); }
+  .reptext { width: 100%; max-width: 980px; box-sizing: border-box; text-align: left;
+    background: rgba(4,11,24,.78); border: 1px solid rgba(255,255,255,.35); border-radius: 12px;
+    padding: 16px 20px; color: #fff; font-size: clamp(20px, 3vw, 26px); line-height: 1.45; text-shadow: 0 1px 5px rgba(0,0,0,.55); }
   .reptext .rept { display: block; color: #ffd968; font-weight: 700; font-size: 13px;
     letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+
+  /* HDNATURE_V1 mobile: separate portrait sizing — type fills the screen,
+     controls stay reachable, nothing clips horizontally. */
+  @media (max-width: 700px){
+    header { padding: 8px 8px; gap: 6px; }
+    header .brand { display: none; }
+    header select { font-size: 13px; max-width: 34vw; padding: 5px 4px; }
+    .langbtn { font-size: 12px; padding: 6px 7px; }
+    #stage { padding: 52px 6px 182px; }
+    #rail { height: 48px; bottom: auto; }
+    #rail.open { height: auto; max-height: 72vh; }
+    body.rail-on #stage { padding-right: 42px; }
+    .card { max-width: 100%; padding: 8px 8px 4px; }
+    .sec { font-size: 13px; letter-spacing: 2px; margin-bottom: 4px; }
+    .ref { font-size: 12.5px; margin-bottom: 10px; }
+    .txt { font-size: clamp(30px, 8.6vw, 40px); line-height: 1.28; }
+    .qtxt { font-size: clamp(31px, 8.8vw, 42px); line-height: 1.28; }
+    .noans, .perf { font-size: clamp(24px, 6.8vw, 32px); line-height: 1.3; margin-top: 14px; }
+    .titlecard h1 { font-size: clamp(38px, 11vw, 52px); }
+    .titlecard .sub { font-size: clamp(20px, 6vw, 26px); }
+    .breakcard .bigsec { font-size: clamp(34px, 10vw, 48px); }
+    .stopcard .stopnote { font-size: clamp(20px, 6vw, 26px); }
+    .notice { font-size: clamp(24px, 7vw, 32px); }
+    #bigctl { gap: 14px; margin-top: 16px; }
+    .bbtn { width: 60px; height: 60px; font-size: 24px; }
+    .bbtn.main { width: 74px; height: 74px; font-size: 30px; }
+    .panel { margin-top: 16px; padding: 14px 14px; }
+    .panel table { font-size: clamp(18px, 5.2vw, 23px); }
+    .panel h3 { font-size: 14px; }
+    .pricepanel .amt { font-size: clamp(40px, 12vw, 56px); }
+    .pricestrip { font-size: clamp(18px, 5.2vw, 23px); }
+    #controls { padding: 6px 8px 10px; }
+    #ruler { height: 46px; }
+    .rlab { font-size: 9px; max-width: 86px; padding: 2px 5px; }
+    .rlab.row0 { bottom: 12px; } .rlab.row1 { bottom: 30px; }
+    .ctlrow { gap: 6px; flex-wrap: wrap; }
+    .cbtn { width: 42px; height: 42px; font-size: 16px; }
+    #modebtn, #objbtn { font-size: 12px; padding: 10px 10px; }
+    #volslider { width: 52px; }
+    #counter { font-size: 13px; }
+    #secname { display: none; } /* section title is on the card; counter stays */
+    .objwrap { padding: 16px 10px 36px; }
+    .objhead { font-size: clamp(28px, 8vw, 36px); }
+    .objitem { font-size: clamp(20px, 5.8vw, 25px); padding: 14px 16px; }
+    .objq { font-size: clamp(24px, 7vw, 32px); }
+    .objreb { font-size: clamp(22px, 6.4vw, 29px); line-height: 1.4; }
+    .reptext { font-size: clamp(18px, 5.4vw, 23px); padding: 14px 16px; }
+    .doctable th, .doctable td { font-size: 14px; padding: 7px 8px; }
+  }
+  @media (max-height: 520px) and (orientation: landscape){
+    #stage { padding: 48px 12px 104px; }
+    .txt { font-size: clamp(24px, 4.2vw, 34px); line-height: 1.25; }
+    .qtxt { font-size: clamp(25px, 4.4vw, 36px); }
+    .titlecard h1 { font-size: clamp(32px, 5.5vw, 48px); }
+    .bbtn { width: 52px; height: 52px; } .bbtn.main { width: 62px; height: 62px; }
+    #ruler { height: 40px; }
+  }
 </style>
 </head>
 <body>
-<div id="bg"><div class="bglayer" id="bg1"></div><div class="bglayer" id="bg2"></div><video id="bgvid" autoplay muted loop playsinline preload="auto" poster="img/folk01.jpg" src="img/bg-montage.mp4"></video></div>
+<div id="bg"><div class="bglayer" id="bg1"></div><div class="bglayer on" id="bg2" style="background-image:url('img/nature-moraine.jpg')"></div></div>
 <div id="veil"></div>
 
 <header>
@@ -583,8 +624,8 @@ function panelHTML(kind){
   if (kind === 'price'){
     return '<div class="panel pricepanel"><div class="lbl">' + t.inv + '</div>' +
       '<div class="amt">' + f.price + '</div>' +
-      '<div class="row2"><div><div class="lbl">' + t.save + '</div><div style="font-size:22px;font-weight:800">' + f.save20 + '</div></div>' +
-      '<div><div class="lbl">' + t.stay + '</div><div style="font-size:22px;font-weight:800">' + f.t20 + '</div></div></div></div>';
+      '<div class="row2"><div><div class="lbl">' + t.save + '</div><div style="font-size:clamp(22px,3vw,30px);font-weight:800">' + f.save20 + '</div></div>' +
+      '<div><div class="lbl">' + t.stay + '</div><div style="font-size:clamp(22px,3vw,30px);font-weight:800">' + f.t20 + '</div></div></div></div>';
   }
   if (kind === 'refund'){
     /* REFUND PANEL (Sebastian, 2026-11-24): maximum possible refund =
@@ -632,30 +673,9 @@ function panelHTML(kind){
   return '';
 }
 
-/* SECTION DRAWINGS (Sebastian, 2026-11-23): one classy drawing per
-   section replaces the rotating B&W stock photos — the same drawing
-   stays up for every slide of its section. ES and EN section names map
-   to the same file. Fallback: the apertura drawing. */
-var SEC_DRAW = {
-  'APERTURA': 'img/draw-apertura.jpg', 'OPENING': 'img/draw-apertura.jpg',
-  'CONFIRMAR NÚMEROS Y COST BUILD-UP': 'img/draw-numeros.jpg', 'CONFIRM NUMBERS AND COST BUILD-UP': 'img/draw-numeros.jpg',
-  'EL CONTRATO IMPENETRABLE': 'img/draw-contrato.jpg', 'THE IMPENETRABLE CONTRACT': 'img/draw-contrato.jpg',
-  'MANTENIMIENTO / HEREDITARIO': 'img/draw-mantenimiento.jpg', 'MAINTENANCE / INHERITABLE': 'img/draw-mantenimiento.jpg',
-  'ACEPTACIÓN DEL CASO': 'img/draw-aceptacion.jpg', 'CASE ACCEPTANCE': 'img/draw-aceptacion.jpg',
-  'PROCESO DE CANCELACIÓN': 'img/draw-proceso.jpg', 'CANCELLATION PROCESS': 'img/draw-proceso.jpg',
-  'REEMBOLSO Y GARANTÍA': 'img/draw-reembolso.jpg', 'REFUND AND GUARANTEE': 'img/draw-reembolso.jpg',
-  'PRECIO, COSTO Y AHORRO': 'img/draw-precio.jpg', 'PRICE, COST AND SAVINGS': 'img/draw-precio.jpg',
-  'TRANSICIÓN': 'img/draw-transicion.jpg', 'TRANSITION': 'img/draw-transicion.jpg',
-  'OPCIONES DE PAGO': 'img/draw-opciones.jpg', 'PAYMENT OPTIONS': 'img/draw-opciones.jpg',
-  'PAGOS AL RESORT': 'img/draw-pagos.jpg', 'PAYMENTS TO THE RESORT': 'img/draw-pagos.jpg',
-  'AFECTAR MI CRÉDITO': 'img/draw-credito.jpg', 'AFFECT MY CREDIT': 'img/draw-credito.jpg',
-  'EMPUJE — SI LO QUIEREN PENSAR': 'img/draw-empuje.jpg', 'PUSH — IF THEY WANT TO THINK ABOUT IT': 'img/draw-empuje.jpg'
-};
-function drawImg(sec){
-  return '<img class="drawimg" src="' + (SEC_DRAW[sec] || 'img/draw-apertura.jpg') + '" alt="">';
-}
+/* HDNATURE_V1: section drawings removed — HD nature background only. */
 /* BIG MANUAL CONTROLS (Sebastian, 2026-11-23; NAVIGATION changed
-   2026-11-24): rendered in flow between the words and the drawing on
+   2026-11-24): rendered in flow under the words on
    every slide. The BIG steppers are the DOUBLE arrows (⏮/⏭) — they
    jump between SLIDES/screens, so Sebastian reaches the next screen
    faster (the single big arrow is gone). The buttons carry no
@@ -677,7 +697,7 @@ function render(){
     html = '<div class="card titlecard"><div class="sec">' + L[lang].pres + '</div>' +
       '<h1>' + esc(fill(L[lang].prepFor + '{{NAMES}}')) + '</h1>' +
       '<div class="sub">' + esc(client.resort || '') + '</div><div class="rule"></div>' +
-      '<div class="sub">' + L[lang].titleSub + '</div>' + BIGCTL + drawImg(sl.sec) + '</div>';
+      '<div class="sub">' + L[lang].titleSub + '</div>' + BIGCTL + '</div>';
   } else if (sl.kind === 'break'){
     if (sl.stop){
       /* STOPCARD_V1 (Sebastian, 2026-11-23): the post-price silence
@@ -691,7 +711,7 @@ function render(){
     } else {
       html = '<div class="card breakcard"><div class="sec">' + L[lang].cont + '</div>' +
         '<div class="bigsec">' + esc(sl.sec) + '</div>' +
-        BIGCTL + drawImg(sl.sec) + '</div>';
+        BIGCTL + '</div>';
     }
   } else if (sl.kind === 'question'){
     var q = sl.sentences[0], no = sl.sentences[1], pf = sl.sentences[2];
@@ -700,7 +720,7 @@ function render(){
       '<div class="qtxt" data-s="' + q.s + '" data-d="' + q.d + '">' + esc(fill(q.x)) + '</div>' +
       '<div class="noans" data-s="' + no.s + '" data-d="' + no.d + '">' + esc(fill(no.x)) + '</div>' +
       '<div class="perf" data-s="' + pf.s + '" data-d="' + pf.d + '">' + esc(fill(pf.x)) + '</div>' +
-      BIGCTL + drawImg(sl.sec) + '</div>';
+      BIGCTL + '</div>';
   } else {
     /* word-level spans: the highlight window moves in halves of the
        slide's text across these; every word is rendered (dimmed)
@@ -715,7 +735,7 @@ function render(){
     html = '<div class="card"><div class="sec">' + esc(sl.sec) + '</div>' +
       '<div class="ref">' + slideRef(idx) + '</div>' +
       '<div class="txt">' + spans + '</div>' + panelHTML(sl.panel) +
-      BIGCTL + drawImg(sl.sec) + '</div>';
+      BIGCTL + '</div>';
   }
   stage.innerHTML = html;
   $('counter').textContent = slideRef(idx);
@@ -1116,27 +1136,21 @@ function markRuler(){
   r.querySelectorAll('.rtick').forEach(function(b, k){ b.classList.toggle('cur', k === cur); });
 }
 
-/* background montage — slow Ken Burns crossfade, full-bleed under the
-   scrim. SPANISH deck (Sebastian, 2026-11-23): traditional FOLKLORIC
-   DANCES of South American countries and Cuba, self-hosted in img/
-   (sources in img/SOURCES.md) — the old green-mountain/city stock did
-   not look like Cuba, Mexico or Colombia. ENGLISH deck keeps its
-   Americana pool. */
-var BG_EN = [1015, 1016, 1018, 1029, 1036, 1039, 1047, 1048, 1050, 164, 183, 1067];
-var BG_ES = ['img/folk01.jpg', 'img/folk02.jpg', 'img/folk03.jpg', 'img/folk04.jpg',
-  'img/folk05.jpg', 'img/folk06.jpg', 'img/folk07.jpg', 'img/folk08.jpg',
-  'img/folk09.jpg', 'img/folk10.jpg', 'img/folk11.jpg', 'img/folk12.jpg',
-  'img/folk13.jpg', 'img/folk14.jpg'];
-function bgUrl(i){
-  if (lang === 'es') return BG_ES[i % BG_ES.length];
-  return 'https://picsum.photos/id/' + BG_EN[i % BG_EN.length] + '/1600/1000';
-}
+/* HDNATURE_V1 background: HD nature only, same pool ES/EN, slow
+   crossfade + gentle Ken Burns, sharp (no blur). Self-hosted 2560px
+   (waterfall 2048px) images in img/; sources in img/NATURE-SOURCES.md. */
+var BG_NATURE = ['img/nature-moraine.jpg', 'img/nature-forest.jpg',
+  'img/nature-waterfall.jpg', 'img/nature-desert.jpg',
+  'img/nature-ocean.jpg', 'img/nature-lake.jpg',
+  'img/nature-mountains.jpg', 'img/nature-peyto.jpg'];
+function bgUrl(i){ return BG_NATURE[((i % BG_NATURE.length) + BG_NATURE.length) % BG_NATURE.length]; }
 var bgIdx = 0, bgFlip = false;
 function cycleBg(){
   var a = $(bgFlip ? 'bg1' : 'bg2'), b = $(bgFlip ? 'bg2' : 'bg1');
   a.style.backgroundImage = 'url(' + bgUrl(bgIdx) + ')';
   a.classList.add('on'); b.classList.remove('on');
   bgFlip = !bgFlip; bgIdx++;
+  var pre = new Image(); pre.src = bgUrl(bgIdx); /* preload next frame */
 }
 function resetBg(){
   bgIdx = 0; bgFlip = false;
@@ -1144,60 +1158,6 @@ function resetBg(){
   cycleBg();
 }
 cycleBg(); setInterval(cycleBg, 9000);
-
-/* background VIDEO (Sebastian, 2026-11-23) — the rolling watercolor
-   montage from the downloaded karaoke video, web-encoded in img/.
-   BY LANGUAGE (Sebastian, 2026-11-23): the SPANISH show runs the
-   South-American folkloric montage (img/bg-montage.mp4); the ENGLISH
-   show runs the AMERICAN montage (img/bg-montage-en.mp4) — the
-   language toggle swaps the video source too (setBgVideo, called from
-   setLang). It fades in over the photo layers only once it can
-   actually play, and runs continuously across slides (render() never
-   touches it). Failure chain: EN file fails -> ES montage -> the
-   folk-photo rotation above carries on exactly as before. */
-var bgvDead = { es: false, en: false };
-function bgSrcFor(l){ return l === 'en' ? 'img/bg-montage-en.mp4' : 'img/bg-montage.mp4'; }
-function setBgVideo(){
-  var v = $('bgvid');
-  if (!v) return;
-  var want = bgSrcFor(lang);
-  if (bgvDead[lang]){
-    if (lang === 'en' && !bgvDead.es) want = bgSrcFor('es'); /* EN dead: ES montage carries the EN show */
-    else { v.classList.remove('on'); v.style.display = 'none'; try { v.pause(); } catch(e){} return; }
-  }
-  v.style.display = '';
-  if (v.getAttribute('src') !== want){
-    v.setAttribute('src', want);
-    try { v.load(); } catch(e){}
-    setTimeout(function(){
-      if (v.getAttribute('src') === want && v.readyState === 0) bgvFail();
-    }, 20000);
-  }
-  var p = null;
-  try { p = v.play(); } catch(e){ /* ancient browser: photos carry on */ }
-  if (p && p.catch) p.catch(function(){ /* autoplay blocked: stay on the photos */ });
-}
-function bgvFail(){
-  var v = $('bgvid');
-  if (!v) return;
-  var cur = v.getAttribute('src');
-  if (lang === 'en' && cur === bgSrcFor('en') && !bgvDead.es){
-    bgvDead.en = true; /* the American file failed: fall back to the ES montage */
-    setBgVideo();
-    return;
-  }
-  if (cur === bgSrcFor('es')) bgvDead.es = true; else bgvDead.en = true;
-  v.classList.remove('on');
-  v.style.display = 'none';
-  try { v.pause(); } catch(e){}
-}
-(function(){
-  var v = $('bgvid');
-  if (!v) return;
-  v.addEventListener('error', function(){ bgvFail(); }, true);
-  v.addEventListener('canplay', function(){ if (v.style.display !== 'none') v.classList.add('on'); });
-  setBgVideo();
-})();
 
 /* client select */
 var sel = $('clientsel');
@@ -1258,8 +1218,8 @@ $('stage').addEventListener('click', function(e){
 });
 $('modebtn').addEventListener('click', function(){ setAuto(!auto); });
 /* narration mute + volume — YouTube-style, on the show page only: they
-   drive ONLY the narration <audio> element (the background video is
-   muted by design; system/browser volume is never touched) and
+   drive ONLY the narration <audio> element (system/browser volume
+   is never touched) and
    persist in localStorage (showMuted / showVolume). Muting silences
    the voice while the show continues; unmuting mid-slide resumes the
    voice at the elapsed proportion. */
@@ -1322,8 +1282,7 @@ function setLang(nl){
   if (objOpen) renderObj(); /* menu follows the show's language */
   if (dtype !== 'FU' && !DECKS[nl][dtype]) dtype = dtype === 'DB' ? 'MTG' : 'DB'; /* no such deck in this language: fall back (FU keeps its type; deckFor serves the MTG fallback) */
   syncTypeBtns();
-  resetBg(); /* background pool follows the language */
-  setBgVideo(); /* background VIDEO follows the language too (ES folk / EN American) */
+  /* HDNATURE_V1: nature pool is the same in both languages — no reset */
   loadDeck();
 }
 $('btnEn').addEventListener('click', function(){ setLang('en'); });
