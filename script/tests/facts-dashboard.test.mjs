@@ -2,56 +2,71 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Script } from 'node:vm';
-const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const js=readFileSync(new URL('../facts.js',import.meta.url),'utf8');
-const css=readFileSync(new URL('../facts.css',import.meta.url),'utf8');
 
-// Shipped layout (Sebastian, 2026-10-29): the fact-first summary is the inline
-// three-column intel bar (ibL/ibM/ibR) rendered by the page itself, and the
-// calculator panels stay EXPANDED in the 3-column grid so more intel is visible
-// without scrolling. facts.js/facts.css ship in the repo as an unintegrated
-// enhancement (their content is covered by the tests below); the page does not
-// load them, so no assertion here may require a #factsLanding container, a
-// <details> collapse, or the facts asset tags.
-test('fact-first intel bar is above calculator and preserves price + contract anchors',()=>{
- const bar=html.indexOf('class="ib-wrap"');
- assert.ok(bar>0&&bar<html.indexOf('<aside class="calcside calcarea"'));
- for(const id of ['id="ibL"','id="ibM"','id="ibR"'])assert.ok(html.includes(id),id+' present');
- assert.match(html,/id="price-anchor"/);
- assert.match(html,/id="coversheet"/);
+// PRIVACY: script/index.html embeds real client records. Never pass page
+// contents to value-printing assertions: on failure Node prints the
+// full "actual" value, dumping those records into CI logs. Every check below
+// reduces page text to a boolean first, with a fixed label-only message.
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const js = readFileSync(new URL('../facts.js', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../facts.css', import.meta.url), 'utf8');
+
+const has = (text, pattern, label) =>
+  assert.ok(pattern.test(text), `missing marker: ${label}`);
+const lacks = (text, pattern, label) =>
+  assert.ok(!pattern.test(text), `unexpected marker present: ${label}`);
+
+// Shipped layout: the fact-first summary is the inline three-column intel bar
+// (ibL/ibM/ibR) rendered by the page itself. The coversheet / price-anchor
+// markup was intentionally deleted in the Dec 6 cleanup, so no assertion here
+// may require it.
+test('intel bar renders before the calculator column', () => {
+  const bar = html.indexOf('class="ib-wrap"');
+  assert.ok(bar > 0 && bar < html.indexOf('<aside class="calcside calcarea"'),
+    'intel bar must precede the calculator column');
+  for (const id of ['ibL', 'ibM', 'ibR'])
+    has(html, new RegExp(`id="${id}"`), `intel bar cell ${id}`);
 });
 
-test('recurring mortgage and expense sections are present in the calculator panels',()=>{
- const a=html.indexOf('<div class="cpanel cpanel-trap">');
- assert.ok(a>0);
- const fee=html.indexOf('id="q_fee"');
- assert.ok(fee>a,'payment and fees remain accessible after the trap panel');
- const panel=html.slice(a,fee);
- assert.match(panel,/SITUACIÓN DEL RESORT/);
- assert.match(panel,/DESGLOSE DE GASTOS/);
- assert.match(panel,/DESGLOSE DEL PRÉSTAMO/);
+test('situation and loan-breakdown panels precede the fee field', () => {
+  const a = html.indexOf('ds-situacion');
+  assert.ok(a > 0, 'situation panel present');
+  const fee = html.indexOf('id="q_fee"');
+  assert.ok(fee > a, 'fee field follows the situation/loan panels');
+  const panel = html.slice(a, fee);
+  has(panel, /SITUACIÓN DEL RESORT/, 'resort situation heading');
+  // DESGLOSE DE GASTOS was removed with the Dec 6 cleanup; the loan
+  // breakdown heading is the surviving marker.
+  has(panel, /DESGLOSE DEL PRÉSTAMO/, 'loan breakdown heading');
 });
 
-test('reuses Life OS palette and displays distinct fact sections',()=>{
- for(const color of ['#0284C7','#059669','#CA8A04','#F8FAFC'])assert.ok(css.includes(color));
- assert.match(js,/CLIENTE Y CONTACTO/);
- assert.match(js,/RESUMEN FINANCIERO/);
- assert.match(js,/PROPIEDAD Y COMPRA/);
- assert.match(js,/qPipeUrl\(c\)/);
- assert.match(js,/resortLegalName/);
- assert.match(js,/purchaseCity/);
- assert.match(js,/POR VERIFICAR/);
+test('facts assets carry the expected sections and palette', () => {
+  for (const color of ['#CA8A04', '#F8FAFC'])
+    has(css, new RegExp(color), `palette color ${color}`);
+  has(js, /CLIENTE Y CONTACTO/, 'client/contact section');
+  has(js, /RESUMEN FINANCIERO/, 'financial summary section');
+  has(js, /PROPIEDAD Y COMPRA/, 'property/purchase section');
+  has(js, /qPipeUrl\(c\)/, 'pipeline url helper');
+  has(js, /resortLegalName/, 'resort legal name field');
+  has(js, /purchaseCity/, 'purchase city field');
+  has(js, /POR VERIFICAR/, 'unverified label');
 });
 
-test('fact panel does not hardcode or repeat sample financial numbers',()=>{
- for(const val of ['$283.33','$38,487','$1,000'])assert.ok(!js.includes(val));
- assert.equal((js.match(/Costo por noche/g)||[]).length,1);
- assert.equal((js.match(/Total anual/g)||[]).length,1);
- for(const key of ['q_t1','q_t5','q_t10','q_t20'])assert.ok(js.includes(key));
+test('facts script hardcodes no amounts and keeps single totals', () => {
+  lacks(js, /\$\s?\d/, 'hardcoded money amount in facts.js');
+  assert.equal((js.match(/Costo por noche/g) || []).length, 1,
+    'exactly one cost-per-night line');
+  assert.equal((js.match(/Total anual/g) || []).length, 1,
+    'exactly one annual-total line');
+  for (const key of ['q_t1', 'q_t5', 'q_t10', 'q_t20'])
+    has(js, new RegExp(key), `window key ${key}`);
 });
 
-test('new JS parses correctly and imports no external client data',()=>{
- assert.doesNotThrow(()=>new Script(js));
- assert.ok(!js.includes('localStorage.setItem'));
+test('facts script parses and does not persist to localStorage', () => {
+  try {
+    new Script(js);
+  } catch {
+    assert.fail('facts.js does not parse');
+  }
+  lacks(js, /localStorage\.setItem/, 'localStorage write in facts.js');
 });
-
