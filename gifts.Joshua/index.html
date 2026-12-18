@@ -102,8 +102,7 @@ function del(p,i){let a=load(p);a.splice(i,1);localStorage.setItem('gifts-'+p,JS
 function esc(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function drawSanta(){
  let el=document.getElementById('santa-list'); if(!el||!window.SANTA_PERSON)return;
- let items=(window.SANTA_ITEMS||[]).concat(load(window.SANTA_PERSON).map(x=>({
-  id:window.SANTA_PERSON.toLowerCase()+'-added-'+x.ts,name:x.n,detail:''})));
+ let items=[];/* Privacy (Sebastian): the owner never sees their own gifts on their own page. */
  el.innerHTML=items.length?items.map(it=>{
   let st=state[it.id];let b=st&&('bought' in st)?st.bought:it.claimed;
   return '<div class=row><div class=main><b>'+esc(it.name)+'</b>'+
