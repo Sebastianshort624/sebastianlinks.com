@@ -413,6 +413,12 @@
   #tabHit{left:6px;top:54px}
   @media (max-width:1099px){.sidetab{display:none!important}}
   @media print{.sidetab{display:none!important}}
+  /* RIGHTMENU_V1 (Sebastian, 2026-12-19): HOY + RECIENTES viven en el menu fijo de la derecha (#adminlist > #qpMenu) como filas de ancho completo; los llena qpRender() (QUICKPICK_V1) */
+  #qpMenu{border-bottom:2px solid #e7dfc9;padding-bottom:8px;margin-bottom:10px}
+  #qpMenu #qpToday{margin:0 0 6px}
+  #qpMenu #qpRecent{margin:0}
+  #qpMenu #qpToday>span,#qpMenu #qpRecent>span{display:block;margin:2px 0 6px}
+  #qpMenu button[onclick*="qpGo"]{display:block!important;width:100%;box-sizing:border-box;text-align:left;margin:0 0 4px 0!important;padding:5px 9px!important;border-radius:8px;white-space:normal;line-height:1.3}
   .eodbtn{font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.22);cursor:pointer;letter-spacing:.08em;opacity:.72;font-family:inherit;transition:all .15s ease}
 .eodbtn:hover{opacity:.92}
 .eodbtn.on{opacity:1;box-shadow:0 0 0 2px #fffdf8,0 0 0 4px #111827}
@@ -813,6 +819,11 @@ function dsStatusRender(c){
 </div>
 <div id="adminlist">
   <!-- BOARDLINK_V1 --><div class="hl-head" style="background:#0e7c86;border-radius:8px;margin-bottom:8px;padding:6px 8px"><a href="/board/" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:700">&#128203; BOARD &#8212; TABLERO DE DEALS</a></div>
+  <!-- RIGHTMENU_V1 (Sebastian, 2026-12-19): HOY + RECIENTES en el menu fijo de la derecha; los llena qpRender() (QUICKPICK_V1) y cada fila carga el cliente con qpGo() -> pickClient() -->
+  <div id="qpMenu">
+  <div id="qpToday"></div>
+  <div id="qpRecent"></div>
+  </div>
   <div id="todaylist">
   <div class="hl-head"><span>&#128197; TODAY &#8212; MON NOV 2</span><span><span id="tdCount"></span><button type="button" class="hl-hide" onclick="sideToggle('A',false)" title="Ocultar">&#10005;</button></span></div>
   <div id="todayItems"></div>
@@ -854,8 +865,7 @@ sideApply();
 <div class="client-line" style="margin:2px 0 5px">Cliente: <input id="clientSearch" type="text" placeholder="🔎 Buscar por cualquier nombre (ej. Lazaro)…" style="padding:3px 6px;font-family:inherit;border-radius:6px;border:2px solid #111;background:#ffff00;color:#000;font-weight:700;min-width:220px" oninput="clientSearchGo(this.value,false)" onkeydown="if(event.key==='Enter'){clientSearchGo(this.value,true);event.preventDefault();}"> <select id="clientSel"><option value="">— seleccionar cliente —</option></select> <span id="clientSearchCt" style="margin-left:6px;color:#6b7280;font-size:.9em"></span>
 <button onclick="document.getElementById('s_impfile').click()" style="margin-left:8px;padding:3px 10px;font-size:0.85em;background:#0b3d91;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit">Importar JSON</button>
 <input type="file" id="s_impfile" accept=".json,application/json" style="display:none" onchange="importScriptClients(this)"></div>
-<div id="qpToday" style="margin:3px 0 2px"></div>
-<div id="qpRecent" style="margin:0 0 5px"></div>
+<!-- RIGHTMENU_V1 (Sebastian, 2026-12-19): #qpToday/#qpRecent se movieron al menu fijo de la derecha (#adminlist > #qpMenu) -->
 
 <!-- NUMBERED_LAYOUT_V1 (Sebastian 2026-11-25): his numbered order — 1 identity (ds-identity; the CONFIRMED banner renders inside ibL, attached above the name), 2 SITUACION ACTUAL x2 (ds-trapgrid), 3 COMISIÓN/FEE (ds-fee), 4 Hoja de cierre (coversheet), 5 NOTAS + DISPOSICION (notesSection) at the very bottom. (NOTESDOWN_V1 2026-11-29: Sebastian moved NOTAS/DISPOSICION way down and both current-situation panels up top.) -->
 <div id="ds-lead">
@@ -6494,7 +6504,7 @@ function qpTodayEntries(){
     var m = c.appt ? String(c.appt).match(re) : null;
     if (m && m[1].toLowerCase() === mon.toLowerCase() && +m[2] === day){
       var h = +m[3] % 12; if (m[5].toUpperCase() === 'PM') h += 12;
-      out.push({ v: v, name: c.name, t: String(h).padStart(2, '0') + ':' + m[4], fu: false });
+      out.push({ v: v, name: c.name, t: String(h).padStart(2, '0') + ':' + m[4], fu: (ps === 'FU' || ps === 'FU ST') }); // RIGHTMENU_V1: 🔁 cuando el registro es FU aunque entre por su cita (appt) de hoy
       seen[v] = 1; continue;
     }
     if (c.fuDate && String(c.fuDate).slice(0, 10) === ymd){
