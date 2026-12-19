@@ -2229,7 +2229,9 @@ function dispoLoad(){
   }
   function dispoSave(){
     var k = dispoKey(); if (!k) return;
-    var d = { manual: ($('d_manual') || {}).value || '', dispo: $('d_dispo').value, status: $('d_status').value, outcome: $('d_outcome').value, futype: $('d_futype').value, fudate: $('d_fudate').value, futime: $('d_futime').value, fuampm: $('d_fuampm').value, tipo: (typeof cfTipoCur !== 'undefined' && cfTipoCur) ? cfTipoCur : '', setdate: ($('cf_setdate') || {}).value || '', settime: ($('cf_settime') || {}).value || '', showquote: ($('cf_showquote') || {}).checked ? 1 : 0, fico: ($('cf_fico') || {}).value || '', updated: new Date().toISOString() };
+    var manVal = ($('d_manual') || {}).value || '';
+    if (manVal === 'NEW'){ var prevD = {}; try { prevD = dispoRead() || {}; } catch(e){} if (!prevD.manual) manVal = ''; } // TIPOFIX_V1 (Sebastian 2026-12-19): el 'NEW' que dispoLoad muestra por defecto (DISPO_NEW_V1) NUNCA se guarda como eleccion — solo se persiste si ya habia un manual guardado. NEW deliberado = sin marcar, semanticamente identico.
+    var d = { manual: manVal, dispo: $('d_dispo').value, status: $('d_status').value, outcome: $('d_outcome').value, futype: $('d_futype').value, fudate: $('d_fudate').value, futime: $('d_futime').value, fuampm: $('d_fuampm').value, tipo: (typeof cfTipoCur !== 'undefined' && cfTipoCur) ? cfTipoCur : '', setdate: ($('cf_setdate') || {}).value || '', settime: ($('cf_settime') || {}).value || '', showquote: ($('cf_showquote') || {}).checked ? 1 : 0, fico: ($('cf_fico') || {}).value || '', updated: new Date().toISOString() };
     try { localStorage.setItem(k, JSON.stringify(d)); } catch(e){}
     /* DISPO_SYNC_V1: espejo al registro + nube (mismo camino que qAutoSave).
        El outcome (SOLD/FU/RS/NA/NO/NQ) alimenta pstatus, que es el campo
@@ -2286,7 +2288,7 @@ function dispoLoad(){
        resultado is set it governs the TIPO row: RS/FU light their chip, and a
        loud badge carries the resultado (SOLD = red bg, yellow letters). */
     var badge = document.getElementById('cf_tipoBadge');
-    if (man){
+    if (man && man !== 'NEW'){ // TIPOFIX_V1 (Sebastian 2026-12-19): 'NEW' NO es un resultado — es el default de pantalla de DISPO_NEW_V1; tratarlo como resultado apagaba todos los chips TIPO (tipoDisp '__none__') y pegaba el badge NEW en cada render, dejando el TIPO trabado. Un 'NEW' guardado (registros ya envenenados) deja de gobernar aqui, sin tocar localStorage.
       var tipoDisp = '__none__';
       if (man === 'RS') tipoDisp = 'RS';
       else if (man === 'FU' || man === 'HOTTEST FU') tipoDisp = 'FU';
