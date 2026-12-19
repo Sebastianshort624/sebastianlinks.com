@@ -350,6 +350,7 @@
 
 <script src="clients.js"></script>
 <script src="deck-es-mtg.js"></script>
+<script src="deck-es-mtg-1p.js"></script>
 <script src="deck-en-mtg.js"></script>
 <script src="deck-es-db.js"></script>
 <script src="deck-en-db.js"></script>
@@ -482,11 +483,12 @@ function ensureNewFigs(){
 var $ = function(id){ return document.getElementById(id); };
 var params = new URLSearchParams(location.search);
 var CLIENTS = window.DECK_CLIENTS || {};
-var DECKS = { es: { MTG: window.DECK_TEXT_ES_MTG || null, DB: window.DECK_TEXT_ES_DB || null },
+var DECKS = { es: { MTG: window.DECK_TEXT_ES_MTG || null, DB: window.DECK_TEXT_ES_DB || null, MTG1P: window.DECK_TEXT_ES_MTG_1P || null },
               en: { MTG: window.DECK_TEXT_EN_MTG || null, DB: window.DECK_TEXT_EN_DB || null,
                     FU: window.DECK_TEXT_EN_FU || null, FUDB: window.DECK_TEXT_EN_FUDB || null } };
 var lang = (params.get('lang') === 'en' && DECKS.en.MTG) ? 'en' : 'es';
 var typeParam = (params.get('type') || '').toLowerCase();
+var owners1 = params.get('owners') === '1'; /* OWNERS1_V1 (Sebastian, 2026-12-19): one-owner script variant */
 var dtype = typeParam === 'db' ? 'DB' : (typeParam === 'mtg' ? 'MTG' : (typeParam === 'fu' ? 'FU' : null)); /* null = follow the record, decided at boot */
 var baseParam = (params.get('base') || '').toLowerCase();
 var recTypeOverride = baseParam === 'db' ? 'DB' : (baseParam === 'mtg' ? 'MTG' : null); /* DTYPEBTN_V1: case-file show buttons pass the type Sebastian just set in the file; it wins over the saved record for deck choice */
@@ -498,6 +500,7 @@ var recTypeOverride = baseParam === 'db' ? 'DB' : (baseParam === 'mtg' ? 'MTG' :
    to the current language's MTG deck; the FU option stays visible and
    selected either way. */
 function deckFor(l, t, recType){
+  if (owners1 && l === 'es' && t === 'MTG' && DECKS.es.MTG1P) return DECKS.es.MTG1P; /* OWNERS1_V1 */
   if (t === 'FU'){
     if (l === 'en'){
       if (recType === 'DB' && DECKS.en.FUDB) return DECKS.en.FUDB;
@@ -883,6 +886,7 @@ var audDir = null;        /* audio directory of the active manifest */
    player but stays silent here — unchanged from before. Anything
    else: no narration. */
 function audResolve(){
+  if (owners1 && lang === 'es' && dtype === 'MTG' && DECKS.es.MTG1P) return { key: 'es|MTG1P', dir: 'audio-es-1p' }; /* OWNERS1_V1 */
   if (dtype === 'MTG') return { key: lang + '|MTG', dir: lang === 'en' ? 'audio-en' : 'audio-es' };
   if (dtype === 'DB') return { key: lang + '|DB', dir: lang === 'en' ? 'audio-en-db' : 'audio-es-db' };
   if (dtype === 'FU' && lang === 'en'){
@@ -993,7 +997,7 @@ document.addEventListener('pointerdown', function(){
 }, true);
 if (window.fetch){
   [['es|MTG', 'audio-es'], ['en|MTG', 'audio-en'], ['es|DB', 'audio-es-db'],
-   ['en|DB', 'audio-en-db'], ['en|FU', 'audio-en-fu'], ['en|FUDB', 'audio-en-fudb']
+   ['en|DB', 'audio-en-db'], ['en|FU', 'audio-en-fu'], ['en|FUDB', 'audio-en-fudb'], ['es|MTG1P', 'audio-es-1p']
   ].forEach(function(cfg){
     fetch(cfg[1] + '/manifest.json').then(function(r){ return r.json(); }).then(function(m){
       audManifests[cfg[0]] = m;
@@ -1297,6 +1301,7 @@ $('btnEs').addEventListener('click', function(){ setLang('es'); });
 function syncTypeBtns(){
   var bm = $('btnMtg'), bd = $('btnDb'), bf = $('btnFu');
   if (bm) bm.classList.toggle('act', dtype === 'MTG');
+  if (bm) bm.textContent = (owners1 && lang === 'es' && dtype === 'MTG' && DECKS.es.MTG1P) ? 'MTG · 1 DUEÑO' : 'MTG'; /* OWNERS1_V1 */
   if (bd) bd.classList.toggle('act', dtype === 'DB');
   if (bf) bf.classList.toggle('act', dtype === 'FU');
 }
