@@ -389,6 +389,21 @@
   #fupanel .fsrc { opacity: .55; font-size: 10.5px; }
   #fupanel .fpend { color: #ffd54a; }
   #fupanel .fbranch { color: #8ecbff; font-weight: 700; }
+
+  /* ===== TOP CLIENT STRIP (Sebastian, 2026-12-21 ~4:41 PM): thin bar
+     under the header with the selected client's name, CA, phones,
+     emails and address — always visible, fed by the live record. */
+  #topstrip { position: fixed; top: 47px; left: 0; right: 0; z-index: 4;
+    display: flex; align-items: center; gap: 14px; flex-wrap: nowrap;
+    overflow: hidden; white-space: nowrap; padding: 5px 16px;
+    background: rgba(10,14,20,.88); border-bottom: 1px solid rgba(255,255,255,.18);
+    color: #f2f5f8; font-size: 13px; line-height: 1.35; backdrop-filter: blur(3px); }
+  #topstrip .tsname { font-weight: 800; font-size: 14px; }
+  #topstrip .tsca { color: #ffd968; font-weight: 700; letter-spacing: .03em; }
+  #topstrip .tsseg { overflow: hidden; text-overflow: ellipsis; }
+  #stage { padding-top: 88px; }
+  #leftcol { top: 84px; }
+  #rail { top: 82px; }
 </style>
 </head>
 <body>
@@ -406,6 +421,7 @@
   <button class="langbtn" id="btnFu">FU</button>
   <button class="langbtn" id="btnRefresh" title="Actualizar datos del caso / Refresh case data">↻</button><span id="syncbadge" class="snap">● COPIA / SNAPSHOT</span>
 </header>
+<div id="topstrip"></div>
 
 
 <div id="leftcol">
@@ -1913,9 +1929,23 @@ function effNote(sl){
   if (agreementType().t === 'fulldown' && sl.noteFd) return sl.noteFd;
   return sl.note || '';
 }
+function renderTopStrip(){
+  var el = $('topstrip');
+  if (!el || !client) return;
+  var seg = [];
+  seg.push('<span class="tsname">' + esc(client.name || '') + '</span>');
+  if (client.ca) seg.push('<span class="tsca">' + (lang === 'es' ? 'ANALISTA DE CASOS: ' : 'CASE ANALYST: ') + esc(client.ca) + '</span>');
+  var ph = [client.phone, client.phone2, client.phone3].filter(function(x){ return x; }).join(' · ');
+  if (ph) seg.push('<span class="tsseg">' + esc(ph) + '</span>');
+  var em = [client.email, client.email2].filter(function(x){ return x; });
+  em.forEach(function(x){ seg.push('<span class="tsseg">' + esc(x) + '</span>'); });
+  if (client.address) seg.push('<span class="tsseg">📍 ' + esc(client.address) + '</span>');
+  el.innerHTML = seg.join('');
+}
 function renderClientPanel(){
   var b = $('clientpanelbody');
   if (!b || !client) return;
+  renderTopStrip();
   var tgl = $('clienttoggle');
   if (tgl) tgl.textContent = ($('clientpanel').classList.contains('open') ? '▾ ' : '▸ ') +
     (lang === 'es' ? 'Cliente' : 'Client') + ' — ' + (client.firstNames || client.name || '');
