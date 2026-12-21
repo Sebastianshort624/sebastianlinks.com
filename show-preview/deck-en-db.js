@@ -61,7 +61,7 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "The objective of the call is to determine whether we can take your case and whether we can guarantee a successful cancellation of your timeshare.",
+     "x": "The objective of the call is to determine whether we can take your case and whether we can 100% guarantee the cancellation of your timeshare.",
      "s": 23.0,
      "d": 12.88
     }
