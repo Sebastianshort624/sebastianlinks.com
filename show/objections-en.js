@@ -1,4 +1,3 @@
-/* OBJECTIONS — rebuttals verbatim from Sebastian's script material (FU post-price, deck MTG, Parte 1). Placeholders filled live by the player. */
 window.OBJECTIONS_EN = [
  {
   "cat": "The price — too expensive",
@@ -228,6 +227,41 @@ window.OBJECTIONS_EN = [
      {
       "o": "How long does the cancellation take?",
       "r": "The cancellation can be from 5 to 6 months. It can come to be, in cases, that it takes more than 8 months, or a year, more or less. Depending on each case. In your case, you have few purchases. Nothing, nothing, nothing. It's several months. Now there are clients who have 800 properties, who have been using it for years. It's more difficult. It can last more years, but you don't apply. Simply, our agreement is quite general because we work with thousands of clients a day. And the contract has to cover all of them. Adjust to all the clients."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "cat": "Closing rebuttals — master document Dec 21",
+  "icon": "📌",
+  "subs": [
+   {
+    "sub": "From the master document (Part E)",
+    "items": [
+     {
+      "o": "I need to discuss it",
+      "r": "Okay, guys, I understand that you need to discuss it. Something I always recommend is that you mute me and discuss it with your spouse, or whoever you need to discuss it with, since I'm here on the call and can answer any questions that come up."
+     },
+     {
+      "o": "I need to think about it",
+      "r": "What's keeping you from moving forward? What do you need to think about? What are you not comfortable with?"
+     },
+     {
+      "o": "Misunderstanding",
+      "r": "No, no, no, no, no. You didn't understand correctly."
+     },
+     {
+      "o": "Callback",
+      "r": "Remember what I said at the beginning of the call: I'm here to determine whether I can help you, because you gave me the impression that this is a priority for you, that you want to cancel this timeshare."
+     },
+     {
+      "o": "Client experience",
+      "r": "For me to be certain of the success of this case, I need you to tell me what happened, because I wasn't there. I know how the presentations work and how timeshare companies operate, because I've been doing this for years. But I don't know the details of your experience, and that's exactly what I need. I need to hear it in your own words."
+     },
+     {
+      "o": "Credit",
+      "r": "During the cancellation process we cannot guarantee 100% that they won't affect your credit."
      }
     ]
    }
