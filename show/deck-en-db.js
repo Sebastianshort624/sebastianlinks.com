@@ -2,8 +2,8 @@ window.DECK_TEXT_EN_DB = {
  "meta": {
   "lang": "en",
   "dtype": "DB",
-  "version": "v2026-12-19-verbatim",
-  "note": "RESTORED 2026-12-19 to Yaz verbatim (Tue Dec 15/Wed Dec 16 recordings) per Sebastian order — absolute claims intact."
+  "version": "v2026-12-21-master",
+  "note": "MASTER REVISION 2026-12-21: built from Sebastian's consolidated client-facing script document (the master script per his Dec 21 ruling); parked legacy material dropped; NOT DEPLOYED — staged for his review."
  },
  "slides": [
   {
@@ -21,7 +21,7 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "Hello, guys.",
+     "x": "Hi, guys.",
      "s": 6.0,
      "d": 1.03
     },
@@ -31,18 +31,13 @@ window.DECK_TEXT_EN_DB = {
      "d": 4.12
     },
     {
-     "x": "I understand we have a call scheduled for today.",
+     "x": "Is {{NAMES}} with us as well?",
      "s": 11.15,
-     "d": 4.63
-    },
-    {
-     "x": "Is {{NAMES}} also with us?",
-     "s": 15.78,
-     "d": 2.58
+     "d": 3.09
     }
    ],
    "start": 6.0,
-   "dur": 12.36,
+   "dur": 8.24,
    "img": 1015
   },
   {
@@ -51,1461 +46,586 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "We have a call scheduled for today to review your case and the possible cancellation of your timeshare.",
-     "s": 18.36,
-     "d": 9.27
-    }
-   ],
-   "start": 18.36,
-   "dur": 9.27,
-   "img": 1047
-  },
-  {
-   "sec": "OPENING",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Now, the objective of my questions is going to be to determine whether, at the time of the presentation, the salesperson was lying to you, whether he was using deceptive sales tactics.",
-     "s": 27.63,
-     "d": 16.48
-    }
-   ],
-   "start": 27.63,
-   "dur": 16.48,
-   "img": 1035
-  },
-  {
-   "sec": "OPENING",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "I do not have this approved yet.",
-     "s": 44.11,
-     "d": 3.6
-    },
-    {
-     "x": "There are some things the team wants me to review in order to push this case forward today.",
-     "s": 47.71,
-     "d": 9.27
-    },
-    {
-     "x": "If we manage to save you a ridiculous amount of money today, are you ready to hire us today?",
-     "s": 56.98,
-     "d": 9.79
-    },
-    {
-     "x": "I ask you because we are in peak season: today I have almost twenty cases that want to get out right now so they do not pay another maintenance fee.",
-     "s": 66.77,
-     "d": 15.45
-    }
-   ],
-   "start": 44.11,
-   "dur": 38.11,
-   "img": 1016
-  },
-  {
-   "sec": "OPENING",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "That does not mean I cannot help you, but if you do not have this urgency, it is better that we reschedule for another day or after January.",
-     "s": 82.22,
-     "d": 14.42
-    },
-    {
-     "x": "But if everything is clear to you today, you like the price, and I can guarantee you the exit 100%...",
-     "s": 96.64,
-     "d": 10.3
-    },
-    {
-     "x": "Aside from that, is there any other reason to postpone hiring us until tomorrow, or can we move forward today?",
-     "s": 106.94,
-     "d": 10.3
-    }
-   ],
-   "start": 82.22,
-   "dur": 35.02,
-   "img": 1060
-  },
-  {
-   "sec": "OPENING",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "I have here all the data that you shared with {{CA}}.",
-     "s": 117.24,
-     "d": 5.67
-    },
-    {
-     "x": "I have the questionnaire that you filled out.",
-     "s": 122.91,
-     "d": 4.12
-    },
-    {
-     "x": "The role of {{CA}}: she is a case analyst.",
-     "s": 127.03,
-     "d": 4.63
-    }
-   ],
-   "start": 117.24,
-   "dur": 14.42,
-   "img": 1016
-  },
-  {
-   "sec": "OPENING",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "And her job is to determine whether your case has the required weight, whether it is strong enough for us to continue with the process.",
-     "s": 131.66,
-     "d": 12.88
-    },
-    {
-     "x": "Since she thought that your case had the required weight, she sent it to me.",
-     "s": 144.54,
-     "d": 7.73
-    }
-   ],
-   "start": 131.66,
-   "dur": 20.61,
-   "img": 1060
-  },
-  {
-   "sec": "OPENING",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "And my job is to build the case with which we are going to be fighting.",
-     "s": 152.27,
-     "d": 8.24
-    },
-    {
-     "x": "Now, we only take cases for which we can guarantee you 100% the cancellation of your timeshare.",
-     "s": 160.51,
+     "x": "We have a call scheduled today to review your case and the possible cancellation of your timeshare.",
+     "s": 14.24,
      "d": 8.76
     }
    ],
-   "start": 152.27,
-   "dur": 17.0,
-   "img": 1048
-  },
-  {
-   "sec": "OPENING",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "And in order for me to build a case for which I can guarantee you 100% the success of the cancellation, I have to have a basically exact idea of what your point of view and your position were in the whole experience you have had up to now.",
-     "s": 169.27,
-     "d": 25.23
-    }
-   ],
-   "start": 169.27,
-   "dur": 25.23,
-   "img": 1029
-  },
-  {
-   "sec": "OPENING",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "I have here a couple of little questions, some things I am going to be asking you, to make sure I understood all the information I have so far about your case.",
-     "s": 194.5,
-     "d": 16.48
-    }
-   ],
-   "start": 194.5,
-   "dur": 16.48,
-   "img": 164
-  },
-  {
-   "sec": "CONFIRM NUMBERS AND COST BUILD-UP",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Guys, first I want to check the numbers I have here, to make sure I understand 100% what you are paying.",
-     "s": 210.98,
-     "d": 10.81
-    },
-    {
-     "x": "I see here that for maintenance it is {{MFYR}} that you are paying annually.",
-     "s": 221.79,
-     "d": 7.21
-    },
-    {
-     "x": "Yes, correct?",
-     "s": 229.0,
-     "d": 1.03
-    }
-   ],
-   "start": 210.98,
-   "dur": 19.05,
-   "img": 1040
-  },
-  {
-   "sec": "CONFIRM NUMBERS AND COST BUILD-UP",
-   "kind": "text",
-   "panel": "paidtotal",
-   "sentences": [],
-   "start": 230.03,
-   "dur": 6.0,
-   "img": 1044
-  },
-  {
-   "sec": "CONFIRM NUMBERS AND COST BUILD-UP",
-   "kind": "text",
-   "panel": "refund",
-   "sentences": [],
-   "start": 236.03,
-   "dur": 6.0,
-   "img": 1050
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Now, about the maintenance payment, what knowledge do you have?",
-     "s": 242.03,
-     "d": 5.15
-    },
-    {
-     "x": "What information were they giving you?",
-     "s": 247.18,
-     "d": 3.09
-    },
-    {
-     "x": "I imagine that you, being new buyers, had no knowledge of what maintenance was.",
-     "s": 250.27,
-     "d": 7.21
-    }
-   ],
-   "start": 242.03,
-   "dur": 15.45,
-   "img": 1018
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "What did they explain to you that these payments would be?",
-     "s": 257.48,
-     "d": 5.67
-    },
-    {
-     "x": "Okay, guys, now about the maintenance payment: I personally think this is the most delicate area.",
-     "s": 263.15,
-     "d": 8.24
-    }
-   ],
-   "start": 257.48,
-   "dur": 13.91,
-   "img": 1036
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "I think it is the area that most affects the client, and they are never honest about what a maintenance payment really involves.",
-     "s": 271.39,
-     "d": 11.85
-    },
-    {
-     "x": "First of all, the maintenance payment is eternal.",
-     "s": 283.24,
-     "d": 4.12
-    }
-   ],
-   "start": 271.39,
-   "dur": 15.97,
-   "img": 1039
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "That is a financial connection with that resort that will last forever.",
-     "s": 287.36,
-     "d": 6.18
-    }
-   ],
-   "start": 287.36,
-   "dur": 6.18,
-   "img": 1041
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Even after you pay everything, living in the parallel world where those maintenance fees do not go up -- which, the maintenance payment goes up annually -- they are an eternal financial connection with them.",
-     "s": 293.54,
-     "d": 18.03
-    }
-   ],
-   "start": 293.54,
-   "dur": 18.03,
-   "img": 1044
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "The maintenance payment that is 1500, next year it can be 2000, and in 10 years it can be 10 thousand dollars, who knows, it depends on how much they add to it.",
-     "s": 311.57,
-     "d": 17.0
-    }
-   ],
-   "start": 311.57,
-   "dur": 17.0,
-   "img": 1050
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Did you know that maintenance payments are forever, and that they go up annually?",
-     "s": 328.57,
-     "d": 7.21
-    },
-    {
-     "x": "Now, did you know it was hereditary?",
-     "s": 335.78,
-     "d": 3.6
-    },
-    {
-     "x": "Did they tell you it can pass to your children?",
-     "s": 339.38,
-     "d": 5.15
-    }
-   ],
-   "start": 328.57,
-   "dur": 15.96,
-   "img": 1054
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "This idea was sold to you as a benefit.",
-     "s": 344.53,
-     "d": 4.63
-    },
-    {
-     "x": "Now, in reality it is not a benefit.",
-     "s": 349.16,
-     "d": 4.12
-    }
-   ],
-   "start": 344.53,
-   "dur": 8.75,
-   "img": 1015
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "First of all, it is not like any other inheritance, where you have the decision, you decide whether you want to pass it on or not.",
-     "s": 353.28,
-     "d": 13.39
-    },
-    {
-     "x": "This inheritance is mandatory.",
-     "s": 366.67,
-     "d": 2.06
-    }
-   ],
-   "start": 353.28,
-   "dur": 15.45,
-   "img": 1047
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "The day that you, the contract holder -- in this case the two of you -- well, die, you are no longer here, by law of life and nature, this contract, this financial responsibility, now becomes the obligation of your heir.",
-     "s": 368.73,
-     "d": 21.12
-    }
-   ],
-   "start": 368.73,
-   "dur": 21.12,
-   "img": 1035
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Now, if you were a couple who has no children, the timeshare always finds a brother, a cousin, an uncle, a family member with an immediate blood connection to whom they pass this responsibility.",
-     "s": 389.85,
-     "d": 17.51
-    }
-   ],
-   "start": 389.85,
-   "dur": 17.51,
-   "img": 1016
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "And as I already told you, it is not optional: it passes automatically, mandatory.",
-     "s": 407.36,
-     "d": 7.21
-    },
-    {
-     "x": "Did they tell you this at any point?",
-     "s": 414.57,
-     "d": 4.12
-    },
-    {
-     "x": "So imagine, guys: a property that is hereditary, from generation to generation.",
-     "s": 418.69,
-     "d": 6.18
-    }
-   ],
-   "start": 407.36,
-   "dur": 17.51,
-   "img": 1060
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "In 20 years -- you sound young, and even if you sound like you are 80 years old, I always tell you that you sound young -- imagine in 20 years how much those maintenance payments are going to be.",
-     "s": 424.87,
-     "d": 20.6
-    }
-   ],
-   "start": 424.87,
-   "dur": 20.6,
-   "img": 1048
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Your family members are going to be inheriting maintenance payments that are going to be horrendous.",
-     "s": 445.47,
-     "d": 8.24
-    },
-    {
-     "x": "In 20 years they could be 20 thousand dollars, or who knows more.",
-     "s": 453.71,
-     "d": 6.7
-    },
-    {
-     "x": "Why did you buy this?",
-     "s": 460.41,
-     "d": 2.58
-    }
-   ],
-   "start": 445.47,
-   "dur": 17.52,
-   "img": 1029
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Did you think it was so you could make money, that it was an investment opportunity, or was it because it seemed like a good vacation plan to you?",
-     "s": 462.99,
-     "d": 14.94
-    },
-    {
-     "x": "Did you buy it for the investment?",
-     "s": 477.93,
-     "d": 3.6
-    }
-   ],
-   "start": 462.99,
-   "dur": 18.54,
-   "img": 164
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Did they make you think you would have some exclusive use, some exclusivity in the use, or did they explain to you that they are simply hotels like any other?",
-     "s": 481.53,
-     "d": 15.45
-    }
-   ],
-   "start": 481.53,
-   "dur": 15.45,
-   "img": 1040
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Those rooms you are using are the same hotel rooms, the same resorts, the same villas that any other person who is not an owner can use.",
-     "s": 496.98,
-     "d": 13.91
-    }
-   ],
-   "start": 496.98,
-   "dur": 13.91,
-   "img": 1018
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "The only difference is that you are paying thousands and thousands of dollars more and you do not even have availability, because the people who are not owners are the ones who have priority.",
-     "s": 510.89,
-     "d": 17.51
-    }
-   ],
-   "start": 510.89,
-   "dur": 17.51,
-   "img": 1036
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "In the contract you signed it does clearly say that it cannot be rented, it cannot be sold, it cannot be financed.",
-     "s": 528.4,
-     "d": 11.33
-    },
-    {
-     "x": "It says maintenance is annual, forever, and that it goes up annually.",
-     "s": 539.73,
-     "d": 6.18
-    }
-   ],
-   "start": 528.4,
-   "dur": 17.51,
-   "img": 1039
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "How was the signing process that you did not realize that what you were signing was different from what the salesperson had told you verbally?",
-     "s": 545.91,
-     "d": 12.88
-    },
-    {
-     "x": "Did they give you alcohol?",
-     "s": 558.79,
-     "d": 2.58
-    }
-   ],
-   "start": 545.91,
-   "dur": 15.46,
-   "img": 1041
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "How was the process of signing and reviewing the document?",
-     "s": 561.37,
-     "d": 5.15
-    },
-    {
-     "x": "Did you not realize that this was totally different from what they were telling you verbally?",
-     "s": 566.52,
-     "d": 8.24
-    },
-    {
-     "x": "Well, I understand you.",
-     "s": 574.76,
-     "d": 2.06
-    }
-   ],
-   "start": 561.37,
-   "dur": 15.45,
-   "img": 1044
-  },
-  {
-   "sec": "DISCOVERY",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "It is not like you thought they were going to scam you at that moment either.",
-     "s": 576.82,
-     "d": 8.24
-    },
-    {
-     "x": "I understand.",
-     "s": 585.06,
-     "d": 1.03
-    }
-   ],
-   "start": 576.82,
-   "dur": 9.27,
-   "img": 1050
-  },
-  {
-   "sec": "PRICE PER NIGHT — ONLY IF THEY ARE ALREADY COMPLAINING",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Of course, guys, per year you are paying {{TOTYR}}.",
-     "s": 586.09,
-     "d": 4.63
-    },
-    {
-     "x": "But let us remember that the use of the timeshare is only one week: it is seven days.",
-     "s": 590.72,
-     "d": 9.27
-    },
-    {
-     "x": "I personally cannot take seven days of vacation.",
-     "s": 599.99,
-     "d": 4.12
-    }
-   ],
-   "start": 586.09,
-   "dur": 18.02,
-   "img": 1054
-  },
-  {
-   "sec": "PRICE PER NIGHT — ONLY IF THEY ARE ALREADY COMPLAINING",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "But well, if you could take seven days of vacation, it means you are paying more than {{CASH}} dollars per night.",
-     "s": 604.11,
-     "d": 10.81
-    },
-    {
-     "x": "Just for the stay, because you have to pay for your food, you have to pay for transportation.",
-     "s": 614.92,
-     "d": 9.27
-    }
-   ],
-   "start": 604.11,
-   "dur": 20.08,
-   "img": 1015
-  },
-  {
-   "sec": "CASE ACCEPTANCE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Okay, guys, those were all the questions I had, to make sure that your case does have the characteristics we are looking for.",
-     "s": 624.19,
-     "d": 11.85
-    }
-   ],
-   "start": 624.19,
-   "dur": 11.85,
-   "img": 1047
-  },
-  {
-   "sec": "CASE ACCEPTANCE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "As I told you at the beginning of the call, we are looking for cases for which we can guarantee the success of the cancellation 100%.",
-     "s": 636.04,
-     "d": 13.39
-    }
-   ],
-   "start": 636.04,
-   "dur": 13.39,
-   "img": 1035
-  },
-  {
-   "sec": "CASE ACCEPTANCE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "And as I was also telling you, we base our cases on the misrepresentations and the lies that all salespeople use.",
-     "s": 649.43,
-     "d": 10.81
-    }
-   ],
-   "start": 649.43,
-   "dur": 10.81,
-   "img": 1016
-  },
-  {
-   "sec": "CASE ACCEPTANCE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "It goes without saying that we can obviously take your case, and we can guarantee you the cancellation 100%, because you basically did not know what you were signing, they were lying to you.",
-     "s": 660.24,
-     "d": 17.51
-    }
-   ],
-   "start": 660.24,
-   "dur": 17.51,
-   "img": 1060
-  },
-  {
-   "sec": "CASE ACCEPTANCE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Your case does qualify for us to be able to help you.",
-     "s": 677.75,
-     "d": 6.18
-    }
-   ],
-   "start": 677.75,
-   "dur": 6.18,
-   "img": 1048
-  },
-  {
-   "sec": "CASE ACCEPTANCE",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Now, before I move on to explain the service we can offer you and how we can help you: is there anything else you have not mentioned up to now and you think has weight, or something that bothers you in a particular way and you want to tell me about?",
-     "s": 683.93,
-     "d": 26.27
-    }
-   ],
-   "start": 683.93,
-   "dur": 26.27,
-   "img": 1029
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "First of all, what we are offering you is a totally legitimate cancellation.",
-     "s": 710.2,
-     "d": 6.7
-    },
-    {
-     "x": "In the United States, the only company that offers totally legitimate cancellations is our company.",
-     "s": 716.9,
-     "d": 7.73
-    }
-   ],
-   "start": 710.2,
-   "dur": 14.43,
-   "img": 164
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "We have been doing timeshare cancellations for 17 years, and this is the type of cancellations we do.",
-     "s": 724.63,
-     "d": 9.27
-    },
-    {
-     "x": "A legitimate cancellation means that we remove the property from your name and we give it back to the timeshare.",
-     "s": 733.9,
-     "d": 10.3
-    }
-   ],
-   "start": 724.63,
-   "dur": 19.57,
-   "img": 1040
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Once the cancellation is completed 100%, {{RESORT}} becomes the owner of this property again.",
-     "s": 744.2,
-     "d": 7.21
-    }
-   ],
-   "start": 744.2,
-   "dur": 7.21,
-   "img": 1018
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Obviously, when this property becomes {{RESORT}}'s again, any connection there is between you -- maintenance payment -- everything disappears, because {{RESORT}} becomes the owner of this property again and you stop having any connection with them.",
-     "s": 751.41,
-     "d": 18.54
-    }
-   ],
-   "start": 751.41,
-   "dur": 18.54,
-   "img": 1036
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Now, to each case we assign a cancellation team.",
-     "s": 769.95,
-     "d": 4.63
-    }
-   ],
-   "start": 769.95,
-   "dur": 4.63,
-   "img": 1039
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "As I already explained to you, my job is to build the case with which we are going to be working, and to make sure that we can guarantee you the success of the cancellation 100%.",
-     "s": 774.58,
-     "d": 18.54
-    }
-   ],
-   "start": 774.58,
-   "dur": 18.54,
-   "img": 1041
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Once I have completed the service agreement with you -- which is a document, once signed by you and by me on behalf of the company, it gives us the authority to represent you legally -- once I complete that document with you, I send it to the company's administration department, and there a case manager is assigned to you.",
-     "s": 793.12,
-     "d": 30.9
-    }
-   ],
-   "start": 793.12,
-   "dur": 30.9,
-   "img": 1044
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "This case manager will contact you tomorrow itself, and explains to you how the start of the cancellation process will be.",
-     "s": 824.02,
-     "d": 10.81
-    }
-   ],
-   "start": 824.02,
-   "dur": 10.81,
-   "img": 1050
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Now, your case manager, when he contacts you tomorrow, is going to ask you for the only thing we need from you to start the process, and that is for you to write a letter of explanation.",
-     "s": 834.83,
-     "d": 19.05
-    }
-   ],
-   "start": 834.83,
-   "dur": 19.05,
-   "img": 1054
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "When you send your case manager, by email, the explanatory letter, we can start the cancellation process immediately.",
-     "s": 853.88,
-     "d": 9.27
-    },
-    {
-     "x": "Now, do not take a long time writing this letter thinking it has to look professional: we take care of those details.",
-     "s": 863.15,
-     "d": 11.33
-    }
-   ],
-   "start": 853.88,
-   "dur": 20.6,
-   "img": 1015
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "All we want is for you to write in your words, with your expressions, with your point of view, what the experience was that you are unhappy with and are seeking a cancellation for.",
-     "s": 874.48,
-     "d": 17.51
-    }
-   ],
-   "start": 874.48,
-   "dur": 17.51,
-   "img": 1047
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Once the cancellation is completed 100%, the timeshare issues a cancellation notification, in which they admit that the sale was fraudulent, and for this reason they understand that there should no longer be any connection between you.",
-     "s": 891.99,
-     "d": 19.05
-    }
-   ],
-   "start": 891.99,
-   "dur": 19.05,
-   "img": 1035
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Once you have this cancellation notification from the timeshare, we consider the cancellation process completed.",
-     "s": 911.04,
-     "d": 7.73
-    }
-   ],
-   "start": 911.04,
-   "dur": 7.73,
-   "img": 1029
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Obviously, if on top of that we get a refund of everything that has been lost up to now, I always say it would be like the cherry on top of the case.",
-     "s": 918.77,
-     "d": 17.0
-    }
-   ],
-   "start": 918.77,
-   "dur": 17.0,
-   "img": 164
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Now, apart from the cancellation, which is guaranteed 100%, we also want to get a refund: the money you have lost.",
-     "s": 935.77,
-     "d": 10.81
-    },
-    {
-     "x": "Now, here I always like to be 100% clear.",
-     "s": 946.58,
-     "d": 4.63
-    }
-   ],
-   "start": 935.77,
-   "dur": 15.44,
-   "img": 1040
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "I like to be transparent, so that my clients have no doubts of any kind, or do not have their expectations in the wrong place.",
-     "s": 951.21,
-     "d": 12.88
-    },
-    {
-     "x": "The cancellation is guaranteed 100%.",
-     "s": 964.09,
-     "d": 2.58
-    }
-   ],
-   "start": 951.21,
-   "dur": 15.46,
-   "img": 1018
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "The refund cannot be guaranteed 100%.",
-     "s": 966.67,
-     "d": 3.09
-    },
-    {
-     "x": "The refund depends a lot on how the cancellation process goes.",
-     "s": 969.76,
-     "d": 5.67
-    }
-   ],
-   "start": 966.67,
+   "start": 14.24,
    "dur": 8.76,
-   "img": 1036
-  },
-  {
-   "sec": "CANCELLATION PROCESS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "In some cases a full refund of the money you have lost is obtained, and in other cases only a part of the refund.",
-     "s": 975.43,
-     "d": 12.36
-    },
-    {
-     "x": "It depends on how the process goes.",
-     "s": 987.79,
-     "d": 3.6
-    }
-   ],
-   "start": 975.43,
-   "dur": 15.96,
-   "img": 1039
-  },
-  {
-   "sec": "QUESTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Now, do you have any doubt, any question?",
-     "s": 991.39,
-     "d": 4.12
-    },
-    {
-     "x": "No.",
-     "s": 995.51,
-     "d": 1.03
-    },
-    {
-     "x": "Once the cancellation process has started, our clients do not have the obligation to continue with the payments to the timeshare.",
-     "s": 996.54,
-     "d": 10.81
-    }
-   ],
-   "start": 991.39,
-   "dur": 15.96,
-   "img": 1041
-  },
-  {
-   "sec": "QUESTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "We are going to win the cancellation.",
-     "s": 1007.35,
-     "d": 3.6
-    },
-    {
-     "x": "We guarantee the success of the cancellation, regardless of whether you continue or discontinue your payments.",
-     "s": 1010.95,
-     "d": 8.24
-    }
-   ],
-   "start": 1007.35,
-   "dur": 11.84,
-   "img": 1044
-  },
-  {
-   "sec": "QUESTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "In the financial sense of continuing these payments, you can discontinue them: they do not affect the cancellation at all.",
-     "s": 1019.19,
-     "d": 10.3
-    },
-    {
-     "x": "I did not tell you to stop paying.",
-     "s": 1029.49,
-     "d": 4.12
-    },
-    {
-     "x": "And does it affect my credit?",
-     "s": 1033.61,
-     "d": 3.09
-    }
-   ],
-   "start": 1019.19,
-   "dur": 17.51,
-   "img": 1050
-  },
-  {
-   "sec": "QUESTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "We do not have, in the cancellation process, a way to guarantee 100% that they are not going to touch your credit.",
-     "s": 1036.7,
-     "d": 11.33
-    }
-   ],
-   "start": 1036.7,
-   "dur": 11.33,
-   "img": 1054
-  },
-  {
-   "sec": "QUESTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "What I can tell you is that, once the cancellation is completed 100% and the timeshare issues the notification, at that moment part of the damage that the timeshare has been doing to your credit can be removed.",
-     "s": 1048.03,
-     "d": 19.57
-    }
-   ],
-   "start": 1048.03,
-   "dur": 19.57,
    "img": 1015
   },
   {
-   "sec": "QUESTIONS",
+   "sec": "OPENING",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "But during the cancellation process it cannot be guaranteed that they are not going to affect your credit.",
-     "s": 1067.6,
-     "d": 9.27
-    },
-    {
-     "x": "But after it ends, it can be removed.",
-     "s": 1076.87,
-     "d": 4.12
+     "x": "The objective of the call is to determine whether we can take your case and whether we can 100% guarantee the cancellation of your timeshare.",
+     "s": 23.0,
+     "d": 12.88
     }
    ],
-   "start": 1067.6,
-   "dur": 13.39,
+   "start": 23.0,
+   "dur": 12.88,
    "img": 1047
   },
   {
-   "sec": "PRICE",
+   "sec": "OPENING",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "Okay, guys, the cost for the cancellation service, from start to finish, has no additional costs.",
-     "s": 1080.99,
-     "d": 8.24
+     "x": "The objective of my questions is to determine whether the salesperson lied to you or used deceptive sales tactics during the presentation.",
+     "s": 35.88,
+     "d": 11.33
     },
     {
-     "x": "It would be {{PRICE}}.",
-     "s": 1089.23,
-     "d": 2.06
+     "x": "I have all the information you shared with {{CA}}.",
+     "s": 47.21,
+     "d": 4.63
     }
    ],
-   "start": 1080.99,
+   "start": 35.88,
+   "dur": 15.96,
+   "img": 1035
+  },
+  {
+   "sec": "OPENING",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "I don't have this approved yet.",
+     "s": 51.84,
+     "d": 3.09
+    },
+    {
+     "x": "There are a few things the team wants me to review to move this case forward today.",
+     "s": 54.93,
+     "d": 8.76
+    }
+   ],
+   "start": 51.84,
+   "dur": 11.85,
+   "img": 1016
+  },
+  {
+   "sec": "OPENING",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "If we can save you a ridiculous amount of money today, are you ready to hire us today?",
+     "s": 63.69,
+     "d": 9.27
+    },
+    {
+     "x": "If everything is clear today, you like the price, and I can guarantee your exit 100%…",
+     "s": 72.96,
+     "d": 8.24
+    }
+   ],
+   "start": 63.69,
+   "dur": 17.51,
+   "img": 1060
+  },
+  {
+   "sec": "OPENING",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Other than that, is there any reason to postpone hiring us until tomorrow, or can we move forward today?",
+     "s": 81.2,
+     "d": 9.79
+    }
+   ],
+   "start": 81.2,
+   "dur": 9.79,
+   "img": 1016
+  },
+  {
+   "sec": "ROLES",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "I have the questionnaire you completed. {{CA}} is a case analyst.",
+     "s": 90.99,
+     "d": 5.67
+    },
+    {
+     "x": "Her job is to determine whether your case has enough merit for us to move forward.",
+     "s": 96.66,
+     "d": 8.24
+    }
+   ],
+   "start": 90.99,
+   "dur": 13.91,
+   "img": 1060
+  },
+  {
+   "sec": "ROLES",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Since she thought your case had the necessary merit, she sent it to me.",
+     "s": 104.9,
+     "d": 7.21
+    },
+    {
+     "x": "My job is to build the case we will be working on.",
+     "s": 112.11,
+     "d": 6.18
+    }
+   ],
+   "start": 104.9,
+   "dur": 13.39,
+   "img": 1048
+  },
+  {
+   "sec": "ROLES",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "I have a few questions to make sure I understand all the information I have about your case so far.",
+     "s": 118.29,
+     "d": 10.3
+    }
+   ],
+   "start": 118.29,
    "dur": 10.3,
    "img": 1029
   },
   {
+   "sec": "CONFIRM NUMBERS",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "First, I want to check the numbers I have here to make sure I understand exactly what you are paying.",
+     "s": 128.59,
+     "d": 10.3
+    },
+    {
+     "x": "I see that you are paying {{MFYR}} annually in maintenance.",
+     "s": 138.89,
+     "d": 5.15
+    },
+    {
+     "x": "Is that correct?",
+     "s": 144.04,
+     "d": 1.54
+    }
+   ],
+   "start": 128.59,
+   "dur": 16.99,
+   "img": 164
+  },
+  {
+   "sec": "CONFIRM NUMBERS",
+   "kind": "text",
+   "panel": "buildup",
+   "sentences": [],
+   "start": 145.58,
+   "dur": 6.0,
+   "img": 1040
+  },
+  {
+   "sec": "DISCOVERY",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "What did you know about the maintenance payment?",
+     "s": 151.58,
+     "d": 4.12
+    },
+    {
+     "x": "What information did they give you?",
+     "s": 155.7,
+     "d": 3.09
+    },
+    {
+     "x": "Did you know the maintenance payments continue indefinitely and increase annually?",
+     "s": 158.79,
+     "d": 5.67
+    }
+   ],
+   "start": 151.58,
+   "dur": 12.88,
+   "img": 1044
+  },
+  {
+   "sec": "DISCOVERY",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Did they tell you it could pass to your children?",
+     "s": 164.46,
+     "d": 5.15
+    },
+    {
+     "x": "Did they explain what would happen to the maintenance obligations if your children inherited the property?",
+     "s": 169.61,
+     "d": 8.24
+    },
+    {
+     "x": "Why did you purchase it?",
+     "s": 177.85,
+     "d": 2.58
+    }
+   ],
+   "start": 164.46,
+   "dur": 15.97,
+   "img": 1050
+  },
+  {
+   "sec": "DISCOVERY",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Did you think you could make money, that it was an investment opportunity, or that it was a good vacation plan?",
+     "s": 180.43,
+     "d": 10.81
+    }
+   ],
+   "start": 180.43,
+   "dur": 10.81,
+   "img": 1018
+  },
+  {
+   "sec": "DISCOVERY",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Did they make you think you would have exclusive use, or did they explain that these were essentially hotels like any other?",
+     "s": 191.24,
+     "d": 11.33
+    },
+    {
+     "x": "How did the signing and document review take place?",
+     "s": 202.57,
+     "d": 4.63
+    }
+   ],
+   "start": 191.24,
+   "dur": 15.96,
+   "img": 1036
+  },
+  {
+   "sec": "DISCOVERY",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Did you realize that what you were signing was different from what they were telling you verbally?",
+     "s": 207.2,
+     "d": 8.76
+    },
+    {
+     "x": "I understand.",
+     "s": 215.96,
+     "d": 1.03
+    }
+   ],
+   "start": 207.2,
+   "dur": 9.79,
+   "img": 1039
+  },
+  {
+   "sec": "COST PER NIGHT",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "You are paying {{TOTYR}} a year.",
+     "s": 216.99,
+     "d": 3.09
+    },
+    {
+     "x": "That means you are paying approximately {{CPN}} per night, just for the accommodations.",
+     "s": 220.08,
+     "d": 6.7
+    }
+   ],
+   "start": 216.99,
+   "dur": 9.79,
+   "img": 1041
+  },
+  {
+   "sec": "CASE ACCEPTANCE",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Okay, guys, those were all the questions I had to make sure your case has the characteristics we are looking for.",
+     "s": 226.78,
+     "d": 10.81
+    },
+    {
+     "x": "Your case qualifies for us to help you.",
+     "s": 237.59,
+     "d": 4.12
+    }
+   ],
+   "start": 226.78,
+   "dur": 14.93,
+   "img": 1044
+  },
+  {
+   "sec": "CASE ACCEPTANCE",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Before I explain the service we can offer and how we can help, is there anything else you haven't mentioned that you think is important or that particularly concerns you?",
+     "s": 241.71,
+     "d": 15.45
+    }
+   ],
+   "start": 241.71,
+   "dur": 15.45,
+   "img": 1050
+  },
+  {
+   "sec": "CANCELLATION PROCESS",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "A legitimate cancellation means removing the property from your name and returning it to the timeshare company.",
+     "s": 257.16,
+     "d": 8.76
+    },
+    {
+     "x": "We assign a cancellation team to each case.",
+     "s": 265.92,
+     "d": 4.12
+    }
+   ],
+   "start": 257.16,
+   "dur": 12.88,
+   "img": 1054
+  },
+  {
+   "sec": "CANCELLATION PROCESS",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "All we want is for you to write, in your own words and from your own point of view, what your experience was and why you are seeking cancellation.",
+     "s": 270.04,
+     "d": 14.94
+    }
+   ],
+   "start": 270.04,
+   "dur": 14.94,
+   "img": 1015
+  },
+  {
+   "sec": "GUARANTEE AND RECOVERY",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "In addition to the cancellation, which is guaranteed 100%, we also want to recover the money you have lost.",
+     "s": 284.98,
+     "d": 9.79
+    },
+    {
+     "x": "Recovery of the money paid to the resort cannot be guaranteed 100%.",
+     "s": 294.77,
+     "d": 6.18
+    }
+   ],
+   "start": 284.98,
+   "dur": 15.97,
+   "img": 1047
+  },
+  {
+   "sec": "GUARANTEE AND RECOVERY",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "It depends on how the cancellation process goes.",
+     "s": 300.95,
+     "d": 4.12
+    },
+    {
+     "x": "Sometimes the entire amount is recovered; in other cases, only part is recovered.",
+     "s": 305.07,
+     "d": 6.7
+    }
+   ],
+   "start": 300.95,
+   "dur": 10.82,
+   "img": 1035
+  },
+  {
+   "sec": "GUARANTEE AND RECOVERY",
+   "kind": "text",
+   "panel": "refund",
+   "sentences": [],
+   "start": 311.77,
+   "dur": 6.0,
+   "img": 1016
+  },
+  {
+   "sec": "QUESTIONS",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Do you have any questions?",
+     "s": 317.77,
+     "d": 2.58
+    }
+   ],
+   "start": 317.77,
+   "dur": 2.58,
+   "img": 1060
+  },
+  {
    "sec": "PRICE",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "Okay, yes: take the cancellation cost and the refund, the possible refund of the money you have lost up to now, it would be {{PRICE}}.",
-     "s": 1091.29,
-     "d": 12.88
+     "x": "Okay, guys, the cost of the cancellation service from beginning to end would be {{PRICE}}.",
+     "s": 320.35,
+     "d": 7.73
     }
    ],
-   "start": 1091.29,
-   "dur": 12.88,
-   "img": 1029
+   "start": 320.35,
+   "dur": 7.73,
+   "img": 1048
   },
   {
    "sec": "PRICE",
    "kind": "text",
    "panel": "price",
    "sentences": [],
-   "start": 1104.17,
+   "start": 328.08,
    "dur": 6.0,
-   "img": 1016
+   "img": 1029
   },
   {
    "sec": "SILENCE",
    "kind": "break",
-   "panel": "stop",
+   "panel": null,
    "sentences": [],
-   "start": 1110.17,
+   "start": 334.08,
    "dur": 2.0,
-   "img": 1060,
-   "note": "Wait for them to talk. When they talk, move to the next screen — or answer their question.",
+   "img": 164,
+   "note": "STOP — SILENCE. Wait for the client.",
    "stop": true
   },
   {
-   "sec": "PRICE",
+   "sec": "CALLBACK",
    "kind": "text",
    "panel": "pricenote",
    "sentences": [],
-   "start": 1112.17,
+   "start": 336.08,
    "dur": 6.0,
-   "img": 1048
+   "img": 1040
   },
   {
-   "sec": "OBJECTIONS",
+   "sec": "CALLBACK",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "Okay, guys, I understand you need to talk it over.",
-     "s": 1118.17,
-     "d": 5.15
+     "x": "Okay, I've been able to reserve a case manager to assign to your case.",
+     "s": 342.08,
+     "d": 7.21
+    },
+    {
+     "x": "As I mentioned at the beginning, during this season we cannot assign a case manager to every owner who wants to get out of their timeshare.",
+     "s": 349.29,
+     "d": 13.39
     }
    ],
-   "start": 1118.17,
-   "dur": 5.15,
+   "start": 342.08,
+   "dur": 20.6,
    "img": 1018
   },
   {
-   "sec": "OBJECTIONS",
+   "sec": "CALLBACK",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "Something I always recommend is that you put me on mute and debate it between you and your wife, or with whoever you have to debate it with, since I am here on the call, and any question that comes up, I can answer it.",
-     "s": 1123.32,
-     "d": 23.18
+     "x": "So, our process is clear to you.",
+     "s": 362.68,
+     "d": 3.6
+    },
+    {
+     "x": "We would be saving you a ridiculous amount of money: approximately {{SAVE10}} over the next ten years.",
+     "s": 366.28,
+     "d": 8.76
+    },
+    {
+     "x": "Now I'm going to show you in black and white how our cancellation guarantee works.",
+     "s": 375.04,
+     "d": 7.73
     }
    ],
-   "start": 1123.32,
-   "dur": 23.18,
+   "start": 362.68,
+   "dur": 20.09,
    "img": 1036
   },
   {
-   "sec": "OBJECTIONS",
+   "sec": "PAYMENT OPTIONS",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "What is it that does not let you move forward?",
-     "s": 1146.5,
-     "d": 5.15
+     "x": "We have clients who can pay the full service fee with a credit card, debit card or savings.",
+     "s": 382.77,
+     "d": 9.27
     },
     {
-     "x": "What is it that you have to think about?",
-     "s": 1151.65,
-     "d": 4.63
-    },
-    {
-     "x": "What is it that does not give you security?",
-     "s": 1156.28,
-     "d": 4.63
-    },
-    {
-     "x": "No, no, no, no, no.",
-     "s": 1160.91,
-     "d": 2.58
+     "x": "What position do you feel you're in?",
+     "s": 392.04,
+     "d": 3.6
     }
    ],
-   "start": 1146.5,
-   "dur": 16.99,
+   "start": 382.77,
+   "dur": 12.87,
    "img": 1039
   },
   {
-   "sec": "OBJECTIONS",
+   "sec": "PAYMENT OPTIONS",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "You did not understand correctly.",
-     "s": 1163.49,
-     "d": 2.58
+     "x": "Do you have a payment method that would allow you to pay this amount in full?",
+     "s": 395.64,
+     "d": 8.24
     },
     {
-     "x": "You are mistaken: the cancellation is guaranteed 100%.",
-     "s": 1166.07,
+     "x": "Some clients need a little more financial assistance.",
+     "s": 403.88,
      "d": 4.12
-    }
-   ],
-   "start": 1163.49,
-   "dur": 6.7,
-   "img": 1041
-  },
-  {
-   "sec": "OBJECTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Guys, remember, as I told you at the beginning of the call: I am here to determine whether I can help you, because you made me think this is a priority for you, that you want to cancel this timeshare.",
-     "s": 1170.19,
-     "d": 20.6
-    }
-   ],
-   "start": 1170.19,
-   "dur": 20.6,
-   "img": 1044
-  },
-  {
-   "sec": "OBJECTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Now, I am not going to take a case that I do not know I can cancel.",
-     "s": 1190.79,
-     "d": 8.76
-    }
-   ],
-   "start": 1190.79,
-   "dur": 8.76,
-   "img": 1050
-  },
-  {
-   "sec": "OBJECTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "For me to have the certainty that we will succeed with this case, I need you to talk to me, to tell me what happened to you, because I was not there.",
-     "s": 1199.55,
-     "d": 16.48
-    }
-   ],
-   "start": 1199.55,
-   "dur": 16.48,
-   "img": 1054
-  },
-  {
-   "sec": "OBJECTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "The ones who were there were you, the ones who got scammed were you.",
-     "s": 1216.03,
-     "d": 7.21
-    }
-   ],
-   "start": 1216.03,
-   "dur": 7.21,
-   "img": 1015
-  },
-  {
-   "sec": "OBJECTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "I know how the presentations work, I know how timeshares work, because I have been doing this for years, but I do not know the specific details of your experience, and that is precisely what I need.",
-     "s": 1223.24,
-     "d": 19.05
     },
     {
-     "x": "I need to hear it in your own words.",
-     "s": 1242.29,
-     "d": 4.63
-    }
-   ],
-   "start": 1223.24,
-   "dur": 23.68,
-   "img": 1047
-  },
-  {
-   "sec": "PAYMENT OPTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "As for payment options, obviously we have clients who, if they ask me what payment options we have, go putting them one by one.",
-     "s": 1246.92,
-     "d": 12.36
-    }
-   ],
-   "start": 1246.92,
-   "dur": 12.36,
-   "img": 1035
-  },
-  {
-   "sec": "PAYMENT OPTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Okay, yes: we have clients who can make the full payment of the cost of the service with a credit card, or a debit card, or with savings.",
-     "s": 1259.28,
-     "d": 14.42
-    },
-    {
-     "x": "Now, there are clients who need a little more financial assistance.",
-     "s": 1273.7,
+     "x": "We've been working for years with a financing company called UCFS.",
+     "s": 408.0,
      "d": 5.67
     }
    ],
-   "start": 1259.28,
-   "dur": 20.09,
-   "img": 1016
+   "start": 395.64,
+   "dur": 18.03,
+   "img": 1041
   },
   {
    "sec": "PAYMENT OPTIONS",
@@ -1513,89 +633,24 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "In what position do you feel you are?",
-     "s": 1279.37,
-     "d": 4.12
-    },
-    {
-     "x": "Do you have any payment method with which you could settle this full payment?",
-     "s": 1283.49,
-     "d": 7.21
-    },
-    {
-     "x": "Okay, as for more options, for the clients who need it, we can offer you financing.",
-     "s": 1290.7,
-     "d": 8.24
-    }
-   ],
-   "start": 1279.37,
-   "dur": 19.57,
-   "img": 1060
-  },
-  {
-   "sec": "PAYMENT OPTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "We have been working for years with a finance company called UCFS.",
-     "s": 1298.94,
-     "d": 6.18
-    },
-    {
-     "x": "We do an application, and if they accept it, the payments can go up to 36 months.",
-     "s": 1305.12,
+     "x": "We complete an application, and if they approve it, monthly payments can extend up to 36 months.",
+     "s": 413.67,
      "d": 8.76
-    }
-   ],
-   "start": 1298.94,
-   "dur": 14.94,
-   "img": 1048
-  },
-  {
-   "sec": "PAYMENT OPTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "I always start with 24 months or 36 months, so the payment seems smaller to you.",
-     "s": 1313.88,
-     "d": 8.24
     },
-    {
-     "x": "Now, if you want more time or less time, obviously it would be more or less the payment.",
-     "s": 1322.12,
-     "d": 9.27
-    }
-   ],
-   "start": 1313.88,
-   "dur": 17.51,
-   "img": 1029
-  },
-  {
-   "sec": "PAYMENT OPTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
     {
      "x": "For 36 months it would be {{PMT36}}.",
-     "s": 1331.39,
+     "s": 422.43,
      "d": 3.6
     },
     {
      "x": "What do you think?",
-     "s": 1334.99,
+     "s": 426.03,
      "d": 2.06
-    },
-    {
-     "x": "Okay, guys, yes, they approved you, but for one thing and another, here they are asking us for a down payment.",
-     "s": 1337.05,
-     "d": 10.81
     }
    ],
-   "start": 1331.39,
-   "dur": 16.47,
-   "img": 164
+   "start": 413.67,
+   "dur": 14.42,
+   "img": 1044
   },
   {
    "sec": "PAYMENT OPTIONS",
@@ -1603,336 +658,484 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "The most I can do is split that down payment into different payments, so those payments end up close to what you can afford.",
-     "s": 1347.86,
-     "d": 12.36
-    }
-   ],
-   "start": 1347.86,
-   "dur": 12.36,
-   "img": 1040
-  },
-  {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "I am now going to send the service agreement, and obviously the contract with the finance company, to our administration department, and a case manager is assigned to you.",
-     "s": 1360.22,
-     "d": 14.94
-    }
-   ],
-   "start": 1360.22,
-   "dur": 14.94,
-   "img": 1018
-  },
-  {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
-   "kind": "break",
-   "panel": null,
-   "sentences": [],
-   "start": 1375.16,
-   "dur": 2.0,
-   "img": 1048
-  },
-  {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "This case manager, as I already explained to you, is the person who is going to be doing the cancellation from start to finish.",
-     "s": 1377.16,
-     "d": 12.36
+     "x": "Okay, guys, you've been approved, but they're asking for a down payment.",
+     "s": 428.09,
+     "d": 6.18
     },
     {
-     "x": "Your case manager is going to contact you tomorrow itself, by email.",
-     "s": 1389.52,
-     "d": 6.18
+     "x": "The most I can do is divide that down payment into different payments, so they are closer to what you can afford.",
+     "s": 434.27,
+     "d": 11.33
     }
    ],
-   "start": 1377.16,
-   "dur": 18.54,
-   "img": 1036
-  },
-  {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "In the same way that this email with the contract and such reached you, tomorrow a welcome email from your case manager is going to reach you, in which he is going to ask you to write your experience.",
-     "s": 1395.7,
-     "d": 20.09
-    }
-   ],
-   "start": 1395.7,
-   "dur": 20.09,
-   "img": 1039
-  },
-  {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "We call it an explanatory letter.",
-     "s": 1415.79,
-     "d": 3.09
-    }
-   ],
-   "start": 1415.79,
-   "dur": 3.09,
-   "img": 1041
-  },
-  {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Basically: I went, and they told me I could do this and this and the other, and I bought it, and I disagree with these details, and that is why I want to do the cancellation.",
-     "s": 1418.88,
-     "d": 18.54
-    }
-   ],
-   "start": 1418.88,
-   "dur": 18.54,
-   "img": 1044
-  },
-  {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
-   "kind": "break",
-   "panel": null,
-   "sentences": [],
-   "start": 1437.42,
-   "dur": 2.0,
-   "img": 1040
-  },
-  {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Now, you do not have to worry either about, oh, I am putting too much or too little.",
-     "s": 1439.42,
-     "d": 9.27
-    }
-   ],
-   "start": 1439.42,
-   "dur": 9.27,
+   "start": 428.09,
+   "dur": 17.51,
    "img": 1050
   },
   {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
+   "sec": "PAYMENT OPTIONS",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "Your case manager is going to modify your explanatory letter: if something is missing, he is going to add it, and if there is extra, he is going to remove that, and then, when he modifies it, he is going to send it back to you.",
-     "s": 1448.69,
-     "d": 23.69
+     "x": "So, which of these options would you prefer to proceed with today?",
+     "s": 445.6,
+     "d": 6.18
     }
    ],
-   "start": 1448.69,
-   "dur": 23.69,
+   "start": 445.6,
+   "dur": 6.18,
    "img": 1054
   },
   {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
+   "sec": "INTAKE",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "And if you say, okay, approved, in agreement with what was being written, from there we start the process.",
-     "s": 1472.38,
-     "d": 9.79
+     "x": "I'm going to send you an email where you can see all of this in black and white.",
+     "s": 451.78,
+     "d": 9.27
     },
     {
-     "x": "You can write it in the same email, or you can write it on the computer.",
-     "s": 1482.17,
-     "d": 8.24
-    }
-   ],
-   "start": 1472.38,
-   "dur": 18.03,
-   "img": 1015
-  },
-  {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
+     "x": "You'll also see the exact details of our total fee.",
+     "s": 461.05,
+     "d": 5.15
+    },
     {
-     "x": "From the moment tomorrow you receive your email from your case manager, you are obviously going to have your case manager's email, and he is also going to give you his phone number.",
-     "s": 1490.41,
-     "d": 17.0
-    }
-   ],
-   "start": 1490.41,
-   "dur": 17.0,
-   "img": 1047
-  },
-  {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "You would have those two points of communication.",
-     "s": 1507.41,
+     "x": "To prepare the agreement, I need some information.",
+     "s": 466.2,
      "d": 4.12
     }
    ],
-   "start": 1507.41,
-   "dur": 4.12,
+   "start": 451.78,
+   "dur": 18.54,
+   "img": 1015
+  },
+  {
+   "sec": "INTAKE",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "How do your full names appear on the deed?",
+     "s": 470.32,
+     "d": 4.63
+    },
+    {
+     "x": "What is your current residential address?",
+     "s": 474.95,
+     "d": 3.09
+    },
+    {
+     "x": "What is your phone number?",
+     "s": 478.04,
+     "d": 2.58
+    }
+   ],
+   "start": 470.32,
+   "dur": 10.3,
+   "img": 1047
+  },
+  {
+   "sec": "INTAKE",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "What is your email address?",
+     "s": 480.62,
+     "d": 2.58
+    },
+    {
+     "x": "Are there any other owners listed on the contract?",
+     "s": 483.2,
+     "d": 4.63
+    }
+   ],
+   "start": 480.62,
+   "dur": 7.21,
    "img": 1035
   },
   {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
+   "sec": "UCFS",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "You would have my phone number, which is the one I am calling from directly, and my email, and you would have your case manager's phone number and your case manager's email as well.",
-     "s": 1511.53,
-     "d": 17.51
+     "x": "To determine the financing terms, I need to complete some additional information.",
+     "s": 487.83,
+     "d": 6.18
+    },
+    {
+     "x": "How long have you lived at that address?",
+     "s": 494.01,
+     "d": 4.12
+    },
+    {
+     "x": "Do you own or rent?",
+     "s": 498.13,
+     "d": 2.58
     }
    ],
-   "start": 1511.53,
-   "dur": 17.51,
+   "start": 487.83,
+   "dur": 12.88,
    "img": 1016
   },
   {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
+   "sec": "UCFS",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "There you would have two direct points of communication with the two members who are going to be working on the cancellation process of your timeshare.",
-     "s": 1529.04,
-     "d": 13.39
+     "x": "What is your monthly housing payment?",
+     "s": 500.71,
+     "d": 3.09
     },
     {
-     "x": "If you have no other question or doubt, that would be all for today.",
-     "s": 1542.43,
-     "d": 7.21
+     "x": "Where do you currently work?",
+     "s": 503.8,
+     "d": 2.58
+    },
+    {
+     "x": "What is the company name?",
+     "s": 506.38,
+     "d": 2.58
     }
    ],
-   "start": 1529.04,
-   "dur": 20.6,
+   "start": 500.71,
+   "dur": 8.25,
    "img": 1060
   },
   {
-   "sec": "GOING OVER THE AGREEMENT — DOCUSIGN",
+   "sec": "UCFS",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "I am going to get to completing everything, sending everything to the administration department, while tomorrow your case manager is assigned.",
-     "s": 1549.64,
-     "d": 10.81
+     "x": "How long have you worked there?",
+     "s": 508.96,
+     "d": 3.09
     },
     {
-     "x": "That would be all for today.",
-     "s": 1560.45,
+     "x": "What is the company phone number?",
+     "s": 512.05,
      "d": 3.09
+    },
+    {
+     "x": "What is your monthly income?",
+     "s": 515.14,
+     "d": 2.58
     }
    ],
-   "start": 1549.64,
-   "dur": 13.9,
+   "start": 508.96,
+   "dur": 8.76,
    "img": 1048
   },
   {
-   "sec": "CLOSING",
+   "sec": "UCFS",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "Really, guys, what we would start would be the process today.",
-     "s": 1563.54,
+     "x": "Do you have any additional income you would like to include?",
+     "s": 517.72,
      "d": 5.67
     },
     {
-     "x": "And yes, it is ideal to start the process as soon as possible, since today is when we can offer you the service I was explaining to you.",
-     "s": 1569.21,
-     "d": 14.42
+     "x": "Now we'll complete the identification information required by the financing company.",
+     "s": 523.39,
+     "d": 5.67
+    },
+    {
+     "x": "Before proceeding, I'll explain the credit inquiry and obtain your authorization.",
+     "s": 529.06,
+     "d": 5.67
     }
    ],
-   "start": 1563.54,
-   "dur": 20.09,
+   "start": 517.72,
+   "dur": 17.01,
    "img": 1029
   },
   {
-   "sec": "CLOSING",
+   "sec": "AGREEMENT WALKTHROUGH",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "I do not know in a month from now, or when you come back, how the service we can offer you may be.",
-     "s": 1583.63,
-     "d": 11.85
+     "x": "The next step is to send you the service agreement.",
+     "s": 534.73,
+     "d": 5.15
     },
     {
-     "x": "But as I tell you, the payment options are quite flexible.",
-     "s": 1595.48,
-     "d": 5.67
+     "x": "It explains from beginning to end how the cancellation process works and the service we'll be providing.",
+     "s": 539.88,
+     "d": 8.76
     }
    ],
-   "start": 1583.63,
-   "dur": 17.52,
-   "img": 164
+   "start": 534.73,
+   "dur": 13.91,
+   "img": 164,
+   "note": "Operator: MONTHLY map — from the actual English monthly template (DocuSign, v12.18.2025, 21 pages; verified Dec 21, 2026). Clause numbers run −2 vs. Full Down. Never skip clause 8.",
+   "noteFd": "Operator: FULL DOWN map — VERIFIED against the actual English Full Down template (DocuSign, v12.18.2025; 19 document pages, footers count 'of 20'). The numbering DIFFERS from monthly — do not use the monthly map."
   },
   {
-   "sec": "CLOSING",
+   "sec": "AGREEMENT WALKTHROUGH",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "The first payment would be until next month, however we start the cancellation process immediately.",
-     "s": 1601.15,
-     "d": 7.73
+     "x": "When you open the email, you'll see a green button that says Review Document.",
+     "s": 548.64,
+     "d": 7.21
     },
     {
-     "x": "Five to six months is the estimated time for the cancellation.",
-     "s": 1608.88,
+     "x": "Once you click Review Document, you'll be looking at the service agreement.",
+     "s": 555.85,
+     "d": 6.18
+    },
+    {
+     "x": "Okay, guys, I'm going to explain how we review the agreement.",
+     "s": 562.03,
      "d": 5.67
     }
    ],
-   "start": 1601.15,
-   "dur": 13.4,
+   "start": 548.64,
+   "dur": 19.06,
    "img": 1040
   },
   {
-   "sec": "CLOSING",
+   "sec": "AGREEMENT WALKTHROUGH",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "In cases that may take a little longer, it can be up to eight months.",
-     "s": 1614.55,
-     "d": 7.73
+     "x": "Normally, I do it this way with all my clients.",
+     "s": 567.7,
+     "d": 5.15
     },
     {
-     "x": "The fastest we have ever had a cancellation, the record, has been in two months.",
-     "s": 1622.28,
-     "d": 7.73
+     "x": "Here you'll verify your names, address and timeshare information.",
+     "s": 572.85,
+     "d": 4.63
+    },
+    {
+     "x": "Here you'll see how I divided the payments, just as I explained earlier.",
+     "s": 577.48,
+     "d": 6.7
     }
    ],
-   "start": 1614.55,
-   "dur": 15.46,
-   "img": 1018
+   "start": 567.7,
+   "dur": 16.48,
+   "img": 1018,
+   "note": "English monthly template: the payment terms — service fee, $299 admin fee, total, down payment and installments — sit in the payment section before the Money-Back Policy (cl. 7, p. 6). The Financial Installment Agreement (pp. 19–21) carries the Truth-in-Lending terms: APR 19.99%, first payment 30 days after the contract date, no prepayment penalty.",
+   "noteFd": "English Full Down: the full payment terms sit in the payment section before the Money-Back Policy (cl. 9, pp. 6–7). Clause 6 (p. 6): refunds are not guaranteed."
   },
   {
-   "sec": "CLOSING",
-   "kind": "break",
+   "sec": "AGREEMENT WALKTHROUGH",
+   "kind": "text",
    "panel": null,
-   "sentences": [],
-   "start": 1630.01,
-   "dur": 2.0,
-   "img": 164
+   "sentences": [
+    {
+     "x": "Here you have our money-back policy in writing, what constitutes a successful cancellation, and the conditions that apply to a refund.",
+     "s": 584.18,
+     "d": 10.81
+    }
+   ],
+   "start": 584.18,
+   "dur": 10.81,
+   "img": 1036,
+   "note": "Money-Back Policy — English monthly cl. 7, p. 6 (VERIFIED, word-for-word identical to Full Down cl. 9): success = achieving ANY ONE of the listed outcomes (canceled / transferred back / removed / returned) = the case is 100% resolved; refund only after all reasonable efforts; a partial result earns a prorated refund.",
+   "noteFd": "Money-Back Policy — English Full Down cl. 9, pp. 6–7 (VERIFIED): success = ANY ONE of canceled / transferred back / removed / returned = '100% resolved'; refund only after all reasonable efforts; partial debt elimination = prorated refund."
+  },
+  {
+   "sec": "AGREEMENT WALKTHROUGH",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "This section explains how long the process can take and the conditions that apply if you terminate the agreement before completion.",
+     "s": 594.99,
+     "d": 10.81
+    },
+    {
+     "x": "Your case manager will contact you to explain the next steps and request the necessary documents.",
+     "s": 605.8,
+     "d": 8.24
+    }
+   ],
+   "start": 594.99,
+   "dur": 19.05,
+   "img": 1039,
+   "note": "English monthly: cl. 8 (p. 7) = cancellation provision; cl. 9 (pp. 7–8) = alternative settlement (no refund + fee up to $7,000); cl. 27 (p. 13) = Timeline of the Process; cl. 29 (p. 13) = termination (only ground D — Company unable to cancel — triggers the Money-Back); cl. 30 (p. 13) = cancellation fee of no less than $7,000. DEFINITIVE (full-text search, Dec 21): the English monthly contains NO 200% provision anywhere — do not cite or explain one. Case manager: cl. 13, p. 8.",
+   "noteFd": "English Full Down: cl. 10 (p. 7) = timeline (a few months or several years); cl. 11 (p. 8) = direct settlement (no refund + fee up to $7,000) AND the 200% provision (unnumbered paragraph at the end of cl. 11): if the Company issues a refund and later discovers the client was in fact released from the timeshare, the client repays 200% of the refunded amount. Case manager: cl. 15, p. 9. Communication Policy: cl. 23, p. 10."
+  },
+  {
+   "sec": "AGREEMENT WALKTHROUGH",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Once you've reviewed the document, if everything is correct and you have no further questions, you can place your initials and signatures where indicated.",
+     "s": 614.04,
+     "d": 12.36
+    },
+    {
+     "x": "Once you click Finish, I'll receive the document and sign it.",
+     "s": 626.4,
+     "d": 5.67
+    }
+   ],
+   "start": 614.04,
+   "dur": 18.03,
+   "img": 1041,
+   "note": "Verified routing (English monthly, 21 pp., full text read Dec 21): money-back cl. 7 p. 6 · cancellation provision cl. 8 p. 7 · alternative settlement cl. 9 pp. 7–8 · services cl. 10 p. 8 · case manager cl. 13 p. 8 · Communication Policy cl. 21 p. 10 · client responsibility (10-day response) cl. 22 p. 11 · timeline cl. 27 p. 13 · termination cl. 29 p. 13 · signatures p. 17 · Financial Installment Agreement pp. 19–21.",
+   "noteFd": "Verified routing (English Full Down, 19 pp.): complete cancellation cl. 7 p. 6 · money-back cl. 9 pp. 6–7 · timeline cl. 10 p. 7 · settlement + 200% cl. 11 p. 8 · case manager cl. 15 p. 9 · communication policy cl. 23 p. 10 · signatures p. 17."
+  },
+  {
+   "sec": "AGREEMENT WALKTHROUGH",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Once both parties have signed, you'll receive a copy of the completed agreement.",
+     "s": 632.07,
+     "d": 6.7
+    }
+   ],
+   "start": 632.07,
+   "dur": 6.7,
+   "img": 1044
+  },
+  {
+   "sec": "PAYMENT",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Now we're going to complete the payment authorization for {{PAYAMT}}.",
+     "s": 638.77,
+     "d": 5.15
+    },
+    {
+     "x": "Will you be using a credit card, debit card or bank account?",
+     "s": 643.92,
+     "d": 6.18
+    },
+    {
+     "x": "I also need you to complete the verification of your identification.",
+     "s": 650.1,
+     "d": 5.67
+    }
+   ],
+   "start": 638.77,
+   "dur": 17.0,
+   "img": 1050
+  },
+  {
+   "sec": "HANDOFF AND WELCOME",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "I will now send the service agreement and, of course, the financing agreement to our administration department, and a case manager will be assigned.",
+     "s": 655.77,
+     "d": 12.36
+    }
+   ],
+   "start": 655.77,
+   "dur": 12.36,
+   "img": 1054
+  },
+  {
+   "sec": "HANDOFF AND WELCOME",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Your case manager is the person who will be working on the cancellation from beginning to end.",
+     "s": 668.13,
+     "d": 8.76
+    },
+    {
+     "x": "You'll receive a welcome email from your case manager asking you to write about your experience.",
+     "s": 676.89,
+     "d": 8.24
+    }
+   ],
+   "start": 668.13,
+   "dur": 17.0,
+   "img": 1015
+  },
+  {
+   "sec": "HANDOFF AND WELCOME",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "We call it an explanation letter.",
+     "s": 685.13,
+     "d": 3.09
+    },
+    {
+     "x": "Your case manager will revise your explanation letter: if something is missing, they'll add it; if there is something extra, they'll remove it.",
+     "s": 688.22,
+     "d": 11.85
+    },
+    {
+     "x": "Then they'll send it back to you.",
+     "s": 700.07,
+     "d": 3.6
+    }
+   ],
+   "start": 685.13,
+   "dur": 18.54,
+   "img": 1047
+  },
+  {
+   "sec": "HANDOFF AND WELCOME",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Once you approve what was written, we'll begin the process.",
+     "s": 703.67,
+     "d": 5.15
+    },
+    {
+     "x": "You can write it directly in the email or on a computer.",
+     "s": 708.82,
+     "d": 6.18
+    }
+   ],
+   "start": 703.67,
+   "dur": 11.33,
+   "img": 1035
+  },
+  {
+   "sec": "HANDOFF AND WELCOME",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "You'll have two direct points of communication: my phone number and email, and your case manager's phone number and email.",
+     "s": 715.0,
+     "d": 10.3
+    },
+    {
+     "x": "If you have no other questions, that is all for today.",
+     "s": 725.3,
+     "d": 5.67
+    },
+    {
+     "x": "Welcome to Linx Legal.",
+     "s": 730.97,
+     "d": 2.06
+    }
+   ],
+   "start": 715.0,
+   "dur": 18.03,
+   "img": 1029
   }
  ]
 };
