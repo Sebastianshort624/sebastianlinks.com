@@ -137,14 +137,18 @@
   .rresort { font-size: 15px; color: rgba(255,255,255,.85); margin: 2px 0 4px; }
   .rsec { font-size: 12.5px; font-weight: 700; letter-spacing: 2px; color: #ffd968; text-transform: uppercase;
     border-top: 1px solid rgba(255,255,255,.22); padding-top: 10px; margin: 8px 0 6px; }
-  .rrow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 4px 0;
+  /* Sebastian 2026-12-21 ~3:11 PM: right-rail rows reorganized like the
+     LEFT panels he likes — small muted label, smaller white value,
+     clean wrap, nothing overlapping. */
+  .rrow { display: flex; align-items: baseline; gap: 8px; padding: 3px 0;
     border-bottom: 1px solid rgba(255,255,255,.14); }
-  .rlab2 { font-size: 15px; color: #ffd968; letter-spacing: .4px; }
-  .rval { font-size: 18px; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+  .rlab2 { font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em;
+    color: rgba(255,255,255,.65); width: 92px; flex: none; padding-top: 2px; }
+  .rval { font-size: 13.5px; font-weight: 600; text-align: left; overflow-wrap: anywhere; line-height: 1.4; }
   .rval.ed { cursor: pointer; border-bottom: 1px dashed rgba(255,217,104,.55); }
   .rval.ed:hover { color: #ffe45e; }
   .rval.warn { color: #ff9d7a; }
-  .redit { width: 130px; font-family: inherit; font-size: 18px; font-weight: 700; text-align: right;
+  .redit { width: 120px; font-family: inherit; font-size: 13.5px; font-weight: 600; text-align: left;
     background: rgba(255,255,255,.92); color: #14213d; border: 1px solid #ffd968; border-radius: 6px; padding: 2px 6px; }
   .rreset { margin-top: 12px; font-size: 12.5px; color: #ffd968; cursor: pointer; text-align: right; }
   .rreset:hover { text-decoration: underline; }
@@ -309,6 +313,82 @@
     .bbtn { width: 52px; height: 52px; } .bbtn.main { width: 62px; height: 62px; }
     #ruler { height: 40px; }
   }
+
+
+  /* ===== PHASE 2B LAYOUT (2026-12-21): three dedicated columns —
+     left menu | center script | right financials. --lw / --rw are
+     measured from the actual side columns (syncLayoutVars), so the
+     center column is always the space BETWEEN the menus and adjusts
+     when a menu's footprint changes. Panels never overlay the script;
+     the script font size is unchanged — text wraps in the center. */
+  :root { --lw: 248px; --rw: 316px; }
+  #stage { padding-left: var(--lw); }
+  body.rail-on #stage { padding-right: var(--rw); }
+  #controls { left: calc(var(--lw) - 16px); right: calc(var(--rw) - 16px); }
+  /* right-panel figures wrap cleanly inside their row (Sebastian
+     2026-12-21: smaller white font, organized like the left side —
+     the old nowrap rule made long values overlap their labels) */
+  .rval { white-space: normal; overflow-wrap: anywhere; flex: 1; min-width: 0; }
+  .rlab2 { min-width: 0; }
+  @media (max-width: 700px){
+    /* phone portrait keeps the prior compact full-width controls */
+    #controls { left: 0; right: 0; }
+    #stage { padding-left: 6px; }
+    body.rail-on #stage { padding-right: 42px; }
+  }
+  /* ===== MASTER REVISION 2026-12-21: left column (contact + client) ===== */
+  #leftcol { position: fixed; left: 10px; top: 64px; z-index: 40; width: 218px;
+    display: flex; flex-direction: column; gap: 8px; font-family: inherit;
+    max-height: calc(100vh - 74px); overflow-y: auto; padding-bottom: 2px; }
+  .opanel { background: rgba(10,14,20,.82); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 10px; padding: 9px 11px; color: #f2f5f8; backdrop-filter: blur(3px); }
+  .opanel .cpname { font-weight: 800; font-size: 15px; letter-spacing: .02em; margin-bottom: 5px; }
+  .cprow { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+  .cplab { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; opacity: .65; width: 60px; flex: none; }
+  .cpval { background: none; border: none; color: #fff; font: inherit; font-size: 12.5px;
+    text-align: left; cursor: pointer; padding: 1px 2px; border-radius: 4px; word-break: break-all; }
+  .cpval:hover { background: rgba(255,255,255,.14); }
+  .cplink { display: inline-block; margin-top: 5px; color: #8ecbff; font-size: 12.5px; text-decoration: none; }
+  .cplink:hover { text-decoration: underline; }
+  /* PHASE 2B: every left-column panel shares one collapsible pattern —
+     header button (.ptoggle) + body (.pbody), open state on the panel. */
+  .ptoggle { background: none; border: none; color: #fff; font: inherit; font-size: 12.5px;
+    font-weight: 700; cursor: pointer; padding: 0; display: block; width: 100%; text-align: left; }
+  .pbody { display: none; margin-top: 6px; font-size: 12.5px; line-height: 1.5; }
+  .opanel.open .pbody { display: block; }
+  .pbody .crow { display: flex; gap: 6px; margin: 2px 0; }
+  .pbody .clab { opacity: .65; width: 62px; flex: none; font-size: 10.5px;
+    text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; }
+  .finpanel .clab { width: 94px; }
+  .fappr { color: #7deea0; font-weight: 700; }
+  .fest { color: #ffd54a; font-weight: 700; }
+  .fstat { display: inline-block; padding: 0 6px; border-radius: 8px; font-weight: 700; font-size: 11.5px; }
+  .fstat.appr { background: rgba(52,199,89,.22); color: #7deea0; border: 1px solid rgba(52,199,89,.55); }
+  .fstat.est { background: rgba(255,179,0,.16); color: #ffd54a; border: 1px solid rgba(255,179,0,.5); }
+  .amortbtn { display: block; width: 100%; margin: 6px 0 0; padding: 7px 8px; cursor: pointer;
+    background: rgba(66,133,244,.25); color: #fff; border: 1px solid rgba(142,203,255,.5);
+    border-radius: 7px; font: inherit; font-size: 12px; font-weight: 700; text-align: left; }
+  .amortbtn:hover { background: rgba(66,133,244,.45); }
+  .amortbtn[disabled] { opacity: .4; cursor: default; }
+  .rval.ovr { color: #ffd54a; }
+  @media (max-width: 900px){ #leftcol { width: 168px; } .cpval { font-size: 11px; } }
+
+  /* ===== PHASE 2 (2026-12-21): opnote / sync badge / FU brief ===== */
+  .opnote { margin-top: 14px; padding: 9px 12px; border-left: 4px solid #ffb300;
+    background: rgba(255,179,0,.13); color: #ffe9a8; font-size: 15px;
+    line-height: 1.45; border-radius: 0 8px 8px 0; text-align: left; }
+  #syncbadge { font-size: 11px; font-weight: 800; letter-spacing: .04em;
+    padding: 3px 8px; border-radius: 20px; margin-left: 6px; white-space: nowrap; }
+  #syncbadge.live { background: rgba(52,199,89,.25); color: #7deea0;
+    border: 1px solid rgba(52,199,89,.6); }
+  #syncbadge.snap { background: rgba(255,179,0,.18); color: #ffd54a;
+    border: 1px solid rgba(255,179,0,.55); }
+  #fupanel .frow { display: flex; gap: 6px; margin: 3px 0; font-size: 12.5px; line-height: 1.45; }
+  #fupanel .flab { opacity: .65; width: 74px; flex: none; font-size: 10.5px;
+    text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; }
+  #fupanel .fsrc { opacity: .55; font-size: 10.5px; }
+  #fupanel .fpend { color: #ffd54a; }
+  #fupanel .fbranch { color: #8ecbff; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -324,8 +404,42 @@
   <button class="langbtn act" id="btnMtg">MTG</button>
   <button class="langbtn" id="btnDb">DB</button>
   <button class="langbtn" id="btnFu">FU</button>
+  <button class="langbtn" id="btnRefresh" title="Actualizar datos del caso / Refresh case data">↻</button><span id="syncbadge" class="snap">● COPIA / SNAPSHOT</span>
 </header>
 
+
+<div id="leftcol">
+  <div class="opanel open" id="contactpanel">
+    <button class="ptoggle" id="contacttoggle" type="button">▾ Sebastian Short</button>
+    <div class="pbody" id="contactbody">
+    <div class="cprow"><span class="cplab">Direct 1</span><button class="cpval" data-copy="689-326-8754">689-326-8754</button></div>
+    <div class="cprow"><span class="cplab">Direct 2</span><button class="cpval" data-copy="854-259-0222">854-259-0222</button></div>
+    <div class="cprow"><span class="cplab">Toll-free</span><button class="cpval" data-copy="1-800-604-3989 ext. 4111">1-800-604-3989 ext. 4111</button></div>
+    <div class="cprow"><span class="cplab">Email</span><button class="cpval" data-copy="sebastian.short@linxlegal.com">sebastian.short@linxlegal.com</button></div>
+    <a class="cplink" href="https://investiganos.com/" target="_blank" rel="noopener">investiganos.com ↗</a>
+    </div>
+  </div>
+  <div class="opanel" id="clientpanel">
+    <button class="ptoggle" id="clienttoggle" type="button">▸ Cliente / Client</button>
+    <div class="pbody" id="clientpanelbody"></div>
+  </div>
+  <div class="opanel finpanel" id="pricepanel">
+    <button class="ptoggle" id="pricetoggle" type="button">▸ Precio</button>
+    <div class="pbody" id="pricebody"></div>
+  </div>
+  <div class="opanel finpanel" id="paypanel">
+    <button class="ptoggle" id="paytoggle" type="button">▸ Opciones de pago</button>
+    <div class="pbody" id="paybody"></div>
+  </div>
+  <div class="opanel finpanel" id="obligpanel">
+    <button class="ptoggle" id="obligtoggle" type="button">▸ Compromiso contractual actual</button>
+    <div class="pbody" id="obligbody"></div>
+  </div>
+  <div class="opanel open" id="fupanel" style="display:none">
+    <button class="ptoggle" id="futoggle" type="button">▾ <span id="futitle">FU BRIEF</span></button>
+    <div class="pbody" id="fubodywrap"><div id="fubody"></div></div>
+  </div>
+</div>
 <div id="stage"></div>
 <div id="rail"><button id="railtoggle" title="Datos / Data">☰</button><div id="railbody"></div></div>
 <div id="toast"></div>
@@ -356,6 +470,10 @@
 <script src="deck-en-db.js"></script>
 <script src="deck-en-fu.js"></script>
 <script src="deck-en-fudb.js"></script>
+<script src="deck-es-db-1p.js"></script>
+<script src="deck-en-mtg-1p.js"></script>
+<script src="deck-en-db-1p.js"></script>
+<script src="deck-es-fu.js"></script>
 <script src="objections-es.js"></script>
 <script src="objections-en.js"></script>
 <script>
@@ -407,14 +525,14 @@ function deriveClient(c){
   return { mrem: mrem, t1: t1, t3: t3, t5: t5, t10: t10, t20: t20,
     loan: Math.round(loan * 100) / 100, sched: Math.round(sched * 100) / 100,
     intpct: Math.round(intpct * 10) / 10, price: Math.round(price * 100) / 100,
-    save20: Math.round((t20 - price) * 100) / 100, mfmo: mfmo,
+    save20: Math.round((t20 - price) * 100) / 100, save10: Math.round((t10 - price) * 100) / 100, mfmo: mfmo,
     mf3: mf3, mf5: mf5, mf10: mf10, mf20: mf20, mf30: mf30, mf40: mf40, mfy10: mfy10,
     totmo: Math.round((mmo + mfmo) * 100) / 100, totyr: Math.round((mmo * 12 + mf) * 100) / 100,
     f: { payoff: fmtC(payoff), mmo: fmtC(mmo), mfyr: fmtC(mf), mfmo: fmtD(mfmo),
          mf3: fmtC(mf3), mf5: fmtC(mf5), mf10: fmtC(mf10), mf20: fmtC(mf20), mf30: fmtC(mf30), mf40: fmtC(mf40), mfy10: fmtC(mfy10),
          totmo: fmtC(mmo + mfmo), totyr: fmtC(mmo * 12 + mf), t1: fmtC(t1), t3: fmtC(t3), t5: fmtC(t5),
          t10: fmtC(t10), t20: fmtC(t20), loan: fmtC(loan), sched: fmtC(sched),
-         price: fmtD(price), save20: fmtC(t20 - price) } };
+         price: fmtD(price), save20: fmtC(t20 - price), save10: fmtC(t10 - price) } };
 }
 /* MATH-PORT-END */
 
@@ -432,11 +550,12 @@ function deriveDb(c){
   var mfmo = Math.floor(mf / 12);
   var mf20 = mfCum(mf, esc, 20);
   var save20 = Math.round((mf20 - price) * 100) / 100;
-  var miss = '$X';
+  var save10 = Math.round((mfCum(mf, esc, 10) - price) * 100) / 100;
+  var miss = '________'; /* MASTER REVISION 2026-12-21: missing renders as a blank, never as $X and never as zero */
   return { price: price > 0 ? Math.round(price * 100) / 100 : null,
-    save20: save20, lista: lista,
+    save20: save20, save10: save10, lista: lista,
     f: { lista: fmtC(lista), price: price > 0 ? fmtD(price) : miss,
-         save20: price > 0 ? fmtC(save20) : miss, t1: fmtC(mfCum(mf, esc, 1)), t20: fmtC(mf20),
+         save20: price > 0 ? fmtC(save20) : miss, save10: price > 0 ? fmtC(save10) : miss, t1: fmtC(mfCum(mf, esc, 1)), t20: fmtC(mf20),
          mfyr: fmtC(mf), mfmo: fmtD(mfmo),
          mf3: fmtC(mfCum(mf, esc, 3)), mf5: fmtC(mfCum(mf, esc, 5)), mf10: fmtC(mfCum(mf, esc, 10)),
          mf20: fmtC(mf20), mf30: fmtC(mfCum(mf, esc, 30)),
@@ -483,8 +602,10 @@ function ensureNewFigs(){
 var $ = function(id){ return document.getElementById(id); };
 var params = new URLSearchParams(location.search);
 var CLIENTS = window.DECK_CLIENTS || {};
-var DECKS = { es: { MTG: window.DECK_TEXT_ES_MTG || null, DB: window.DECK_TEXT_ES_DB || null, MTG1P: window.DECK_TEXT_ES_MTG_1P || null },
+var DECKS = { es: { MTG: window.DECK_TEXT_ES_MTG || null, DB: window.DECK_TEXT_ES_DB || null, MTG1P: window.DECK_TEXT_ES_MTG_1P || null,
+                    DB1P: window.DECK_TEXT_ES_DB_1P || null, FU: window.DECK_TEXT_ES_FU || null },
               en: { MTG: window.DECK_TEXT_EN_MTG || null, DB: window.DECK_TEXT_EN_DB || null,
+                    MTG1P: window.DECK_TEXT_EN_MTG_1P || null, DB1P: window.DECK_TEXT_EN_DB_1P || null,
                     FU: window.DECK_TEXT_EN_FU || null, FUDB: window.DECK_TEXT_EN_FUDB || null } };
 var lang = (params.get('lang') === 'en' && DECKS.en.MTG) ? 'en' : 'es';
 var typeParam = (params.get('type') || '').toLowerCase();
@@ -500,12 +621,14 @@ var recTypeOverride = baseParam === 'db' ? 'DB' : (baseParam === 'mtg' ? 'MTG' :
    to the current language's MTG deck; the FU option stays visible and
    selected either way. */
 function deckFor(l, t, recType){
-  if (owners1 && l === 'es' && t === 'MTG' && DECKS.es.MTG1P) return DECKS.es.MTG1P; /* OWNERS1_V1 */
+  if (owners1 && t === 'MTG' && DECKS[l].MTG1P) return DECKS[l].MTG1P; /* OWNERS1_V1 generalized 2026-12-21: 1-owner decks in both languages */
+  if (owners1 && t === 'DB' && DECKS[l].DB1P) return DECKS[l].DB1P;
   if (t === 'FU'){
     if (l === 'en'){
       if (recType === 'DB' && DECKS.en.FUDB) return DECKS.en.FUDB;
       if (recType !== 'DB' && DECKS.en.FU) return DECKS.en.FU;
     }
+    if (l === 'es' && DECKS.es.FU) return DECKS.es.FU; /* ES FU deck (master revision) */
     return DECKS[l].MTG;
   }
   return DECKS[l][t] || DECKS[l].MTG;
@@ -552,12 +675,12 @@ var L = {
 };
 function tokens(){
   var d = derived, f = d ? d.f : null;
-  var miss = '$X';
+  var miss = '________'; /* MASTER REVISION 2026-12-21 (sec. 23): a missing figure renders as a blank — never $X, never zero */
   var names = client.firstNames || client.name;
   if (lang === 'en' && names) names = names.replace(/ y /g, ' and ');
   return {
     '{{NAMES}}': names,
-    '{{RESORT}}': client.resortShort || L[lang].resortDef,
+    '{{RESORT}}': resortName(),
     '{{CAD}}': (function(){ var c = client.cad || (/westgate/i.test(client.resort || '') ? 'day' : ''); var mm = lang === 'es' ? {day: 'al día', week: 'a la semana', month: 'al mes'} : {day: 'a day', week: 'a week', month: 'a month'}; return mm[c] || ''; })(), /* half-dozen cadence — client/resort-specific (Sebastian, 2026-11-23): Westgate = a day; record cad field wins; unknown = no rate shown, never guessed */
     '{{CA}}': client.caFirst || L[lang].caDef,
     '{{PYR}}': client.pyr || '—',
@@ -576,14 +699,71 @@ function tokens(){
     '{{LOAN}}': f ? f.loan : miss, '{{SCHED}}': f ? f.sched : miss,
     '{{INTPCT}}': d ? Math.floor(d.intpct) : '100',
     '{{PRICE}}': f ? f.price : miss, '{{SAVE20}}': f ? f.save20 : miss,
-    '{{CASH}}': '________', /* the amount the CLIENT states live (Sebastian, 2026-11-23) — always a literal blank, never a record value */
+    '{{CASH}}': cpnVal(), '{{CPN}}': cpnVal(), /* MASTER REVISION 2026-12-21 (sec. 5D): cost per night is COMPUTED from the record's annual cost and its actual nights entitlement — blank only when the entitlement is not on the record, never an assumed 7 nights */
+    '{{MREM}}': d && d.mrem ? d.mrem + (lang === 'es' ? ' meses' : ' months') : miss, /* remaining term from the amortization, never the original term */
+    '{{SAVE10}}': f && f.save10 ? f.save10 : miss,
+    '{{PAYAMT}}': payAmt(),
+    '{{FUFECHA}}': fuParam('fu_fecha'), '{{FUCOMP}}': fuParam('fu_comp'), '{{FUOBJ}}': fuParam('fu_obj'),
+    '{{FUMONTO}}': fuParam('fu_monto'), '{{FUPLAZO}}': fuParam('fu_plazo'), '{{FUPRECIO}}': fuParam('fu_precio'),
+    '{{FUPMT}}': fuParam('fu_pmt'), '{{FUTERM}}': fuParam('fu_term'), '{{FUDOWN}}': fuParam('fu_down'),
+    '{{FUREQ}}': fuParam('fu_req'), '{{FUTOTAL}}': fuParam('fu_total'),
     '{{PMT36}}': d && d.price ? fmtC(Math.round(d.price / 36 * 100) / 100) : miss, /* the derived price over 36 months, formatted like the other money values */
     '{{LISTA}}': f && f.lista ? f.lista : miss
   };
 }
+function resortName(){
+  /* MASTER REVISION 2026-12-21: the record's PROPER resort name — the
+     old resortShort first-word truncation rendered "The" alone for
+     resorts whose name starts with "The" (c-correa-1017, c-saldivar-1123,
+     c-lopez-1220). Use the full resort field, minus a trailing corporate
+     suffix and any " / second brand" tail; fall back to resortShort,
+     then to the language default. */
+  var r = (client && client.resort) || '';
+  r = r.split(' / ')[0].replace(/,?\s*(Ltd\.|Inc\.|LLC|Corp\.)\s*$/i, '').trim();
+  if (r && r.split(/\s+/).length > 1) return r;
+  if (r) return r;
+  return (client && client.resortShort) || L[lang].resortDef;
+}
+function cpnVal(){
+  var nights = +(client && client.nights) || 0;
+  if (!(nights > 0)) return '________';
+  var annual = 0;
+  if (client && client.dtype === 'DB') annual = +client.mf || 0;
+  else if (derived && derived.totyr) annual = derived.totyr;
+  else annual = (+(client && client.mmo) || 0) * 12 + (+(client && client.mf) || 0);
+  if (!(annual > 0)) return '________';
+  return fmtD(annual / nights);
+}
+function payAmt(){
+  var dn = (typeof railDown === 'function') ? railDown() : null;
+  if (dn != null && dn > 0) return fmtC(dn);
+  if (derived && derived.price) return fmtD(derived.price);
+  return '________';
+}
+
+/* PHASE 2: FU opening tokens fall back to the selected client's record
+   (live row when synced) when no URL parameter supplies them. Only
+   fields the record actually carries are filled — never invented. */
+function fuRecVal(name){
+  var c = client; if (!c) return '';
+  try {
+    if (name === 'fu_precio' && derived && derived.price) return fmtD(derived.price);
+    if (name === 'fu_monto' && derived && derived.t10) return fmtC(derived.t10);
+    if (name === 'fu_plazo' && derived && derived.t10) return '10';
+    if (name === 'fu_pmt' && +c.pmtmo > 0) return fmtC(+c.pmtmo);
+    if (name === 'fu_term' && +c.fmo > 0) return String(+c.fmo);
+    if (name === 'fu_down' && +c.down > 0) return fmtC(+c.down);
+    if (name === 'fu_total' && +c.fee > 0) return fmtC(+c.fee);
+  } catch(e){}
+  return '';
+}
+function fuParam(name){
+  var v = params.get(name);
+  return v ? v : (fuRecVal(name) || '________');
+}
 function fill(text){
   var map = tokens();
-  return String(text).replace(/\{\{[A-Z0-9]+\}\}/g, function(t){ return map[t] != null ? map[t] : t; });
+  return String(text).replace(/\{\{[A-Z0-9]+\}\}/g, function(t){ return map[t] != null ? map[t] : '________'; });
 }
 function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
@@ -613,11 +793,12 @@ function panelHTML(kind){
        contract interest rate vs the total interest paid. Computed here
        from the record: mmo (cuota), loan (derived original loan), apr. */
     var qmmo = +client.mmo || 0;
-    var qtot = Math.round(qmmo * 120 * 100) / 100;
+    var qmonths = d.mrem || (+client.term || 120); /* MASTER REVISION 2026-12-21 (sec. 23): remaining term from the amortization — never a hardcoded 120 */
+    var qtot = Math.round(qmmo * qmonths * 100) / 100;
     var qint = Math.round((qtot - d.loan) * 100) / 100;
     var qapr = (Math.round((+client.apr || 0) * 100) / 100) + '%';
     return '<div class="panel"><h3>' + t.qnT + '</h3><table>' +
-      '<tr><td>' + t.qnMo + ' × 120</td><td>' + fmtC(qmmo) + ' × 120</td></tr>' +
+      '<tr><td>' + t.qnMo + ' × ' + qmonths + '</td><td>' + fmtC(qmmo) + ' × ' + qmonths + '</td></tr>' +
       '<tr class="tot"><td>' + t.qnTot + '</td><td>' + fmtC(qtot) + '</td></tr>' +
       '<tr><td>' + t.qnLoan + '</td><td>' + fmtC(d.loan) + '</td></tr>' +
       '<tr><td>' + t.qnRate + '</td><td>' + qapr + '</td></tr>' +
@@ -737,7 +918,7 @@ function render(){
     }).join(' ');
     html = '<div class="card"><div class="sec">' + esc(sl.sec) + '</div>' +
       '<div class="ref">' + slideRef(idx) + '</div>' +
-      '<div class="txt">' + spans + '</div>' + panelHTML(sl.panel) +
+      '<div class="txt">' + spans + '</div>' + opnoteHTML(sl) + panelHTML(sl.panel) +
       BIGCTL + '</div>';
   }
   stage.innerHTML = html;
@@ -748,6 +929,9 @@ function render(){
   applyChunk();
   syncModeBtn(); markRuler();
   renderRail(); /* side rail values always current for this slide's client */
+  renderClientPanel(); /* SEC.21 client info panel follows the record */
+  renderFinPanels(); /* PHASE 2B: PRICE / PAYMENT / OBLIGATIONS panels follow the record */
+  try { sessionStorage.setItem('showPosV1', clientId + '|' + lang + '|' + dtype + '|' + idx); } catch(e){} /* SEC.23: position survives a data refresh */
   audSetupSlide(); /* narration companion track follows the slide */
 }
 /* ---- highlight halves: 2 steps per slide — the first half of the
@@ -886,7 +1070,9 @@ var audDir = null;        /* audio directory of the active manifest */
    player but stays silent here — unchanged from before. Anything
    else: no narration. */
 function audResolve(){
-  if (owners1 && lang === 'es' && dtype === 'MTG' && DECKS.es.MTG1P) return { key: 'es|MTG1P', dir: 'audio-es-1p' }; /* OWNERS1_V1 */
+  if (owners1 && dtype === 'MTG' && DECKS[lang].MTG1P) return { key: lang + '|MTG1P', dir: lang === 'en' ? 'audio-en-1p' : 'audio-es-1p' }; /* OWNERS1_V1 generalized 2026-12-21 */
+  if (owners1 && dtype === 'DB' && DECKS[lang].DB1P) return { key: lang + '|DB1P', dir: lang === 'en' ? 'audio-en-db-1p' : 'audio-es-db-1p' };
+  if (dtype === 'FU' && lang === 'es' && DECKS.es.FU) return { key: 'es|FU', dir: 'audio-es-fu' }; /* ES FU narration (master revision) */
   if (dtype === 'MTG') return { key: lang + '|MTG', dir: lang === 'en' ? 'audio-en' : 'audio-es' };
   if (dtype === 'DB') return { key: lang + '|DB', dir: lang === 'en' ? 'audio-en-db' : 'audio-es-db' };
   if (dtype === 'FU' && lang === 'en'){
@@ -997,7 +1183,8 @@ document.addEventListener('pointerdown', function(){
 }, true);
 if (window.fetch){
   [['es|MTG', 'audio-es'], ['en|MTG', 'audio-en'], ['es|DB', 'audio-es-db'],
-   ['en|DB', 'audio-en-db'], ['en|FU', 'audio-en-fu'], ['en|FUDB', 'audio-en-fudb'], ['es|MTG1P', 'audio-es-1p']
+   ['en|DB', 'audio-en-db'], ['en|FU', 'audio-en-fu'], ['en|FUDB', 'audio-en-fudb'], ['es|MTG1P', 'audio-es-1p'],
+   ['en|MTG1P', 'audio-en-1p'], ['es|DB1P', 'audio-es-db-1p'], ['en|DB1P', 'audio-en-db-1p'], ['es|FU', 'audio-es-fu']
   ].forEach(function(cfg){
     fetch(cfg[1] + '/manifest.json').then(function(r){ return r.json(); }).then(function(m){
       audManifests[cfg[0]] = m;
@@ -1271,6 +1458,7 @@ function loadDeck(){
   idx = Math.max(0, Math.min(slides.length - 1, idx));
   buildRuler(); /* chapter ruler follows the loaded deck */
   render(); startTimer();
+  renderFuBrief(); /* PHASE 2: FU brief follows the deck */
 }
 /* language toggle — switches decks BOTH ways, at any slide, landing on the
    corresponding slide (same index; the two decks are slide-for-slide) */
@@ -1325,16 +1513,49 @@ $('btnFu').addEventListener('click', function(){ setType('FU'); });
    menu is open and resumes on exit, so he returns to the exact slide. */
 var OBJD = { es: window.OBJECTIONS_ES || [], en: window.OBJECTIONS_EN || [] };
 var OBJL = {
-  es: { btn: '🛡️ Objeciones', title: 'Objeciones', exit: '✕ Volver a la presentación',
+  es: { btn: '🛡️ Réplicas', title: 'Réplicas', exit: '✕ Volver a la presentación',
         cats: '‹ Categorías', subs: '‹ Subcategorías',
         rep: '⭐ Reputación', repT: 'Reputación', repOnline: 'Reputación en línea', repScript: 'El guion',
         docu: '📜 DocuSign — leyenda', docuT: 'DocuSign — leyenda de reglas' },
-  en: { btn: '🛡️ Objections', title: 'Objections', exit: '✕ Back to the presentation',
+  en: { btn: '🛡️ Rebuttals', title: 'Rebuttals', exit: '✕ Back to the presentation',
         cats: '‹ Categories', subs: '‹ Subcategories',
         rep: '⭐ Reputation', repT: 'Reputation', repOnline: 'Online reputation', repScript: 'The script',
         docu: '📜 DocuSign — legend', docuT: 'DocuSign — rules legend' }
 };
-var DOCU_LEGEND = {"head": "El documento es EL MISMO acuerdo de servicio en ambos idiomas — lo que cambia es el GUIÓN DE REVISIÓN: cliente en español → revisión ES · cliente en inglés → revisión EN. / The document is the SAME service agreement in both languages — what changes is the REVIEW SCRIPT: Spanish client → ES review · English client → EN review.", "foot": "Filas 15–17 están en la plantilla EN de Yaz; la plantilla ES termina en la página financiera. / Rows 15–17 are in Yaz's EN template; the ES template ends at the financial page.", "rows": [{"w": "1 · Antes de enviar / Before you send", "es": "La semillita va ANTES: la garantía de devolución se planta temprano en la llamada, no cuando llega el documento.", "en": "Plant the seed FIRST: the money-back guarantee goes in early in the call, not when the document arrives.", "d": "La llamada / The call"}, {"w": "2 · El envío / The send", "es": "Es «el acuerdo de servicio» — NUNCA digas «DocuSign». Firmado por ellos y por ti = la potestad de representarlos en la cancelación.", "en": "It's “the service agreement” — NEVER say “DocuSign”. Signed by them and by you = the power to represent them in the cancellation.", "d": "—"}, {"w": "3 · Abrir / Opening", "es": "Botón verde que dice «revisar documento» dentro del email. Al hacer clic ya están viendo el acuerdo.", "en": "The green “review document” button inside the email. Click it and they're already looking at the agreement.", "d": "El email / The email"}, {"w": "4 · Firmar / Signing", "es": "El lapicito (azul/morado): dibujan su firma o eligen el estilo automático. Solo ellos pueden firmar desde su dispositivo — una cara feliz no funciona.", "en": "The little pencil (blue/purple): they draw their signature or pick the auto style. Only they can sign from their device — a happy face doesn't work.", "d": "Todo el documento / Throughout"}, {"w": "5 · La revisión / Who leads", "es": "Tú diriges la revisión y señalas SOLO las áreas que importan — nunca lees el documento entero con el cliente. Ellos preguntan dónde está X o Y: la semillita trabajando.", "en": "You direct the review and point ONLY to the areas that matter — never read the whole document with the client. They ask where X or Y is: the seed working.", "d": "—"}, {"w": "6 · No divulgar / Non-disclosure", "es": "No pueden vender nuestros secretos comerciales ni tácticas a otra compañía — somos la #1 y así se mantiene.", "en": "They can't sell our trade secrets or tactics to another company — we're #1 and it stays that way.", "d": "Págs. 1–2 / Pages 1–2"}, {"w": "7 · No desacreditar / Non-disparagement", "es": "Nada negativo del timeshare en redes DURANTE el proceso; cuando se cancele, lo que quieran. Incluye el consentimiento de videollamada/grabación si el caso lo necesita.", "en": "Nothing negative about the timeshare on social media DURING the process; once it's cancelled, whatever they want. Includes video-call / recording consent if the case needs it.", "d": "Págs. 1–2 / Pages 1–2"}, {"w": "8 · La advertencia / The warning", "es": "El resort VA a llamar y ofrecer tratos: CERO comunicación — no contestar y bloquear durante el proceso.", "en": "The resort WILL call and offer deals: ZERO communication — don't answer, and block them during the process.", "d": "Pág. 4 / Page 4"}, {"w": "9 · Cláusulas 1, 2, 3… / Clauses 1, 2, 3…", "es": "Es toda la llamada escrita en el documento. Si preguntan, respondes — pero tú los llevas a la 7.", "en": "It's the whole call written into the document. If they ask, you answer — but you move them to the 7.", "d": "Cláusulas 1–6 / Clauses 1–6"}, {"w": "10 · Salta la 8 / Skip the 8", "es": "NUNCA pares en la 8. El salto es 7 → 21.", "en": "NEVER stop at the 8. The jump is 7 → 21.", "d": "Cláusula 8 / Clause 8"}, {"w": "11 · El reembolso / Money-back", "es": "La política de devolución: si no ganamos el caso, se devuelve el dinero. Punto de control: «cuando lleguen a la 7 me avisan» — así sabes si están leyendo.", "en": "The money-back policy: if we don't win the case, the money comes back. Checkpoint: “when you get to number 7, let me know” — that's how you know they're reading.", "d": "Cláusula 7 · Pág. 7 / Clause 7 · Page 7"}, {"w": "12 · Los tiempos / The timeline", "es": "La cancelación toma 5–6 meses; puede llegar a 8 meses, un año o más según el caso (pocas compras = meses; muchas propiedades = años). El acuerdo es general porque cubre a miles de clientes.", "en": "Cancellation takes 5–6 months; it can run 8 months, a year or more depending on the case (few purchases = months; many properties = years). The agreement is general because it covers thousands of clients.", "d": "—"}, {"w": "13 · Gerente de caso / Case manager", "es": "Recibirán la llamada inicial de su gerente de caso — lo que ya les explicaste.", "en": "They'll receive the initial call from their case manager — what you already explained to them.", "d": "Cláusula 21 / Clause 21"}, {"w": "14 · Página financiera + Finalizar / Financial page + Finish", "es": "Ahí ven los pagos divididos como se los explicaste. Al final, botón verde «Finalizar»: tú recibes el documento, lo firmas, y ambos reciben la copia firmada — esa copia es la que te permite representarlos.", "en": "That's where they see the payments divided just as you explained. At the end, the green “Finish” button: you receive the document, you sign it, and both sides get the signed copy — that copy is what lets you represent them.", "d": "Página financiera / Financial page"}, {"w": "15 · El documento no se queda / The document doesn't stay", "es": "Si no firman, el documento NO se queda con el cliente: las cláusulas de la compañía son confidenciales. Al colgar sin firmar, lo anulas. La revisión es solo con un representante en la llamada.", "en": "If they don't sign, the document does NOT stay with the client: the company's clauses are confidential. If they hang up unsigned, you annul it. Review only with a company rep on the call.", "d": "Solo plantilla EN / EN template only"}, {"w": "16 · Defensa del 200% / Defending the 200%", "es": "Esa cláusula está para protegerlos a ELLOS: si ignoran la advertencia, hablan con el resort y caen en otra estafa, la cláusula responde.", "en": "That clause is there to protect THEM: if they ignore the warning, talk to the resort and fall into another scam, the clause answers for it.", "d": "Solo plantilla EN / EN template only"}, {"w": "17 · El abogado / A lawyer cannot help", "es": "Un abogado no puede ayudar: la cancelación no es área de un abogado — hasta clientes abogados nos contratan. Y si algún día hiciera falta la colaboración de uno (nunca pasa), ese profesional ya está en nuestro equipo.", "en": "A lawyer cannot help: cancellation is not a lawyer's area — even lawyer clients hire us. And if a lawyer's collaboration were ever needed (it never happens), that professional is already on our team.", "d": "Solo plantilla EN / EN template only"}]};
+var DOCU_LEGEND = {"head": "El documento es EL MISMO acuerdo de servicio en ambos idiomas — lo que cambia es el GUIÓN DE REVISIÓN: cliente en español → revisión ES · cliente en inglés → revisión EN. / The document is the SAME service agreement in both languages — what changes is the REVIEW SCRIPT: Spanish client → ES review · English client → EN review.", "foot": "CORREGIDO (revisión maestra 2026-12-21): la plantilla ES mensual contiene la cláusula 8 Y la provisión del 200% — las filas 15–17 NO son solo de la plantilla EN. / CORRECTED (master revision 2026-12-21): the ES monthly template contains clause 8 AND the 200% provision — rows 15–17 are NOT EN-template only.", "rows": [{"w": "1 · Antes de enviar / Before you send", "es": "La semillita va ANTES: la garantía de devolución se planta temprano en la llamada, no cuando llega el documento.", "en": "Plant the seed FIRST: the money-back guarantee goes in early in the call, not when the document arrives.", "d": "La llamada / The call"}, {"w": "2 · El envío / The send", "es": "Es «el acuerdo de servicio» — NUNCA digas «DocuSign». Firmado por ellos y por ti = la potestad de representarlos en la cancelación.", "en": "It's “the service agreement” — NEVER say “DocuSign”. Signed by them and by you = the power to represent them in the cancellation.", "d": "—"}, {"w": "3 · Abrir / Opening", "es": "Botón verde que dice «revisar documento» dentro del email. Al hacer clic ya están viendo el acuerdo.", "en": "The green “review document” button inside the email. Click it and they're already looking at the agreement.", "d": "El email / The email"}, {"w": "4 · Firmar / Signing", "es": "El lapicito (azul/morado): dibujan su firma o eligen el estilo automático. Solo ellos pueden firmar desde su dispositivo — una cara feliz no funciona.", "en": "The little pencil (blue/purple): they draw their signature or pick the auto style. Only they can sign from their device — a happy face doesn't work.", "d": "Todo el documento / Throughout"}, {"w": "5 · La revisión / Who leads", "es": "Tú diriges la revisión y señalas SOLO las áreas que importan — nunca lees el documento entero con el cliente. Ellos preguntan dónde está X o Y: la semillita trabajando.", "en": "You direct the review and point ONLY to the areas that matter — never read the whole document with the client. They ask where X or Y is: the seed working.", "d": "—"}, {"w": "6 · No divulgar / Non-disclosure", "es": "No pueden vender nuestros secretos comerciales ni tácticas a otra compañía — somos la #1 y así se mantiene.", "en": "They can't sell our trade secrets or tactics to another company — we're #1 and it stays that way.", "d": "Págs. 1–2 / Pages 1–2"}, {"w": "7 · No desacreditar / Non-disparagement", "es": "Nada negativo del timeshare en redes DURANTE el proceso; cuando se cancele, lo que quieran. Incluye el consentimiento de videollamada/grabación si el caso lo necesita.", "en": "Nothing negative about the timeshare on social media DURING the process; once it's cancelled, whatever they want. Includes video-call / recording consent if the case needs it.", "d": "Págs. 1–2 / Pages 1–2"}, {"w": "8 · La advertencia / The warning", "es": "El resort VA a llamar y ofrecer tratos: CERO comunicación — no contestar y bloquear durante el proceso.", "en": "The resort WILL call and offer deals: ZERO communication — don't answer, and block them during the process.", "d": "Pág. 4 / Page 4"}, {"w": "9 · Cláusulas 1, 2, 3… / Clauses 1, 2, 3…", "es": "Es toda la llamada escrita en el documento. Si preguntan, respondes — pero tú los llevas a la 7.", "en": "It's the whole call written into the document. If they ask, you answer — but you move them to the 7.", "d": "Cláusulas 1–6 / Clauses 1–6"}, {"w": "10 · La 8 NO se salta / Never skip the 8", "es": "La cláusula 8 SÍ está en la plantilla ES mensual (pág. 8, con la 9): tiempos del proceso y terminación anticipada. NUNCA la saltes — se explica en su posición real, como todo término material.", "en": "Clause 8 IS in the ES monthly template (page 8, with clause 9): process timeline and early termination. NEVER skip it — explain it at its real position, like every material term.", "d": "Cláusulas 8–9 · Pág. 8 (ES) · Clauses 8–9 · Pages 7–8 (EN)"}, {"w": "11 · El reembolso / Money-back", "es": "La política de devolución: si no ganamos el caso, se devuelve el dinero. Punto de control: «cuando lleguen a la 7 me avisan» — así sabes si están leyendo.", "en": "The money-back policy: if we don't win the case, the money comes back. Checkpoint: “when you get to number 7, let me know” — that's how you know they're reading.", "d": "Cláusula 7 · Pág. 7 (ES) · Clause 7 · Page 6 (EN)"}, {"w": "12 · Los tiempos / The timeline", "es": "La cancelación toma 5–6 meses; puede llegar a 8 meses, un año o más según el caso (pocas compras = meses; muchas propiedades = años). El acuerdo es general porque cubre a miles de clientes.", "en": "Cancellation takes 5–6 months; it can run 8 months, a year or more depending on the case (few purchases = months; many properties = years). The agreement is general because it covers thousands of clients.", "d": "—"}, {"w": "13 · Gerente de caso / Case manager", "es": "Recibirán la llamada inicial de su gerente de caso — lo que ya les explicaste.", "en": "They'll receive the initial call from their case manager — what you already explained to them.", "d": "Cláusula 21 (ES) · Clause 13 (EN)"}, {"w": "14 · Página financiera + Finalizar / Financial page + Finish", "es": "Ahí ven los pagos divididos como se los explicaste. Al final, botón verde «Finalizar»: tú recibes el documento, lo firmas, y ambos reciben la copia firmada — esa copia es la que te permite representarlos.", "en": "That's where they see the payments divided just as you explained. At the end, the green “Finish” button: you receive the document, you sign it, and both sides get the signed copy — that copy is what lets you represent them.", "d": "Página financiera / Financial page"}, {"w": "15 · El documento no se queda / The document doesn't stay", "es": "Si no firman, el documento NO se queda con el cliente: las cláusulas de la compañía son confidenciales. Al colgar sin firmar, lo anulas. La revisión es solo con un representante en la llamada.", "en": "If they don't sign, the document does NOT stay with the client: the company's clauses are confidential. If they hang up unsigned, you annul it. Review only with a company rep on the call.", "d": "Págs. 1–3 y cierre / Pages 1–3 and closing"}, {"w": "16 · Defensa del 200% / Defending the 200%", "es": "CORREGIDO (2026-12-21, contra la cláusula real): el texto de la cláusula 9 dice que si La Compañía emite un reembolso bajo la Política de devolución y DESPUÉS descubre que el cliente había sido condonado del tiempo compartido, el cliente devuelve el 200% de la cantidad reembolsada a La Compañía. No habla de contactar al resort ni de estafas: es una obligación de repago del cliente hacia Linx. Explícala con las palabras de la cláusula.", "en": "CORRECTED (2026-12-21, against the actual clauses): in the ES monthly (cl. 9, p. 8) and the EN Full Down (end of cl. 11, p. 8) the text says: if the Company issues a refund under the Money-Back Policy and afterwards discovers the client had been released/forgiven from the timeshare, the client repays 200% of the amount refunded. It says nothing about contacting the resort or scams. DEFINITIVE (full-text search of all 21 pages, Dec 21): the EN monthly template contains NO 200% paragraph anywhere — do not cite it there.", "d": "Cláusula 9 · Pág. 8 (ES mensual) · Cl. 11 · Pág. 8 (EN Full Down) / Clause 9 · Page 8 (ES monthly) · Cl. 11 · Page 8 (EN Full Down)"}, {"w": "17 · El abogado / A lawyer cannot help", "es": "Un abogado no puede ayudar: la cancelación no es área de un abogado — hasta clientes abogados nos contratan. Y si algún día hiciera falta la colaboración de uno (nunca pasa), ese profesional ya está en nuestro equipo.", "en": "A lawyer cannot help: cancellation is not a lawyer's area — even lawyer clients hire us. And if a lawyer's collaboration were ever needed (it never happens), that professional is already on our team.", "d": "Ambas plantillas / Both templates"}]};
+
+/* PHASE 2: Full Down legend — same rows, with the references that change
+   in the Full Down template swapped in (verified against the ES Full Down
+   template, v12.18.2025: cl.7 p.7, cl.8 p.7, cl.9 p.7, cl.10 pp.7-8,
+   cl.11 p.8, cl.23 pp.11-12, 21 PDF pages). */
+var LEGEND_FD_OVR = {
+  "10": {"es": "En Full Down la cláusula 8 es «Pago completo» (pág. 7). Los tiempos y la terminación anticipada están en la cláusula 10 (págs. 7–8). NUNCA la saltes — se explica en su posición real, como todo término material.",
+         "en": "In Full Down (English template), the timeline is clause 10 (page 7) and the termination terms are clauses 31–32 (page 13) — never skip them; explain every material term at its real position.",
+         "d": "Cláusula 10 · Págs. 7–8 (ES) · Clauses 10, 31–32 (EN)"},
+  "11": {"es": "La política de devolución en Full Down: cláusula 9, pág. 7 — éxito = lograr cualquiera de los resultados listados; el caso se considera resuelto al 100% con uno solo. Punto de control: «cuando lleguen a la 9 me avisan».",
+         "en": "The money-back policy in Full Down: ES clause 9, page 7 · EN clause 9, pages 6–7 — success = achieving any one of the listed outcomes; the case counts as resolved at 100% with any one. Checkpoint: “when you get to number 9, let me know”.",
+         "d": "Cláusula 9 · Pág. 7 (ES) · Págs. 6–7 (EN) / Clause 9 · Page 7 (ES) · Pages 6–7 (EN)"},
+  "13": {"d": "Cláusula 23 · Págs. 11–12 (ES) · Cláusulas 15 y 23 (EN) / Clause 23 · Pages 11–12 (ES) · Clauses 15 and 23 (EN)"},
+  "14": {"es": "En Full Down el pago completo está en la pág. 7 (cláusula 8): monto total y fecha de pago. Al final, botón verde «Finalizar»: tú recibes el documento, lo firmas, y ambos reciben la copia firmada.",
+         "en": "In Full Down (English template) the full payment sits in the payment section before the Money-Back Policy (clause 9, pages 6–7). At the end, the green “Finish” button: you receive the document, you sign it, and both sides get the signed copy.",
+         "d": "Cláusula 8 · Pág. 7 (ES) · Payment section (EN)"},
+  "16": {"es": "CORREGIDO (2026-12-21, contra la cláusula real): en Full Down es la cláusula 11 (pág. 8) — si La Compañía emite un reembolso bajo la Política de devolución y DESPUÉS descubre que el cliente había sido condonado del tiempo compartido, el cliente devuelve el 200% de la cantidad reembolsada a La Compañía. No habla de contactar al resort ni de estafas: es una obligación de repago del cliente hacia Linx.",
+         "en": "CORRECTED (2026-12-21, against the actual clause): in Full Down it is clause 11 (page 8) — if the Company issues a refund under the Money-Back Policy and AFTERWARDS discovers the client had been forgiven/released from the timeshare, the client repays 200% of the amount refunded to the Company. It says nothing about contacting the resort or scams: it is a repayment obligation owed to Linx.",
+         "d": "Cláusula 11 · Pág. 8 (Full Down ES y EN) / Clause 11 · Page 8 (Full Down, ES and EN)"}
+};
+function legendRows(){
+  if (agreementType().t !== 'fulldown') return DOCU_LEGEND.rows;
+  return DOCU_LEGEND.rows.map(function(r){
+    var num = (r.w || '').split(' ')[0];
+    var o = LEGEND_FD_OVR[num];
+    if (!o) return r;
+    var c = { w: r.w, es: r.es, en: r.en, d: r.d };
+    if (o.es) c.es = o.es;
+    if (o.en) c.en = o.en;
+    if (o.d) c.d = o.d;
+    return c;
+  });
+}
 var REPD = {
   videos: [
     { f: 'rep/bbb.mp4', t: 'BBB — A+ · Accredited' },
@@ -1361,11 +1582,21 @@ var REPD = {
 };
 var objOpen = false;
 var objView = { level: 'cats', cat: -1, sub: -1, item: -1 };
+var objReturn = null; /* SEC.19 (master revision): the exact position the
+   rebuttal library was opened from — slide index, elapsed-in-slide and
+   highlight chunk. The overlay never touches idx/elapsed while open
+   (tick() freezes), and closeObj() resumes the narration at this same
+   position via audSeekToElapsed(), so the return is exact. */
+function returnLabel(){
+  var n = (objReturn ? objReturn.idx : idx) + 1;
+  return lang === 'es' ? ('↩ VOLVER A LA DIAPOSITIVA ' + n) : ('↩ RETURN TO SLIDE ' + n);
+}
 function objTree(){ return OBJD[lang] || []; }
 function objCount(c){ return c.subs.reduce(function(n, s){ return n + s.items.length; }, 0); }
 function openObj(){
   if (objOpen) return;
   objOpen = true;
+  objReturn = { idx: idx, elapsed: elapsed, chunk: chunkIdx };
   objView = { level: 'cats', cat: -1, sub: -1, item: -1 };
   /* menu background = the frame currently on stage */
   var live = $('bg1').classList.contains('on') ? $('bg1') : $('bg2');
@@ -1391,7 +1622,7 @@ function renderObj(){
   if (objView.level === 'reb') nav += '<button class="objpill" data-act="items">‹ ' + esc(tree[objView.cat].subs[objView.sub].sub) + '</button>';
   if (objView.level === 'rep') nav += '<button class="objpill" data-act="cats">' + t.cats + '</button>';
   if (objView.level === 'docu') nav += '<button class="objpill" data-act="cats">' + t.cats + '</button>';
-  nav += '<div class="sp"></div><button class="objpill" data-act="exit">' + t.exit + '</button></div>';
+  nav += '<div class="sp"></div><button class="objpill" data-act="exit">' + returnLabel() + '</button></div>'; /* SEC.19: the return button names the exact slide it restores */
   var html = nav;
   if (objView.level === 'cats'){
     html += '<div class="objtitle">' + t.title + '</div><div class="objlist">';
@@ -1417,7 +1648,7 @@ function renderObj(){
     html += '<div class="objtitle">' + t.docuT + '</div>';
     html += '<div class="docnote">' + esc(DOCU_LEGEND.head) + '</div>';
     html += '<table class="doctable"><thead><tr><th>CUÁNDO / WHEN</th><th>REGLA — ES</th><th>RULE — EN</th><th>DÓNDE / WHERE</th></tr></thead><tbody>';
-    DOCU_LEGEND.rows.forEach(function(r){
+    legendRows().forEach(function(r){
       html += '<tr><td class="dlw">' + esc(r.w) + '</td><td>' + esc(r.es) + '</td><td>' + esc(r.en) + '</td><td class="dlw">' + esc(r.d) + '</td></tr>';
     });
     html += '</tbody></table><div class="docnote">' + esc(DOCU_LEGEND.foot) + '</div>';
@@ -1516,7 +1747,9 @@ function renderRail(){
   var fin = (price != null && down != null) ? Math.round((price - down) * 100) / 100 : null;
   var isMTG = client.dtype === 'MTG';
   function row(label, val, field){
-    var cls = 'rval' + (field ? ' ed' : '') + (field && railWarn === field ? ' warn' : '');
+    var isOvr = field && overrides[clientId] && overrides[clientId][field] != null;
+    var cls = 'rval' + (field ? ' ed' : '') + (field && railWarn === field ? ' warn' : '') + (isOvr ? ' ovr' : '');
+    if (isOvr) val += ' ●'; /* SEC.23: a panel override is visibly distinguished from the saved record value */
     return '<div class="rrow"><div class="rlab2">' + label + '</div>' +
       '<div class="' + cls + '"' + (field ? ' data-f="' + field + '" title="' + t.rEdit + '"' : '') + '>' + val + '</div></div>';
   }
@@ -1547,6 +1780,22 @@ function renderRail(){
   h += row(t.rInv, price != null ? fmtD(price) : '—', 'fee');
   h += row(t.rDown, down != null ? fmtC(down) : '—', 'down');
   h += row(t.rFin, fin != null ? fmtC(fin) : '—', null);
+  if (isMTG){
+    /* SEC.28 (master revision): two permanent amortization buttons —
+       ORIGINAL MORTGAGE and REMAINING MORTGAGE — prepopulated from the
+       case-file figures into Calculator.net's amortization calculator,
+       opened in a new tab so the teleprompter position is preserved.
+       A record with several mortgages (contractsList) gets one pair
+       per contract; figures are never invented — a missing input
+       disables the button. */
+    var lists = (client.contractsList && client.contractsList.length) ? client.contractsList : [null];
+    lists.forEach(function(ct, ci){
+      var lab = lists.length > 1 ? (' · ' + (lang === 'es' ? 'Contrato ' : 'Contract ') + (ci + 1)) : '';
+      var uo = amortUrl('orig', ct), ur = amortUrl('rem', ct);
+      h += '<button class="amortbtn" data-amort="orig" data-ci="' + ci + '"' + (uo ? '' : ' disabled') + '>🏦 ' + (lang === 'es' ? 'HIPOTECA ORIGINAL' : 'ORIGINAL MORTGAGE') + lab + '</button>';
+      h += '<button class="amortbtn" data-amort="rem" data-ci="' + ci + '"' + (ur ? '' : ' disabled') + '>🏦 ' + (lang === 'es' ? 'HIPOTECA RESTANTE' : 'REMAINING MORTGAGE') + lab + '</button>';
+    });
+  }
   h += '<div class="rreset" id="rreset">' + t.rReset + '</div>';
   body.innerHTML = h;
   var rs = $('rreset');
@@ -1557,6 +1806,26 @@ function renderRail(){
     renderRail();
     render(); /* record values restored everywhere */
   });
+}
+function amortUrl(mode, ct){
+  var c = ct || client;
+  var now = new Date();
+  var amt, months, sm, sy;
+  var rate = +c.apr || 0;
+  if (mode === 'orig'){
+    amt = ct ? (+ct.loan || 0) : (derived && derived.loan);
+    months = +c.term || 0;
+    sm = 1; sy = +c.pyr || now.getFullYear();
+  } else {
+    amt = +c.payoff || 0;
+    months = ct ? (+ct.mrem || 0) : (derived && derived.mrem);
+    sm = now.getMonth() + 1; sy = now.getFullYear();
+  }
+  if (!(amt > 0) || !(months > 0) || !(rate > 0)) return null; /* never invent a rate, term or balance */
+  var yrs = Math.floor(months / 12), mos = months % 12;
+  return 'https://www.calculator.net/amortization-calculator.html?cloanamount=' + amt +
+    '&cloanterm=' + yrs + '&cloantermmonth=' + mos + '&cinterestrate=' + rate +
+    '&cstartmonth=' + sm + '&cstartyear=' + sy + '&printit=0&x=Calculate';
 }
 function railRaw(field){
   if (field === 'pyr') return client.pyr || '';
@@ -1603,11 +1872,401 @@ function openRailEdit(span){
   inp.addEventListener('click', function(e){ e.stopPropagation(); });
 }
 $('railbody').addEventListener('click', function(e){
+  var ab = e.target.closest ? e.target.closest('.amortbtn') : null;
+  if (ab && !ab.disabled){
+    var lists = (client.contractsList && client.contractsList.length) ? client.contractsList : [null];
+    var u = amortUrl(ab.getAttribute('data-amort'), lists[+ab.getAttribute('data-ci') || 0]);
+    if (u) window.open(u, '_blank', 'noopener'); /* new tab: the teleprompter position is preserved */
+    return;
+  }
   var span = e.target.closest ? e.target.closest('.rval.ed') : null;
   if (span) openRailEdit(span);
 });
-$('railtoggle').addEventListener('click', function(){ $('rail').classList.toggle('open'); });
+$('railtoggle').addEventListener('click', function(){ $('rail').classList.toggle('open'); syncLayoutVars(); });
 
+/* SEC.21 CLIENT INFO PANEL (master revision): compact, collapsible,
+   operator-only — it lives in the page chrome, never in the client-
+   facing stage. Contents come from the selected client's case-file
+   record and adapt to the owner count on the record. */
+
+/* PHASE 2: agreement type from the record — Monthly when financing terms
+   are on the record (term count or a lender), Full Down when the full
+   fee is covered by the down payment; otherwise default Monthly and
+   flag it as a default in the client panel. */
+var wtOverride = null; /* operator override of the walkthrough selection */
+function agreementType(){
+  if (wtOverride) return { t: wtOverride, certain: true, override: true };
+  var c = client || {};
+  var fmo = +c.fmo || 0, fee = +c.fee || 0, down = +c.down || 0;
+  var pm = String(c.paymethod || '').toLowerCase();
+  if (fmo > 0 || pm === 'ucfs' || pm === 'uga' || pm === 'hfd' || pm === 'inhouse')
+    return { t: 'monthly', certain: true };
+  if (fee > 0 && down >= fee) return { t: 'fulldown', certain: true };
+  return { t: 'monthly', certain: false };
+}
+function opnoteHTML(sl){
+  var on = effNote(sl);
+  return on ? '<div class="opnote">📋 ' + esc(on) + '</div>' : '';
+}
+function effNote(sl){
+  if (!sl) return '';
+  if (agreementType().t === 'fulldown' && sl.noteFd) return sl.noteFd;
+  return sl.note || '';
+}
+function renderClientPanel(){
+  var b = $('clientpanelbody');
+  if (!b || !client) return;
+  var tgl = $('clienttoggle');
+  if (tgl) tgl.textContent = ($('clientpanel').classList.contains('open') ? '▾ ' : '▸ ') +
+    (lang === 'es' ? 'Cliente' : 'Client') + ' — ' + (client.firstNames || client.name || '');
+  function crow(lab, val){ return '<div class="crow"><div class="clab">' + lab + '</div><div>' + esc(val == null || val === '' ? '—' : val) + '</div></div>'; }
+  var owners = client.owners || ((/&| y | and /i.test(client.firstNames || client.name || '')) ? 2 : 1);
+  var h = '';
+  h += crow(lang === 'es' ? 'Nombre' : 'Name', client.name);
+  h += crow('Resort', client.resort);
+  h += crow('CA', client.ca);
+  h += crow(lang === 'es' ? 'Tipo' : 'Type', client.dtype);
+  var _at = agreementType();
+  h += crow(lang === 'es' ? 'Acuerdo' : 'Agreement',
+    (_at.t === 'fulldown' ? (lang === 'es' ? 'Pago completo (Full Down)' : 'Full Down')
+                          : (lang === 'es' ? 'Mensual (Monthly)' : 'Monthly')) +
+    (_at.certain ? '' : (lang === 'es' ? ' · por defecto' : ' · default')));
+  h += '<div class="crow"><div class="clab"></div><div><button class="cpval" id="wtovr" type="button">' +
+    (lang === 'es' ? '↺ Cambiar mapa: ' : '↺ Change map: ') +
+    (_at.t === 'fulldown' ? 'Mensual / Monthly' : 'Full Down') + '</button></div></div>';
+  h += crow(lang === 'es' ? 'Dueños' : 'Owners', owners);
+  h += crow(lang === 'es' ? 'Idioma' : 'Language', client.lang);
+  if (client.pyr) h += crow(lang === 'es' ? 'Compra' : 'Purchased', client.pyr);
+  if (client.contracts) h += crow(lang === 'es' ? 'Contratos' : 'Contracts', client.contracts);
+  b.innerHTML = h;
+}
+$('clientpanelbody').addEventListener('click', function(e){
+  if (e.target && e.target.id === 'wtovr'){
+    wtOverride = agreementType().t === 'fulldown' ? 'monthly' : 'fulldown';
+    renderClientPanel(); render();
+    if (objOpen) renderObj();
+    toast((lang === 'es' ? 'Mapa del acuerdo: ' : 'Agreement map: ') +
+      (wtOverride === 'fulldown' ? 'Full Down' : (lang === 'es' ? 'Mensual' : 'Monthly')));
+  }
+});
+var cpt = $('clienttoggle');
+if (cpt) cpt.addEventListener('click', function(){
+  togglePanel('client');
+  renderClientPanel();
+});
+/* PHASE 2B (2026-12-21): ALL left-column panels collapsible, one design.
+   Open state lives on the panel element (.open) and is mirrored to
+   sessionStorage (showPanelsV1 — the same mechanism as the SEC.23
+   position restore), so a data-refresh reload keeps the operator's
+   layout. Panels sit outside #stage: toggling never re-renders the
+   slide, never touches narration, never moves the position.
+   Defaults: contact open, client/financial closed, FU brief open
+   (its Phase 2 default when shown). */
+var panelOpen = { contact: true, client: false, price: false, pay: false, oblig: false, fu: true };
+try {
+  var _ps = JSON.parse(sessionStorage.getItem('showPanelsV1') || 'null');
+  if (_ps) Object.keys(panelOpen).forEach(function(k){ if (k in _ps) panelOpen[k] = !!_ps[k]; });
+} catch(e){}
+var PANEL_IDS = { contact: 'contactpanel', client: 'clientpanel', price: 'pricepanel', pay: 'paypanel', oblig: 'obligpanel', fu: 'fupanel' };
+function applyPanelState(){
+  Object.keys(PANEL_IDS).forEach(function(k){
+    var p = $(PANEL_IDS[k]); if (p) p.classList.toggle('open', !!panelOpen[k]);
+  });
+  syncPanelArrows();
+}
+function togglePanel(k){
+  panelOpen[k] = !panelOpen[k];
+  try { sessionStorage.setItem('showPanelsV1', JSON.stringify(panelOpen)); } catch(e){}
+  applyPanelState();
+}
+function syncPanelArrows(){
+  var es = (lang === 'es');
+  function arrow(id){ var p = $(id); return (p && p.classList.contains('open')) ? '▾ ' : '▸ '; }
+  var ct = $('contacttoggle'); if (ct) ct.textContent = arrow('contactpanel') + 'Sebastian Short';
+  var pt = $('pricetoggle'); if (pt) pt.textContent = arrow('pricepanel') + (es ? 'Precio' : 'Price');
+  var yt = $('paytoggle'); if (yt) yt.textContent = arrow('paypanel') + (es ? 'Opciones de pago' : 'Payment options');
+  var ot = $('obligtoggle'); if (ot) ot.textContent = arrow('obligpanel') + (es ? 'Compromiso contractual actual' : 'Current obligations');
+  var ft = $('futoggle');
+  if (ft && ft.firstChild) ft.firstChild.nodeValue = arrow('fupanel');
+}
+var _ct = $('contacttoggle'); if (_ct) _ct.addEventListener('click', function(){ togglePanel('contact'); });
+var _pt = $('pricetoggle'); if (_pt) _pt.addEventListener('click', function(){ togglePanel('price'); });
+var _yt = $('paytoggle'); if (_yt) _yt.addEventListener('click', function(){ togglePanel('pay'); });
+var _ot = $('obligtoggle'); if (_ot) _ot.addEventListener('click', function(){ togglePanel('oblig'); });
+var _ft = $('futoggle'); if (_ft) _ft.addEventListener('click', function(){ togglePanel('fu'); });
+
+/* PHASE 2B: the three financial panels. Every figure comes from the
+   selected client's record (the live Supabase row when synced, the
+   snapshot otherwise) through the same client/derived the tokens use,
+   and render() re-renders them on every slide, refresh and rail edit.
+   Unknown renders as an em dash — never zero, never invented.
+   Financing terms are labeled by evidence, the same standard as the
+   FU brief: a lender on the record WITH terms (term + monthly) marks
+   them LENDER-APPROVED; figures without that evidence are ESTIMATED. */
+function finStatus(){
+  var c = client || {};
+  var pm = String(c.paymethod || '').toLowerCase();
+  var lender = (pm === 'ucfs' || pm === 'uga' || pm === 'hfd' || pm === 'esf');
+  var hasTerms = (+c.fmo > 0) || (+c.pmtmo > 0) || (+c.fapr > 0);
+  var approved = lender && (+c.fmo > 0) && (+c.pmtmo > 0);
+  return { pm: pm, lender: lender, hasTerms: hasTerms, approved: approved };
+}
+function providerName(pm){
+  var map = { ucfs: 'UCFS', uga: 'UGA', hfd: 'HFD', esf: 'ESF',
+              inhouse: (lang === 'es' ? 'Interno (Linx)' : 'In-house (Linx)') };
+  return map[pm] || (pm ? pm.toUpperCase() : null);
+}
+function saveN(y){
+  if (!client || !derived || derived.price == null) return null;
+  var price = +derived.price;
+  if (client.dtype === 'DB'){
+    var mf = +client.mf || 0;
+    if (mf <= 0) return null;
+    return Math.round((mfCum(mf, (+client.esc || 8) / 100, y) - price) * 100) / 100;
+  }
+  var t = derived['t' + y];
+  if (t == null && derived.f && derived.f['t' + y])
+    t = parseFloat(String(derived.f['t' + y]).replace(/[$,]/g, ''));
+  if (t == null || isNaN(t)) return null;
+  return Math.round((t - price) * 100) / 100;
+}
+function renderFinPanels(){
+  if (!client) return;
+  var es = (lang === 'es');
+  function row(lab, val, cls){
+    return '<div class="crow"><div class="clab">' + lab + '</div><div>' +
+      (val == null || val === '' ? '—' : (cls ? '<span class="' + cls + '">' + esc(val) + '</span>' : esc(val))) + '</div></div>';
+  }
+  var c = client;
+  var price = (derived && derived.price != null) ? +derived.price : null;
+  /* PRICE / PRECIO — admin per the standing rule ($299 under $10,399
+     total, $399 at or over); service fee = total - admin, the split
+     the case file itself uses (e.g. $3,701 + $299 = $4,000). */
+  var h = '';
+  var admin = (price != null) ? (price < 10399 ? 299 : 399) : null;
+  h += row(es ? 'Servicio' : 'Service fee', price != null ? fmtC(price - admin) : null);
+  h += row(es ? 'Admin' : 'Admin fee', admin != null ? fmtC(admin) : null);
+  h += row('Total', price != null ? fmtC(price) : null);
+  var disc = +c.disc || 0;
+  h += row(es ? 'Descuento' : 'Discount', disc > 0 ? (c.discMode === 'pct' ? disc + '%' : fmtC(disc)) : null);
+  h += row(es ? 'Recargo tarjeta' : 'CC surcharge', price != null ? '3% · ' + fmtC(price * 0.03) : null);
+  [3, 5, 10].forEach(function(y){
+    var s = saveN(y);
+    h += row((es ? 'Ahorro ' : 'Savings ') + y + (es ? ' años' : ' yr'), s != null ? fmtC(s) : null);
+  });
+  var pb = $('pricebody'); if (pb) pb.innerHTML = h;
+  /* PAYMENT OPTIONS / OPCIONES DE PAGO */
+  var st = finStatus();
+  var down = +c.down || 0;
+  var at = agreementType();
+  h = '';
+  h += row(es ? 'Pago completo' : 'Paid in full',
+           (at.t === 'fulldown' && at.certain && price != null) ? fmtC(price) : null);
+  h += row('Down payment', down > 0 ? fmtC(down) : null);
+  var dpTxt = null;
+  if (c.depPlan && c.depPlan.length){
+    var amts = c.depPlan.map(function(e){
+      return +(e && e.amount != null ? e.amount : (e && e.amt != null ? e.amt : e)) || 0;
+    });
+    var sum = amts.reduce(function(a, b){ return a + b; }, 0);
+    var uniform = amts.length > 0 && amts.every(function(a){ return a === amts[0]; });
+    dpTxt = (uniform && amts[0] > 0) ? (amts.length + ' × ' + fmtC(amts[0]))
+                                     : (amts.length + (es ? ' pagos · ' : ' payments · ') + fmtC(sum));
+  }
+  h += row(es ? 'Down en pagos' : 'Down installments', dpTxt);
+  var finBal = (price != null && (+c.fmo > 0 || st.lender) && (price - down) > 0) ? (price - down) : null;
+  h += row(es ? 'Saldo a financiar' : 'Financed balance', finBal != null ? fmtC(finBal) : null);
+  h += row(es ? 'Financiera' : 'Provider', st.pm ? providerName(st.pm) : null);
+  var tcls = st.approved ? 'fappr' : (st.hasTerms ? 'fest' : null);
+  h += row(es ? 'Plazo' : 'Term', +c.fmo > 0 ? (+c.fmo) + (es ? ' meses' : ' months') : null, tcls);
+  h += row(es ? 'Pago mensual' : 'Monthly payment', +c.pmtmo > 0 ? fmtC(+c.pmtmo) : null, tcls);
+  h += row('APR', +c.fapr > 0 ? (+c.fapr) + '%' : null, tcls);
+  var statHtml = null;
+  if (st.approved) statHtml = '<span class="fstat appr">' + (es ? 'APROBADO' : 'APPROVED') + '</span>';
+  else if (st.lender && !st.hasTerms) statHtml = '<span class="fstat est">' + (es ? 'SOLICITUD PENDIENTE' : 'APPLICATION PENDING') + '</span>';
+  else if (st.hasTerms) statHtml = '<span class="fstat est">' + (es ? 'ESTIMADO' : 'ESTIMATED') + '</span>';
+  h += '<div class="crow"><div class="clab">' + (es ? 'Estado' : 'Status') + '</div><div>' + (statHtml || '—') + '</div></div>';
+  h += row(es ? 'Primer pago' : 'First payment', c.pmtdate || null);
+  var yb = $('paybody'); if (yb) yb.innerHTML = h;
+  /* CURRENT OBLIGATIONS / COMPROMISO CONTRACTUAL ACTUAL */
+  h = '';
+  h += row(es ? 'Saldo hipoteca' : 'Mortgage balance', +c.payoff > 0 ? fmtC(+c.payoff) : null);
+  h += row(es ? 'Pago mensual' : 'Monthly payment', +c.mmo > 0 ? fmtC(+c.mmo) : null);
+  h += row(es ? 'Mantenimiento' : 'Maintenance', +c.mf > 0 ? fmtC(+c.mf) + (es ? ' /año' : ' /yr') : null);
+  var mrem = (derived && derived.mrem) ? derived.mrem : null;
+  h += row(es ? 'Plazo restante' : 'Remaining term',
+           mrem ? mrem + (es ? ' meses' : ' months') + ' (~' + (Math.round(mrem * 10 / 12) / 10) + (es ? ' años' : ' yrs') + ')' : null);
+  h += row(es ? 'Tasa interés' : 'Interest rate', +c.apr > 0 ? (+c.apr) + '%' : null);
+  var ob = $('obligbody'); if (ob) ob.innerHTML = h;
+  syncPanelArrows();
+  syncLayoutVars(); /* PHASE 2B LAYOUT: center column follows the menus */
+}
+applyPanelState(); /* PHASE 2B: restore the operator's panel layout at boot */
+/* PHASE 2B LAYOUT: measure the side columns and publish their
+   footprint as --lw / --rw. Called on boot, on every panel toggle,
+   on rail toggle and on resize — the stage padding and the controls
+   offsets consume the variables, so the script area automatically
+   adjusts when menus are expanded or collapsed. */
+function syncLayoutVars(){
+  var lc = $('leftcol'), rl = $('rail');
+  if (lc) document.documentElement.style.setProperty('--lw', (lc.offsetLeft + lc.offsetWidth + 20) + 'px');
+  if (rl) document.documentElement.style.setProperty('--rw', (rl.offsetWidth + 40) + 'px');
+}
+window.addEventListener('resize', syncLayoutVars);
+
+
+
+/* PHASE 2 / SEC.FU: operator-only FU brief, assembled from the selected
+   client's record (live Supabase row when synced, snapshot otherwise).
+   Every element names its source. RingCentral history, live Pipeline,
+   DocuSign envelope status and live UCFS status do NOT feed this player
+   at runtime — the brief says so instead of faking it. */
+function fuOutstanding(){
+  var c = client || {}, out = [];
+  var pm = String(c.paymethod || '').toLowerCase();
+  var lender = (pm === 'ucfs' || pm === 'uga' || pm === 'hfd');
+  if (c.taskTitle) out.push((lang === 'es' ? 'Tarea abierta: ' : 'Open task: ') +
+    c.taskTitle + (c.taskDue ? ' · ' + c.taskDue : ''));
+  if (c.docusignUrl && c.pstatus !== 'SOLD')
+    out.push(lang === 'es' ? 'Acuerdo sin firmar (sobre en el record; estado del sobre NO sincronizado)'
+                           : 'Agreement unsigned (envelope on record; envelope status NOT synced)');
+  if (!c.docusignUrl && c.pstatus !== 'SOLD')
+    out.push(lang === 'es' ? 'Sin enlace de sobre DocuSign en el record (estado no sincronizado)'
+                           : 'No DocuSign envelope link on the record (status not synced)');
+  if (lender && !(+c.fmo > 0))
+    out.push(lang === 'es' ? 'Solicitud de financiamiento sin términos en el record'
+                           : 'Financing application without terms on the record');
+  if (lender && +c.fmo > 0 && +c.down > 0)
+    out.push((lang === 'es' ? 'Down payment pendiente: ' : 'Down payment outstanding: ') + fmtC(+c.down));
+  if (!c.fuDate)
+    out.push(lang === 'es' ? 'Sin fecha FU en el record' : 'No FU date on the record');
+  return out;
+}
+function fuBranch(){
+  var c = client || {};
+  var pm = String(c.paymethod || '').toLowerCase();
+  var lender = (pm === 'ucfs' || pm === 'uga' || pm === 'hfd');
+  if (c.pstatus === 'SOLD')
+    return { b: lang === 'es' ? 'Acuerdo ya firmado — no pedir una segunda firma' : 'Already signed — do not request a repeat signature', ev: 'pstatus = SOLD' };
+  if (+c.fee > 0 && +c.down >= +c.fee && +c.fee > 0)
+    return { b: lang === 'es' ? 'Pago completo acordado' : 'Full payment agreed', ev: 'down >= fee' };
+  if (lender && +c.fmo > 0 && +c.down > 0)
+    return { b: lang === 'es' ? 'UCFS aprobado — pago inicial pendiente' : 'UCFS approved — down payment pending', ev: 'paymethod + fmo + down' };
+  if (lender && +c.fmo > 0)
+    return { b: lang === 'es' ? 'UCFS aprobado — firma pendiente' : 'UCFS approved — signature pending', ev: 'paymethod + fmo' };
+  if (lender)
+    return { b: lang === 'es' ? 'Solicitud de financiamiento pendiente' : 'Financing application pending', ev: 'paymethod' };
+  if (c.docusignUrl)
+    return { b: lang === 'es' ? 'Contrato pendiente de firma' : 'Agreement pending signature', ev: 'docusignUrl' };
+  return { b: lang === 'es' ? 'Precio no aceptado / sin rama determinada — el operador decide' : 'Price not accepted / no branch determined — operator decides', ev: '—' };
+}
+function renderFuBrief(){
+  var p = $('fupanel'), b = $('fubody');
+  if (!p || !b) return;
+  if (dtype !== 'FU' || !client){ p.style.display = 'none'; return; }
+  p.style.display = '';
+  var c = client, es = (lang === 'es');
+  $('futitle').textContent = es ? 'FU BRIEF — SOLO OPERADOR' : 'FU BRIEF — OPERATOR ONLY';
+  function row(lab, val, src){
+    return '<div class="frow"><div class="flab">' + lab + '</div><div>' + esc(val || '—') +
+      (src ? '<div class="fsrc">' + esc(src) + '</div>' : '') + '</div></div>';
+  }
+  var h = '';
+  var stamp = (SYNC.upd ? new Date(+SYNC.upd).toLocaleString() : '—');
+  h += row(es ? 'Actualizado' : 'Refreshed', stamp + (SYNC.state === 'live' ? (es ? ' · EN VIVO' : ' · LIVE') : (es ? ' · copia local' : ' · snapshot')),
+           es ? 'Record Supabase (script_clients)' : 'Supabase record (script_clients)');
+  h += row(es ? 'Resultado' : 'Outcome', c.pstatus, es ? 'Record · sincronizado de Pipeline' : 'Record · synced from Pipeline');
+  h += row(es ? 'Última cita' : 'Last appt', c.appt || c.firstApt,
+           es ? 'Record. La última llamada conectada >5 min viene de RingCentral — SIN gancho en vivo en este reproductor' :
+                'Record. The last connected >5-min call comes from RingCentral — NO live hook in this player');
+  h += row('FU', (c.fuDate || '') + (c.fuTime ? ' ' + c.fuTime : ''), es ? 'Record' : 'Record');
+  h += row(es ? 'Tarea' : 'Task', c.taskTitle ? c.taskTitle + (c.taskDue ? ' · ' + c.taskDue : '') : '',
+           es ? 'Record · tareas de Pipeline/CB' : 'Record · Pipeline/CB tasks');
+  h += row('DocuSign', c.docusignUrl ? (es ? 'Sobre en el record (enlace)' : 'Envelope on record (link)') : '',
+           es ? 'Estado del sobre: NO sincronizado al record' : 'Envelope status: NOT synced to the record');
+  var fin = c.paymethod ? String(c.paymethod).toUpperCase() +
+    (+c.fmo > 0 ? ' · ' + c.fmo + (es ? ' meses' : ' mo') : '') +
+    (+c.pmtmo > 0 ? ' · ' + fmtC(+c.pmtmo) + '/mo' : '') +
+    (+c.down > 0 ? ' · down ' + fmtC(+c.down) : '') : '';
+  h += row(es ? 'Financ.' : 'Financing', fin,
+           es ? 'Record. Estado UCFS en vivo: NO sincronizado' : 'Record. Live UCFS status: NOT synced');
+  var out = fuOutstanding();
+  h += '<div class="frow"><div class="flab">' + (es ? 'Pendientes' : 'Pending') + '</div><div>' +
+    (out.length ? out.map(function(o){ return '<div class="fpend">• ' + esc(o) + '</div>'; }).join('') : (es ? 'Ninguno según el record' : 'None per the record')) +
+    '</div></div>';
+  var br = fuBranch();
+  h += '<div class="frow"><div class="flab">' + (es ? 'Rama FU' : 'FU branch') + '</div><div><span class="fbranch">' +
+    esc(br.b) + '</span><div class="fsrc">' + (es ? 'Evidencia: ' : 'Evidence: ') + esc(br.ev) + '</div></div></div>';
+  b.innerHTML = h;
+}
+/* SEC.20 contact panel: every number and the email copy individually */
+document.querySelectorAll('#contactpanel .cpval').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var v = btn.getAttribute('data-copy');
+    function done(){ toast((lang === 'es' ? 'Copiado: ' : 'Copied: ') + v); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(v).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = v; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      ta.remove(); done();
+    }
+  });
+});
+var brf = $('btnRefresh');
+if (brf) brf.addEventListener('click', function(){ location.reload(); }); /* SEC.23: Save in the case file -> this refresh reloads clients.js and every figure recomputes */
+
+
+/* PHASE 2 / SEC.23-LIVE: read-side live sync. On load, the selected
+   client's CURRENT row is fetched from the same Supabase store the case
+   file uses (script_clients) and overrides the clients.js snapshot for
+   every field it carries; the snapshot remains the fallback when the
+   fetch fails. The badge in the header states which source is on
+   screen. NOTHING is written back — read-only. */
+var SYNC = { state: 'snapshot', upd: null };
+var SB_URL = 'https://onyrfjftvtvuwtxozgcc.supabase.co/rest/v1/script_clients?select=client_id,data&client_id=eq.';
+var SB_KEY = 'sb_publishable_0Rl80iGMOWJHINvcCYKU_w_9aTg89Jz';
+function syncBadge(){
+  var el = $('syncbadge'); if (!el) return;
+  if (SYNC.state === 'live'){
+    el.className = 'live'; el.id = 'syncbadge';
+    el.textContent = '● ' + (lang === 'es' ? 'EN VIVO' : 'LIVE') +
+      (SYNC.upd ? ' · ' + new Date(+SYNC.upd).toLocaleDateString() : '');
+  } else {
+    el.className = 'snap'; el.id = 'syncbadge';
+    el.textContent = '● ' + (lang === 'es' ? 'COPIA / SIN CONEXIÓN' : 'SNAPSHOT / OFFLINE');
+  }
+}
+function applyLiveRow(rec){
+  var merged = {};
+  Object.keys(baseClient).forEach(function(k){ merged[k] = baseClient[k]; });
+  Object.keys(rec).forEach(function(k){
+    if (k === 'derived' || k === 'data') return;
+    if (rec[k] !== null && rec[k] !== undefined && rec[k] !== '') merged[k] = rec[k];
+  });
+  ['firstNames', 'resortShort'].forEach(function(k){
+    if (!merged[k] && baseClient[k]) merged[k] = baseClient[k];
+  });
+  if (rec.ca) merged.caFirst = String(rec.ca).split(' ')[0];
+  delete merged.derived; /* figures always recompute from the live inputs */
+  baseClient = merged; CLIENTS[clientId] = merged;
+  SYNC.state = 'live'; SYNC.upd = rec._upd || null;
+  recompute(null);
+  renderRail(); renderClientPanel(); loadDeck(); renderFuBrief();
+  syncBadge();
+}
+function fetchLive(){
+  if (!window.fetch) { syncBadge(); return; }
+  fetch(SB_URL + encodeURIComponent(clientId), {
+    headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
+  }).then(function(r){ return r.json(); }).then(function(rows){
+    var rec = rows && rows[0] && rows[0].data;
+    if (rec && rec.data && typeof rec.data === 'object') rec = rec.data;
+    if (rec && typeof rec === 'object') applyLiveRow(rec);
+    else syncBadge();
+  }).catch(function(){ syncBadge(); });
+}
 /* boot */
 baseClient = CLIENTS[clientId];
 (function(){
@@ -1633,6 +2292,11 @@ syncHl();
    deed-back record opens the deed-back deck). The header MTG|DB
    toggle can flip it live from here. */
 if (!dtype) dtype = client.dtype === 'DB' ? 'DB' : 'MTG';
+/* SEC.23 position restore after a data refresh (same client/language/type) */
+try {
+  var sp = (sessionStorage.getItem('showPosV1') || '').split('|');
+  if (sp.length === 4 && sp[0] === clientId && sp[1] === lang && sp[2] === dtype) idx = Math.max(0, parseInt(sp[3], 10) || 0);
+} catch(e){}
 if (dtype !== 'FU' && !DECKS[lang][dtype]) dtype = dtype === 'DB' ? 'MTG' : 'DB';
 syncTypeBtns();
 if (!deckFor(lang, dtype, recTypeOverride || (client && client.dtype))){
@@ -1641,6 +2305,9 @@ if (!deckFor(lang, dtype, recTypeOverride || (client && client.dtype))){
   document.body.classList.add('auto');
   loadDeck();
 }
+syncBadge();
+fetchLive(); /* PHASE 2: live row overrides the snapshot when reachable */
+syncLayoutVars(); /* PHASE 2B LAYOUT: final measurement once the rail is on */
 </script>
 </body>
 </html>
