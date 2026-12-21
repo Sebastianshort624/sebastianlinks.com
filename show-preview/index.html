@@ -310,26 +310,55 @@
     #ruler { height: 40px; }
   }
 
+
+  /* ===== PHASE 2B LAYOUT (2026-12-21): three dedicated columns —
+     left menu | center script | right financials. --lw / --rw are
+     measured from the actual side columns (syncLayoutVars), so the
+     center column is always the space BETWEEN the menus and adjusts
+     when a menu's footprint changes. Panels never overlay the script;
+     the script font size is unchanged — text wraps in the center. */
+  :root { --lw: 248px; --rw: 316px; }
+  #stage { padding-left: var(--lw); }
+  body.rail-on #stage { padding-right: var(--rw); }
+  #controls { left: calc(var(--lw) - 16px); right: calc(var(--rw) - 16px); }
+  /* right-panel figures never break across lines */
+  .rval { white-space: nowrap; overflow-wrap: normal; flex: none; }
+  .rlab2 { min-width: 0; }
+  @media (max-width: 700px){
+    /* phone portrait keeps the prior compact full-width controls */
+    #controls { left: 0; right: 0; }
+    #stage { padding-left: 6px; }
+    body.rail-on #stage { padding-right: 42px; }
+  }
   /* ===== MASTER REVISION 2026-12-21: left column (contact + client) ===== */
   #leftcol { position: fixed; left: 10px; top: 64px; z-index: 40; width: 218px;
-    display: flex; flex-direction: column; gap: 8px; font-family: inherit; }
+    display: flex; flex-direction: column; gap: 8px; font-family: inherit;
+    max-height: calc(100vh - 74px); overflow-y: auto; padding-bottom: 2px; }
   .opanel { background: rgba(10,14,20,.82); border: 1px solid rgba(255,255,255,.18);
     border-radius: 10px; padding: 9px 11px; color: #f2f5f8; backdrop-filter: blur(3px); }
   .opanel .cpname { font-weight: 800; font-size: 15px; letter-spacing: .02em; margin-bottom: 5px; }
   .cprow { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
-  .cplab { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; opacity: .65; width: 52px; flex: none; }
+  .cplab { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; opacity: .65; width: 60px; flex: none; }
   .cpval { background: none; border: none; color: #fff; font: inherit; font-size: 12.5px;
     text-align: left; cursor: pointer; padding: 1px 2px; border-radius: 4px; word-break: break-all; }
   .cpval:hover { background: rgba(255,255,255,.14); }
   .cplink { display: inline-block; margin-top: 5px; color: #8ecbff; font-size: 12.5px; text-decoration: none; }
   .cplink:hover { text-decoration: underline; }
-  #clienttoggle { background: none; border: none; color: #fff; font: inherit; font-size: 12.5px;
-    font-weight: 700; cursor: pointer; padding: 0; }
-  #clientpanelbody { display: none; margin-top: 6px; font-size: 12.5px; line-height: 1.5; }
-  #clientpanel.open #clientpanelbody { display: block; }
-  #clientpanelbody .crow { display: flex; gap: 6px; }
-  #clientpanelbody .clab { opacity: .65; width: 62px; flex: none; font-size: 10.5px;
+  /* PHASE 2B: every left-column panel shares one collapsible pattern —
+     header button (.ptoggle) + body (.pbody), open state on the panel. */
+  .ptoggle { background: none; border: none; color: #fff; font: inherit; font-size: 12.5px;
+    font-weight: 700; cursor: pointer; padding: 0; display: block; width: 100%; text-align: left; }
+  .pbody { display: none; margin-top: 6px; font-size: 12.5px; line-height: 1.5; }
+  .opanel.open .pbody { display: block; }
+  .pbody .crow { display: flex; gap: 6px; margin: 2px 0; }
+  .pbody .clab { opacity: .65; width: 62px; flex: none; font-size: 10.5px;
     text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; }
+  .finpanel .clab { width: 94px; }
+  .fappr { color: #7deea0; font-weight: 700; }
+  .fest { color: #ffd54a; font-weight: 700; }
+  .fstat { display: inline-block; padding: 0 6px; border-radius: 8px; font-weight: 700; font-size: 11.5px; }
+  .fstat.appr { background: rgba(52,199,89,.22); color: #7deea0; border: 1px solid rgba(52,199,89,.55); }
+  .fstat.est { background: rgba(255,179,0,.16); color: #ffd54a; border: 1px solid rgba(255,179,0,.5); }
   .amortbtn { display: block; width: 100%; margin: 6px 0 0; padding: 7px 8px; cursor: pointer;
     background: rgba(66,133,244,.25); color: #fff; border: 1px solid rgba(142,203,255,.5);
     border-radius: 7px; font: inherit; font-size: 12px; font-weight: 700; text-align: left; }
@@ -374,21 +403,35 @@
 
 
 <div id="leftcol">
-  <div class="opanel" id="contactpanel">
-    <div class="cpname">Sebastian Short</div>
-    <div class="cprow"><span class="cplab">Direct</span><button class="cpval" data-copy="689-326-8754 ext. 4111">689-326-8754 ext. 4111</button></div>
-    <div class="cprow"><span class="cplab">Direct 2</span><button class="cpval" data-copy="786-202-0010">786-202-0010</button></div>
-    <div class="cprow"><span class="cplab">Toll-free</span><button class="cpval" data-copy="1-800-604-3989">1-800-604-3989</button></div>
+  <div class="opanel open" id="contactpanel">
+    <button class="ptoggle" id="contacttoggle" type="button">▾ Sebastian Short</button>
+    <div class="pbody" id="contactbody">
+    <div class="cprow"><span class="cplab">Direct 1</span><button class="cpval" data-copy="689-326-8754">689-326-8754</button></div>
+    <div class="cprow"><span class="cplab">Direct 2</span><button class="cpval" data-copy="854-259-0222">854-259-0222</button></div>
+    <div class="cprow"><span class="cplab">Toll-free</span><button class="cpval" data-copy="1-800-604-3989 ext. 4111">1-800-604-3989 ext. 4111</button></div>
     <div class="cprow"><span class="cplab">Email</span><button class="cpval" data-copy="sebastian.short@linxlegal.com">sebastian.short@linxlegal.com</button></div>
     <a class="cplink" href="https://investiganos.com/" target="_blank" rel="noopener">investiganos.com ↗</a>
+    </div>
   </div>
   <div class="opanel" id="clientpanel">
-    <button id="clienttoggle">▸ Cliente / Client</button>
-    <div id="clientpanelbody"></div>
+    <button class="ptoggle" id="clienttoggle" type="button">▸ Cliente / Client</button>
+    <div class="pbody" id="clientpanelbody"></div>
   </div>
-  <div class="opanel" id="fupanel" style="display:none">
-    <div class="cpname" id="futitle">FU BRIEF</div>
-    <div id="fubody"></div>
+  <div class="opanel finpanel" id="pricepanel">
+    <button class="ptoggle" id="pricetoggle" type="button">▸ Precio</button>
+    <div class="pbody" id="pricebody"></div>
+  </div>
+  <div class="opanel finpanel" id="paypanel">
+    <button class="ptoggle" id="paytoggle" type="button">▸ Opciones de pago</button>
+    <div class="pbody" id="paybody"></div>
+  </div>
+  <div class="opanel finpanel" id="obligpanel">
+    <button class="ptoggle" id="obligtoggle" type="button">▸ Compromiso contractual actual</button>
+    <div class="pbody" id="obligbody"></div>
+  </div>
+  <div class="opanel open" id="fupanel" style="display:none">
+    <button class="ptoggle" id="futoggle" type="button">▾ <span id="futitle">FU BRIEF</span></button>
+    <div class="pbody" id="fubodywrap"><div id="fubody"></div></div>
   </div>
 </div>
 <div id="stage"></div>
@@ -881,6 +924,7 @@ function render(){
   syncModeBtn(); markRuler();
   renderRail(); /* side rail values always current for this slide's client */
   renderClientPanel(); /* SEC.21 client info panel follows the record */
+  renderFinPanels(); /* PHASE 2B: PRICE / PAYMENT / OBLIGATIONS panels follow the record */
   try { sessionStorage.setItem('showPosV1', clientId + '|' + lang + '|' + dtype + '|' + idx); } catch(e){} /* SEC.23: position survives a data refresh */
   audSetupSlide(); /* narration companion track follows the slide */
 }
@@ -1832,7 +1876,7 @@ $('railbody').addEventListener('click', function(e){
   var span = e.target.closest ? e.target.closest('.rval.ed') : null;
   if (span) openRailEdit(span);
 });
-$('railtoggle').addEventListener('click', function(){ $('rail').classList.toggle('open'); });
+$('railtoggle').addEventListener('click', function(){ $('rail').classList.toggle('open'); syncLayoutVars(); });
 
 /* SEC.21 CLIENT INFO PANEL (master revision): compact, collapsible,
    operator-only — it lives in the page chrome, never in the client-
@@ -1901,9 +1945,170 @@ $('clientpanelbody').addEventListener('click', function(e){
 });
 var cpt = $('clienttoggle');
 if (cpt) cpt.addEventListener('click', function(){
-  $('clientpanel').classList.toggle('open');
+  togglePanel('client');
   renderClientPanel();
 });
+/* PHASE 2B (2026-12-21): ALL left-column panels collapsible, one design.
+   Open state lives on the panel element (.open) and is mirrored to
+   sessionStorage (showPanelsV1 — the same mechanism as the SEC.23
+   position restore), so a data-refresh reload keeps the operator's
+   layout. Panels sit outside #stage: toggling never re-renders the
+   slide, never touches narration, never moves the position.
+   Defaults: contact open, client/financial closed, FU brief open
+   (its Phase 2 default when shown). */
+var panelOpen = { contact: true, client: false, price: false, pay: false, oblig: false, fu: true };
+try {
+  var _ps = JSON.parse(sessionStorage.getItem('showPanelsV1') || 'null');
+  if (_ps) Object.keys(panelOpen).forEach(function(k){ if (k in _ps) panelOpen[k] = !!_ps[k]; });
+} catch(e){}
+var PANEL_IDS = { contact: 'contactpanel', client: 'clientpanel', price: 'pricepanel', pay: 'paypanel', oblig: 'obligpanel', fu: 'fupanel' };
+function applyPanelState(){
+  Object.keys(PANEL_IDS).forEach(function(k){
+    var p = $(PANEL_IDS[k]); if (p) p.classList.toggle('open', !!panelOpen[k]);
+  });
+  syncPanelArrows();
+}
+function togglePanel(k){
+  panelOpen[k] = !panelOpen[k];
+  try { sessionStorage.setItem('showPanelsV1', JSON.stringify(panelOpen)); } catch(e){}
+  applyPanelState();
+}
+function syncPanelArrows(){
+  var es = (lang === 'es');
+  function arrow(id){ var p = $(id); return (p && p.classList.contains('open')) ? '▾ ' : '▸ '; }
+  var ct = $('contacttoggle'); if (ct) ct.textContent = arrow('contactpanel') + 'Sebastian Short';
+  var pt = $('pricetoggle'); if (pt) pt.textContent = arrow('pricepanel') + (es ? 'Precio' : 'Price');
+  var yt = $('paytoggle'); if (yt) yt.textContent = arrow('paypanel') + (es ? 'Opciones de pago' : 'Payment options');
+  var ot = $('obligtoggle'); if (ot) ot.textContent = arrow('obligpanel') + (es ? 'Compromiso contractual actual' : 'Current obligations');
+  var ft = $('futoggle');
+  if (ft && ft.firstChild) ft.firstChild.nodeValue = arrow('fupanel');
+}
+var _ct = $('contacttoggle'); if (_ct) _ct.addEventListener('click', function(){ togglePanel('contact'); });
+var _pt = $('pricetoggle'); if (_pt) _pt.addEventListener('click', function(){ togglePanel('price'); });
+var _yt = $('paytoggle'); if (_yt) _yt.addEventListener('click', function(){ togglePanel('pay'); });
+var _ot = $('obligtoggle'); if (_ot) _ot.addEventListener('click', function(){ togglePanel('oblig'); });
+var _ft = $('futoggle'); if (_ft) _ft.addEventListener('click', function(){ togglePanel('fu'); });
+
+/* PHASE 2B: the three financial panels. Every figure comes from the
+   selected client's record (the live Supabase row when synced, the
+   snapshot otherwise) through the same client/derived the tokens use,
+   and render() re-renders them on every slide, refresh and rail edit.
+   Unknown renders as an em dash — never zero, never invented.
+   Financing terms are labeled by evidence, the same standard as the
+   FU brief: a lender on the record WITH terms (term + monthly) marks
+   them LENDER-APPROVED; figures without that evidence are ESTIMATED. */
+function finStatus(){
+  var c = client || {};
+  var pm = String(c.paymethod || '').toLowerCase();
+  var lender = (pm === 'ucfs' || pm === 'uga' || pm === 'hfd' || pm === 'esf');
+  var hasTerms = (+c.fmo > 0) || (+c.pmtmo > 0) || (+c.fapr > 0);
+  var approved = lender && (+c.fmo > 0) && (+c.pmtmo > 0);
+  return { pm: pm, lender: lender, hasTerms: hasTerms, approved: approved };
+}
+function providerName(pm){
+  var map = { ucfs: 'UCFS', uga: 'UGA', hfd: 'HFD', esf: 'ESF',
+              inhouse: (lang === 'es' ? 'Interno (Linx)' : 'In-house (Linx)') };
+  return map[pm] || (pm ? pm.toUpperCase() : null);
+}
+function saveN(y){
+  if (!client || !derived || derived.price == null) return null;
+  var price = +derived.price;
+  if (client.dtype === 'DB'){
+    var mf = +client.mf || 0;
+    if (mf <= 0) return null;
+    return Math.round((mfCum(mf, (+client.esc || 8) / 100, y) - price) * 100) / 100;
+  }
+  var t = derived['t' + y];
+  if (t == null && derived.f && derived.f['t' + y])
+    t = parseFloat(String(derived.f['t' + y]).replace(/[$,]/g, ''));
+  if (t == null || isNaN(t)) return null;
+  return Math.round((t - price) * 100) / 100;
+}
+function renderFinPanels(){
+  if (!client) return;
+  var es = (lang === 'es');
+  function row(lab, val, cls){
+    return '<div class="crow"><div class="clab">' + lab + '</div><div>' +
+      (val == null || val === '' ? '—' : (cls ? '<span class="' + cls + '">' + esc(val) + '</span>' : esc(val))) + '</div></div>';
+  }
+  var c = client;
+  var price = (derived && derived.price != null) ? +derived.price : null;
+  /* PRICE / PRECIO — admin per the standing rule ($299 under $10,399
+     total, $399 at or over); service fee = total - admin, the split
+     the case file itself uses (e.g. $3,701 + $299 = $4,000). */
+  var h = '';
+  var admin = (price != null) ? (price < 10399 ? 299 : 399) : null;
+  h += row(es ? 'Servicio' : 'Service fee', price != null ? fmtC(price - admin) : null);
+  h += row(es ? 'Admin' : 'Admin fee', admin != null ? fmtC(admin) : null);
+  h += row('Total', price != null ? fmtC(price) : null);
+  var disc = +c.disc || 0;
+  h += row(es ? 'Descuento' : 'Discount', disc > 0 ? (c.discMode === 'pct' ? disc + '%' : fmtC(disc)) : null);
+  h += row(es ? 'Recargo tarjeta' : 'CC surcharge', price != null ? '3% · ' + fmtC(price * 0.03) : null);
+  [3, 5, 10].forEach(function(y){
+    var s = saveN(y);
+    h += row((es ? 'Ahorro ' : 'Savings ') + y + (es ? ' años' : ' yr'), s != null ? fmtC(s) : null);
+  });
+  var pb = $('pricebody'); if (pb) pb.innerHTML = h;
+  /* PAYMENT OPTIONS / OPCIONES DE PAGO */
+  var st = finStatus();
+  var down = +c.down || 0;
+  var at = agreementType();
+  h = '';
+  h += row(es ? 'Pago completo' : 'Paid in full',
+           (at.t === 'fulldown' && at.certain && price != null) ? fmtC(price) : null);
+  h += row('Down payment', down > 0 ? fmtC(down) : null);
+  var dpTxt = null;
+  if (c.depPlan && c.depPlan.length){
+    var amts = c.depPlan.map(function(e){
+      return +(e && e.amount != null ? e.amount : (e && e.amt != null ? e.amt : e)) || 0;
+    });
+    var sum = amts.reduce(function(a, b){ return a + b; }, 0);
+    var uniform = amts.length > 0 && amts.every(function(a){ return a === amts[0]; });
+    dpTxt = (uniform && amts[0] > 0) ? (amts.length + ' × ' + fmtC(amts[0]))
+                                     : (amts.length + (es ? ' pagos · ' : ' payments · ') + fmtC(sum));
+  }
+  h += row(es ? 'Down en pagos' : 'Down installments', dpTxt);
+  var finBal = (price != null && (+c.fmo > 0 || st.lender) && (price - down) > 0) ? (price - down) : null;
+  h += row(es ? 'Saldo a financiar' : 'Financed balance', finBal != null ? fmtC(finBal) : null);
+  h += row(es ? 'Financiera' : 'Provider', st.pm ? providerName(st.pm) : null);
+  var tcls = st.approved ? 'fappr' : (st.hasTerms ? 'fest' : null);
+  h += row(es ? 'Plazo' : 'Term', +c.fmo > 0 ? (+c.fmo) + (es ? ' meses' : ' months') : null, tcls);
+  h += row(es ? 'Pago mensual' : 'Monthly payment', +c.pmtmo > 0 ? fmtC(+c.pmtmo) : null, tcls);
+  h += row('APR', +c.fapr > 0 ? (+c.fapr) + '%' : null, tcls);
+  var statHtml = null;
+  if (st.approved) statHtml = '<span class="fstat appr">' + (es ? 'APROBADO' : 'APPROVED') + '</span>';
+  else if (st.lender && !st.hasTerms) statHtml = '<span class="fstat est">' + (es ? 'SOLICITUD PENDIENTE' : 'APPLICATION PENDING') + '</span>';
+  else if (st.hasTerms) statHtml = '<span class="fstat est">' + (es ? 'ESTIMADO' : 'ESTIMATED') + '</span>';
+  h += '<div class="crow"><div class="clab">' + (es ? 'Estado' : 'Status') + '</div><div>' + (statHtml || '—') + '</div></div>';
+  h += row(es ? 'Primer pago' : 'First payment', c.pmtdate || null);
+  var yb = $('paybody'); if (yb) yb.innerHTML = h;
+  /* CURRENT OBLIGATIONS / COMPROMISO CONTRACTUAL ACTUAL */
+  h = '';
+  h += row(es ? 'Saldo hipoteca' : 'Mortgage balance', +c.payoff > 0 ? fmtC(+c.payoff) : null);
+  h += row(es ? 'Pago mensual' : 'Monthly payment', +c.mmo > 0 ? fmtC(+c.mmo) : null);
+  h += row(es ? 'Mantenimiento' : 'Maintenance', +c.mf > 0 ? fmtC(+c.mf) + (es ? ' /año' : ' /yr') : null);
+  var mrem = (derived && derived.mrem) ? derived.mrem : null;
+  h += row(es ? 'Plazo restante' : 'Remaining term',
+           mrem ? mrem + (es ? ' meses' : ' months') + ' (~' + (Math.round(mrem * 10 / 12) / 10) + (es ? ' años' : ' yrs') + ')' : null);
+  h += row(es ? 'Tasa interés' : 'Interest rate', +c.apr > 0 ? (+c.apr) + '%' : null);
+  var ob = $('obligbody'); if (ob) ob.innerHTML = h;
+  syncPanelArrows();
+  syncLayoutVars(); /* PHASE 2B LAYOUT: center column follows the menus */
+}
+applyPanelState(); /* PHASE 2B: restore the operator's panel layout at boot */
+/* PHASE 2B LAYOUT: measure the side columns and publish their
+   footprint as --lw / --rw. Called on boot, on every panel toggle,
+   on rail toggle and on resize — the stage padding and the controls
+   offsets consume the variables, so the script area automatically
+   adjusts when menus are expanded or collapsed. */
+function syncLayoutVars(){
+  var lc = $('leftcol'), rl = $('rail');
+  if (lc) document.documentElement.style.setProperty('--lw', (lc.offsetLeft + lc.offsetWidth + 20) + 'px');
+  if (rl) document.documentElement.style.setProperty('--rw', (rl.offsetWidth + 40) + 'px');
+}
+window.addEventListener('resize', syncLayoutVars);
+
+
 
 /* PHASE 2 / SEC.FU: operator-only FU brief, assembled from the selected
    client's record (live Supabase row when synced, snapshot otherwise).
@@ -2096,6 +2301,7 @@ if (!deckFor(lang, dtype, recTypeOverride || (client && client.dtype))){
 }
 syncBadge();
 fetchLive(); /* PHASE 2: live row overrides the snapshot when reachable */
+syncLayoutVars(); /* PHASE 2B LAYOUT: final measurement once the rail is on */
 </script>
 </body>
 </html>
