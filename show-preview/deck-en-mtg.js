@@ -1002,7 +1002,7 @@ window.DECK_TEXT_EN_MTG = {
    "start": 599.94,
    "dur": 16.48,
    "img": 1050,
-   "note": "English monthly template: the payment terms — service fee, $299 admin fee, total, down payment and installments (first installment 30 days after the contract date) — sit in the payment section before the Money-Back Policy (cl. 7, p. 6).",
+   "note": "English monthly template: the payment terms — service fee, $299 admin fee, total, down payment and installments — sit in the payment section before the Money-Back Policy (cl. 7, p. 6). The Financial Installment Agreement (pp. 19–21) carries the Truth-in-Lending terms: APR 19.99%, first payment 30 days after the contract date, no prepayment penalty.",
    "noteFd": "English Full Down: the full payment terms sit in the payment section before the Money-Back Policy (cl. 9, pp. 6–7). Clause 6 (p. 6): refunds are not guaranteed."
   },
   {
@@ -1019,7 +1019,7 @@ window.DECK_TEXT_EN_MTG = {
    "start": 616.42,
    "dur": 10.81,
    "img": 1060,
-   "note": "Money-Back Policy — English monthly cl. 7, p. 6 (VERIFIED): success = achieving ANY ONE of the listed outcomes (canceled / transferred back / removed / returned) = the case is 100% resolved; refund only after all reasonable efforts; a partial result earns a prorated refund.",
+   "note": "Money-Back Policy — English monthly cl. 7, p. 6 (VERIFIED, word-for-word identical to Full Down cl. 9): success = achieving ANY ONE of the listed outcomes (canceled / transferred back / removed / returned) = the case is 100% resolved; refund only after all reasonable efforts; a partial result earns a prorated refund.",
    "noteFd": "Money-Back Policy — English Full Down cl. 9, pp. 6–7 (VERIFIED): success = ANY ONE of canceled / transferred back / removed / returned = '100% resolved'; refund only after all reasonable efforts; partial debt elimination = prorated refund."
   },
   {
@@ -1041,7 +1041,7 @@ window.DECK_TEXT_EN_MTG = {
    "start": 627.23,
    "dur": 19.05,
    "img": 1054,
-   "note": "English monthly: cl. 8 (p. 7) = cancellation provision — timeline and early termination; cl. 9 (pp. 7–8) = alternative settlement (no refund + fee up to $7,000). NOTE: the 200% paragraph was NOT found in the English monthly template at the clause-9 position (full-text confirmation outstanding) — do not cite a 200% clause for English monthly. Case manager: cl. 13, p. 8.",
+   "note": "English monthly: cl. 8 (p. 7) = cancellation provision; cl. 9 (pp. 7–8) = alternative settlement (no refund + fee up to $7,000); cl. 27 (p. 13) = Timeline of the Process; cl. 29 (p. 13) = termination (only ground D — Company unable to cancel — triggers the Money-Back); cl. 30 (p. 13) = cancellation fee of no less than $7,000. DEFINITIVE (full-text search, Dec 21): the English monthly contains NO 200% provision anywhere — do not cite or explain one. Case manager: cl. 13, p. 8.",
    "noteFd": "English Full Down: cl. 10 (p. 7) = timeline (a few months or several years); cl. 11 (p. 8) = direct settlement (no refund + fee up to $7,000) AND the 200% provision (unnumbered paragraph at the end of cl. 11): if the Company issues a refund and later discovers the client was in fact released from the timeshare, the client repays 200% of the refunded amount. Case manager: cl. 15, p. 9. Communication Policy: cl. 23, p. 10."
   },
   {
@@ -1063,7 +1063,7 @@ window.DECK_TEXT_EN_MTG = {
    "start": 646.28,
    "dur": 18.03,
    "img": 1015,
-   "note": "Verified routing (English monthly, 21 pp.): money-back cl. 7 p. 6 · cancellation provision cl. 8 p. 7 · alternative settlement cl. 9 pp. 7–8 · services cl. 10 p. 8 · case manager cl. 13 p. 8 · pp. 1–3: non-disclosure / non-disparagement / recording consent. Clauses after 13 not yet viewed — the Communication Policy clause number is UNVERIFIED.",
+   "note": "Verified routing (English monthly, 21 pp., full text read Dec 21): money-back cl. 7 p. 6 · cancellation provision cl. 8 p. 7 · alternative settlement cl. 9 pp. 7–8 · services cl. 10 p. 8 · case manager cl. 13 p. 8 · Communication Policy cl. 21 p. 10 · client responsibility (10-day response) cl. 22 p. 11 · timeline cl. 27 p. 13 · termination cl. 29 p. 13 · signatures p. 17 · Financial Installment Agreement pp. 19–21.",
    "noteFd": "Verified routing (English Full Down, 19 pp.): complete cancellation cl. 7 p. 6 · money-back cl. 9 pp. 6–7 · timeline cl. 10 p. 7 · settlement + 200% cl. 11 p. 8 · case manager cl. 15 p. 9 · communication policy cl. 23 p. 10 · signatures p. 17."
   },
   {
