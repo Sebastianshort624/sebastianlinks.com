@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentación — Linx Legal</title>
+<!-- HDNATURE_V1 2026-12-16: HD nature backgrounds only, bigger font, mobile sizing -->
+<link rel="preload" as="image" href="img/nature-moraine.jpg">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #fff; overflow: hidden; background: #0d1526; }
+  /* HDNATURE_V1: HD nature only (2560px, sharp, no blur filter).
+     Dark scrim + text-shadow give white type strong contrast. */
+  #bg { position: fixed; inset: 0; z-index: 0; background: #07101f; }
+  .bglayer { position: absolute; inset: 0; background-size: cover; background-position: center;
+    filter: saturate(1.12) contrast(1.05);
+    opacity: 0; transition: opacity 2.4s ease; animation: kenburns 28s ease-in-out infinite alternate; will-change: transform, opacity; }
+  .bglayer.on { opacity: 1; }
+  @keyframes kenburns { from { transform: scale(1.03) translate(0,0); } to { transform: scale(1.12) translate(-1.2%, 1.2%); } }
+  #veil { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      radial-gradient(ellipse at center, rgba(3,9,20,.30) 0%, rgba(3,9,20,.22) 55%, rgba(3,9,20,.44) 100%),
+      linear-gradient(180deg, rgba(3,9,20,.42), rgba(3,9,20,.28) 38%, rgba(3,9,20,.32) 62%, rgba(3,9,20,.52)); }
+  /* ---------- header ---------- */
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px; }
+  header .brand { font-weight: 700; letter-spacing: 2.5px; font-size: 13px; color: #fff; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+  header select { font-family: inherit; font-size: 14px; padding: 5px 8px; border-radius: 8px; border: 1px solid #b9c2d0; background: rgba(255,255,255,.9); max-width: 46vw; }
+  header .spacer { flex: 1; }
+  .langbtn { font-family: inherit; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid #0b3d91; background: rgba(255,255,255,.9); color: #0b3d91; cursor: pointer; }
+  .langbtn.act { background: #0b3d91; color: #fff; }
+  /* ---------- stage ---------- */
+  #stage { position: fixed; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 58px 16px 138px; }
+  /* NO CARD: transparent text column — words sit on the HD nature. */
+  .card { background: transparent; box-shadow: none;
+    max-width: min(1240px, 97vw); width: 100%; max-height: 100%; overflow-y: auto; padding: 16px 28px 10px; text-align: center;
+ } /* HDNATURE_V1: no fade-in — words at full contrast instantly */
+  @keyframes slidein { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .sec { font-size: 16px; font-weight: 700; letter-spacing: 3px; color: #ffd968; text-transform: uppercase; margin-bottom: 6px; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .ref { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 1.5px; margin-bottom: 14px; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+  .txt { font-size: clamp(24px, 3.1vw, 36px); line-height: 1.38; font-weight: 500; color: #FFFF00;
+    text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
+  /* HIGHLIGHT RULE (Sebastian, 2026-11-23): every word of the slide is in the
+     DOM from the moment the slide appears and NEVER changes — the highlight
+     below only restyles (dimmed white → bold fluorescent-green highlight).
+     No words are ever revealed, hidden, added or removed as the highlight
+     moves.
+     HIGHLIGHT GRANULARITY (Sebastian, 2026-11-24 — supersedes the
+     2026-11-23 4-6-word rule): the highlight moves in HALVES of the
+     slide's text (.w spans) — the first half is lit, then the second
+     half: exactly 2 steps per slide. Longer highlights are better.
+     Same styling in MANUAL: the current half stays highlighted while
+     every word remains visible.
+     HIGHLIGHT COLOR (Sebastian, 2026-11-24): FLUORESCENT GREEN — the
+     lit half is #39FF14 text on a translucent rgba(57,255,20,.20)
+     wash, bold, same restyle behavior. */
+  .txt .w { transition: background .3s, color .3s; border-radius: 6px; padding: 0 2px; color: rgba(255,255,0,.55); }
+  .txt .w.cur { color: #39FF14; background: rgba(57,255,20,.20); font-weight: 600; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
+  .txt .w.done { color: rgba(255,255,0,.95); }
+  .qtxt { font-size: clamp(25px, 3.2vw, 38px); line-height: 1.35; font-weight: 600; color: #FFFF00;
+    text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
+  .noans { margin-top: 20px; font-size: clamp(20px, 2.6vw, 30px); color: rgba(255,255,0,.88); font-style: italic; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .perf { margin-top: 6px; font-size: clamp(20px, 2.6vw, 30px); color: #FFFF00; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  body.auto .noans, body.auto .perf { opacity: .62; }
+  .noans.cur, .perf.cur { opacity: 1; background: rgba(57,255,20,.20); color: #39FF14; text-shadow: 0 1px 8px rgba(0,0,0,.65); border-radius: 6px; }
+  .qtxt.cur { background: rgba(57,255,20,.20); color: #39FF14; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); border-radius: 6px; }
+  /* NO HIGHLIGHT FOR ENGLISH (Sebastian, 2026-11-25 — "lets try english
+     without the highlight as you go"): with body.nohl every word sits at
+     full white from the start; the chunk classes still toggle underneath
+     but restyle nothing. Spanish keeps the fluorescent-green highlight. */
+  body.nohl .txt .w, body.nohl .txt .w.cur, body.nohl .txt .w.done { color: #FFFF00; background: none; font-weight: inherit; }
+  body.nohl .qtxt.cur, body.nohl .noans.cur, body.nohl .perf.cur { background: none; color: inherit; }
+  /* ---------- BIG MANUAL CONTROLS (Sebastian, 2026-11-23): clients
+     interject and expound, so the pitch runs MANUAL — a big play/pause
+     flanked by the highlight steppers sits in flow BETWEEN the words
+     and the section drawing, reachable without looking down. Round
+     dark-glass, gold glyphs, NO white card (steppers = DOUBLE-arrow
+     slide jumps — Sebastian,
+     2026-11-24: the big arrow is the double arrow so he jumps to the
+     next screen faster; play = the play/pause toggle). Highlight-half
+     stepping lives on the small ◀/▶ buttons and the keyboard. */
+  #bigctl { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 20px auto 2px; }
+  .bbtn { font-family: inherit; border-radius: 50%; border: 1px solid rgba(255,217,104,.55);
+    background: rgba(4,11,24,.78); color: #ffd968; cursor: pointer; line-height: 1;
+    width: 68px; height: 68px; font-size: 26px;
+    text-shadow: 0 1px 5px rgba(0,0,0,.55); }
+  .bbtn.main { width: 84px; height: 84px; font-size: 34px; background: rgba(11,61,145,.82); color: #fff;
+    border-color: rgba(255,255,255,.5); }
+  .bbtn:active { transform: scale(.94); }
+  .titlecard h1 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.2; color: #fff; margin: 8px 0 10px; text-shadow: 0 2px 18px rgba(0,0,0,.65), 0 1px 4px rgba(0,0,0,.7); }
+  .titlecard .sub { font-size: clamp(18px, 2.4vw, 26px); line-height: 1.35; color: rgba(255,255,255,.92); text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .titlecard .rule { width: 74px; height: 3px; background: #ffd968; margin: 20px auto; border-radius: 2px; }
+  .breakcard .bigsec { font-size: clamp(28px, 4vw, 44px); color: #fff; line-height: 1.25; text-shadow: 0 2px 18px rgba(0,0,0,.65), 0 1px 4px rgba(0,0,0,.7); }
+  /* STOPCARD_V1 (Sebastian, 2026-11-23): post-price silence slide — red octagon stop sign */
+  .stopcard .stopsign { width: clamp(128px, 24vw, 200px); height: clamp(128px, 24vw, 200px); margin: 12px auto 10px;
+    background: #c0272d; clip-path: polygon(29% 0%, 71% 0%, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0% 71%, 0% 29%);
+    display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 10px 26px rgba(0,0,0,.55)); }
+  .stopcard .stopsign span { color: #fff; font-weight: 900; letter-spacing: .14em; font-size: clamp(24px, 4.2vw, 40px);
+    border: 3px solid #fff; border-radius: 8px; padding: 3px 12px 5px; }
+  .stopcard .stopnote { color: #fff; font-size: clamp(18px, 2.4vw, 26px); line-height: 1.4; max-width: 900px; margin: 10px auto 0;
+    text-shadow: 0 2px 14px rgba(0,0,0,.65), 0 1px 4px rgba(0,0,0,.7); }
+  /* ---------- panels — translucent dark glass over the nature (not a page):
+     the numbers float on the background like the words do ---------- */
+  .panel { margin: 22px auto 6px; max-width: 840px; text-align: left; background: rgba(4,11,24,.78); border: 1px solid rgba(255,255,255,.45);
+    border-radius: 14px; padding: 18px 24px; color: #fff;
+    text-shadow: 0 1px 5px rgba(0,0,0,.55); }
+  .panel h3 { text-align: center; font-size: 16px; letter-spacing: 2.5px; color: #ffd968; text-transform: uppercase; margin-bottom: 10px; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: clamp(20px, 2.8vw, 27px); line-height: 1.35; }
+  .panel td { padding: 5px 4px; border-bottom: 1px solid rgba(255,255,255,.22); }
+  .panel td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .panel tr:last-child td { border-bottom: none; }
+  .panel .tot td { border-top: 2px solid #ffd968; font-weight: 700; }
+  .pricepanel { background: rgba(11,61,145,.82); border-color: rgba(255,255,255,.35); color: #fff; text-align: center; }
+  .pricepanel h3 { color: #ffd968; }
+  .pricepanel .amt { font-size: clamp(36px, 5vw, 54px); font-weight: 700; line-height: 1.15; }
+  .pricepanel .lbl { font-size: 15px; letter-spacing: 2.5px; text-transform: uppercase; opacity: .85; }
+  .pricepanel .row2 { display: flex; gap: 12px; margin-top: 12px; }
+  .pricepanel .row2 > div { flex: 1; background: rgba(255,255,255,.1); border-radius: 10px; padding: 10px 6px; }
+  .pricestrip { text-align: center; font-size: clamp(20px, 2.8vw, 27px); line-height: 1.4; }
+  .pricestrip b { color: #ffd968; }
+  /* ---------- side rail (Sebastian, 2026-11-23): the client's key data,
+     always on screen on the RIGHT of the stage, values editable in
+     place — dark glass like the panels, gold labels, NO white card.
+     Under 900px it collapses to a slim toggleable strip. ---------- */
+  body.rail-on #stage { padding-right: 316px; }
+  #rail { position: fixed; top: 60px; right: 14px; bottom: 148px; width: 276px; z-index: 4;
+    background: rgba(4,11,24,.78); border: 1px solid rgba(255,255,255,.35); border-radius: 12px;
+    padding: 14px 16px; color: #fff;
+    text-shadow: 0 1px 5px rgba(0,0,0,.55); overflow-y: auto; }
+  #railtoggle { display: none; }
+  /* Sebastian 2026-11-23 22:41: the numbers in the video's data menu (this
+     rail) are BIG — this is where his font-enlargement order belonged; it was
+     misapplied to the case file earlier tonight and reverted there. */
+  .rname { font-size: 20px; font-weight: 700; line-height: 1.25; }
+  .rresort { font-size: 15px; color: rgba(255,255,255,.85); margin: 2px 0 4px; }
+  .rsec { font-size: 12.5px; font-weight: 700; letter-spacing: 2px; color: #ffd968; text-transform: uppercase;
+    border-top: 1px solid rgba(255,255,255,.22); padding-top: 10px; margin: 8px 0 6px; }
+  .rrow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,.14); }
+  .rlab2 { font-size: 15px; color: #ffd968; letter-spacing: .4px; }
+  .rval { font-size: 18px; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+  .rval.ed { cursor: pointer; border-bottom: 1px dashed rgba(255,217,104,.55); }
+  .rval.ed:hover { color: #ffe45e; }
+  .rval.warn { color: #ff9d7a; }
+  .redit { width: 130px; font-family: inherit; font-size: 18px; font-weight: 700; text-align: right;
+    background: rgba(255,255,255,.92); color: #14213d; border: 1px solid #ffd968; border-radius: 6px; padding: 2px 6px; }
+  .rreset { margin-top: 12px; font-size: 12.5px; color: #ffd968; cursor: pointer; text-align: right; }
+  .rreset:hover { text-decoration: underline; }
+  @media (max-width: 900px){
+    body.rail-on #stage { padding-right: 18px; }
+    #rail { width: 38px; padding: 8px 3px; overflow: visible; }
+    #railbody { display: none; }
+    #railtoggle { display: block; width: 100%; font-family: inherit; font-size: 16px; padding: 6px 0;
+      border-radius: 8px; border: 1px solid rgba(255,217,104,.55); background: rgba(4,11,24,.78); color: #ffd968; cursor: pointer; }
+    #rail.open { width: min(262px, 84vw); padding: 14px 16px; overflow-y: auto; }
+    #rail.open #railbody { display: block; }
+    #rail.open #railtoggle { margin-bottom: 10px; }
+  }
+  /* ---------- controls ---------- */
+  #controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px 16px 14px;
+    background: linear-gradient(180deg, rgba(8,15,30,0), rgba(8,15,30,.55) 30%); }
+  /* ---------- chapter ruler (Sebastian, 2026-11-23): section ticks +
+     labels above the progress bar, positioned by first-slide index like
+     ruler markings (two staggered rows, long names shortened); the
+     ruler + bar are one padded click target — click anywhere to jump
+     to that point of the deck, click a label for its section start -- */
+  #seekzone { cursor: pointer; padding: 14px 0 2px; }
+  /* ruler spacing opened up (Sebastian, 2026-11-23): the two label rows
+     were crunched on top of each other — taller zone, upper row raised,
+     clear air between the rows and between labels and the bar */
+  #ruler { position: relative; height: 66px; }
+  .rtick { position: absolute; bottom: 0; width: 2px; height: 8px; margin-left: -1px; background: rgba(255,217,104,.55); border-radius: 1px; }
+  .rtick.cur { background: #ffe45e; height: 12px; }
+  .rlab { position: absolute; transform: translateX(-50%); font-family: inherit; font-size: 10.5px; font-weight: 700;
+    letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; max-width: 132px; overflow: hidden;
+    text-overflow: ellipsis; padding: 2px 7px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(255,217,104,.4); background: rgba(4,11,24,.78); color: #ffd968; text-shadow: 0 1px 5px rgba(0,0,0,.55); }
+  .rdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; } /* RULERDOTS_20261125 */
+  .rlab.row0 { bottom: 16px; }
+  .rlab.row1 { bottom: 43px; }
+  .rlab.cur { background: rgba(255,217,104,.3); color: #fff; border-color: #ffd968; z-index: 3; }
+  #progwrap { height: 5px; background: rgba(255,255,255,.3); border-radius: 3px; overflow: hidden; margin-bottom: 10px; }
+  #prog { height: 100%; width: 0; background: #ffd968; border-radius: 3px; transition: width .3s; }
+  .ctlrow { display: flex; align-items: center; gap: 10px; }
+  .cbtn { font-family: inherit; font-size: 17px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #0b3d91;
+    background: #fff; color: #0b3d91; cursor: pointer; line-height: 1; }
+  .cbtn.main { background: #0b3d91; color: #fff; }
+  #modebtn { font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 11px 16px; border-radius: 999px;
+    border: 1px solid #b8860b; background: #fff8e1; color: #7a5b00; cursor: pointer; letter-spacing: .6px; }
+  /* narration mute + volume (YouTube-style, show page only) */
+  #mutebtn { font-size: 19px; flex: none; }
+  #volslider { width: 92px; accent-color: #ffd968; cursor: pointer; flex: none; }
+  #counter { font-size: 16px; font-weight: 700; color: #fff; white-space: nowrap; letter-spacing: 1px; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+  #secname { font-size: 16px; color: #ffd968; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+  #toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 9; background: #14213d; color: #fff;
+    padding: 11px 18px; border-radius: 10px; font-size: 14.5px; max-width: 86vw; text-align: center; display: none;
+    box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+  .notice { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.4; color: rgba(255,255,255,.94); text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  /* ---------- objections menu (Sebastian, 2026-11-23): full-screen over
+     the show, SAME visual language — background image + scrim, words on
+     the background, translucent dark-glass rows. NO white card. Opening
+     it never touches show state: slide/chunk/AUTO-MANUAL are preserved
+     and the show resumes exactly where it was. ---------- */
+  #objbtn { font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 11px 16px; border-radius: 999px;
+    border: 1px solid #0b3d91; background: #0b3d91; color: #fff; cursor: pointer; letter-spacing: .6px; white-space: nowrap; }
+  #obj { position: fixed; inset: 0; z-index: 20; display: none; }
+  #obj.open { display: block; }
+  #objbg { position: absolute; inset: 0; background-size: cover; background-position: center;
+    filter: saturate(1.12) contrast(1.05); }
+  #objveil { position: absolute; inset: 0; background:
+      radial-gradient(ellipse at center, rgba(3,9,20,.42) 0%, rgba(3,9,20,.34) 55%, rgba(3,9,20,.56) 100%),
+      linear-gradient(180deg, rgba(3,9,20,.52), rgba(3,9,20,.40) 38%, rgba(3,9,20,.44) 62%, rgba(3,9,20,.64)); }
+  .objwrap { position: relative; z-index: 2; height: 100%; overflow-y: auto; padding: 26px 18px 48px;
+    display: flex; flex-direction: column; align-items: center; }
+  .objnav { width: 100%; max-width: 980px; display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .objnav .sp { flex: 1; }
+  .objpill { font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 9px 15px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.55); background: rgba(4,11,24,.78); color: #fff; cursor: pointer; }
+  .objtitle { width: 100%; max-width: 980px; text-align: center; font-size: 15px; font-weight: 700;
+    letter-spacing: 3px; color: #ffd968; text-transform: uppercase; margin-bottom: 6px; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .objhead { width: 100%; max-width: 980px; text-align: center; font-size: clamp(32px, 5vw, 48px); font-weight: 700;
+    line-height: 1.25; color: #fff; margin-bottom: 22px; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
+  .objlist { width: 100%; max-width: 980px; display: flex; flex-direction: column; gap: 12px; }
+  .objitem { font-family: inherit; width: 100%; text-align: left; background: rgba(4,11,24,.78);
+    border: 1px solid rgba(255,255,255,.35); border-radius: 12px; padding: 16px 20px; color: #fff;
+    font-size: clamp(22px, 3.2vw, 30px); line-height: 1.35; cursor: pointer; text-shadow: 0 1px 5px rgba(0,0,0,.55); }
+  .objitem:hover, .objitem:active { border-color: #ffd968; }
+  .objitem .cnt { float: right; color: #ffd968; font-weight: 700; }
+  .objq { width: 100%; max-width: 1040px; text-align: center; font-size: clamp(28px, 4.2vw, 40px); font-weight: 700;
+    color: #ffd968; line-height: 1.35; margin-bottom: 18px; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .objreb { width: 100%; max-width: 1040px; text-align: center; font-size: clamp(26px, 3.8vw, 36px);
+    line-height: 1.55; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
+  /* ---------- DocuSign legend view (DOCUSIGN_LEGEND_V1, Sebastian, 2026-11-25) */
+  .doctable { width: 100%; max-width: 980px; border-collapse: collapse; }
+  .doctable th, .doctable td { border: 1px solid rgba(255,255,255,.35); padding: 9px 11px; vertical-align: top; font-size: 16px; line-height: 1.4; text-align: left; color: #eef2ff; }
+  .doctable th { background: rgba(11,61,145,.85); color: #fff; font-size: 12.5px; letter-spacing: .04em; }
+  .doctable .dlw { font-weight: 700; white-space: nowrap; color: #ffd968; }
+  .docnote { width: 100%; max-width: 980px; font-size: 13px; color: #c9d4ee; margin: 4px 0 10px; text-align: left; }
+  /* ---------- reputation view (Sebastian, 2026-11-25): two groups —
+     ONLINE REPUTATION (the videos, each opens in a new window) and the
+     verbatim reputation SCRIPT passages. Same dark glass, no white card. */
+  .repsec { width: 100%; max-width: 980px; text-align: center; font-size: 12.5px; font-weight: 700;
+    letter-spacing: 3px; color: #ffd968; text-transform: uppercase; margin: 20px 0 12px;
+    text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .repsec:first-of-type { margin-top: 2px; }
+  a.objitem { display: block; text-decoration: none; box-sizing: border-box; }
+  .reptext { width: 100%; max-width: 980px; box-sizing: border-box; text-align: left;
+    background: rgba(4,11,24,.78); border: 1px solid rgba(255,255,255,.35); border-radius: 12px;
+    padding: 16px 20px; color: #fff; font-size: clamp(20px, 3vw, 26px); line-height: 1.45; text-shadow: 0 1px 5px rgba(0,0,0,.55); }
+  .reptext .rept { display: block; color: #ffd968; font-weight: 700; font-size: 13px;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+
+  /* HDNATURE_V1 mobile: separate portrait sizing — type fills the screen,
+     controls stay reachable, nothing clips horizontally. */
+  @media (max-width: 700px){
+    header { padding: 8px 8px; gap: 6px; }
+    header .brand { display: none; }
+    header select { font-size: 13px; max-width: 34vw; padding: 5px 4px; }
+    .langbtn { font-size: 12px; padding: 6px 7px; }
+    #stage { padding: 52px 6px 182px; }
+    #rail { height: 48px; bottom: auto; }
+    #rail.open { height: auto; max-height: 72vh; }
+    body.rail-on #stage { padding-right: 42px; }
+    .card { max-width: 100%; padding: 8px 8px 4px; }
+    .sec { font-size: 13px; letter-spacing: 2px; margin-bottom: 4px; }
+    .ref { font-size: 12.5px; margin-bottom: 10px; }
+    .txt { font-size: clamp(21px, 6vw, 28px); line-height: 1.32; }
+    .qtxt { font-size: clamp(22px, 6.2vw, 30px); line-height: 1.32; }
+    .noans, .perf { font-size: clamp(24px, 6.8vw, 32px); line-height: 1.3; margin-top: 14px; }
+    .titlecard h1 { font-size: clamp(38px, 11vw, 52px); }
+    .titlecard .sub { font-size: clamp(20px, 6vw, 26px); }
+    .breakcard .bigsec { font-size: clamp(34px, 10vw, 48px); }
+    .stopcard .stopnote { font-size: clamp(20px, 6vw, 26px); }
+    .notice { font-size: clamp(24px, 7vw, 32px); }
+    #bigctl { gap: 14px; margin-top: 16px; }
+    .bbtn { width: 60px; height: 60px; font-size: 24px; }
+    .bbtn.main { width: 74px; height: 74px; font-size: 30px; }
+    .panel { margin-top: 16px; padding: 14px 14px; }
+    .panel table { font-size: clamp(18px, 5.2vw, 23px); }
+    .panel h3 { font-size: 14px; }
+    .pricepanel .amt { font-size: clamp(40px, 12vw, 56px); }
+    .pricestrip { font-size: clamp(18px, 5.2vw, 23px); }
+    #controls { padding: 6px 8px 10px; }
+    #ruler { height: 46px; }
+    .rlab { font-size: 9px; max-width: 86px; padding: 2px 5px; }
+    .rlab.row0 { bottom: 12px; } .rlab.row1 { bottom: 30px; }
+    .ctlrow { gap: 6px; flex-wrap: wrap; }
+    .cbtn { width: 42px; height: 42px; font-size: 16px; }
+    #modebtn, #objbtn { font-size: 12px; padding: 10px 10px; }
+    #volslider { width: 52px; }
+    #counter { font-size: 13px; }
+    #secname { display: none; } /* section title is on the card; counter stays */
+    .objwrap { padding: 16px 10px 36px; }
+    .objhead { font-size: clamp(28px, 8vw, 36px); }
+    .objitem { font-size: clamp(20px, 5.8vw, 25px); padding: 14px 16px; }
+    .objq { font-size: clamp(24px, 7vw, 32px); }
+    .objreb { font-size: clamp(22px, 6.4vw, 29px); line-height: 1.4; }
+    .reptext { font-size: clamp(18px, 5.4vw, 23px); padding: 14px 16px; }
+    .doctable th, .doctable td { font-size: 14px; padding: 7px 8px; }
+  }
+  @media (max-height: 520px) and (orientation: landscape){
+    #stage { padding: 48px 12px 104px; }
+    .txt { font-size: clamp(20px, 3.4vw, 28px); line-height: 1.3; }
+    .qtxt { font-size: clamp(21px, 3.6vw, 29px); }
+    .titlecard h1 { font-size: clamp(32px, 5.5vw, 48px); }
+    .bbtn { width: 52px; height: 52px; } .bbtn.main { width: 62px; height: 62px; }
+    #ruler { height: 40px; }
+  }
+
+  /* ===== MASTER REVISION 2026-12-21: left column (contact + client) ===== */
+  #leftcol { position: fixed; left: 10px; top: 64px; z-index: 40; width: 218px;
+    display: flex; flex-direction: column; gap: 8px; font-family: inherit; }
+  .opanel { background: rgba(10,14,20,.82); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 10px; padding: 9px 11px; color: #f2f5f8; backdrop-filter: blur(3px); }
+  .opanel .cpname { font-weight: 800; font-size: 15px; letter-spacing: .02em; margin-bottom: 5px; }
+  .cprow { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+  .cplab { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; opacity: .65; width: 52px; flex: none; }
+  .cpval { background: none; border: none; color: #fff; font: inherit; font-size: 12.5px;
+    text-align: left; cursor: pointer; padding: 1px 2px; border-radius: 4px; word-break: break-all; }
+  .cpval:hover { background: rgba(255,255,255,.14); }
+  .cplink { display: inline-block; margin-top: 5px; color: #8ecbff; font-size: 12.5px; text-decoration: none; }
+  .cplink:hover { text-decoration: underline; }
+  #clienttoggle { background: none; border: none; color: #fff; font: inherit; font-size: 12.5px;
+    font-weight: 700; cursor: pointer; padding: 0; }
+  #clientpanelbody { display: none; margin-top: 6px; font-size: 12.5px; line-height: 1.5; }
+  #clientpanel.open #clientpanelbody { display: block; }
+  #clientpanelbody .crow { display: flex; gap: 6px; }
+  #clientpanelbody .clab { opacity: .65; width: 62px; flex: none; font-size: 10.5px;
+    text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; }
+  .amortbtn { display: block; width: 100%; margin: 6px 0 0; padding: 7px 8px; cursor: pointer;
+    background: rgba(66,133,244,.25); color: #fff; border: 1px solid rgba(142,203,255,.5);
+    border-radius: 7px; font: inherit; font-size: 12px; font-weight: 700; text-align: left; }
+  .amortbtn:hover { background: rgba(66,133,244,.45); }
+  .amortbtn[disabled] { opacity: .4; cursor: default; }
+  .rval.ovr { color: #ffd54a; }
+  @media (max-width: 900px){ #leftcol { width: 168px; } .cpval { font-size: 11px; } }
+
+  /* ===== PHASE 2 (2026-12-21): opnote / sync badge / FU brief ===== */
+  .opnote { margin-top: 14px; padding: 9px 12px; border-left: 4px solid #ffb300;
+    background: rgba(255,179,0,.13); color: #ffe9a8; font-size: 15px;
+    line-height: 1.45; border-radius: 0 8px 8px 0; text-align: left; }
+  #syncbadge { font-size: 11px; font-weight: 800; letter-spacing: .04em;
+    padding: 3px 8px; border-radius: 20px; margin-left: 6px; white-space: nowrap; }
+  #syncbadge.live { background: rgba(52,199,89,.25); color: #7deea0;
+    border: 1px solid rgba(52,199,89,.6); }
+  #syncbadge.snap { background: rgba(255,179,0,.18); color: #ffd54a;
+    border: 1px solid rgba(255,179,0,.55); }
+  #fupanel .frow { display: flex; gap: 6px; margin: 3px 0; font-size: 12.5px; line-height: 1.45; }
+  #fupanel .flab { opacity: .65; width: 74px; flex: none; font-size: 10.5px;
+    text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; }
+  #fupanel .fsrc { opacity: .55; font-size: 10.5px; }
+  #fupanel .fpend { color: #ffd54a; }
+  #fupanel .fbranch { color: #8ecbff; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="bg"><div class="bglayer" id="bg1"></div><div class="bglayer on" id="bg2" style="background-image:url('img/nature-moraine.jpg')"></div></div>
+<div id="veil"></div>
+
+<header>
+  <div class="brand">Linx Legal</div>
+  <select id="clientsel" title="Cliente"></select>
+  <div class="spacer"></div>
+  <button class="langbtn act" id="btnEs">Esp</button>
+  <button class="langbtn" id="btnEn">Eng</button>
+  <button class="langbtn act" id="btnMtg">MTG</button>
+  <button class="langbtn" id="btnDb">DB</button>
+  <button class="langbtn" id="btnFu">FU</button>
+  <button class="langbtn" id="btnRefresh" title="Actualizar datos del caso / Refresh case data">↻</button><span id="syncbadge" class="snap">● COPIA / SNAPSHOT</span>
+</header>
+
+
+<div id="leftcol">
+  <div class="opanel" id="contactpanel">
+    <div class="cpname">Sebastian Short</div>
+    <div class="cprow"><span class="cplab">Direct</span><button class="cpval" data-copy="689-326-8754 ext. 4111">689-326-8754 ext. 4111</button></div>
+    <div class="cprow"><span class="cplab">Direct 2</span><button class="cpval" data-copy="786-202-0010">786-202-0010</button></div>
+    <div class="cprow"><span class="cplab">Toll-free</span><button class="cpval" data-copy="1-800-604-3989">1-800-604-3989</button></div>
+    <div class="cprow"><span class="cplab">Email</span><button class="cpval" data-copy="sebastian.short@linxlegal.com">sebastian.short@linxlegal.com</button></div>
+    <a class="cplink" href="https://investiganos.com/" target="_blank" rel="noopener">investiganos.com ↗</a>
+  </div>
+  <div class="opanel" id="clientpanel">
+    <button id="clienttoggle">▸ Cliente / Client</button>
+    <div id="clientpanelbody"></div>
+  </div>
+  <div class="opanel" id="fupanel" style="display:none">
+    <div class="cpname" id="futitle">FU BRIEF</div>
+    <div id="fubody"></div>
+  </div>
+</div>
+<div id="stage"></div>
+<div id="rail"><button id="railtoggle" title="Datos / Data">☰</button><div id="railbody"></div></div>
+<div id="toast"></div>
+<div id="obj"><div id="objbg"></div><div id="objveil"></div><div class="objwrap" id="objwrap"></div></div>
+
+<div id="controls">
+  <div id="seekzone"><div id="ruler"></div><div id="progwrap"><div id="prog"></div></div></div>
+  <div class="ctlrow">
+    <button class="cbtn" id="prevchunk" title="Resaltado anterior">◀</button>
+    <button class="cbtn main" id="play" title="Pausar / continuar">⏸</button>
+    <button class="cbtn" id="nextchunk" title="Resaltado siguiente">▶</button>
+    <button id="modebtn">AUTOSCROLL: ON</button>
+    <button id="objbtn">🛡️ Objeciones</button>
+    <button class="cbtn" id="mutebtn" title="Voz: silenciar / activar — Voice: mute / unmute">🔊</button>
+    <input type="range" id="volslider" min="0" max="100" step="1" value="100" title="Volumen de la voz / Narration volume">
+    <audio id="narr" preload="auto"></audio>
+    <div id="counter"></div>
+    <div class="spacer" style="flex:1"></div>
+    <div id="secname"></div>
+  </div>
+</div>
+
+<script src="clients.js"></script>
+<script src="deck-es-mtg.js"></script>
+<script src="deck-es-mtg-1p.js"></script>
+<script src="deck-en-mtg.js"></script>
+<script src="deck-es-db.js"></script>
+<script src="deck-en-db.js"></script>
+<script src="deck-en-fu.js"></script>
+<script src="deck-en-fudb.js"></script>
+<script src="deck-es-db-1p.js"></script>
+<script src="deck-en-mtg-1p.js"></script>
+<script src="deck-en-db-1p.js"></script>
+<script src="deck-es-fu.js"></script>
+<script src="objections-es.js"></script>
+<script src="objections-en.js"></script>
+<script>
+'use strict';
+/* ================= MATH PORT — copied from the case file's locked TRUE COST
+   model (script/index.html): mfTot escalation series, AMORTFIRST months
+   remaining, win() ladder, 47% price suggestion. ================= */
+/* MATH-PORT-START */
+function mfTot(mf, r, n){
+  if (n <= 0) return 0;
+  var s = 0, full = Math.floor(n);
+  for (var k = 0; k < full; k++) s += Math.round(mf * Math.pow(1 + r, k) * 100) / 100;
+  var frac = n - full;
+  if (frac > 0) s += mf * Math.pow(1 + r, full) * frac;
+  return Math.round(s * 100) / 100;
+}
+/* Exact geometric sum of the escalating annual maintenance over n years:
+   mf × Σ_{y=0}^{n-1} (1+r)^y, rounded once at the end — the convention
+   behind the case file's verified maintenance figures (Balderas 3-yr MF
+   part $6,362.94). mfTot above stays as-is for the combined ladder. */
+function mfCum(mf, r, n){
+  if (n <= 0 || mf <= 0) return 0;
+  if (r === 0) return Math.round(mf * n * 100) / 100;
+  return Math.round(mf * (Math.pow(1 + r, n) - 1) / r * 100) / 100;
+}
+function fmtC(v){ return '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+function fmtD(v){ return '$' + Math.round(v).toLocaleString('en-US'); }
+function deriveClient(c){
+  if (!c || c.dtype !== 'MTG') return null;
+  var mmo = +c.mmo || 0, mf = +c.mf || 0, payoff = +c.payoff || 0,
+      apr = +c.apr || 0, term = +c.term || 120, esc = (+c.esc || 8) / 100,
+      fee = +c.fee || 0;
+  if (mmo <= 0 || payoff <= 0 || apr <= 0) return null;
+  var r = apr / 100 / 12;
+  if (mmo <= payoff * r) return null;
+  var mrem = Math.ceil(-Math.log(1 - payoff * r / mmo) / Math.log(1 + r));
+  function win(y){ return Math.round((mmo * Math.min(y * 12, mrem) + mfTot(mf, esc, y)) * 100) / 100; }
+  var t1 = win(1), t3 = win(3), t5 = win(5), t10 = win(10), t20 = win(20);
+  var loan = mmo * (1 - Math.pow(1 + r, -term)) / r;
+  var sched = mmo * term;
+  var intpct = (sched - loan) / loan * 100;
+  var price;
+  if (fee > 0) price = fee;
+  else { var s47 = Math.max(payoff * 0.47, 3500); price = s47 + (s47 < 10000 ? 299 : 399); }
+  var mfmo = Math.floor(mf / 12);
+  var mf3 = mfCum(mf, esc, 3), mf5 = mfCum(mf, esc, 5), mf10 = mfCum(mf, esc, 10), mf20 = mfCum(mf, esc, 20),
+      mf30 = mfCum(mf, esc, 30), mf40 = mfCum(mf, esc, 40);
+  var mfy10 = Math.round(mf * Math.pow(1 + esc, 9) * 100) / 100;
+  return { mrem: mrem, t1: t1, t3: t3, t5: t5, t10: t10, t20: t20,
+    loan: Math.round(loan * 100) / 100, sched: Math.round(sched * 100) / 100,
+    intpct: Math.round(intpct * 10) / 10, price: Math.round(price * 100) / 100,
+    save20: Math.round((t20 - price) * 100) / 100, save10: Math.round((t10 - price) * 100) / 100, mfmo: mfmo,
+    mf3: mf3, mf5: mf5, mf10: mf10, mf20: mf20, mf30: mf30, mf40: mf40, mfy10: mfy10,
+    totmo: Math.round((mmo + mfmo) * 100) / 100, totyr: Math.round((mmo * 12 + mf) * 100) / 100,
+    f: { payoff: fmtC(payoff), mmo: fmtC(mmo), mfyr: fmtC(mf), mfmo: fmtD(mfmo),
+         mf3: fmtC(mf3), mf5: fmtC(mf5), mf10: fmtC(mf10), mf20: fmtC(mf20), mf30: fmtC(mf30), mf40: fmtC(mf40), mfy10: fmtC(mfy10),
+         totmo: fmtC(mmo + mfmo), totyr: fmtC(mmo * 12 + mf), t1: fmtC(t1), t3: fmtC(t3), t5: fmtC(t5),
+         t10: fmtC(t10), t20: fmtC(t20), loan: fmtC(loan), sched: fmtC(sched),
+         price: fmtD(price), save20: fmtC(t20 - price), save10: fmtC(t10 - price) } };
+}
+/* MATH-PORT-END */
+
+/* DEED-BACK derivation (Sebastian, 2026-11-23): no mortgage math — the
+   price is the settled fee when one exists, else the lista (sheetFee)
+   + $299 admin + $200 pad. The price panel's 20-year "cost of staying"
+   is the maintenance-only cumulative, so its stay/savings rows stay
+   meaningful on the DB decks. {{LISTA}} = the record's sheetFee. */
+function deriveDb(c){
+  if (!c || c.dtype !== 'DB') return null;
+  var mf = +c.mf || 0, esc = (+c.esc || 8) / 100;
+  var lista = +c.sheetFee || 0, fee = +c.fee || 0;
+  var price = fee > 0 ? fee : (lista > 0 ? lista + 299 + 200 : 0);
+  if (mf <= 0 && price <= 0) return null;
+  var mfmo = Math.floor(mf / 12);
+  var mf20 = mfCum(mf, esc, 20);
+  var save20 = Math.round((mf20 - price) * 100) / 100;
+  var save10 = Math.round((mfCum(mf, esc, 10) - price) * 100) / 100;
+  var miss = '________'; /* MASTER REVISION 2026-12-21: missing renders as a blank, never as $X and never as zero */
+  return { price: price > 0 ? Math.round(price * 100) / 100 : null,
+    save20: save20, save10: save10, lista: lista,
+    f: { lista: fmtC(lista), price: price > 0 ? fmtD(price) : miss,
+         save20: price > 0 ? fmtC(save20) : miss, save10: price > 0 ? fmtC(save10) : miss, t1: fmtC(mfCum(mf, esc, 1)), t20: fmtC(mf20),
+         mfyr: fmtC(mf), mfmo: fmtD(mfmo),
+         mf3: fmtC(mfCum(mf, esc, 3)), mf5: fmtC(mfCum(mf, esc, 5)), mf10: fmtC(mfCum(mf, esc, 10)),
+         mf20: fmtC(mf20), mf30: fmtC(mfCum(mf, esc, 30)),
+         mf40: fmtC(mfCum(mf, esc, 40)),
+         mfy10: fmtC(Math.round(mf * Math.pow(1 + esc, 9) * 100) / 100),
+         totmo: fmtC(mfmo), totyr: fmtC(mf) } };
+}
+
+/* Maintenance-only figures for clients whose clients.js record carries a
+   PRECOMPUTED derived block (those blocks predate MF5/MF10/MF20/MF30/MF40/MFY10):
+   merge the values into derived.f from the record's own mf/esc so the
+   tokens always resolve — a raw {{MF5}} must never reach the screen. */
+function mfFigures(c){
+  if (!c) return null;
+  var mf = +c.mf || 0, esc = (+c.esc || 8) / 100;
+  if (mf <= 0) return null;
+  return { mf3: fmtC(mfCum(mf, esc, 3)), mf5: fmtC(mfCum(mf, esc, 5)), mf10: fmtC(mfCum(mf, esc, 10)),
+           mf20: fmtC(mfCum(mf, esc, 20)), mf30: fmtC(mfCum(mf, esc, 30)),
+           mf40: fmtC(mfCum(mf, esc, 40)),
+           mfy10: fmtC(Math.round(mf * Math.pow(1 + esc, 9) * 100) / 100) };
+}
+function ensureMf(){
+  if (!derived || !client) return;
+  var figs = mfFigures(client);
+  if (!figs) return;
+  if (!derived.f) derived.f = {};
+  for (var k in figs) if (derived.f[k] == null) derived.f[k] = figs[k];
+  ensureNewFigs();
+}
+/* Stored derived blocks also predate the {{T1}} ladder figure (and
+   {{LISTA}} on deed-back blocks): merge them from a fresh derivation
+   when missing, same pattern as the MF figures above — a raw {{T1}}
+   must never reach the screen. */
+function ensureNewFigs(){
+  if (!derived || !client || !derived.f) return;
+  if (derived.f.t1 != null && derived.f.lista != null) return;
+  var d = deriveClient(client) || deriveDb(client);
+  if (!d || !d.f) return;
+  if (derived.f.t1 == null && d.f.t1 != null){ derived.f.t1 = d.f.t1; if (derived.t1 == null && d.t1 != null) derived.t1 = d.t1; }
+  if (derived.f.lista == null && d.f.lista != null) derived.f.lista = d.f.lista;
+}
+
+/* ================= engine ================= */
+var $ = function(id){ return document.getElementById(id); };
+var params = new URLSearchParams(location.search);
+var CLIENTS = window.DECK_CLIENTS || {};
+var DECKS = { es: { MTG: window.DECK_TEXT_ES_MTG || null, DB: window.DECK_TEXT_ES_DB || null, MTG1P: window.DECK_TEXT_ES_MTG_1P || null,
+                    DB1P: window.DECK_TEXT_ES_DB_1P || null, FU: window.DECK_TEXT_ES_FU || null },
+              en: { MTG: window.DECK_TEXT_EN_MTG || null, DB: window.DECK_TEXT_EN_DB || null,
+                    MTG1P: window.DECK_TEXT_EN_MTG_1P || null, DB1P: window.DECK_TEXT_EN_DB_1P || null,
+                    FU: window.DECK_TEXT_EN_FU || null, FUDB: window.DECK_TEXT_EN_FUDB || null } };
+var lang = (params.get('lang') === 'en' && DECKS.en.MTG) ? 'en' : 'es';
+var typeParam = (params.get('type') || '').toLowerCase();
+var owners1 = params.get('owners') === '1'; /* OWNERS1_V1 (Sebastian, 2026-12-19): one-owner script variant */
+var dtype = typeParam === 'db' ? 'DB' : (typeParam === 'mtg' ? 'MTG' : (typeParam === 'fu' ? 'FU' : null)); /* null = follow the record, decided at boot */
+var baseParam = (params.get('base') || '').toLowerCase();
+var recTypeOverride = baseParam === 'db' ? 'DB' : (baseParam === 'mtg' ? 'MTG' : null); /* DTYPEBTN_V1: case-file show buttons pass the type Sebastian just set in the file; it wins over the saved record for deck choice */
+/* deck resolution: FU exists only in English, and it respects the
+   open record's deal type (Sebastian, 2026-11-23): an English FU show
+   on a deed-back record serves deck-en-fudb.js (DECK_TEXT_EN_FUDB), on
+   a mortgage record deck-en-fu.js (DECK_TEXT_EN_FU). FU in Spanish
+   (no ES FU deck yet) — and FU before the EN file lands — falls back
+   to the current language's MTG deck; the FU option stays visible and
+   selected either way. */
+function deckFor(l, t, recType){
+  if (owners1 && t === 'MTG' && DECKS[l].MTG1P) return DECKS[l].MTG1P; /* OWNERS1_V1 generalized 2026-12-21: 1-owner decks in both languages */
+  if (owners1 && t === 'DB' && DECKS[l].DB1P) return DECKS[l].DB1P;
+  if (t === 'FU'){
+    if (l === 'en'){
+      if (recType === 'DB' && DECKS.en.FUDB) return DECKS.en.FUDB;
+      if (recType !== 'DB' && DECKS.en.FU) return DECKS.en.FU;
+    }
+    if (l === 'es' && DECKS.es.FU) return DECKS.es.FU; /* ES FU deck (master revision) */
+    return DECKS[l].MTG;
+  }
+  return DECKS[l][t] || DECKS[l].MTG;
+}
+var DECK = null; /* set by loadDeck() once the record (and so the type) is known */
+var clientId = params.get('c') || 'c-balderas-1122';
+if (!CLIENTS[clientId]) clientId = Object.keys(CLIENTS)[0];
+var client = null, derived = null, slides = [], idx = 0;
+var auto = true, playing = true, elapsed = 0, lastTick = null, rafId = null;
+var SPEED = 0.85;
+var held = false; /* numbers-hold state: a panel slide is frozen on screen until Sebastian advances */ /* pace (Sebastian, 2026-11-23: 'a tiny bit slower' — 0.85 = ~18% more reading time per slide) */
+var chunkIdx = 0; /* current highlight half on this slide (0 = first half, 1 = second half) */
+
+/* UI + panel labels per language (deck text itself lives in the data files) */
+var L = {
+  es: { pres: 'Presentación', prepFor: 'Preparada para ', titleSub: 'La cancelación completa y legítima de su tiempo compartido',
+        cont: 'Continuamos', qref: 'PREGUNTA · ', caDef: 'nuestro analista de casos', resortDef: 'su resort',
+        confirmT: 'Sus números — confirmados', pyr: 'Año de compra', payoff: 'Saldo (payoff)', mmo: 'Cuota de hipoteca/mes',
+        mf: 'Mantenimiento/mes · /año', total: 'Total/mes · /año', perMo: ' / mes', perYr: ' / año',
+        buT: 'Su costo verdadero — desde hoy', yrs: ['3 años', '5 años', '10 años', '20 años'],
+        qnT: 'El costo real de este contrato', qnMo: 'Cuota mensual', qnTot: 'Total que terminan pagando',
+        qnLoan: 'Monto original del préstamo', qnRate: 'Tasa de interés del contrato', qnInt: 'Interés total que terminan pagando',
+        inv: 'Inversión total', save: 'Ahorro a 20 años', stay: 'Costo de quedarse · 20 años',
+        rInv: 'Inversión total', rDown: 'Pago inicial', rFin: 'Cantidad financiada',
+        rReset: '↺ Restaurar', rEdit: 'Clic para corregir',
+        noteInv: 'Inversión total: ', noteSave: ' · Ahorro a 20 años: ',
+        ladT: 'Costo de quedarse', ladYrs: ['1 año', '3 años', '5 años', '10 años', '20 años'],
+        rfT: 'REEMBOLSO MÁXIMO POSIBLE', rfPaid: 'Reembolso máximo posible', rfStay: 'El costo verdadero de quedarse',
+        ptT: 'TOTAL PAGADO', ptTot: 'Total pagado', ptMo: 'Pagos de la hipoteca', ptMf: 'Mantenimiento pagado' },
+  en: { pres: 'Presentation', prepFor: 'Prepared for ', titleSub: 'The complete and legitimate cancellation of your timeshare',
+        cont: 'Continuing', qref: 'QUESTION · ', caDef: 'our case analyst', resortDef: 'your resort',
+        confirmT: 'Your numbers — confirmed', pyr: 'Purchase year', payoff: 'Payoff', mmo: 'Mortgage payment/mo',
+        mf: 'Maintenance/mo · /yr', total: 'Total/mo · /yr', perMo: ' / mo', perYr: ' / yr',
+        buT: 'Your true cost — from today', yrs: ['3 years', '5 years', '10 years', '20 years'],
+        qnT: 'The real cost of this contract', qnMo: 'Monthly payment', qnTot: 'Total you end up paying',
+        qnLoan: 'Original loan amount', qnRate: 'Contract interest rate', qnInt: 'Total interest you end up paying',
+        inv: 'TOTAL INVESTMENT', save: 'TOTAL SAVINGS', stay: 'Cost of staying · 20 years',
+        rInv: 'Total investment', rDown: 'Down payment', rFin: 'Amount financed',
+        rReset: '↺ Reset', rEdit: 'Click to correct',
+        noteInv: 'Total investment: ', noteSave: ' · Total savings: ',
+        ladT: 'Cost of staying', ladYrs: ['1 year', '3 years', '5 years', '10 years', '20 years'],
+        rfT: 'MAXIMUM POSSIBLE REFUND', rfPaid: 'Maximum possible refund', rfStay: 'The true cost of staying',
+        ptT: 'TOTAL PAID', ptTot: 'Total paid', ptMo: 'Mortgage payments', ptMf: 'Maintenance paid' }
+};
+function tokens(){
+  var d = derived, f = d ? d.f : null;
+  var miss = '________'; /* MASTER REVISION 2026-12-21 (sec. 23): a missing figure renders as a blank — never $X, never zero */
+  var names = client.firstNames || client.name;
+  if (lang === 'en' && names) names = names.replace(/ y /g, ' and ');
+  return {
+    '{{NAMES}}': names,
+    '{{RESORT}}': resortName(),
+    '{{CAD}}': (function(){ var c = client.cad || (/westgate/i.test(client.resort || '') ? 'day' : ''); var mm = lang === 'es' ? {day: 'al día', week: 'a la semana', month: 'al mes'} : {day: 'a day', week: 'a week', month: 'a month'}; return mm[c] || ''; })(), /* half-dozen cadence — client/resort-specific (Sebastian, 2026-11-23): Westgate = a day; record cad field wins; unknown = no rate shown, never guessed */
+    '{{CA}}': client.caFirst || L[lang].caDef,
+    '{{PYR}}': client.pyr || '—',
+    '{{TERM}}': client.term || 120,
+    '{{PAYOFF}}': f ? f.payoff : miss, '{{MMO}}': f ? f.mmo : miss,
+    '{{MFYR}}': f ? f.mfyr : miss, '{{MFMO}}': f ? f.mfmo : miss,
+    '{{MF3}}': f && f.mf3 ? f.mf3 : miss,
+    '{{MF5}}': f && f.mf5 ? f.mf5 : miss, '{{MF10}}': f && f.mf10 ? f.mf10 : miss,
+    '{{MF20}}': f && f.mf20 ? f.mf20 : miss, '{{MF30}}': f && f.mf30 ? f.mf30 : miss,
+    '{{MF40}}': f && f.mf40 ? f.mf40 : miss,
+    '{{MFY10}}': f && f.mfy10 ? f.mfy10 : miss,
+    '{{TOTMO}}': f ? f.totmo : miss, '{{TOTYR}}': f ? f.totyr : miss,
+    '{{T1}}': f ? f.t1 : miss,
+    '{{T3}}': f ? f.t3 : miss, '{{T5}}': f ? f.t5 : miss,
+    '{{T10}}': f ? f.t10 : miss, '{{T20}}': f ? f.t20 : miss,
+    '{{LOAN}}': f ? f.loan : miss, '{{SCHED}}': f ? f.sched : miss,
+    '{{INTPCT}}': d ? Math.floor(d.intpct) : '100',
+    '{{PRICE}}': f ? f.price : miss, '{{SAVE20}}': f ? f.save20 : miss,
+    '{{CASH}}': cpnVal(), '{{CPN}}': cpnVal(), /* MASTER REVISION 2026-12-21 (sec. 5D): cost per night is COMPUTED from the record's annual cost and its actual nights entitlement — blank only when the entitlement is not on the record, never an assumed 7 nights */
+    '{{MREM}}': d && d.mrem ? d.mrem + (lang === 'es' ? ' meses' : ' months') : miss, /* remaining term from the amortization, never the original term */
+    '{{SAVE10}}': f && f.save10 ? f.save10 : miss,
+    '{{PAYAMT}}': payAmt(),
+    '{{FUFECHA}}': fuParam('fu_fecha'), '{{FUCOMP}}': fuParam('fu_comp'), '{{FUOBJ}}': fuParam('fu_obj'),
+    '{{FUMONTO}}': fuParam('fu_monto'), '{{FUPLAZO}}': fuParam('fu_plazo'), '{{FUPRECIO}}': fuParam('fu_precio'),
+    '{{FUPMT}}': fuParam('fu_pmt'), '{{FUTERM}}': fuParam('fu_term'), '{{FUDOWN}}': fuParam('fu_down'),
+    '{{FUREQ}}': fuParam('fu_req'), '{{FUTOTAL}}': fuParam('fu_total'),
+    '{{PMT36}}': d && d.price ? fmtC(Math.round(d.price / 36 * 100) / 100) : miss, /* the derived price over 36 months, formatted like the other money values */
+    '{{LISTA}}': f && f.lista ? f.lista : miss
+  };
+}
+function resortName(){
+  /* MASTER REVISION 2026-12-21: the record's PROPER resort name — the
+     old resortShort first-word truncation rendered "The" alone for
+     resorts whose name starts with "The" (c-correa-1017, c-saldivar-1123,
+     c-lopez-1220). Use the full resort field, minus a trailing corporate
+     suffix and any " / second brand" tail; fall back to resortShort,
+     then to the language default. */
+  var r = (client && client.resort) || '';
+  r = r.split(' / ')[0].replace(/,?\s*(Ltd\.|Inc\.|LLC|Corp\.)\s*$/i, '').trim();
+  if (r && r.split(/\s+/).length > 1) return r;
+  if (r) return r;
+  return (client && client.resortShort) || L[lang].resortDef;
+}
+function cpnVal(){
+  var nights = +(client && client.nights) || 0;
+  if (!(nights > 0)) return '________';
+  var annual = 0;
+  if (client && client.dtype === 'DB') annual = +client.mf || 0;
+  else if (derived && derived.totyr) annual = derived.totyr;
+  else annual = (+(client && client.mmo) || 0) * 12 + (+(client && client.mf) || 0);
+  if (!(annual > 0)) return '________';
+  return fmtD(annual / nights);
+}
+function payAmt(){
+  var dn = (typeof railDown === 'function') ? railDown() : null;
+  if (dn != null && dn > 0) return fmtC(dn);
+  if (derived && derived.price) return fmtD(derived.price);
+  return '________';
+}
+
+/* PHASE 2: FU opening tokens fall back to the selected client's record
+   (live row when synced) when no URL parameter supplies them. Only
+   fields the record actually carries are filled — never invented. */
+function fuRecVal(name){
+  var c = client; if (!c) return '';
+  try {
+    if (name === 'fu_precio' && derived && derived.price) return fmtD(derived.price);
+    if (name === 'fu_monto' && derived && derived.t10) return fmtC(derived.t10);
+    if (name === 'fu_plazo' && derived && derived.t10) return '10';
+    if (name === 'fu_pmt' && +c.pmtmo > 0) return fmtC(+c.pmtmo);
+    if (name === 'fu_term' && +c.fmo > 0) return String(+c.fmo);
+    if (name === 'fu_down' && +c.down > 0) return fmtC(+c.down);
+    if (name === 'fu_total' && +c.fee > 0) return fmtC(+c.fee);
+  } catch(e){}
+  return '';
+}
+function fuParam(name){
+  var v = params.get(name);
+  return v ? v : (fuRecVal(name) || '________');
+}
+function fill(text){
+  var map = tokens();
+  return String(text).replace(/\{\{[A-Z0-9]+\}\}/g, function(t){ return map[t] != null ? map[t] : '________'; });
+}
+function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+function panelHTML(kind){
+  var d = derived, f = d ? d.f : null;
+  var t = L[lang];
+  if (!f) return '';
+  if (kind === 'confirm'){
+    return '<div class="panel"><h3>' + t.confirmT + '</h3><table>' +
+      '<tr><td>' + t.pyr + '</td><td>' + esc(client.pyr || '—') + '</td></tr>' +
+      '<tr><td>' + t.payoff + '</td><td>' + f.payoff + '</td></tr>' +
+      '<tr><td>' + t.mmo + '</td><td>' + f.mmo + '</td></tr>' +
+      '<tr><td>' + t.mf + '</td><td>' + f.mfmo + ' · ' + f.mfyr + '</td></tr>' +
+      '<tr class="tot"><td>' + t.total + '</td><td>' + f.totmo + ' · ' + f.totyr + '</td></tr>' +
+      '</table></div>';
+  }
+  if (kind === 'buildup'){
+    return '<div class="panel"><h3>' + t.buT + '</h3><table>' +
+      '<tr><td>' + t.yrs[0] + '</td><td>' + f.t3 + '</td></tr>' +
+      '<tr><td>' + t.yrs[1] + '</td><td>' + f.t5 + '</td></tr>' +
+      '<tr><td>' + t.yrs[2] + '</td><td>' + f.t10 + '</td></tr>' +
+      '<tr class="tot"><td>' + t.yrs[3] + '</td><td>' + f.t20 + '</td></tr></table></div>';
+  }
+  if (kind === 'qnums'){
+    /* CONTRATO NUMBERS QUESTION (Sebastian, 2026-11-23): cuota × 120 =
+       total they end up paying, vs the original loan amount, then the
+       contract interest rate vs the total interest paid. Computed here
+       from the record: mmo (cuota), loan (derived original loan), apr. */
+    var qmmo = +client.mmo || 0;
+    var qmonths = d.mrem || (+client.term || 120); /* MASTER REVISION 2026-12-21 (sec. 23): remaining term from the amortization — never a hardcoded 120 */
+    var qtot = Math.round(qmmo * qmonths * 100) / 100;
+    var qint = Math.round((qtot - d.loan) * 100) / 100;
+    var qapr = (Math.round((+client.apr || 0) * 100) / 100) + '%';
+    return '<div class="panel"><h3>' + t.qnT + '</h3><table>' +
+      '<tr><td>' + t.qnMo + ' × ' + qmonths + '</td><td>' + fmtC(qmmo) + ' × ' + qmonths + '</td></tr>' +
+      '<tr class="tot"><td>' + t.qnTot + '</td><td>' + fmtC(qtot) + '</td></tr>' +
+      '<tr><td>' + t.qnLoan + '</td><td>' + fmtC(d.loan) + '</td></tr>' +
+      '<tr><td>' + t.qnRate + '</td><td>' + qapr + '</td></tr>' +
+      '<tr class="tot"><td>' + t.qnInt + '</td><td>' + fmtC(qint) + '</td></tr>' +
+      '</table></div>';
+  }
+  if (kind === 'price'){
+    return '<div class="panel pricepanel"><div class="lbl">' + t.inv + '</div>' +
+      '<div class="amt">' + f.price + '</div>' +
+      '<div class="row2"><div><div class="lbl">' + t.save + '</div><div style="font-size:clamp(22px,3vw,30px);font-weight:800">' + f.save20 + '</div></div>' +
+      '<div><div class="lbl">' + t.stay + '</div><div style="font-size:clamp(22px,3vw,30px);font-weight:800">' + f.t20 + '</div></div></div></div>';
+  }
+  if (kind === 'refund'){
+    /* REFUND PANEL (Sebastian, 2026-11-24): maximum possible refund =
+       total paid to date (mortgage payments made + maintenance paid,
+       current-year MF not counted — his paid-total formula), then the
+       true cost of staying at 3/5/10/20 years for him to cite from. */
+    var nowY = new Date().getFullYear();
+    var yrs = (client.pyr > 1900) ? Math.max(0, nowY - client.pyr) : 0;
+    var paid = 0;
+    if (client.dtype === 'DB') paid = (+client.mf || 0) * Math.max(0, yrs - 1);
+    else paid = (+client.mmo || 0) * Math.min(yrs * 12, +client.term || 120) + (+client.mf || 0) * Math.max(0, yrs - 1);
+    var c3 = f.t3 || f.mf3, c5 = f.t5 || f.mf5, c10 = f.t10 || f.mf10, c20 = f.t20 || f.mf20;
+    if (!(paid > 0) && !c3) return '';
+    var rh = '<div class="panel"><h3>' + t.rfT + '</h3><table>';
+    if (paid > 0) rh += '<tr class="tot"><td>' + t.rfPaid + '</td><td>' + fmtC(paid) + '</td></tr>';
+    if (c3) rh += '<tr><td>' + t.rfStay + ' · ' + t.yrs[0] + '</td><td>' + c3 + '</td></tr>';
+    if (c5) rh += '<tr><td>' + t.rfStay + ' · ' + t.yrs[1] + '</td><td>' + c5 + '</td></tr>';
+    if (c10) rh += '<tr><td>' + t.rfStay + ' · ' + t.yrs[2] + '</td><td>' + c10 + '</td></tr>';
+    if (c20) rh += '<tr class="tot"><td>' + t.rfStay + ' · ' + t.yrs[3] + '</td><td>' + c20 + '</td></tr>';
+    return rh + '</table></div>';
+  }
+  if (kind === 'paidtotal'){
+    /* PAID-TOTAL PANEL (Sebastian, 2026-11-23 order; built 2026-11-24
+       final pass): total paid to date = mortgage payments made +
+       maintenance paid, current-year MF not counted — his paid-total
+       formula, the same math as the refund panel's paid figure. The
+       amount lives ONLY in this panel: the slide's sentence is a bare
+       lead-in and the narration never speaks the figure. Panel slide,
+       so the numbers HOLD applies like every panel slide. */
+    var pnowY = new Date().getFullYear();
+    var pyrs = (client.pyr > 1900) ? Math.max(0, pnowY - client.pyr) : 0;
+    var pmo = (+client.mmo || 0) * Math.min(pyrs * 12, +client.term || 120);
+    var pmf = (+client.mf || 0) * Math.max(0, pyrs - 1);
+    var ptot = pmo + pmf;
+    if (!(ptot > 0)) return '';
+    var ph = '<div class="panel"><h3>' + t.ptT + '</h3><table>';
+    if (pmo > 0) ph += '<tr><td>' + t.ptMo + '</td><td>' + fmtC(pmo) + '</td></tr>';
+    if (pmf > 0) ph += '<tr><td>' + t.ptMf + '</td><td>' + fmtC(pmf) + '</td></tr>';
+    ph += '<tr class="tot"><td>' + t.ptTot + '</td><td>' + fmtC(ptot) + '</td></tr>';
+    return ph + '</table></div>';
+  }
+  if (kind === 'pricenote'){
+    return '<div class="panel pricestrip">' + t.noteInv + '<b>' + f.price + '</b>' + t.noteSave + '<b>' + f.save20 + '</b></div>';
+  }
+  return '';
+}
+
+/* HDNATURE_V1: section drawings removed — HD nature background only. */
+/* BIG MANUAL CONTROLS (Sebastian, 2026-11-23; NAVIGATION changed
+   2026-11-24): rendered in flow under the words on
+   every slide. The BIG steppers are the DOUBLE arrows (⏮/⏭) — they
+   jump between SLIDES/screens, so Sebastian reaches the next screen
+   faster (the single big arrow is gone). The buttons carry no
+   handlers of their own — the #stage click delegation routes them to
+   go(idx − 1) / go(idx + 1) / the play toggle, the same actions the
+   keyboard Shift+Arrows use. Highlight-half stepping stays on the
+   small ◀/▶ buttons and the plain keyboard arrows. #bigplay's glyph
+   is synced from syncModeBtn() alongside the mode button. */
+var BIGCTL = '<div id="bigctl">' +
+  '<button class="bbtn" id="bigprev" title="Pantalla anterior">⏮</button>' +
+  '<button class="bbtn main" id="bigplay" title="Pausar / continuar">⏸</button>' +
+  '<button class="bbtn" id="bignext" title="Pantalla siguiente">⏭</button></div>';
+
+function render(){
+  var sl = slides[idx];
+  var stage = $('stage');
+  var html = '';
+  if (sl.kind === 'title'){
+    html = '<div class="card titlecard"><div class="sec">' + L[lang].pres + '</div>' +
+      '<h1>' + esc(fill(L[lang].prepFor + '{{NAMES}}')) + '</h1>' +
+      '<div class="sub">' + esc(client.resort || '') + '</div><div class="rule"></div>' +
+      '<div class="sub">' + L[lang].titleSub + '</div>' + BIGCTL + '</div>';
+  } else if (sl.kind === 'break'){
+    if (sl.stop){
+      /* STOPCARD_V1 (Sebastian, 2026-11-23): the post-price silence
+         slide — a big red stop sign, the section word big, and his
+         note verbatim under it. No drawing, no narration: just stop. */
+      html = '<div class="card breakcard stopcard"><div class="sec">' + L[lang].cont + '</div>' +
+        '<div class="stopsign"><span>STOP</span></div>' +
+        '<div class="bigsec">' + esc(sl.sec) + '</div>' +
+        '<div class="stopnote">' + esc(sl.note || '') + '</div>' +
+        BIGCTL + '</div>';
+    } else {
+      html = '<div class="card breakcard"><div class="sec">' + L[lang].cont + '</div>' +
+        '<div class="bigsec">' + esc(sl.sec) + '</div>' +
+        BIGCTL + '</div>';
+    }
+  } else if (sl.kind === 'question'){
+    var q = sl.sentences[0], no = sl.sentences[1], pf = sl.sentences[2];
+    html = '<div class="card"><div class="sec">' + esc(sl.sec) + '</div>' +
+      '<div class="ref">' + L[lang].qref + (idx + 1) + ' / ' + slides.length + '</div>' +
+      '<div class="qtxt" data-s="' + q.s + '" data-d="' + q.d + '">' + esc(fill(q.x)) + '</div>' +
+      '<div class="noans" data-s="' + no.s + '" data-d="' + no.d + '">' + esc(fill(no.x)) + '</div>' +
+      '<div class="perf" data-s="' + pf.s + '" data-d="' + pf.d + '">' + esc(fill(pf.x)) + '</div>' +
+      BIGCTL + '</div>';
+  } else {
+    /* word-level spans: the highlight window moves in halves of the
+       slide's text across these; every word is rendered (dimmed)
+       from slide start */
+    var words = [];
+    sl.sentences.forEach(function(s){
+      fill(s.x).split(/\s+/).forEach(function(w){ if (w) words.push(w); });
+    });
+    var spans = words.map(function(w, i){
+      return '<span class="w" data-w="' + i + '">' + esc(w) + '</span>';
+    }).join(' ');
+    html = '<div class="card"><div class="sec">' + esc(sl.sec) + '</div>' +
+      '<div class="ref">' + slideRef(idx) + '</div>' +
+      '<div class="txt">' + spans + '</div>' + opnoteHTML(sl) + panelHTML(sl.panel) +
+      BIGCTL + '</div>';
+  }
+  stage.innerHTML = html;
+  $('counter').textContent = slideRef(idx);
+  $('secname').textContent = sl.sec || '';
+  $('prog').style.width = ((idx + 1) / slides.length * 100) + '%';
+  elapsed = 0; lastTick = null; chunkIdx = 0;
+  applyChunk();
+  syncModeBtn(); markRuler();
+  renderRail(); /* side rail values always current for this slide's client */
+  renderClientPanel(); /* SEC.21 client info panel follows the record */
+  try { sessionStorage.setItem('showPosV1', clientId + '|' + lang + '|' + dtype + '|' + idx); } catch(e){} /* SEC.23: position survives a data refresh */
+  audSetupSlide(); /* narration companion track follows the slide */
+}
+/* ---- highlight halves: 2 steps per slide — the first half of the
+   slide's text, then the second half (Sebastian, 2026-11-24) ---- */
+/* SECTION COUNT (Sebastian, 2026-11-27): the counter restarts at
+   every section and reads "k of K" inside the current section;
+   the section name is the title. Never the global slide count. */
+function secCount(i){
+  var s = (slides[i] && slides[i].sec) || '', k = 0, K = 0;
+  for (var j = 0; j < slides.length; j++){
+    if (((slides[j].sec) || '') === s){ K++; if (j <= i) k = K; }
+  }
+  return k + ' of ' + K;
+}
+/* SLIDE NUMBER (Sebastian, 2026-12-05: "number the slides"): the global
+   slide number leads, the section count from 2026-11-27 rides along. */
+function slideRef(i){
+  return 'Slide ' + (i + 1) + ' of ' + slides.length + ' · ' + secCount(i);
+}
+function wordEls(){ return document.querySelectorAll('#stage .txt .w'); }
+function chunkCount(){
+  var sl = slides[idx];
+  if (!sl) return 1;
+  if (sl.kind === 'question') return 3; /* question / —No. / Perfecto. */
+  var W = wordEls().length;
+  if (!W) return 1;
+  return W > 1 ? 2 : 1; /* halves: first half, then second half */
+}
+function chunkRange(k){
+  var W = wordEls().length, S = chunkCount();
+  return [Math.round(k * W / S), Math.round((k + 1) * W / S)];
+}
+function applyChunk(){
+  var sl = slides[idx];
+  if (!sl) return;
+  if (sl.kind === 'question'){
+    document.querySelectorAll('#stage .qtxt, #stage .noans, #stage .perf')
+      .forEach(function(el, i){
+        el.classList.toggle('cur', i === chunkIdx);
+        el.classList.toggle('done', i < chunkIdx);
+      });
+    return;
+  }
+  if (sl.kind !== 'text') return;
+  var r = chunkRange(chunkIdx);
+  wordEls().forEach(function(el, i){
+    el.classList.toggle('cur', i >= r[0] && i < r[1]);
+    el.classList.toggle('done', i < r[0]);
+  });
+}
+function markCurrent(){
+  if (!auto) return;
+  var sl = slides[idx];
+  if (sl.kind === 'question'){
+    var t = sl.start + elapsed;
+    document.querySelectorAll('[data-s]').forEach(function(el){
+      var s = parseFloat(el.getAttribute('data-s')), d = parseFloat(el.getAttribute('data-d'));
+      el.classList.toggle('cur', t >= s && t < s + d);
+      el.classList.toggle('done', t >= s + d);
+    });
+    return;
+  }
+  if (sl.kind !== 'text') return;
+  var S = chunkCount();
+  chunkIdx = Math.min(S - 1, Math.floor(elapsed / sl.dur * S));
+  applyChunk();
+}
+function tick(now){
+  if (objOpen){ rafId = null; lastTick = null; return; } /* objections menu open: show is frozen in place */
+  if (!auto || !playing){ rafId = null; lastTick = null; return; } /* lastTick cleared on EVERY stop (Sebastian bug report, 2026-11-23): a stale lastTick made elapsed jump by the whole paused duration on resume, so pause/play and FF/RW skipped and blew through slides */
+  if (lastTick == null) lastTick = now;
+  elapsed += (now - lastTick) / 1000 * SPEED;
+  lastTick = now;
+  var sl = slides[idx];
+  if (audMode && audChainCur && narr && !narr.paused){
+    /* audio-driven slide: the voice's position inside this slide's
+       window sets the progress — highlights scale proportionally.
+       prog >= 1 falls through with elapsed == sl.dur into the normal
+       advance / numbers-hold logic below. If the voice is paused or
+       blocked, this branch is skipped and the timer carries the slide. */
+    var pos = narr.currentTime;
+    if (pos < audOff - 0.30){ /* NAVPRECISION_20261125: voice BEHIND this slide's window (a seek from a jump has not landed yet) — freeze here, never chase */
+      markCurrent(); rafId = requestAnimationFrame(tick); return;
+    }
+    if (pos > audOff + audSeg + 0.30){ /* voice AHEAD of this slide's window (stale position after a jump) — pull the voice back to this slide instead of cascading forward through slides to catch it (Sebastian: the double back arrow "jumps forward like ten minutes") */
+      audSeekToElapsed(); markCurrent(); rafId = requestAnimationFrame(tick); return;
+    }
+    var prog = audSeg > 0 ? (pos - audOff) / audSeg : 1;
+    elapsed = Math.max(0, Math.min(1, prog)) * sl.dur;
+    if (prog < 1){ markCurrent(); rafId = requestAnimationFrame(tick); return; }
+  }
+  if (elapsed >= sl.dur){
+    if (sl.panel){ /* NUMBERS HOLD (Sebastian, 2026-11-23): a slide showing a set of numbers (panel = confirm / buildup / price / pricenote / qnums — any panel slide) stays on screen for as long as it takes him to say his own words about them — no script, no auto-advance; he moves on with the double arrow */
+      elapsed = sl.dur; markCurrent();
+      if (!held){ held = true; syncModeBtn(); toast(sl.stop ? (lang === 'es' ? 'Silencio — ⏭ cuando ellos hablen' : 'Silence — ⏭ when they talk') : (lang === 'es' ? 'Numeros en pantalla \u2014 \u23ed para seguir' : 'Numbers on screen \u2014 \u23ed to continue')); }
+      rafId = null; lastTick = null; return;
+    }
+    if (idx < slides.length - 1){ idx++; render(); }
+    else { playing = false; syncModeBtn(); rafId = null; return; }
+  } else markCurrent();
+  rafId = requestAnimationFrame(tick);
+}
+function startTimer(){
+  if (rafId == null && auto && playing){ lastTick = null; rafId = requestAnimationFrame(tick); } /* restarting the loop always starts the clock clean */
+}
+
+/* ================= NARRATION AUDIO (Sebastian, 2026-11-23) ==
+   The narration voice speaking IN SYNC with the highlights, with a
+   YouTube-style mute + volume on the show page (never system volume).
+   Assets: audio-<lang>[-db|-fu|-fudb]/manifest.json maps slide index -> {file, dur, hash,
+   joined / cross_slide / join_in / redacted_tokens}, built by
+   ~/workspace/apertura-video/show-audio-es/build_show_audio.py — every
+   recording is COMPLETE grammatical sentences only; fragments were
+   joined, and a joined sentence's audio lives in the mp3 of the slide
+   where the sentence STARTS (the following slides are join_in and
+   CONTINUE that same mp3 across the slide change — never restart it).
+   Engine: a per-slide companion track. On an ES slide whose chain has
+   audio, the AUDIO drives the slide timing — highlight chunks advance
+   proportionally across the audio's duration (each chain slide owns
+   the share of the mp3 proportional to its deck duration). Slides
+   with no audio (panel / break / title cards, join-through slides)
+   run the timer engine at SPEED 0.85 exactly as before,
+   and a numbers panel still HOLDS silently. Pause / step / hold pause the
+   voice too; unmuting mid-slide resumes it at the elapsed proportion.
+   Autoplay-with-sound can be blocked before the first user gesture —
+   the timer carries the show until a gesture unlocks the voice. */
+var narr = $('narr');
+var audManifest = null;   /* loaded async; null = timer engine only */
+var audManifests = {};    /* per language+type manifests, loaded async */
+var audDir = null;        /* audio directory of the active manifest */
+/* ENAUDIO_V1 (Sebastian, 2026-11-23): which narration (if any) belongs
+   to this view. MTG and DB decks narrate in both languages (audio-es /
+   audio-en / audio-es-db / audio-en-db); the EN follow-up decks
+   narrate too, chosen by the record's own type (audio-en-fu /
+   audio-en-fudb). Spanish FU falls back to the ES MTG deck in the
+   player but stays silent here — unchanged from before. Anything
+   else: no narration. */
+function audResolve(){
+  if (owners1 && dtype === 'MTG' && DECKS[lang].MTG1P) return { key: lang + '|MTG1P', dir: lang === 'en' ? 'audio-en-1p' : 'audio-es-1p' }; /* OWNERS1_V1 generalized 2026-12-21 */
+  if (owners1 && dtype === 'DB' && DECKS[lang].DB1P) return { key: lang + '|DB1P', dir: lang === 'en' ? 'audio-en-db-1p' : 'audio-es-db-1p' };
+  if (dtype === 'FU' && lang === 'es' && DECKS.es.FU) return { key: 'es|FU', dir: 'audio-es-fu' }; /* ES FU narration (master revision) */
+  if (dtype === 'MTG') return { key: lang + '|MTG', dir: lang === 'en' ? 'audio-en' : 'audio-es' };
+  if (dtype === 'DB') return { key: lang + '|DB', dir: lang === 'en' ? 'audio-en-db' : 'audio-es-db' };
+  if (dtype === 'FU' && lang === 'en'){
+    var rt = recTypeOverride || (client && client.dtype);
+    return rt === 'DB' ? { key: 'en|FUDB', dir: 'audio-en-fudb' } : { key: 'en|FU', dir: 'audio-en-fu' };
+  }
+  return null;
+}
+var audMode = false;      /* the current slide is audio-driven */
+var audChainCur = null;   /* {start, end, entry} of the loaded chain */
+var audOff = 0, audSeg = 0; /* this slide's window inside the chain mp3 */
+var showMuted = false, showVolume = 1;
+try {
+  showMuted = localStorage.getItem('showMuted') === '1';
+  var sv0 = parseFloat(localStorage.getItem('showVolume'));
+  if (!isNaN(sv0)) showVolume = Math.max(0, Math.min(1, sv0));
+} catch(e){}
+if (narr){ narr.muted = showMuted; narr.volume = showVolume; }
+function audChain(i){
+  if (!audManifest) return null;
+  var s = i;
+  while (s > 0 && audManifest[s] && audManifest[s].join_in) s--;
+  var e0 = audManifest[s];
+  if (!e0 || !e0.file) return null;
+  var e = s;
+  while (audManifest[e + 1] && audManifest[e + 1].join_in) e++;
+  return { start: s, end: e, entry: e0 };
+}
+/* WORD-LEVEL SILENCE (Sebastian, 2026-11-23, corrected the same day —
+   "just the one word, the dollar amount only or client name only, the
+   rest I want said out loud"): token sentences are NOT silent slides.
+   The audio builder synthesizes them in redacted form — the whole
+   sentence spoken except the client-specific word itself, which is
+   just a beat in the track; Sebastian fills that one word live. The
+   player needs no special case: the redacted mp3 drives the slide
+   like any other, highlights scaling proportionally across it, so the
+   chunk carrying the token occupies the beat. */
+function audStop(){
+  audMode = false; audChainCur = null;
+  if (narr && !narr.paused) narr.pause();
+}
+function audPlay(){
+  if (!narr) return;
+  var p = null;
+  try { p = narr.play(); } catch(e){}
+  if (p && p.catch) p.catch(function(){ /* blocked until first gesture — the timer carries the show */ });
+}
+function audSeekToElapsed(){
+  if (!audMode || !audChainCur || !slides.length) return;
+  var sl = slides[idx];
+  if (!sl || audSeg <= 0) return;
+  var target = audOff + (sl.dur > 0 ? elapsed / sl.dur : 0) * audSeg;
+  var max = audChainCur.entry.dur || target;
+  try { narr.currentTime = Math.max(0, Math.min(max, target)); } catch(e){}
+}
+function audSetupSlide(){
+  if (!narr) return;
+  /* ENAUDIO_V1: the active manifest follows language AND deck type
+     (see audResolve) — a manifest that has not loaded, or does not
+     exist, leaves the timer engine in charge, exactly as the original
+     ES-only build behaved with no manifest. */
+  var R = audResolve();
+  audManifest = R ? (audManifests[R.key] || null) : null;
+  audDir = R ? R.dir : null;
+  if (!R || !audManifest || !slides.length){ audStop(); return; }
+  var ch = audChain(idx);
+  if (!ch){ audStop(); return; }
+  var sum = 0, k;
+  for (k = ch.start; k <= ch.end; k++) sum += slides[k].dur;
+  if (sum <= 0){ audStop(); return; }
+  var off = 0;
+  for (k = ch.start; k < idx; k++) off += ch.entry.dur * slides[k].dur / sum;
+  var same = audChainCur && audChainCur.entry.file === ch.entry.file && audChainCur.dir === audDir;
+  audChainCur = ch; audChainCur.dir = audDir; audOff = off;
+  audSeg = ch.entry.dur * slides[idx].dur / sum;
+  audMode = true;
+  if (!same){
+    narr.src = audDir + '/' + ch.entry.file;
+    narr._seekOnLoad = off > 0.05 ? off : null;
+    try { narr.load(); } catch(e){}
+  } else if (Math.abs(narr.currentTime - off) > 0.25){ /* NAVPRECISION_20261125: tighter seek tolerance so a jump lands the voice on the slide's window */
+    try { narr.currentTime = off; } catch(e){} /* jumped into the chain: land on this slide's window */
+  }
+  if (auto && playing && !held) audPlay();
+}
+function audSyncBtn(){
+  var b = $('mutebtn');
+  if (b) b.textContent = showMuted ? '🔇' : '🔊';
+  var s = $('volslider');
+  if (s) s.value = Math.round(showVolume * 100);
+}
+if (narr){
+  narr.addEventListener('loadedmetadata', function(){
+    if (narr._seekOnLoad != null){
+      try { narr.currentTime = narr._seekOnLoad; } catch(e){}
+      narr._seekOnLoad = null;
+    }
+  });
+  narr.addEventListener('ended', function(){
+    if (audMode && audChainCur && idx === audChainCur.end && auto && playing && !held){
+      if (idx < slides.length - 1) go(idx + 1);
+      else { playing = false; syncModeBtn(); }
+    }
+  });
+}
+document.addEventListener('pointerdown', function(){
+  if (audMode && auto && playing && narr && narr.paused){ audSeekToElapsed(); audPlay(); }
+}, true);
+if (window.fetch){
+  [['es|MTG', 'audio-es'], ['en|MTG', 'audio-en'], ['es|DB', 'audio-es-db'],
+   ['en|DB', 'audio-en-db'], ['en|FU', 'audio-en-fu'], ['en|FUDB', 'audio-en-fudb'], ['es|MTG1P', 'audio-es-1p'],
+   ['en|MTG1P', 'audio-en-1p'], ['es|DB1P', 'audio-es-db-1p'], ['en|DB1P', 'audio-en-db-1p'], ['es|FU', 'audio-es-fu']
+  ].forEach(function(cfg){
+    fetch(cfg[1] + '/manifest.json').then(function(r){ return r.json(); }).then(function(m){
+      audManifests[cfg[0]] = m;
+      audSetupSlide(); /* the boot render may already have happened */
+    }).catch(function(){ /* no manifest reachable: timer engine, exactly as before */ });
+  });
+}
+audSyncBtn();
+function go(n){
+  held = false;
+  idx = Math.max(0, Math.min(slides.length - 1, n));
+  render(); audSeekToElapsed(); startTimer(); /* NAVPRECISION_20261125: one tap = exactly one screen, voice synced to its start */
+}
+/* the mode button always tells the truth: while a numbers slide is
+   HELD it says so (Sebastian read "AUTOSCROLL: ON" on a frozen show as
+   broken) — the normal AUTOSCROLL/MANUAL label returns on the next slide */
+function syncModeBtn(){
+  if (held) $('modebtn').textContent = (slides[idx] && slides[idx].stop)
+    ? '⏸ ' + (lang === 'es' ? 'Silencio — ⏭ cuando ellos hablen' : 'Silence — ⏭ when they talk')
+    : ((lang === 'es') ? '⏸ EN PAUSA — NÚMEROS' : '⏸ HELD — NUMBERS');
+  else $('modebtn').textContent = auto ? 'AUTOSCROLL: ON' : 'MANUAL';
+  /* BOTH play glyphs — the small #play and the BIG mid-stage #bigplay —
+     are written HERE and nowhere else, derived from the one predicate:
+     ⏸ while the show is actually advancing, ▶ whenever it is stopped
+     (paused, held on a numbers slide, or stepped into MANUAL) */
+  var glyph = (auto && playing && !held) ? '⏸' : '▶';
+  var bp = $('bigplay');
+  if (bp) bp.textContent = glyph;
+  var sp = $('play');
+  if (sp) sp.textContent = glyph;
+}
+function setAuto(on){
+  auto = on;
+  playing = on; /* both flags set BEFORE the glyph sync — MANUAL is stopped,
+                   AUTOSCROLL is playing; no stale-flag window in between */
+  document.body.classList.toggle('auto', auto);
+  syncModeBtn();
+  if (auto){ if (audMode){ audSeekToElapsed(); audPlay(); } startTimer(); }
+  else { if (narr && !narr.paused) narr.pause(); applyChunk(); } /* MANUAL keeps the current chunk highlighted; stepping manually stops the voice */
+}
+/* PLAY/PAUSE — the ONE toggle behind the small button, the BIG mid-stage
+   button (the stage delegation routes it to the small one), the spacebar
+   and the click-the-screen surface, so state and glyph can never drift
+   apart again. Live bug (Sebastian, 2026-11-23): on a HELD numbers slide
+   the old toggle flipped `playing` behind the hold — the show never
+   moved and the big glyph never changed; he hit it and nothing happened.
+   From HELD, play releases the hold and advances, same as ⏭. */
+function togglePlay(){
+  if (!slides.length) return;
+  if (held){
+    held = false;
+    if (idx < slides.length - 1){ setAuto(true); go(idx + 1); }
+    else { playing = false; syncModeBtn(); }
+    return;
+  }
+  if (!auto){ setAuto(true); return; }
+  playing = !playing;
+  syncModeBtn();
+  if (!playing){ if (narr && !narr.paused) narr.pause(); } /* the voice pauses with the show */
+  else if (audMode){ audSeekToElapsed(); audPlay(); }
+  if (playing) startTimer();
+}
+/* NAVIGATION (Sebastian, 2026-11-24 — supersedes the 2026-11-23
+   scheme): the BIG steppers are the DOUBLE arrows (⏮/⏭) and jump
+   between SLIDES/screens — the big single arrow is gone, so the next
+   screen is one tap away. SINGLE arrows (◀/▶, small buttons and the
+   plain keyboard arrows) step the HIGHLIGHT HALF within the slide;
+   Shift+Arrow also jumps slides. Single-next on the last half
+   advances to the next slide; single-prev on the first half goes
+   back to the previous slide (landing on its last half). Stepping
+   a half while AUTOSCROLL runs pauses it into MANUAL so the
+   operator controls the pace. */
+function stepChunk(dir){
+  if (!slides.length) return;
+  if (auto){ markCurrent(); setAuto(false); }
+  var S = chunkCount();
+  var nk = chunkIdx + dir;
+  if (nk >= S){ if (idx < slides.length - 1) go(idx + 1); return; }
+  if (nk < 0){
+    if (idx > 0){
+      idx--; render();
+      chunkIdx = chunkCount() - 1; applyChunk();
+    }
+    return;
+  }
+  chunkIdx = nk; applyChunk();
+}
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.style.display = 'none'; }, 4200);
+}
+
+/* ================= CHAPTER RULER (Sebastian, 2026-11-23) =================
+   Section ticks + labels above the progress bar, built from the loaded
+   deck's data at runtime (unique sections in deck order, positioned by
+   first-slide index — never hard-coded, so new sections like the UCFS
+   application + DocuSign closing appear automatically) and rebuilt on
+   language switch. Clicking the ruler/bar jumps proportionally;
+   clicking a label jumps to that section's first slide. Rebuttals stay
+   on the 🛡️ Objeciones button in the controls row. Long names shorten
+   at the " — " suffix and ellipsize inside their pill. */
+var rulerSecs = [];
+function buildRuler(){
+  var r = $('ruler');
+  if (!r) return;
+  rulerSecs = [];
+  slides.forEach(function(sl, i){
+    if (sl.sec && !rulerSecs.some(function(s){ return s.sec === sl.sec; }))
+      rulerSecs.push({ sec: sl.sec, first: i });
+  });
+  var total = slides.length || 1;
+  var html = '';
+  var GDOTS = ['#4285F4', '#EA4335', '#FBBC05', '#34A853']; /* RULERDOTS_20261125: Google colors, repeating */
+  function oneWord(sec){
+    var base = sec, cut = base.indexOf(' — ');
+    if (cut >= 4) base = base.slice(0, cut);
+    var stop = { THE:1, EL:1, LA:1, LOS:1, LAS:1, UN:1, UNA:1, DE:1, DEL:1, OF:1, Y:1, E:1, A:1 };
+    var words = base.replace(/[^A-Za-zÀ-ÿ0-9 ]/g, ' ').split(/\s+/).filter(function(w){ return w && !stop[w.toUpperCase()]; });
+    if (!words.length) return base;
+    var w = words[0];
+    return (w.length <= 5 && w === w.toUpperCase()) ? w : (w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+  }
+  rulerSecs.forEach(function(s, k){
+    var pct = s.first / total * 100;
+    var tx = pct < 5 ? '-8%' : (pct > 95 ? '-92%' : '-50%');
+    var col = GDOTS[k % GDOTS.length];
+    html += '<div class="rtick" style="left:' + pct + '%;background:' + col + '"></div>' +
+      '<button class="rlab row' + (k % 2) + '" data-first="' + s.first + '" title="' + esc(s.sec) +
+      '" style="left:' + pct + '%;transform:translateX(' + tx + ')"><span class="rdot" style="background:' + col + '"></span>' + esc(oneWord(s.sec)) + '</button>';
+  });
+  r.innerHTML = html;
+  markRuler();
+}
+function markRuler(){
+  var r = $('ruler');
+  if (!r || !slides.length) return;
+  var cur = -1;
+  rulerSecs.forEach(function(s, k){ if (s.first <= idx) cur = k; });
+  r.querySelectorAll('.rlab').forEach(function(b, k){ b.classList.toggle('cur', k === cur); });
+  r.querySelectorAll('.rtick').forEach(function(b, k){ b.classList.toggle('cur', k === cur); });
+}
+
+/* HDNATURE_V1 background: HD nature only, same pool ES/EN, slow
+   crossfade + gentle Ken Burns, sharp (no blur). Self-hosted 2560px
+   (waterfall 2048px) images in img/; sources in img/NATURE-SOURCES.md. */
+var BG_NATURE = ['img/nature-moraine.jpg', 'img/nature-forest.jpg',
+  'img/nature-waterfall.jpg', 'img/nature-desert.jpg',
+  'img/nature-ocean.jpg', 'img/nature-lake.jpg',
+  'img/nature-mountains.jpg', 'img/nature-peyto.jpg'];
+function bgUrl(i){ return BG_NATURE[((i % BG_NATURE.length) + BG_NATURE.length) % BG_NATURE.length]; }
+var bgIdx = 0, bgFlip = false;
+function cycleBg(){
+  var a = $(bgFlip ? 'bg1' : 'bg2'), b = $(bgFlip ? 'bg2' : 'bg1');
+  a.style.backgroundImage = 'url(' + bgUrl(bgIdx) + ')';
+  a.classList.add('on'); b.classList.remove('on');
+  bgFlip = !bgFlip; bgIdx++;
+  var pre = new Image(); pre.src = bgUrl(bgIdx); /* preload next frame */
+}
+function resetBg(){
+  bgIdx = 0; bgFlip = false;
+  $('bg1').classList.remove('on'); $('bg2').classList.remove('on');
+  cycleBg();
+}
+cycleBg(); setInterval(cycleBg, 9000);
+
+/* client select */
+var sel = $('clientsel');
+Object.keys(CLIENTS).forEach(function(id){
+  var o = document.createElement('option');
+  o.value = id; o.textContent = CLIENTS[id].name + ' · ' + (CLIENTS[id].dtype || '');
+  if (id === clientId) o.selected = true;
+  sel.appendChild(o);
+});
+sel.addEventListener('change', function(){
+  var url = new URL(location.href);
+  url.searchParams.set('c', sel.value);
+  location.href = url.toString();
+});
+
+/* controls — the BIG ⏮/⏭ steppers jump slides (routed through the
+   #stage delegation below to go(idx ± 1)); the small ◀/▶ buttons
+   step the highlight half (see stepChunk). The old small ⏮/⏭
+   slide buttons were removed 2026-11-24: the big steppers are the
+   one and only slide prev/next controls now. */
+$('nextchunk').addEventListener('click', function(){ stepChunk(1); });
+$('prevchunk').addEventListener('click', function(){ stepChunk(-1); });
+$('play').addEventListener('click', togglePlay);
+/* ============ CLICK THE SCREEN = PLAY/PAUSE (Sebastian, 2026-11-23):
+   clients answer and interject mid-pitch, so the whole slide surface
+   is the pause button: one click/tap on the stage pauses; the next
+   click re-engages AUTOSCROLL and resumes from the current chunk —
+   including out of MANUAL after highlight stepping. The BIG mid-stage
+   buttons are routed first (slide jumps / the play toggle); any
+   other interactive element never toggles. Feedback is the existing
+   toast, kept brief. ============ */
+function flashToggle(msg){
+  toast(msg);
+  var t = $('toast');
+  clearTimeout(t._h);
+  t._h = setTimeout(function(){ t.style.display = 'none'; }, 900);
+}
+function toggleStagePlay(){
+  if (objOpen || !slides.length) return;
+  togglePlay(); /* the same single toggle as the play buttons — including
+                   releasing a numbers HOLD by advancing */
+  var advancing = auto && playing && !held;
+  flashToggle(advancing ? (lang === 'es' ? '▶ Autoscroll' : '▶ Autoscroll')
+                        : (lang === 'es' ? '⏸ Pausa' : '⏸ Paused'));
+}
+$('stage').addEventListener('click', function(e){
+  var t = e.target;
+  if (!t || !t.closest) return;
+  var bc = t.closest('#bigprev, #bignext, #bigplay');
+  if (bc){
+    if (bc.id === 'bigprev') go(idx - 1);
+    else if (bc.id === 'bignext') go(idx + 1);
+    else $('play').click();
+    return; /* the big buttons act, they never also toggle */
+  }
+  if (t.closest('button, a, select, input, textarea, #rail, #seekzone, #objwrap, #obj')) return;
+  toggleStagePlay();
+});
+$('modebtn').addEventListener('click', function(){ setAuto(!auto); });
+/* narration mute + volume — YouTube-style, on the show page only: they
+   drive ONLY the narration <audio> element (system/browser volume
+   is never touched) and
+   persist in localStorage (showMuted / showVolume). Muting silences
+   the voice while the show continues; unmuting mid-slide resumes the
+   voice at the elapsed proportion. */
+$('mutebtn').addEventListener('click', function(){
+  showMuted = !showMuted;
+  try { localStorage.setItem('showMuted', showMuted ? '1' : '0'); } catch(e){}
+  if (narr) narr.muted = showMuted;
+  audSyncBtn();
+  if (!showMuted && audMode && auto && playing){ audSeekToElapsed(); audPlay(); }
+});
+$('volslider').addEventListener('input', function(){
+  showVolume = this.value / 100;
+  try { localStorage.setItem('showVolume', String(showVolume)); } catch(e){}
+  if (narr) narr.volume = showVolume; /* volume only — muting is the mute button's job, never a side effect */
+});
+$('seekzone').addEventListener('click', function(e){
+  if (!slides.length) return;
+  var lab = e.target.closest('.rlab');
+  if (lab){ go(+lab.getAttribute('data-first')); return; } /* label = section start */
+  var rect = $('seekzone').getBoundingClientRect();
+  var frac = (e.clientX - rect.left) / rect.width;
+  frac = Math.max(0, Math.min(0.9999, frac));
+  go(Math.floor(frac * slides.length)); /* bar/ruler = proportional jump */
+});
+document.addEventListener('keydown', function(e){
+  if (e.target && e.target.tagName === 'INPUT') return; /* typing in the side-rail editor is not a show shortcut */
+  if (objOpen){ if (e.key === 'Escape') closeObj(); return; }
+  /* Right/Left = highlight steps; PageDown/PageUp or Shift+Right/Left =
+     slides; spacebar = play/pause */
+  if (e.key === 'PageDown'){ e.preventDefault(); go(idx + 1); }
+  else if (e.key === 'PageUp'){ e.preventDefault(); go(idx - 1); }
+  else if (e.key === 'ArrowRight' && e.shiftKey) go(idx + 1);
+  else if (e.key === 'ArrowLeft' && e.shiftKey) go(idx - 1);
+  else if (e.key === 'ArrowRight') stepChunk(1);
+  else if (e.key === 'ArrowLeft') stepChunk(-1);
+  else if (e.key === ' '){ e.preventDefault(); $('play').click(); }
+});
+/* deck loading — ONE path for boot, language switches and type
+   switches: the deck for (lang, dtype); the slide index is kept when
+   it exists in the new deck (else clamped to the last slide); play
+   state is preserved (render + startTimer resume the show). */
+function loadDeck(){
+  DECK = deckFor(lang, dtype, recTypeOverride || (client && client.dtype));
+  slides = DECK ? DECK.slides : [];
+  idx = Math.max(0, Math.min(slides.length - 1, idx));
+  buildRuler(); /* chapter ruler follows the loaded deck */
+  render(); startTimer();
+  renderFuBrief(); /* PHASE 2: FU brief follows the deck */
+}
+/* language toggle — switches decks BOTH ways, at any slide, landing on the
+   corresponding slide (same index; the two decks are slide-for-slide) */
+function syncHl(){ document.body.classList.toggle('nohl', true); } /* NO highlight-as-you-go in ANY language (Sebastian, 2026-11-25 evening: shocked Spanish still had green highlights) */
+function setLang(nl){
+  if (nl === lang || !DECKS[nl].MTG) return;
+  lang = nl;
+  document.documentElement.lang = nl;
+  syncHl();
+  $('btnEs').classList.toggle('act', nl === 'es');
+  $('btnEn').classList.toggle('act', nl === 'en');
+  $('objbtn').textContent = OBJL[nl].btn;
+  if (objOpen) renderObj(); /* menu follows the show's language */
+  if (dtype !== 'FU' && !DECKS[nl][dtype]) dtype = dtype === 'DB' ? 'MTG' : 'DB'; /* no such deck in this language: fall back (FU keeps its type; deckFor serves the MTG fallback) */
+  syncTypeBtns();
+  /* HDNATURE_V1: nature pool is the same in both languages — no reset */
+  loadDeck();
+}
+$('btnEn').addEventListener('click', function(){ setLang('en'); });
+$('btnEs').addEventListener('click', function(){ setLang('es'); });
+/* TYPE TOGGLE (Sebastian, 2026-11-23): MTG | DB | FU buttons in the
+   top bar beside the language toggle — where he sees the Spanish/
+   English and Mortgage/Deed-back/Follow-up options. A deed-back
+   record opens the DB deck by default (?type=mtg|db|fu overrides);
+   flipping the toggle swaps the deck in the current language, keeping
+   the slide position. FU is English-only for now (deck-en-fu.js);
+   FU + Spanish serves the ES MTG deck until an ES FU deck exists. */
+function syncTypeBtns(){
+  var bm = $('btnMtg'), bd = $('btnDb'), bf = $('btnFu');
+  if (bm) bm.classList.toggle('act', dtype === 'MTG');
+  if (bm) bm.textContent = (owners1 && lang === 'es' && dtype === 'MTG' && DECKS.es.MTG1P) ? 'MTG · 1 DUEÑO' : 'MTG'; /* OWNERS1_V1 */
+  if (bd) bd.classList.toggle('act', dtype === 'DB');
+  if (bf) bf.classList.toggle('act', dtype === 'FU');
+}
+function setType(nt){
+  if (nt === dtype) return;
+  if (nt !== 'FU' && !DECKS[lang][nt]) return; /* FU always selectable: deckFor falls back to MTG until an FU deck exists in this language */
+  dtype = nt;
+  syncTypeBtns();
+  loadDeck();
+}
+$('btnMtg').addEventListener('click', function(){ setType('MTG'); });
+$('btnDb').addEventListener('click', function(){ setType('DB'); });
+$('btnFu').addEventListener('click', function(){ setType('FU'); });
+
+/* ================= OBJECTIONS (Sebastian, 2026-11-23) =================
+   Constant 🛡️ button in the controls. Level 1 = categories, level 2 =
+   subcategories, level 3 = the client's objection → his rebuttal, all
+   verbatim from his script material (data: objections-es.js /
+   objections-en.js). The menu is a pure overlay: idx, chunkIdx, auto and
+   playing are never touched; the autoscroll timer is frozen while the
+   menu is open and resumes on exit, so he returns to the exact slide. */
+var OBJD = { es: window.OBJECTIONS_ES || [], en: window.OBJECTIONS_EN || [] };
+var OBJL = {
+  es: { btn: '🛡️ Réplicas', title: 'Réplicas', exit: '✕ Volver a la presentación',
+        cats: '‹ Categorías', subs: '‹ Subcategorías',
+        rep: '⭐ Reputación', repT: 'Reputación', repOnline: 'Reputación en línea', repScript: 'El guion',
+        docu: '📜 DocuSign — leyenda', docuT: 'DocuSign — leyenda de reglas' },
+  en: { btn: '🛡️ Rebuttals', title: 'Rebuttals', exit: '✕ Back to the presentation',
+        cats: '‹ Categories', subs: '‹ Subcategories',
+        rep: '⭐ Reputation', repT: 'Reputation', repOnline: 'Online reputation', repScript: 'The script',
+        docu: '📜 DocuSign — legend', docuT: 'DocuSign — rules legend' }
+};
+var DOCU_LEGEND = {"head": "El documento es EL MISMO acuerdo de servicio en ambos idiomas — lo que cambia es el GUIÓN DE REVISIÓN: cliente en español → revisión ES · cliente en inglés → revisión EN. / The document is the SAME service agreement in both languages — what changes is the REVIEW SCRIPT: Spanish client → ES review · English client → EN review.", "foot": "CORREGIDO (revisión maestra 2026-12-21): la plantilla ES mensual contiene la cláusula 8 Y la provisión del 200% — las filas 15–17 NO son solo de la plantilla EN. / CORRECTED (master revision 2026-12-21): the ES monthly template contains clause 8 AND the 200% provision — rows 15–17 are NOT EN-template only.", "rows": [{"w": "1 · Antes de enviar / Before you send", "es": "La semillita va ANTES: la garantía de devolución se planta temprano en la llamada, no cuando llega el documento.", "en": "Plant the seed FIRST: the money-back guarantee goes in early in the call, not when the document arrives.", "d": "La llamada / The call"}, {"w": "2 · El envío / The send", "es": "Es «el acuerdo de servicio» — NUNCA digas «DocuSign». Firmado por ellos y por ti = la potestad de representarlos en la cancelación.", "en": "It's “the service agreement” — NEVER say “DocuSign”. Signed by them and by you = the power to represent them in the cancellation.", "d": "—"}, {"w": "3 · Abrir / Opening", "es": "Botón verde que dice «revisar documento» dentro del email. Al hacer clic ya están viendo el acuerdo.", "en": "The green “review document” button inside the email. Click it and they're already looking at the agreement.", "d": "El email / The email"}, {"w": "4 · Firmar / Signing", "es": "El lapicito (azul/morado): dibujan su firma o eligen el estilo automático. Solo ellos pueden firmar desde su dispositivo — una cara feliz no funciona.", "en": "The little pencil (blue/purple): they draw their signature or pick the auto style. Only they can sign from their device — a happy face doesn't work.", "d": "Todo el documento / Throughout"}, {"w": "5 · La revisión / Who leads", "es": "Tú diriges la revisión y señalas SOLO las áreas que importan — nunca lees el documento entero con el cliente. Ellos preguntan dónde está X o Y: la semillita trabajando.", "en": "You direct the review and point ONLY to the areas that matter — never read the whole document with the client. They ask where X or Y is: the seed working.", "d": "—"}, {"w": "6 · No divulgar / Non-disclosure", "es": "No pueden vender nuestros secretos comerciales ni tácticas a otra compañía — somos la #1 y así se mantiene.", "en": "They can't sell our trade secrets or tactics to another company — we're #1 and it stays that way.", "d": "Págs. 1–2 / Pages 1–2"}, {"w": "7 · No desacreditar / Non-disparagement", "es": "Nada negativo del timeshare en redes DURANTE el proceso; cuando se cancele, lo que quieran. Incluye el consentimiento de videollamada/grabación si el caso lo necesita.", "en": "Nothing negative about the timeshare on social media DURING the process; once it's cancelled, whatever they want. Includes video-call / recording consent if the case needs it.", "d": "Págs. 1–2 / Pages 1–2"}, {"w": "8 · La advertencia / The warning", "es": "El resort VA a llamar y ofrecer tratos: CERO comunicación — no contestar y bloquear durante el proceso.", "en": "The resort WILL call and offer deals: ZERO communication — don't answer, and block them during the process.", "d": "Pág. 4 / Page 4"}, {"w": "9 · Cláusulas 1, 2, 3… / Clauses 1, 2, 3…", "es": "Es toda la llamada escrita en el documento. Si preguntan, respondes — pero tú los llevas a la 7.", "en": "It's the whole call written into the document. If they ask, you answer — but you move them to the 7.", "d": "Cláusulas 1–6 / Clauses 1–6"}, {"w": "10 · La 8 NO se salta / Never skip the 8", "es": "La cláusula 8 SÍ está en la plantilla ES mensual (pág. 8, con la 9): tiempos del proceso y terminación anticipada. NUNCA la saltes — se explica en su posición real, como todo término material.", "en": "Clause 8 IS in the ES monthly template (page 8, with clause 9): process timeline and early termination. NEVER skip it — explain it at its real position, like every material term.", "d": "Cláusulas 8–9 · Pág. 8 (ES) · Clauses 8–9 · Pages 7–8 (EN)"}, {"w": "11 · El reembolso / Money-back", "es": "La política de devolución: si no ganamos el caso, se devuelve el dinero. Punto de control: «cuando lleguen a la 7 me avisan» — así sabes si están leyendo.", "en": "The money-back policy: if we don't win the case, the money comes back. Checkpoint: “when you get to number 7, let me know” — that's how you know they're reading.", "d": "Cláusula 7 · Pág. 7 (ES) · Clause 7 · Page 6 (EN)"}, {"w": "12 · Los tiempos / The timeline", "es": "La cancelación toma 5–6 meses; puede llegar a 8 meses, un año o más según el caso (pocas compras = meses; muchas propiedades = años). El acuerdo es general porque cubre a miles de clientes.", "en": "Cancellation takes 5–6 months; it can run 8 months, a year or more depending on the case (few purchases = months; many properties = years). The agreement is general because it covers thousands of clients.", "d": "—"}, {"w": "13 · Gerente de caso / Case manager", "es": "Recibirán la llamada inicial de su gerente de caso — lo que ya les explicaste.", "en": "They'll receive the initial call from their case manager — what you already explained to them.", "d": "Cláusula 21 (ES) · Clause 13 (EN)"}, {"w": "14 · Página financiera + Finalizar / Financial page + Finish", "es": "Ahí ven los pagos divididos como se los explicaste. Al final, botón verde «Finalizar»: tú recibes el documento, lo firmas, y ambos reciben la copia firmada — esa copia es la que te permite representarlos.", "en": "That's where they see the payments divided just as you explained. At the end, the green “Finish” button: you receive the document, you sign it, and both sides get the signed copy — that copy is what lets you represent them.", "d": "Página financiera / Financial page"}, {"w": "15 · El documento no se queda / The document doesn't stay", "es": "Si no firman, el documento NO se queda con el cliente: las cláusulas de la compañía son confidenciales. Al colgar sin firmar, lo anulas. La revisión es solo con un representante en la llamada.", "en": "If they don't sign, the document does NOT stay with the client: the company's clauses are confidential. If they hang up unsigned, you annul it. Review only with a company rep on the call.", "d": "Págs. 1–3 y cierre / Pages 1–3 and closing"}, {"w": "16 · Defensa del 200% / Defending the 200%", "es": "CORREGIDO (2026-12-21, contra la cláusula real): el texto de la cláusula 9 dice que si La Compañía emite un reembolso bajo la Política de devolución y DESPUÉS descubre que el cliente había sido condonado del tiempo compartido, el cliente devuelve el 200% de la cantidad reembolsada a La Compañía. No habla de contactar al resort ni de estafas: es una obligación de repago del cliente hacia Linx. Explícala con las palabras de la cláusula.", "en": "CORRECTED (2026-12-21, against the actual clauses): in the ES monthly (cl. 9, p. 8) and the EN Full Down (end of cl. 11, p. 8) the text says: if the Company issues a refund under the Money-Back Policy and afterwards discovers the client had been released/forgiven from the timeshare, the client repays 200% of the amount refunded. It says nothing about contacting the resort or scams. NOTE: the EN monthly template does NOT carry this paragraph at the clause-9 position (full-text check outstanding) — do not cite it there.", "d": "Cláusula 9 · Pág. 8 (ES mensual) · Cl. 11 · Pág. 8 (EN Full Down) / Clause 9 · Page 8 (ES monthly) · Cl. 11 · Page 8 (EN Full Down)"}, {"w": "17 · El abogado / A lawyer cannot help", "es": "Un abogado no puede ayudar: la cancelación no es área de un abogado — hasta clientes abogados nos contratan. Y si algún día hiciera falta la colaboración de uno (nunca pasa), ese profesional ya está en nuestro equipo.", "en": "A lawyer cannot help: cancellation is not a lawyer's area — even lawyer clients hire us. And if a lawyer's collaboration were ever needed (it never happens), that professional is already on our team.", "d": "Ambas plantillas / Both templates"}]};
+
+/* PHASE 2: Full Down legend — same rows, with the references that change
+   in the Full Down template swapped in (verified against the ES Full Down
+   template, v12.18.2025: cl.7 p.7, cl.8 p.7, cl.9 p.7, cl.10 pp.7-8,
+   cl.11 p.8, cl.23 pp.11-12, 21 PDF pages). */
+var LEGEND_FD_OVR = {
+  "10": {"es": "En Full Down la cláusula 8 es «Pago completo» (pág. 7). Los tiempos y la terminación anticipada están en la cláusula 10 (págs. 7–8). NUNCA la saltes — se explica en su posición real, como todo término material.",
+         "en": "In Full Down (English template), the timeline is clause 10 (page 7) and the termination terms are clauses 31–32 (page 13) — never skip them; explain every material term at its real position.",
+         "d": "Cláusula 10 · Págs. 7–8 (ES) · Clauses 10, 31–32 (EN)"},
+  "11": {"es": "La política de devolución en Full Down: cláusula 9, pág. 7 — éxito = lograr cualquiera de los resultados listados; el caso se considera resuelto al 100% con uno solo. Punto de control: «cuando lleguen a la 9 me avisan».",
+         "en": "The money-back policy in Full Down: ES clause 9, page 7 · EN clause 9, pages 6–7 — success = achieving any one of the listed outcomes; the case counts as resolved at 100% with any one. Checkpoint: “when you get to number 9, let me know”.",
+         "d": "Cláusula 9 · Pág. 7 (ES) · Págs. 6–7 (EN) / Clause 9 · Page 7 (ES) · Pages 6–7 (EN)"},
+  "13": {"d": "Cláusula 23 · Págs. 11–12 (ES) · Cláusulas 15 y 23 (EN) / Clause 23 · Pages 11–12 (ES) · Clauses 15 and 23 (EN)"},
+  "14": {"es": "En Full Down el pago completo está en la pág. 7 (cláusula 8): monto total y fecha de pago. Al final, botón verde «Finalizar»: tú recibes el documento, lo firmas, y ambos reciben la copia firmada.",
+         "en": "In Full Down (English template) the full payment sits in the payment section before the Money-Back Policy (clause 9, pages 6–7). At the end, the green “Finish” button: you receive the document, you sign it, and both sides get the signed copy.",
+         "d": "Cláusula 8 · Pág. 7 (ES) · Payment section (EN)"},
+  "16": {"es": "CORREGIDO (2026-12-21, contra la cláusula real): en Full Down es la cláusula 11 (pág. 8) — si La Compañía emite un reembolso bajo la Política de devolución y DESPUÉS descubre que el cliente había sido condonado del tiempo compartido, el cliente devuelve el 200% de la cantidad reembolsada a La Compañía. No habla de contactar al resort ni de estafas: es una obligación de repago del cliente hacia Linx.",
+         "en": "CORRECTED (2026-12-21, against the actual clause): in Full Down it is clause 11 (page 8) — if the Company issues a refund under the Money-Back Policy and AFTERWARDS discovers the client had been forgiven/released from the timeshare, the client repays 200% of the amount refunded to the Company. It says nothing about contacting the resort or scams: it is a repayment obligation owed to Linx.",
+         "d": "Cláusula 11 · Pág. 8 (Full Down ES y EN) / Clause 11 · Page 8 (Full Down, ES and EN)"}
+};
+function legendRows(){
+  if (agreementType().t !== 'fulldown') return DOCU_LEGEND.rows;
+  return DOCU_LEGEND.rows.map(function(r){
+    var num = (r.w || '').split(' ')[0];
+    var o = LEGEND_FD_OVR[num];
+    if (!o) return r;
+    var c = { w: r.w, es: r.es, en: r.en, d: r.d };
+    if (o.es) c.es = o.es;
+    if (o.en) c.en = o.en;
+    if (o.d) c.d = o.d;
+    return c;
+  });
+}
+var REPD = {
+  videos: [
+    { f: 'rep/bbb.mp4', t: 'BBB — A+ · Accredited' },
+    { f: 'rep/best-company.mp4', t: 'Best Company — #1 in timeshare cancellation' },
+    { f: 'rep/google.mp4', t: 'Google — reviews' },
+    { f: 'rep/linx-legal.mp4', t: 'Linx Legal' },
+    { f: 'rep/proof.mp4', t: 'Proof — cancellations' },
+    { f: 'rep/zillow.mp4', t: 'Zillow — Sebastian, five stars' }
+  ],
+  en: [
+    { t: 'The legitimacy block — Yaz', x: "First of all what we're offering you is a totally legitimate cancellation. In the United States the only company that offers totally legitimate cancellations is our company. We've been doing timeshare cancellations for 17 years and this is the type of cancellations we do. A legitimate cancellation means that we remove the property from your name and we give it back to the timeshare." },
+    { t: 'The guarantee — Yaz', x: "Now, the biggest guarantee our clients have is that if we don't win your case we do a total return of the cost of our service. Now, I explain to you, so you keep in mind in 17 years of experience this has never happened. We have never taken a case which we have not been able to win." },
+    { t: 'The tie-back — Yaz', x: "And I tell them, remember when I told you that we're the only company that's been doing legitimate cancellations and we're number one, well, we want to keep it that way." },
+    { t: 'The lawyer rebuttal — Yaz', x: "What you need is a specialist company specialized and that only does timeshare cancellation and for your luck we are number one in the United States in timeshare cancellation. When we started this nobody was doing it in the United States. We are the company with the most experience and we've been doing only this type of service for 17 years." },
+    { t: 'Positioning vs shoppers — Cesar', x: "It looks like you have talked to several other companies and gotten different quotes. They assigned me to you because I am an expert — not just in the timeshare companies and the lies they tell, but in how all these other companies in this industry actually work. I can help you navigate these offers. Even if you do not go with us, or we cannot take you, I want to make sure you do not get ripped off by someone else." },
+    { t: 'The takeaway — Cesar', x: "We are super busy — we get tens of thousands of calls a month, we are not hurting for business." }
+  ],
+  es: [
+    { t: 'El bloque de legitimidad — Yaz', x: "Primeramente lo que le estamos ofreciendo es una cancelación totalmente legítima. En Estados Unidos la única compañía que ofrecen cancelaciones totalmente legítimas es nuestra compañía. Llevamos 17 años haciendo cancelaciones de tiempo compartido y este es el tipo de cancelaciones que hacemos. Una cancelación legítima significa que retiramos la propiedad de nombre de ustedes y se la devolvemos al tiempo compartido." },
+    { t: 'La garantía — Yaz', x: "Ahora, la mayor garantía que nuestros clientes tienen es que si nosotros no ganamos su caso hacemos una devolución total del costo de nuestro servicio. Ahora, os explico, para que tengan en cuenta en 17 años de experiencia esto nunca ha sucedido. Nosotros nunca hemos tomado un caso el cual no hayamos podido ganar." },
+    { t: 'El enlace — Yaz', x: "Y les digo, recuerden cuando yo les dije que somos la única compañía que hasta haciendo cancelaciones legítimas y somos la número uno, bueno, lo queremos mantener de esa manera." },
+    { t: 'La respuesta al abogado — Yaz', x: "Ustedes lo que necesitan es una compañía especialista especializada y que solamente haga cancelación de tiempo compartidos y para la suerte de ustedes nosotros somos la número uno en estados unidos en cancelación de tiempos compartidos cuando nosotros iniciamos esto nadie estaba haciéndolo en estados unidos nosotros somos la compañía con más experiencia y llevamos 17 años solamente haciendo este tipo de servicio." }
+  ]
+};
+var objOpen = false;
+var objView = { level: 'cats', cat: -1, sub: -1, item: -1 };
+var objReturn = null; /* SEC.19 (master revision): the exact position the
+   rebuttal library was opened from — slide index, elapsed-in-slide and
+   highlight chunk. The overlay never touches idx/elapsed while open
+   (tick() freezes), and closeObj() resumes the narration at this same
+   position via audSeekToElapsed(), so the return is exact. */
+function returnLabel(){
+  var n = (objReturn ? objReturn.idx : idx) + 1;
+  return lang === 'es' ? ('↩ VOLVER A LA DIAPOSITIVA ' + n) : ('↩ RETURN TO SLIDE ' + n);
+}
+function objTree(){ return OBJD[lang] || []; }
+function objCount(c){ return c.subs.reduce(function(n, s){ return n + s.items.length; }, 0); }
+function openObj(){
+  if (objOpen) return;
+  objOpen = true;
+  objReturn = { idx: idx, elapsed: elapsed, chunk: chunkIdx };
+  objView = { level: 'cats', cat: -1, sub: -1, item: -1 };
+  /* menu background = the frame currently on stage */
+  var live = $('bg1').classList.contains('on') ? $('bg1') : $('bg2');
+  $('objbg').style.backgroundImage = live.style.backgroundImage || ('url(' + bgUrl(0) + ')');
+  $('obj').classList.add('open');
+  if (rafId != null){ cancelAnimationFrame(rafId); rafId = null; }
+  if (narr && !narr.paused) narr.pause(); /* the voice freezes with the show */
+  renderObj();
+}
+function closeObj(){
+  if (!objOpen) return;
+  objOpen = false;
+  $('obj').classList.remove('open');
+  lastTick = null; /* resume the frozen slide cleanly */
+  if (audMode && auto && playing){ audSeekToElapsed(); audPlay(); }
+  startTimer();
+}
+function renderObj(){
+  var t = OBJL[lang], tree = objTree(), w = $('objwrap');
+  var nav = '<div class="objnav">';
+  if (objView.level === 'subs') nav += '<button class="objpill" data-act="cats">' + t.cats + '</button>';
+  if (objView.level === 'items') nav += '<button class="objpill" data-act="subs">' + t.subs + '</button>';
+  if (objView.level === 'reb') nav += '<button class="objpill" data-act="items">‹ ' + esc(tree[objView.cat].subs[objView.sub].sub) + '</button>';
+  if (objView.level === 'rep') nav += '<button class="objpill" data-act="cats">' + t.cats + '</button>';
+  if (objView.level === 'docu') nav += '<button class="objpill" data-act="cats">' + t.cats + '</button>';
+  nav += '<div class="sp"></div><button class="objpill" data-act="exit">' + returnLabel() + '</button></div>'; /* SEC.19: the return button names the exact slide it restores */
+  var html = nav;
+  if (objView.level === 'cats'){
+    html += '<div class="objtitle">' + t.title + '</div><div class="objlist">';
+    tree.forEach(function(c, i){
+      html += '<button class="objitem" data-act="cat" data-i="' + i + '">' + c.icon + ' ' + esc(c.cat) +
+        '<span class="cnt">' + objCount(c) + '</span></button>';
+    });
+    html += '<button class="objitem" data-act="rep">' + t.rep + '</button>';
+    html += '<button class="objitem" data-act="docu">' + t.docu + '</button>';
+    html += '</div>';
+  } else if (objView.level === 'rep'){
+    html += '<div class="objtitle">' + t.repT + '</div>';
+    html += '<div class="repsec">' + t.repOnline + '</div><div class="objlist">';
+    REPD.videos.forEach(function(v){
+      html += '<a class="objitem" href="' + v.f + '" target="_blank" rel="noopener">▶ ' + esc(v.t) + '</a>';
+    });
+    html += '</div><div class="repsec">' + t.repScript + '</div><div class="objlist">';
+    (REPD[lang] || REPD.en).forEach(function(p){
+      html += '<div class="reptext"><span class="rept">' + esc(p.t) + '</span>' + esc(p.x) + '</div>';
+    });
+    html += '</div>';
+  } else if (objView.level === 'docu'){
+    html += '<div class="objtitle">' + t.docuT + '</div>';
+    html += '<div class="docnote">' + esc(DOCU_LEGEND.head) + '</div>';
+    html += '<table class="doctable"><thead><tr><th>CUÁNDO / WHEN</th><th>REGLA — ES</th><th>RULE — EN</th><th>DÓNDE / WHERE</th></tr></thead><tbody>';
+    legendRows().forEach(function(r){
+      html += '<tr><td class="dlw">' + esc(r.w) + '</td><td>' + esc(r.es) + '</td><td>' + esc(r.en) + '</td><td class="dlw">' + esc(r.d) + '</td></tr>';
+    });
+    html += '</tbody></table><div class="docnote">' + esc(DOCU_LEGEND.foot) + '</div>';
+  } else if (objView.level === 'subs'){
+    var c2 = tree[objView.cat];
+    html += '<div class="objtitle">' + t.title + '</div><div class="objhead">' + c2.icon + ' ' + esc(c2.cat) + '</div><div class="objlist">';
+    c2.subs.forEach(function(s, j){
+      html += '<button class="objitem" data-act="sub" data-j="' + j + '">' + esc(s.sub) +
+        '<span class="cnt">' + s.items.length + '</span></button>';
+    });
+    html += '</div>';
+  } else if (objView.level === 'items'){
+    var c3 = tree[objView.cat], s3 = c3.subs[objView.sub];
+    html += '<div class="objtitle">' + esc(c3.cat) + '</div><div class="objhead">' + esc(s3.sub) + '</div><div class="objlist">';
+    s3.items.forEach(function(it, k){
+      html += '<button class="objitem" data-act="item" data-k="' + k + '">“' + esc(it.o) + '”</button>';
+    });
+    html += '</div>';
+  } else { /* reb — the rebuttal, his words, client numbers filled live */
+    var it2 = tree[objView.cat].subs[objView.sub].items[objView.item];
+    html += '<div class="objtitle">' + esc(tree[objView.cat].cat) + ' · ' + esc(tree[objView.cat].subs[objView.sub].sub) + '</div>' +
+      '<div class="objq">“' + esc(it2.o) + '”</div>' +
+      '<div class="objreb">' + esc(fill(it2.r)) + '</div>';
+  }
+  w.innerHTML = html;
+  w.scrollTop = 0;
+}
+$('objbtn').addEventListener('click', openObj);
+$('objwrap').addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]');
+  if (!b) return;
+  var act = b.getAttribute('data-act');
+  if (act === 'exit') closeObj();
+  else if (act === 'cats'){ objView.level = 'cats'; renderObj(); }
+  else if (act === 'subs'){ objView.level = 'subs'; renderObj(); }
+  else if (act === 'items'){ objView.level = 'items'; renderObj(); }
+  else if (act === 'rep'){ objView.level = 'rep'; renderObj(); }
+  else if (act === 'docu'){ objView.level = 'docu'; renderObj(); }
+  else if (act === 'cat'){ objView.cat = +b.getAttribute('data-i'); objView.level = 'subs'; renderObj(); }
+  else if (act === 'sub'){ objView.sub = +b.getAttribute('data-j'); objView.level = 'items'; renderObj(); }
+  else if (act === 'item'){ objView.item = +b.getAttribute('data-k'); objView.level = 'reb'; renderObj(); }
+});
+
+/* ================= SIDE RAIL (Sebastian, 2026-11-23) =================
+   Persistent right-hand column: client names, resort, the confirmed
+   numbers, price, down payment and amount financed — on screen for
+   EVERY slide. The money values are EDITABLE in place: click one, type
+   the corrected figure, Enter — the override is saved per client in
+   localStorage ("showOverridesV1") and everything downstream (panels,
+   slide-text tokens, price, ladder, objections rebuttal numbers)
+   recomputes instantly, because they all read the same effective
+   client + derived. clients.js carries NO city field and NO down
+   field on any record: the rail shows the record's resort only, and
+   down starts as "—" (financed too) until Sebastian types one —
+   a down value is never invented. */
+var OV_KEY = 'showOverridesV1';
+var overrides = {};
+try { overrides = JSON.parse(localStorage.getItem(OV_KEY) || '{}') || {}; } catch(e){ overrides = {}; }
+var baseClient = null;      /* the untouched record from clients.js */
+var derivedStale = false;   /* last edit made deriveClient() return null; previous derived kept */
+var railWarn = null;        /* field whose cell shows the warning color while stale */
+var railEditing = false;    /* an input is open in the rail — renders must not clobber it */
+function saveOverrides(){ try { localStorage.setItem(OV_KEY, JSON.stringify(overrides)); } catch(e){} }
+function effClient(){
+  var c = {};
+  for (var k in baseClient) c[k] = baseClient[k];
+  var ov = overrides[clientId] || {};
+  ['pyr','payoff','mmo','mf','fee','down'].forEach(function(f){ if (ov[f] != null) c[f] = ov[f]; });
+  return c;
+}
+function recompute(lastField){
+  client = effClient();
+  var d = deriveClient(client) || deriveDb(client);
+  if (d){ derived = d; derivedStale = false; railWarn = null; }
+  else { derivedStale = true; railWarn = lastField || null; } /* keep previous derived — never crash */
+  ensureMf();
+  ensureNewFigs();
+}
+function railDown(){
+  var ov = overrides[clientId] || {};
+  if (ov.down != null) return +ov.down;
+  if (baseClient && baseClient.down != null) return +baseClient.down;
+  return null;
+}
+function renderRail(){
+  if (railEditing) return; /* never clobber an open editor */
+  var body = $('railbody');
+  if (!body || !client) return;
+  var t = L[lang];
+  var names = client.firstNames || client.name || '';
+  if (lang === 'en' && names) names = names.replace(/ y /g, ' and ');
+  var mf = +client.mf || 0, mmo = +client.mmo || 0;
+  var mfmo = Math.floor(mf / 12);
+  var down = railDown();
+  var price = derived ? derived.price : null;
+  var fin = (price != null && down != null) ? Math.round((price - down) * 100) / 100 : null;
+  var isMTG = client.dtype === 'MTG';
+  function row(label, val, field){
+    var isOvr = field && overrides[clientId] && overrides[clientId][field] != null;
+    var cls = 'rval' + (field ? ' ed' : '') + (field && railWarn === field ? ' warn' : '') + (isOvr ? ' ovr' : '');
+    if (isOvr) val += ' ●'; /* SEC.23: a panel override is visibly distinguished from the saved record value */
+    return '<div class="rrow"><div class="rlab2">' + label + '</div>' +
+      '<div class="' + cls + '"' + (field ? ' data-f="' + field + '" title="' + t.rEdit + '"' : '') + '>' + val + '</div></div>';
+  }
+  var h = '<div class="rname">' + esc(names) + '</div>' +
+    '<div class="rresort">' + esc(client.resort || '—') + '</div>' +
+    '<div class="rsec">' + t.confirmT + '</div>';
+  if (isMTG || client.pyr) h += row(t.pyr, client.pyr ? String(client.pyr) : '—', 'pyr');
+  if (isMTG){
+    /* confirm rows are direct formats of the effective inputs, so the
+       rail always shows the true current figures even while a full
+       derivation is stale */
+    h += row(t.payoff, fmtC(+client.payoff || 0), 'payoff');
+    h += row(t.mmo, fmtC(mmo), 'mmo');
+    h += row(t.mf, fmtD(mfmo) + ' · ' + fmtC(mf), 'mf');
+    h += row(t.total, fmtC(mmo + mfmo) + ' · ' + fmtC(mmo * 12 + mf), null);
+  } else if (mf > 0){
+    h += row(t.mf, fmtD(mfmo) + ' · ' + fmtC(mf), 'mf');
+  }
+  var lad = null;
+  if (derived && derived.f){
+    if (isMTG && derived.f.t1 && derived.f.t3) lad = [derived.f.t1, derived.f.t3, derived.f.t5, derived.f.t10, derived.f.t20];
+    else if (!isMTG && derived.f.mf3) lad = [derived.f.t1, derived.f.mf3, derived.f.mf5, derived.f.mf10, derived.f.mf20];
+  }
+  if (lad){
+    h += '<div class="rsec">' + t.ladT + '</div>';
+    for (var li = 0; li < 5; li++) h += row(t.ladYrs[li], lad[li], null);
+  }
+  h += row(t.rInv, price != null ? fmtD(price) : '—', 'fee');
+  h += row(t.rDown, down != null ? fmtC(down) : '—', 'down');
+  h += row(t.rFin, fin != null ? fmtC(fin) : '—', null);
+  if (isMTG){
+    /* SEC.28 (master revision): two permanent amortization buttons —
+       ORIGINAL MORTGAGE and REMAINING MORTGAGE — prepopulated from the
+       case-file figures into Calculator.net's amortization calculator,
+       opened in a new tab so the teleprompter position is preserved.
+       A record with several mortgages (contractsList) gets one pair
+       per contract; figures are never invented — a missing input
+       disables the button. */
+    var lists = (client.contractsList && client.contractsList.length) ? client.contractsList : [null];
+    lists.forEach(function(ct, ci){
+      var lab = lists.length > 1 ? (' · ' + (lang === 'es' ? 'Contrato ' : 'Contract ') + (ci + 1)) : '';
+      var uo = amortUrl('orig', ct), ur = amortUrl('rem', ct);
+      h += '<button class="amortbtn" data-amort="orig" data-ci="' + ci + '"' + (uo ? '' : ' disabled') + '>🏦 ' + (lang === 'es' ? 'HIPOTECA ORIGINAL' : 'ORIGINAL MORTGAGE') + lab + '</button>';
+      h += '<button class="amortbtn" data-amort="rem" data-ci="' + ci + '"' + (ur ? '' : ' disabled') + '>🏦 ' + (lang === 'es' ? 'HIPOTECA RESTANTE' : 'REMAINING MORTGAGE') + lab + '</button>';
+    });
+  }
+  h += '<div class="rreset" id="rreset">' + t.rReset + '</div>';
+  body.innerHTML = h;
+  var rs = $('rreset');
+  if (rs) rs.addEventListener('click', function(){
+    delete overrides[clientId];
+    saveOverrides();
+    recompute(null);
+    renderRail();
+    render(); /* record values restored everywhere */
+  });
+}
+function amortUrl(mode, ct){
+  var c = ct || client;
+  var now = new Date();
+  var amt, months, sm, sy;
+  var rate = +c.apr || 0;
+  if (mode === 'orig'){
+    amt = ct ? (+ct.loan || 0) : (derived && derived.loan);
+    months = +c.term || 0;
+    sm = 1; sy = +c.pyr || now.getFullYear();
+  } else {
+    amt = +c.payoff || 0;
+    months = ct ? (+ct.mrem || 0) : (derived && derived.mrem);
+    sm = now.getMonth() + 1; sy = now.getFullYear();
+  }
+  if (!(amt > 0) || !(months > 0) || !(rate > 0)) return null; /* never invent a rate, term or balance */
+  var yrs = Math.floor(months / 12), mos = months % 12;
+  return 'https://www.calculator.net/amortization-calculator.html?cloanamount=' + amt +
+    '&cloanterm=' + yrs + '&cloantermmonth=' + mos + '&cinterestrate=' + rate +
+    '&cstartmonth=' + sm + '&cstartyear=' + sy + '&printit=0&x=Calculate';
+}
+function railRaw(field){
+  if (field === 'pyr') return client.pyr || '';
+  if (field === 'payoff') return client.payoff || '';
+  if (field === 'mmo') return client.mmo || '';
+  if (field === 'mf') return client.mf || '';
+  if (field === 'fee') return derived ? derived.price : '';
+  if (field === 'down'){ var d = railDown(); return d != null ? d : ''; }
+  return '';
+}
+function commitRailEdit(field, raw){
+  var v = parseFloat(String(raw).replace(/[$,\s]/g, ''));
+  if (isNaN(v)){ renderRail(); return; } /* not a number: revert the display, keep the prior value */
+  if (field === 'pyr') v = Math.round(v);
+  if (!overrides[clientId]) overrides[clientId] = {};
+  overrides[clientId][field] = v;
+  saveOverrides();
+  recompute(field);
+  renderRail();
+  render(); /* same slide, new numbers — panels, tokens, price, ladder and objections follow */
+}
+function openRailEdit(span){
+  var field = span.getAttribute('data-f');
+  if (!field || railEditing) return;
+  railEditing = true;
+  var inp = document.createElement('input');
+  inp.className = 'redit'; inp.type = 'text'; inp.inputMode = 'decimal';
+  inp.value = railRaw(field);
+  span.textContent = ''; span.appendChild(inp);
+  inp.focus(); inp.select();
+  var done = false;
+  function finish(commit){
+    if (done) return; done = true;
+    railEditing = false;
+    if (commit) commitRailEdit(field, inp.value);
+    else renderRail();
+  }
+  inp.addEventListener('keydown', function(e){
+    e.stopPropagation();
+    if (e.key === 'Enter'){ e.preventDefault(); finish(true); }
+    else if (e.key === 'Escape'){ e.preventDefault(); finish(false); }
+  });
+  inp.addEventListener('blur', function(){ finish(true); });
+  inp.addEventListener('click', function(e){ e.stopPropagation(); });
+}
+$('railbody').addEventListener('click', function(e){
+  var ab = e.target.closest ? e.target.closest('.amortbtn') : null;
+  if (ab && !ab.disabled){
+    var lists = (client.contractsList && client.contractsList.length) ? client.contractsList : [null];
+    var u = amortUrl(ab.getAttribute('data-amort'), lists[+ab.getAttribute('data-ci') || 0]);
+    if (u) window.open(u, '_blank', 'noopener'); /* new tab: the teleprompter position is preserved */
+    return;
+  }
+  var span = e.target.closest ? e.target.closest('.rval.ed') : null;
+  if (span) openRailEdit(span);
+});
+$('railtoggle').addEventListener('click', function(){ $('rail').classList.toggle('open'); });
+
+/* SEC.21 CLIENT INFO PANEL (master revision): compact, collapsible,
+   operator-only — it lives in the page chrome, never in the client-
+   facing stage. Contents come from the selected client's case-file
+   record and adapt to the owner count on the record. */
+
+/* PHASE 2: agreement type from the record — Monthly when financing terms
+   are on the record (term count or a lender), Full Down when the full
+   fee is covered by the down payment; otherwise default Monthly and
+   flag it as a default in the client panel. */
+var wtOverride = null; /* operator override of the walkthrough selection */
+function agreementType(){
+  if (wtOverride) return { t: wtOverride, certain: true, override: true };
+  var c = client || {};
+  var fmo = +c.fmo || 0, fee = +c.fee || 0, down = +c.down || 0;
+  var pm = String(c.paymethod || '').toLowerCase();
+  if (fmo > 0 || pm === 'ucfs' || pm === 'uga' || pm === 'hfd' || pm === 'inhouse')
+    return { t: 'monthly', certain: true };
+  if (fee > 0 && down >= fee) return { t: 'fulldown', certain: true };
+  return { t: 'monthly', certain: false };
+}
+function opnoteHTML(sl){
+  var on = effNote(sl);
+  return on ? '<div class="opnote">📋 ' + esc(on) + '</div>' : '';
+}
+function effNote(sl){
+  if (!sl) return '';
+  if (agreementType().t === 'fulldown' && sl.noteFd) return sl.noteFd;
+  return sl.note || '';
+}
+function renderClientPanel(){
+  var b = $('clientpanelbody');
+  if (!b || !client) return;
+  var tgl = $('clienttoggle');
+  if (tgl) tgl.textContent = ($('clientpanel').classList.contains('open') ? '▾ ' : '▸ ') +
+    (lang === 'es' ? 'Cliente' : 'Client') + ' — ' + (client.firstNames || client.name || '');
+  function crow(lab, val){ return '<div class="crow"><div class="clab">' + lab + '</div><div>' + esc(val == null || val === '' ? '—' : val) + '</div></div>'; }
+  var owners = client.owners || ((/&| y | and /i.test(client.firstNames || client.name || '')) ? 2 : 1);
+  var h = '';
+  h += crow(lang === 'es' ? 'Nombre' : 'Name', client.name);
+  h += crow('Resort', client.resort);
+  h += crow('CA', client.ca);
+  h += crow(lang === 'es' ? 'Tipo' : 'Type', client.dtype);
+  var _at = agreementType();
+  h += crow(lang === 'es' ? 'Acuerdo' : 'Agreement',
+    (_at.t === 'fulldown' ? (lang === 'es' ? 'Pago completo (Full Down)' : 'Full Down')
+                          : (lang === 'es' ? 'Mensual (Monthly)' : 'Monthly')) +
+    (_at.certain ? '' : (lang === 'es' ? ' · por defecto' : ' · default')));
+  h += '<div class="crow"><div class="clab"></div><div><button class="cpval" id="wtovr" type="button">' +
+    (lang === 'es' ? '↺ Cambiar mapa: ' : '↺ Change map: ') +
+    (_at.t === 'fulldown' ? 'Mensual / Monthly' : 'Full Down') + '</button></div></div>';
+  h += crow(lang === 'es' ? 'Dueños' : 'Owners', owners);
+  h += crow(lang === 'es' ? 'Idioma' : 'Language', client.lang);
+  if (client.pyr) h += crow(lang === 'es' ? 'Compra' : 'Purchased', client.pyr);
+  if (client.contracts) h += crow(lang === 'es' ? 'Contratos' : 'Contracts', client.contracts);
+  b.innerHTML = h;
+}
+$('clientpanelbody').addEventListener('click', function(e){
+  if (e.target && e.target.id === 'wtovr'){
+    wtOverride = agreementType().t === 'fulldown' ? 'monthly' : 'fulldown';
+    renderClientPanel(); render();
+    if (objOpen) renderObj();
+    toast((lang === 'es' ? 'Mapa del acuerdo: ' : 'Agreement map: ') +
+      (wtOverride === 'fulldown' ? 'Full Down' : (lang === 'es' ? 'Mensual' : 'Monthly')));
+  }
+});
+var cpt = $('clienttoggle');
+if (cpt) cpt.addEventListener('click', function(){
+  $('clientpanel').classList.toggle('open');
+  renderClientPanel();
+});
+
+/* PHASE 2 / SEC.FU: operator-only FU brief, assembled from the selected
+   client's record (live Supabase row when synced, snapshot otherwise).
+   Every element names its source. RingCentral history, live Pipeline,
+   DocuSign envelope status and live UCFS status do NOT feed this player
+   at runtime — the brief says so instead of faking it. */
+function fuOutstanding(){
+  var c = client || {}, out = [];
+  var pm = String(c.paymethod || '').toLowerCase();
+  var lender = (pm === 'ucfs' || pm === 'uga' || pm === 'hfd');
+  if (c.taskTitle) out.push((lang === 'es' ? 'Tarea abierta: ' : 'Open task: ') +
+    c.taskTitle + (c.taskDue ? ' · ' + c.taskDue : ''));
+  if (c.docusignUrl && c.pstatus !== 'SOLD')
+    out.push(lang === 'es' ? 'Acuerdo sin firmar (sobre en el record; estado del sobre NO sincronizado)'
+                           : 'Agreement unsigned (envelope on record; envelope status NOT synced)');
+  if (!c.docusignUrl && c.pstatus !== 'SOLD')
+    out.push(lang === 'es' ? 'Sin enlace de sobre DocuSign en el record (estado no sincronizado)'
+                           : 'No DocuSign envelope link on the record (status not synced)');
+  if (lender && !(+c.fmo > 0))
+    out.push(lang === 'es' ? 'Solicitud de financiamiento sin términos en el record'
+                           : 'Financing application without terms on the record');
+  if (lender && +c.fmo > 0 && +c.down > 0)
+    out.push((lang === 'es' ? 'Down payment pendiente: ' : 'Down payment outstanding: ') + fmtC(+c.down));
+  if (!c.fuDate)
+    out.push(lang === 'es' ? 'Sin fecha FU en el record' : 'No FU date on the record');
+  return out;
+}
+function fuBranch(){
+  var c = client || {};
+  var pm = String(c.paymethod || '').toLowerCase();
+  var lender = (pm === 'ucfs' || pm === 'uga' || pm === 'hfd');
+  if (c.pstatus === 'SOLD')
+    return { b: lang === 'es' ? 'Acuerdo ya firmado — no pedir una segunda firma' : 'Already signed — do not request a repeat signature', ev: 'pstatus = SOLD' };
+  if (+c.fee > 0 && +c.down >= +c.fee && +c.fee > 0)
+    return { b: lang === 'es' ? 'Pago completo acordado' : 'Full payment agreed', ev: 'down >= fee' };
+  if (lender && +c.fmo > 0 && +c.down > 0)
+    return { b: lang === 'es' ? 'UCFS aprobado — pago inicial pendiente' : 'UCFS approved — down payment pending', ev: 'paymethod + fmo + down' };
+  if (lender && +c.fmo > 0)
+    return { b: lang === 'es' ? 'UCFS aprobado — firma pendiente' : 'UCFS approved — signature pending', ev: 'paymethod + fmo' };
+  if (lender)
+    return { b: lang === 'es' ? 'Solicitud de financiamiento pendiente' : 'Financing application pending', ev: 'paymethod' };
+  if (c.docusignUrl)
+    return { b: lang === 'es' ? 'Contrato pendiente de firma' : 'Agreement pending signature', ev: 'docusignUrl' };
+  return { b: lang === 'es' ? 'Precio no aceptado / sin rama determinada — el operador decide' : 'Price not accepted / no branch determined — operator decides', ev: '—' };
+}
+function renderFuBrief(){
+  var p = $('fupanel'), b = $('fubody');
+  if (!p || !b) return;
+  if (dtype !== 'FU' || !client){ p.style.display = 'none'; return; }
+  p.style.display = '';
+  var c = client, es = (lang === 'es');
+  $('futitle').textContent = es ? 'FU BRIEF — SOLO OPERADOR' : 'FU BRIEF — OPERATOR ONLY';
+  function row(lab, val, src){
+    return '<div class="frow"><div class="flab">' + lab + '</div><div>' + esc(val || '—') +
+      (src ? '<div class="fsrc">' + esc(src) + '</div>' : '') + '</div></div>';
+  }
+  var h = '';
+  var stamp = (SYNC.upd ? new Date(+SYNC.upd).toLocaleString() : '—');
+  h += row(es ? 'Actualizado' : 'Refreshed', stamp + (SYNC.state === 'live' ? (es ? ' · EN VIVO' : ' · LIVE') : (es ? ' · copia local' : ' · snapshot')),
+           es ? 'Record Supabase (script_clients)' : 'Supabase record (script_clients)');
+  h += row(es ? 'Resultado' : 'Outcome', c.pstatus, es ? 'Record · sincronizado de Pipeline' : 'Record · synced from Pipeline');
+  h += row(es ? 'Última cita' : 'Last appt', c.appt || c.firstApt,
+           es ? 'Record. La última llamada conectada >5 min viene de RingCentral — SIN gancho en vivo en este reproductor' :
+                'Record. The last connected >5-min call comes from RingCentral — NO live hook in this player');
+  h += row('FU', (c.fuDate || '') + (c.fuTime ? ' ' + c.fuTime : ''), es ? 'Record' : 'Record');
+  h += row(es ? 'Tarea' : 'Task', c.taskTitle ? c.taskTitle + (c.taskDue ? ' · ' + c.taskDue : '') : '',
+           es ? 'Record · tareas de Pipeline/CB' : 'Record · Pipeline/CB tasks');
+  h += row('DocuSign', c.docusignUrl ? (es ? 'Sobre en el record (enlace)' : 'Envelope on record (link)') : '',
+           es ? 'Estado del sobre: NO sincronizado al record' : 'Envelope status: NOT synced to the record');
+  var fin = c.paymethod ? String(c.paymethod).toUpperCase() +
+    (+c.fmo > 0 ? ' · ' + c.fmo + (es ? ' meses' : ' mo') : '') +
+    (+c.pmtmo > 0 ? ' · ' + fmtC(+c.pmtmo) + '/mo' : '') +
+    (+c.down > 0 ? ' · down ' + fmtC(+c.down) : '') : '';
+  h += row(es ? 'Financ.' : 'Financing', fin,
+           es ? 'Record. Estado UCFS en vivo: NO sincronizado' : 'Record. Live UCFS status: NOT synced');
+  var out = fuOutstanding();
+  h += '<div class="frow"><div class="flab">' + (es ? 'Pendientes' : 'Pending') + '</div><div>' +
+    (out.length ? out.map(function(o){ return '<div class="fpend">• ' + esc(o) + '</div>'; }).join('') : (es ? 'Ninguno según el record' : 'None per the record')) +
+    '</div></div>';
+  var br = fuBranch();
+  h += '<div class="frow"><div class="flab">' + (es ? 'Rama FU' : 'FU branch') + '</div><div><span class="fbranch">' +
+    esc(br.b) + '</span><div class="fsrc">' + (es ? 'Evidencia: ' : 'Evidence: ') + esc(br.ev) + '</div></div></div>';
+  b.innerHTML = h;
+}
+/* SEC.20 contact panel: every number and the email copy individually */
+document.querySelectorAll('#contactpanel .cpval').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var v = btn.getAttribute('data-copy');
+    function done(){ toast((lang === 'es' ? 'Copiado: ' : 'Copied: ') + v); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(v).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = v; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      ta.remove(); done();
+    }
+  });
+});
+var brf = $('btnRefresh');
+if (brf) brf.addEventListener('click', function(){ location.reload(); }); /* SEC.23: Save in the case file -> this refresh reloads clients.js and every figure recomputes */
+
+
+/* PHASE 2 / SEC.23-LIVE: read-side live sync. On load, the selected
+   client's CURRENT row is fetched from the same Supabase store the case
+   file uses (script_clients) and overrides the clients.js snapshot for
+   every field it carries; the snapshot remains the fallback when the
+   fetch fails. The badge in the header states which source is on
+   screen. NOTHING is written back — read-only. */
+var SYNC = { state: 'snapshot', upd: null };
+var SB_URL = 'https://onyrfjftvtvuwtxozgcc.supabase.co/rest/v1/script_clients?select=client_id,data&client_id=eq.';
+var SB_KEY = 'sb_publishable_0Rl80iGMOWJHINvcCYKU_w_9aTg89Jz';
+function syncBadge(){
+  var el = $('syncbadge'); if (!el) return;
+  if (SYNC.state === 'live'){
+    el.className = 'live'; el.id = 'syncbadge';
+    el.textContent = '● ' + (lang === 'es' ? 'EN VIVO' : 'LIVE') +
+      (SYNC.upd ? ' · ' + new Date(+SYNC.upd).toLocaleDateString() : '');
+  } else {
+    el.className = 'snap'; el.id = 'syncbadge';
+    el.textContent = '● ' + (lang === 'es' ? 'COPIA / SIN CONEXIÓN' : 'SNAPSHOT / OFFLINE');
+  }
+}
+function applyLiveRow(rec){
+  var merged = {};
+  Object.keys(baseClient).forEach(function(k){ merged[k] = baseClient[k]; });
+  Object.keys(rec).forEach(function(k){
+    if (k === 'derived' || k === 'data') return;
+    if (rec[k] !== null && rec[k] !== undefined && rec[k] !== '') merged[k] = rec[k];
+  });
+  ['firstNames', 'resortShort'].forEach(function(k){
+    if (!merged[k] && baseClient[k]) merged[k] = baseClient[k];
+  });
+  if (rec.ca) merged.caFirst = String(rec.ca).split(' ')[0];
+  delete merged.derived; /* figures always recompute from the live inputs */
+  baseClient = merged; CLIENTS[clientId] = merged;
+  SYNC.state = 'live'; SYNC.upd = rec._upd || null;
+  recompute(null);
+  renderRail(); renderClientPanel(); loadDeck(); renderFuBrief();
+  syncBadge();
+}
+function fetchLive(){
+  if (!window.fetch) { syncBadge(); return; }
+  fetch(SB_URL + encodeURIComponent(clientId), {
+    headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
+  }).then(function(r){ return r.json(); }).then(function(rows){
+    var rec = rows && rows[0] && rows[0].data;
+    if (rec && rec.data && typeof rec.data === 'object') rec = rec.data;
+    if (rec && typeof rec === 'object') applyLiveRow(rec);
+    else syncBadge();
+  }).catch(function(){ syncBadge(); });
+}
+/* boot */
+baseClient = CLIENTS[clientId];
+(function(){
+  var ov = overrides[clientId];
+  var hasOv = !!(ov && Object.keys(ov).length > 0);
+  client = effClient();
+  if (hasOv){
+    derived = deriveClient(client) || deriveDb(client);
+    if (!derived){ derived = baseClient.derived || null; derivedStale = !!derived; }
+  } else {
+    derived = baseClient.derived || deriveClient(client) || deriveDb(client);
+  }
+  ensureMf(); /* stored derived blocks predate the MF figures — merge them in */
+  ensureNewFigs(); /* ...and predate {{T1}} / {{LISTA}} — merge those too */
+})();
+document.body.classList.add('rail-on');
+$('objbtn').textContent = OBJL[lang].btn;
+document.documentElement.lang = lang;
+$('btnEs').classList.toggle('act', lang === 'es');
+$('btnEn').classList.toggle('act', lang === 'en');
+syncHl();
+/* deck type: ?type=mtg|db wins; otherwise the record decides (a
+   deed-back record opens the deed-back deck). The header MTG|DB
+   toggle can flip it live from here. */
+if (!dtype) dtype = client.dtype === 'DB' ? 'DB' : 'MTG';
+/* SEC.23 position restore after a data refresh (same client/language/type) */
+try {
+  var sp = (sessionStorage.getItem('showPosV1') || '').split('|');
+  if (sp.length === 4 && sp[0] === clientId && sp[1] === lang && sp[2] === dtype) idx = Math.max(0, parseInt(sp[3], 10) || 0);
+} catch(e){}
+if (dtype !== 'FU' && !DECKS[lang][dtype]) dtype = dtype === 'DB' ? 'MTG' : 'DB';
+syncTypeBtns();
+if (!deckFor(lang, dtype, recTypeOverride || (client && client.dtype))){
+  $('stage').innerHTML = '<div class="card"><div class="notice">Deck data missing.</div></div>';
+} else {
+  document.body.classList.add('auto');
+  loadDeck();
+}
+syncBadge();
+fetchLive(); /* PHASE 2: live row overrides the snapshot when reachable */
+</script>
+</body>
+</html>
