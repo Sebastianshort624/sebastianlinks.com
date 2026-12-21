@@ -1,4 +1,3 @@
-/* OBJECTIONS — rebuttals verbatim from Sebastian's script material (FU post-precio, deck MTG, Parte 1). Placeholders filled live by the player. */
 window.OBJECTIONS_ES = [
  {
   "cat": "El precio — es muy caro",
@@ -228,6 +227,41 @@ window.OBJECTIONS_ES = [
      {
       "o": "¿Cuánto tarda la cancelación?",
       "r": "La cancelación puede ser de 5 a 6 meses. Puede llegar a ser en casos que se demora más de 8 meses o un año más menos. Dependiendo de cada caso. En el caso de ustedes, ustedes tienen pocas compras. Nada, nada, nada. Son varios meses. Ahora hay clientes que tienen 800 propiedades que llevan años utilizándolo. Es más difícil. Puede durar más años, pero ustedes no aplican. Simplemente nuestro acuerdo es bastante general porque trabajamos con miles de clientes al día. Y el contrato tiene que cubrir a todos. Ajustarse a todos los clientes."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "cat": "Réplicas del cierre — documento maestro Dic 21",
+  "icon": "📌",
+  "subs": [
+   {
+    "sub": "Del documento maestro (Parte B)",
+    "items": [
+     {
+      "o": "Necesito hablarlo",
+      "r": "Ok, chicos, entiendo que necesitan hablarlo. Algo que siempre recomiendo es que me pongan en silencio y lo debatan entre usted y su esposa, o con quien sea que tiene que debatirlo, ya que yo estoy acá en la llamada, y cualquier pregunta que surja, yo la puedo responder."
+     },
+     {
+      "o": "Necesito pensarlo",
+      "r": "¿Qué es lo que no le deja mover adelante? ¿Qué es lo que tiene que pensar? ¿Qué es lo que no le brinda seguridad?"
+     },
+     {
+      "o": "Malentendido",
+      "r": "No, no, no, no, no. Usted no entendió correctamente."
+     },
+     {
+      "o": "Callback",
+      "r": "Chicos, recuerden, como les dije al principio de la llamada: yo estoy aquí para determinar si los puedo ayudar, porque ustedes me hicieron pensar que esto es prioridad para ustedes, que ustedes quieren cancelar este tiempo compartido."
+     },
+     {
+      "o": "Experiencia del cliente",
+      "r": "Para yo tener la certeza de que tenemos éxito con este caso, yo necesito que ustedes me hablen, que me digan qué les pasó, porque yo no estuve ahí. Yo sé cómo funcionan las presentaciones, yo sé cómo trabajan los tiempos compartidos, porque estoy haciendo esto por años, pero yo no sé los detalles específicos de su experiencia, y eso es precisamente lo que necesito. Necesito oírlo en sus propias palabras."
+     },
+     {
+      "o": "Crédito",
+      "r": "No tenemos, en el proceso de cancelación, cómo garantizar al 100% que ellos no vayan a tocar su crédito."
      }
     ]
    }
