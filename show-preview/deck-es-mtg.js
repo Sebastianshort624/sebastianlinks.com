@@ -61,7 +61,7 @@ window.DECK_TEXT_ES_MTG = {
    "panel": null,
    "sentences": [
     {
-     "x": "El objetivo de la llamada va a ser determinar si el caso de ustedes lo podemos tomar, si podemos garantizarles el éxito de la cancelación de su tiempo compartido.",
+     "x": "El objetivo de la llamada va a ser determinar si el caso de ustedes lo podemos tomar, si podemos garantizarles al 100% la cancelación de su tiempo compartido.",
      "s": 24.02,
      "d": 14.94
     }
