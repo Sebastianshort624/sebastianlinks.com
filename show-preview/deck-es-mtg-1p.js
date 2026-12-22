@@ -64,11 +64,11 @@ window.DECK_TEXT_ES_MTG_1P = {
     {
      "x": "El objetivo de la llamada va a ser determinar si su caso lo podemos tomar, si podemos garantizarle al 100% la cancelación de su tiempo compartido.",
      "s": 24.53,
-     "d": 13.91
+     "d": 13.39
     }
    ],
    "start": 24.53,
-   "dur": 13.91,
+   "dur": 13.39,
    "img": 1047
   },
   {
@@ -78,16 +78,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Ahora, el objetivo de mis preguntas va a ser determinar si en el momento de la presentación el vendedor le estuvo mintiendo, si estuvo usando tácticas de ventas engañosas.",
-     "s": 38.44,
+     "s": 37.92,
      "d": 14.94
     },
     {
      "x": "Acá tengo todos los datos que usted compartió con {{CA}}.",
-     "s": 53.38,
+     "s": 52.86,
      "d": 5.15
     }
    ],
-   "start": 38.44,
+   "start": 37.92,
    "dur": 20.09,
    "img": 1035
   },
@@ -97,23 +97,18 @@ window.DECK_TEXT_ES_MTG_1P = {
    "panel": null,
    "sentences": [
     {
-     "x": "Todavía no tengo esto aprobado.",
-     "s": 58.53,
-     "d": 2.58
+     "x": "Para terminar de aprobar su caso y asignarlo para una salida inmediata, me quedan unas preguntas por hacerle.",
+     "s": 58.01,
+     "d": 9.27
     },
     {
-     "x": "Hay unas cosas que el equipo quiere que revise para poder impulsar este caso hoy mismo.",
-     "s": 61.11,
-     "d": 8.24
-    },
-    {
-     "x": "Si logramos ahorrarle una cantidad ridícula de dinero hoy, ¿está listo para contratarnos hoy?",
-     "s": 69.35,
-     "d": 7.21
+     "x": "Pero como estamos en temporada alta y tenemos que dar prioridad a quienes están listos para avanzar inmediatamente, mi primera pregunta es…",
+     "s": 67.28,
+     "d": 11.33
     }
    ],
-   "start": 58.53,
-   "dur": 18.03,
+   "start": 58.01,
+   "dur": 20.6,
    "img": 1048
   },
   {
@@ -122,18 +117,13 @@ window.DECK_TEXT_ES_MTG_1P = {
    "panel": null,
    "sentences": [
     {
-     "x": "Pero si le queda todo claro hoy, le gusta el precio y le puedo garantizar la salida al 100%…",
-     "s": 76.56,
-     "d": 9.79
-    },
-    {
-     "x": "Fuera de eso, ¿hay alguna otra razón para posponer el contratarnos hasta mañana o podemos avanzar hoy mismo?",
-     "s": 86.35,
-     "d": 9.27
+     "x": "Si puedo tomar su caso hoy, garantizarle la salida al 100% y ofrecerle un precio accesible que le ahorre una cantidad ridícula de dinero, ¿hay algo que le impida contratarnos hoy?",
+     "s": 78.61,
+     "d": 15.96
     }
    ],
-   "start": 76.56,
-   "dur": 19.06,
+   "start": 78.61,
+   "dur": 15.96,
    "img": 1016
   },
   {
@@ -143,16 +133,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Yo tengo el cuestionario que usted llenó.",
-     "s": 95.62,
+     "s": 94.57,
      "d": 3.6
     },
     {
      "x": "El cargo de {{CA}}: es un case analyst, una analista de casos.",
-     "s": 99.22,
+     "s": 98.17,
      "d": 6.18
     }
    ],
-   "start": 95.62,
+   "start": 94.57,
    "dur": 9.78,
    "img": 1016
   },
@@ -163,16 +153,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Y su trabajo es determinar si su caso tiene el peso requerido, si es lo suficientemente fuerte para nosotros continuar con el proceso.",
-     "s": 105.4,
+     "s": 104.35,
      "d": 11.85
     },
     {
      "x": "Como ella pensó que su caso tenía el peso requerido, me lo envió a mí.",
-     "s": 117.25,
+     "s": 116.2,
      "d": 7.73
     }
    ],
-   "start": 105.4,
+   "start": 104.35,
    "dur": 19.58,
    "img": 1029
   },
@@ -183,11 +173,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Y mi trabajo es elaborar el caso con el cual vamos a estar peleando.",
-     "s": 124.98,
+     "s": 123.93,
      "d": 7.21
     }
    ],
-   "start": 124.98,
+   "start": 123.93,
    "dur": 7.21,
    "img": 164
   },
@@ -198,11 +188,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Yo tengo acá un par de preguntitas, algunas dudas que le voy a estar preguntando, para asegurarme que entendí toda la información que yo tengo hasta el momento de su caso.",
-     "s": 132.19,
+     "s": 131.14,
      "d": 15.96
     }
    ],
-   "start": 132.19,
+   "start": 131.14,
    "dur": 15.96,
    "img": 1040
   },
@@ -213,16 +203,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Primeramente quiero chequear los números que tengo acá, para asegurarme de que entiendo al 100% qué es lo que está pagando, cuánto es lo que está debiendo.",
-     "s": 148.15,
+     "s": 147.1,
      "d": 13.91
     },
     {
      "x": "Veo por acá que la deuda es de {{PAYOFF}}.",
-     "s": 162.06,
+     "s": 161.01,
      "d": 4.63
     }
    ],
-   "start": 148.15,
+   "start": 147.1,
    "dur": 18.54,
    "img": 1018
   },
@@ -233,21 +223,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "¿Sí, correcto?",
-     "s": 166.69,
+     "s": 165.64,
      "d": 1.03
     },
     {
      "x": "Mantenimiento es {{MFYR}}.",
-     "s": 167.72,
+     "s": 166.67,
      "d": 1.54
     },
     {
      "x": "¿Sí, correcto?",
-     "s": 169.26,
+     "s": 168.21,
      "d": 1.03
     }
    ],
-   "start": 166.69,
+   "start": 165.64,
    "dur": 3.6,
    "img": 1039
   },
@@ -258,21 +248,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Mensualidad es {{MMO}}.",
-     "s": 170.29,
+     "s": 169.24,
      "d": 1.54
     },
     {
      "x": "¿Sí, correcto?",
-     "s": 171.83,
+     "s": 170.78,
      "d": 1.03
     },
     {
      "x": "Y veo acá que quedan {{MREM}} de financiación.",
-     "s": 172.86,
+     "s": 171.81,
      "d": 4.12
     }
    ],
-   "start": 170.29,
+   "start": 169.24,
    "dur": 6.69,
    "img": 1036
   },
@@ -283,21 +273,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "¿Sí, eso es correcto?",
-     "s": 176.98,
+     "s": 175.93,
      "d": 2.06
     },
     {
      "x": "Ok, ahora yo veo acá que entre mantenimiento y mensualidad, en diez años va a terminar pagando aproximadamente {{T10}}.",
-     "s": 179.04,
+     "s": 177.99,
      "d": 9.79
     },
     {
      "x": "¿Usted ya había hecho las matemáticas?",
-     "s": 188.83,
+     "s": 187.78,
      "d": 3.09
     }
    ],
-   "start": 176.98,
+   "start": 175.93,
    "dur": 14.94,
    "img": 1041
   },
@@ -308,11 +298,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "¿Usted ya se había dado cuenta que estaría pagando este dinero?",
-     "s": 191.92,
+     "s": 190.87,
      "d": 5.67
     }
    ],
-   "start": 191.92,
+   "start": 190.87,
    "dur": 5.67,
    "img": 1044
   },
@@ -321,7 +311,7 @@ window.DECK_TEXT_ES_MTG_1P = {
    "kind": "text",
    "panel": "confirm",
    "sentences": [],
-   "start": 197.59,
+   "start": 196.54,
    "dur": 6.0,
    "img": 1050
   },
@@ -330,7 +320,7 @@ window.DECK_TEXT_ES_MTG_1P = {
    "kind": "text",
    "panel": "buildup",
    "sentences": [],
-   "start": 203.59,
+   "start": 202.54,
    "dur": 6.0,
    "img": 1060
   },
@@ -341,21 +331,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Ahora, acerca del pago de mantenimiento, ¿qué conocimiento tiene usted?",
-     "s": 209.59,
+     "s": 208.54,
      "d": 5.15
     },
     {
      "x": "¿Qué información le estuvieron dando?",
-     "s": 214.74,
+     "s": 213.69,
      "d": 2.58
     },
     {
      "x": "¿Tenía usted conocimiento de que los pagos de mantenimiento son por siempre, y que anualmente van subiendo?",
-     "s": 217.32,
+     "s": 216.27,
      "d": 8.76
     }
    ],
-   "start": 209.59,
+   "start": 208.54,
    "dur": 16.49,
    "img": 1035
   },
@@ -366,21 +356,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "¿Le dijeron que puede pasar a sus hijos?",
-     "s": 226.08,
+     "s": 225.03,
      "d": 4.12
     },
     {
      "x": "¿Le explicaron qué pasaría con las obligaciones de mantenimiento si sus hijos llegaran a heredar esta propiedad?",
-     "s": 230.2,
+     "s": 229.15,
      "d": 8.76
     },
     {
      "x": "¿Por qué compró esto?",
-     "s": 238.96,
+     "s": 237.91,
      "d": 2.06
     }
    ],
-   "start": 226.08,
+   "start": 225.03,
    "dur": 14.94,
    "img": 1048
   },
@@ -391,11 +381,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "¿Pensó que era que podía hacer dinero, que era una oportunidad de inversión, o si era porque le pareció un buen plan vacacional?",
-     "s": 241.02,
+     "s": 239.97,
      "d": 11.85
     }
    ],
-   "start": 241.02,
+   "start": 239.97,
    "dur": 11.85,
    "img": 1016
   },
@@ -406,16 +396,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "¿Le hicieron pensar que tendría algún uso exclusivo, alguna exclusividad en el uso, o le explicaron que son simplemente hoteles como cualquier otro?",
-     "s": 252.87,
+     "s": 251.82,
      "d": 11.85
     },
     {
      "x": "¿Cómo fue el proceso de firma y revisión del documento?",
-     "s": 264.72,
+     "s": 263.67,
      "d": 5.15
     }
    ],
-   "start": 252.87,
+   "start": 251.82,
    "dur": 17.0,
    "img": 1054
   },
@@ -426,16 +416,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "¿Usted no se dio cuenta de que esto era totalmente diferente a lo que le estaban diciendo verbalmente?",
-     "s": 269.87,
+     "s": 268.82,
      "d": 9.27
     },
     {
      "x": "Bueno, yo lo entiendo.",
-     "s": 279.14,
+     "s": 278.09,
      "d": 2.06
     }
    ],
-   "start": 269.87,
+   "start": 268.82,
    "dur": 11.33,
    "img": 1015
   },
@@ -446,16 +436,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Claro, usted al año está pagando {{TOTYR}}.",
-     "s": 281.2,
+     "s": 280.15,
      "d": 3.6
     },
     {
      "x": "Eso significa que está pagando aproximadamente {{CPN}} por noche, solamente por la estadía.",
-     "s": 284.8,
+     "s": 283.75,
      "d": 6.7
     }
    ],
-   "start": 281.2,
+   "start": 280.15,
    "dur": 10.3,
    "img": 1047
   },
@@ -466,16 +456,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Ok, esas eran todas las preguntas que tenía, para asegurarme de que su caso sí tiene las características que estamos buscando.",
-     "s": 291.5,
+     "s": 290.45,
      "d": 10.81
     },
     {
      "x": "Su caso sí califica para que nosotros lo podamos ayudar.",
-     "s": 302.31,
+     "s": 301.26,
      "d": 5.15
     }
    ],
-   "start": 291.5,
+   "start": 290.45,
    "dur": 15.96,
    "img": 1035
   },
@@ -486,11 +476,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Ahora, antes de que yo pase a explicarle el servicio que podemos ofrecerle y cómo lo podemos ayudar: ¿tiene algo más que no haya comentado hasta el momento y piensa que tenga peso, o algo que le molesta de manera particular y me quiera comentar?",
-     "s": 307.46,
+     "s": 306.41,
      "d": 23.18
     }
    ],
-   "start": 307.46,
+   "start": 306.41,
    "dur": 23.18,
    "img": 1048
   },
@@ -501,16 +491,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Una cancelación legítima significa que retiramos la propiedad de su nombre y se la devolvemos al tiempo compartido.",
-     "s": 330.64,
+     "s": 329.59,
      "d": 9.27
     },
     {
      "x": "Ahora, a cada caso le asignamos un equipo de cancelación.",
-     "s": 339.91,
+     "s": 338.86,
      "d": 5.15
     }
    ],
-   "start": 330.64,
+   "start": 329.59,
    "dur": 14.42,
    "img": 1029
   },
@@ -521,11 +511,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Nosotros lo único que queremos es que escriba con sus palabras, con sus expresiones, con su punto de vista, cuál fue la experiencia con la que usted está discontento y está buscando una cancelación.",
-     "s": 345.06,
+     "s": 344.01,
      "d": 17.51
     }
    ],
-   "start": 345.06,
+   "start": 344.01,
    "dur": 17.51,
    "img": 164
   },
@@ -536,21 +526,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Ahora, aparte de la cancelación, que está garantizada al 100%, también queremos conseguir un reembolso: el dinero que usted ha perdido.",
-     "s": 362.57,
+     "s": 361.52,
      "d": 10.81
     },
     {
      "x": "El reembolso no se puede garantizar al 100%.",
-     "s": 373.38,
+     "s": 372.33,
      "d": 4.12
     },
     {
      "x": "El reembolso depende mucho de cómo va el proceso de cancelación.",
-     "s": 377.5,
+     "s": 376.45,
      "d": 5.67
     }
    ],
-   "start": 362.57,
+   "start": 361.52,
    "dur": 20.6,
    "img": 1040
   },
@@ -561,11 +551,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "En algunos casos se consigue un reembolso completo del dinero que usted ha perdido, y en otros casos solo una parte del reembolso.",
-     "s": 383.17,
+     "s": 382.12,
      "d": 11.85
     }
    ],
-   "start": 383.17,
+   "start": 382.12,
    "dur": 11.85,
    "img": 1018
   },
@@ -574,7 +564,7 @@ window.DECK_TEXT_ES_MTG_1P = {
    "kind": "text",
    "panel": "refund",
    "sentences": [],
-   "start": 395.02,
+   "start": 393.97,
    "dur": 6.0,
    "img": 1039
   },
@@ -585,11 +575,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Ahora, ¿tiene alguna duda, alguna pregunta?",
-     "s": 401.02,
+     "s": 399.97,
      "d": 3.09
     }
    ],
-   "start": 401.02,
+   "start": 399.97,
    "dur": 3.09,
    "img": 1036
   },
@@ -600,11 +590,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Ok, el costo por el servicio de cancelación, de principio a fin, sería de {{PRICE}}.",
-     "s": 404.11,
+     "s": 403.06,
      "d": 7.73
     }
    ],
-   "start": 404.11,
+   "start": 403.06,
    "dur": 7.73,
    "img": 1041
   },
@@ -613,7 +603,7 @@ window.DECK_TEXT_ES_MTG_1P = {
    "kind": "text",
    "panel": "price",
    "sentences": [],
-   "start": 411.84,
+   "start": 410.79,
    "dur": 6.0,
    "img": 1044
   },
@@ -622,7 +612,7 @@ window.DECK_TEXT_ES_MTG_1P = {
    "kind": "break",
    "panel": null,
    "sentences": [],
-   "start": 417.84,
+   "start": 416.79,
    "dur": 2.0,
    "img": 1050,
    "note": "STOP — SILENCIO. Espera a que el cliente hable.",
@@ -633,7 +623,7 @@ window.DECK_TEXT_ES_MTG_1P = {
    "kind": "text",
    "panel": "pricenote",
    "sentences": [],
-   "start": 419.84,
+   "start": 418.79,
    "dur": 6.0,
    "img": 1060
   },
@@ -644,16 +634,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Bueno, ya logré separar un case manager que voy a asignar a su caso.",
-     "s": 425.84,
+     "s": 424.79,
      "d": 7.21
     },
     {
      "x": "Como le comenté al principio, en esta temporada no podemos asignar un case manager a todos los dueños que quieren salir de su tiempo compartido.",
-     "s": 433.05,
+     "s": 432.0,
      "d": 12.88
     }
    ],
-   "start": 425.84,
+   "start": 424.79,
    "dur": 20.09,
    "img": 1016
   },
@@ -664,21 +654,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Entonces: nuestro proceso ya le queda claro.",
-     "s": 445.93,
+     "s": 444.88,
      "d": 3.6
     },
     {
      "x": "Le estaríamos ahorrando una cantidad ridícula de dinero: aproximadamente {{SAVE10}} en los próximos diez años.",
-     "s": 449.53,
+     "s": 448.48,
      "d": 7.73
     },
     {
      "x": "Ahora le voy a mostrar en blanco y negro cómo funciona nuestra garantía de cancelación.",
-     "s": 457.26,
+     "s": 456.21,
      "d": 7.73
     }
    ],
-   "start": 445.93,
+   "start": 444.88,
    "dur": 19.06,
    "img": 1054
   },
@@ -689,16 +679,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Ok, sí: tenemos clientes que pueden hacer el pago completo del costo del servicio con una tarjeta de crédito, o una tarjeta de débito, o con ahorros.",
-     "s": 464.99,
+     "s": 463.94,
      "d": 13.91
     },
     {
      "x": "¿Usted en qué posición se siente?",
-     "s": 478.9,
+     "s": 477.85,
      "d": 3.09
     }
    ],
-   "start": 464.99,
+   "start": 463.94,
    "dur": 17.0,
    "img": 1015
   },
@@ -709,21 +699,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "¿Tiene algún método de pago con el cual podría saldar este pago completo?",
-     "s": 481.99,
+     "s": 480.94,
      "d": 6.7
     },
     {
      "x": "Ahora, hay clientes que necesitan un poco más de asistencia financiera.",
-     "s": 488.69,
+     "s": 487.64,
      "d": 5.67
     },
     {
      "x": "Llevamos años trabajando con una financiera que se llama UCFS.",
-     "s": 494.36,
+     "s": 493.31,
      "d": 5.15
     }
    ],
-   "start": 481.99,
+   "start": 480.94,
    "dur": 17.52,
    "img": 1047
   },
@@ -734,21 +724,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Hacemos una aplicación, y si la aceptan, los pagos de mensualidad pueden llevar hasta 36 meses.",
-     "s": 499.51,
+     "s": 498.46,
      "d": 8.24
     },
     {
      "x": "Por 36 meses sería {{PMT36}}.",
-     "s": 507.75,
+     "s": 506.7,
      "d": 2.58
     },
     {
      "x": "¿Qué le parece?",
-     "s": 510.33,
+     "s": 509.28,
      "d": 1.54
     }
    ],
-   "start": 499.51,
+   "start": 498.46,
    "dur": 12.36,
    "img": 1035
   },
@@ -759,11 +749,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Ok, sí lo aprobaron, pero por una cosa y otra, aquí nos están pidiendo un down payment.",
-     "s": 511.87,
+     "s": 510.82,
      "d": 8.76
     }
    ],
-   "start": 511.87,
+   "start": 510.82,
    "dur": 8.76,
    "img": 1048
   },
@@ -774,16 +764,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Lo máximo que puedo hacer es dividir ese down payment en diferentes pagos, para que queden esos pagos cercanos a lo que usted puede afrontar.",
-     "s": 520.63,
+     "s": 519.58,
      "d": 12.88
     },
     {
      "x": "Entonces, ¿con cuál de estas opciones prefiere proceder hoy?",
-     "s": 533.51,
+     "s": 532.46,
      "d": 4.63
     }
    ],
-   "start": 520.63,
+   "start": 519.58,
    "dur": 17.51,
    "img": 1029
   },
@@ -794,21 +784,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Le voy a mandar un correo electrónico donde va a poder ver todo esto en blanco y negro.",
-     "s": 538.14,
+     "s": 537.09,
      "d": 9.27
     },
     {
      "x": "También va a ver los datos exactos de nuestra tarifa total.",
-     "s": 547.41,
+     "s": 546.36,
      "d": 5.67
     },
     {
      "x": "Para preparar el contrato necesito unos datos.",
-     "s": 553.08,
+     "s": 552.03,
      "d": 3.6
     }
    ],
-   "start": 538.14,
+   "start": 537.09,
    "dur": 18.54,
    "img": 164
   },
@@ -819,21 +809,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "¿Cómo aparece su nombre completo en las escrituras de la propiedad?",
-     "s": 556.68,
+     "s": 555.63,
      "d": 5.67
     },
     {
      "x": "¿Cuál es su dirección residencial actual?",
-     "s": 562.35,
+     "s": 561.3,
      "d": 3.09
     },
     {
      "x": "¿Cuál es su número de teléfono?",
-     "s": 565.44,
+     "s": 564.39,
      "d": 3.09
     }
    ],
-   "start": 556.68,
+   "start": 555.63,
    "dur": 11.85,
    "img": 1040
   },
@@ -844,16 +834,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "¿Cuál es su correo electrónico?",
-     "s": 568.53,
+     "s": 567.48,
      "d": 2.58
     },
     {
      "x": "¿Hay algún otro propietario que aparezca en el contrato?",
-     "s": 571.11,
+     "s": 570.06,
      "d": 4.63
     }
    ],
-   "start": 568.53,
+   "start": 567.48,
    "dur": 7.21,
    "img": 1018
   },
@@ -864,21 +854,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Ahora, para determinar los términos del financiamiento, necesito completar unos datos adicionales.",
-     "s": 575.74,
+     "s": 574.69,
      "d": 6.18
     },
     {
      "x": "¿Cuánto tiempo lleva viviendo en esa dirección?",
-     "s": 581.92,
+     "s": 580.87,
      "d": 3.6
     },
     {
      "x": "¿Es propietario o renta?",
-     "s": 585.52,
+     "s": 584.47,
      "d": 2.06
     }
    ],
-   "start": 575.74,
+   "start": 574.69,
    "dur": 11.84,
    "img": 1039
   },
@@ -889,21 +879,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "¿Cuánto paga mensualmente por su vivienda?",
-     "s": 587.58,
+     "s": 586.53,
      "d": 3.09
     },
     {
      "x": "¿En qué trabaja actualmente?",
-     "s": 590.67,
+     "s": 589.62,
      "d": 2.06
     },
     {
      "x": "¿Cuál es el nombre de la compañía?",
-     "s": 592.73,
+     "s": 591.68,
      "d": 3.6
     }
    ],
-   "start": 587.58,
+   "start": 586.53,
    "dur": 8.75,
    "img": 1036
   },
@@ -914,21 +904,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "¿Cuánto tiempo lleva trabajando allí?",
-     "s": 596.33,
+     "s": 595.28,
      "d": 2.58
     },
     {
      "x": "¿Cuál es el número de teléfono de la compañía?",
-     "s": 598.91,
+     "s": 597.86,
      "d": 4.63
     },
     {
      "x": "¿Cuáles son sus ingresos mensuales?",
-     "s": 603.54,
+     "s": 602.49,
      "d": 2.58
     }
    ],
-   "start": 596.33,
+   "start": 595.28,
    "dur": 9.79,
    "img": 1041
   },
@@ -939,21 +929,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "¿Tiene alguna otra fuente de ingresos que desea incluir?",
-     "s": 606.12,
+     "s": 605.07,
      "d": 4.63
     },
     {
      "x": "Ahora vamos a completar la información de identificación que requiere la financiera.",
-     "s": 610.75,
+     "s": 609.7,
      "d": 6.18
     },
     {
      "x": "Antes de proceder, le voy a explicar la consulta de crédito y necesito su autorización.",
-     "s": 616.93,
+     "s": 615.88,
      "d": 7.73
     }
    ],
-   "start": 606.12,
+   "start": 605.07,
    "dur": 18.54,
    "img": 1044
   },
@@ -964,16 +954,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "En el siguiente paso le voy a estar enviando el acuerdo de servicio.",
-     "s": 624.66,
+     "s": 623.61,
      "d": 6.7
     },
     {
      "x": "En el acuerdo de servicio se ve explicado de principio a fin cómo es el proceso de cancelación y el servicio que le vamos a estar brindando.",
-     "s": 631.36,
+     "s": 630.31,
      "d": 13.91
     }
    ],
-   "start": 624.66,
+   "start": 623.61,
    "dur": 20.61,
    "img": 1050,
    "note": "Acuerdo MENSUAL (ES verificado, 12.18.2025): 20 páginas. Este es el mapa mensual — cláusula por cláusula, nunca saltar la cláusula 8.",
@@ -986,16 +976,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Cuando usted haga clic en este email adentro va a ver un botón verde que dice revisar documento.",
-     "s": 645.27,
+     "s": 644.22,
      "d": 9.27
     },
     {
      "x": "Cuando haga clic en revisar documento ya va a estar viendo el acuerdo de servicio.",
-     "s": 654.54,
+     "s": 653.49,
      "d": 7.73
     }
    ],
-   "start": 645.27,
+   "start": 644.22,
    "dur": 17.0,
    "img": 1060
   },
@@ -1006,21 +996,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Ok, yo le voy a explicar cómo hacemos la revisión del contrato.",
-     "s": 662.27,
+     "s": 661.22,
      "d": 6.18
     },
     {
      "x": "Normalmente lo hago así con todos mis clientes.",
-     "s": 668.45,
+     "s": 667.4,
      "d": 4.12
     },
     {
      "x": "Aquí va a verificar su nombre, su dirección y los datos de su tiempo compartido.",
-     "s": 672.57,
+     "s": 671.52,
      "d": 7.73
     }
    ],
-   "start": 662.27,
+   "start": 661.22,
    "dur": 18.03,
    "img": 1016
   },
@@ -1031,11 +1021,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Aquí va a ver cómo estuve dividiendo todos los pagos, como le estuve explicando.",
-     "s": 680.3,
+     "s": 679.25,
      "d": 7.21
     }
    ],
-   "start": 680.3,
+   "start": 679.25,
    "dur": 7.21,
    "img": 1054,
    "note": "Páginas 6 y 7: su tarifa del servicio, la tarifa administrativa de $299, el total, el down payment y las 36 mensualidades con la fecha del primer pago.",
@@ -1048,11 +1038,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Aquí tiene por escrito nuestra política de devolución del dinero, lo que constituye una cancelación exitosa y las condiciones que aplican para que usted tenga derecho a un reembolso.",
-     "s": 687.51,
+     "s": 686.46,
      "d": 14.94
     }
    ],
-   "start": 687.51,
+   "start": 686.46,
    "dur": 14.94,
    "img": 1015,
    "note": "Página 7, cláusula 7: éxito = lograr cualquiera de los resultados listados (cancelación / transferencia / retiro del título / devolución al desarrollador); el reembolso aplica solo después de todos los esfuerzos razonables; un resultado parcial genera un reembolso prorrateado.",
@@ -1065,11 +1055,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Aquí se explica el tiempo que puede tomar el proceso y las condiciones que aplican si usted decide terminar el acuerdo antes de que se complete.",
-     "s": 702.45,
+     "s": 701.4,
      "d": 13.39
     }
    ],
-   "start": 702.45,
+   "start": 701.4,
    "dur": 13.39,
    "img": 1047,
    "note": "Páginas 8 y 9, cláusulas 8 y 9: tiempos (puede tomar meses o años), terminación anticipada (pierden la devolución y pagan un cargo no menor de $7,000), arreglo alternativo (sin reembolso y tarifa hasta $7,000) y la provisión del 200%. Cláusula 21, página 12: comunicación y case manager. NUNCA saltar la cláusula 8.",
@@ -1082,11 +1072,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Su case manager se va a comunicar con usted para explicarle los siguientes pasos y solicitarle los documentos necesarios.",
-     "s": 715.84,
+     "s": 714.79,
      "d": 9.79
     }
    ],
-   "start": 715.84,
+   "start": 714.79,
    "dur": 9.79,
    "img": 1035
   },
@@ -1097,16 +1087,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Una vez que haya revisado el documento, si todo está correcto y no tiene más preguntas, puede colocar sus iniciales y firma donde le indica el documento.",
-     "s": 725.63,
+     "s": 724.58,
      "d": 13.91
     },
     {
      "x": "Cuando usted hace clic en finalizar, entonces yo recibo el documento, lo firmo.",
-     "s": 739.54,
+     "s": 738.49,
      "d": 6.7
     }
    ],
-   "start": 725.63,
+   "start": 724.58,
    "dur": 20.61,
    "img": 1048,
    "note": "Enrutamiento verificado (mensual ES): entendimiento del pago págs. 5–6, cláusulas 4–6 · éxito/devolución cláusula 7 pág. 7 · términos de pago págs. 6–7 · comunicación cláusula 21 pág. 12 · págs. 1–3: no divulgación, no menosprecio, consentimiento de grabación.",
@@ -1119,11 +1109,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Y una vez que está firmado por las dos partes, usted recibe una copia del documento firmado por ambos.",
-     "s": 746.24,
+     "s": 745.19,
      "d": 9.79
     }
    ],
-   "start": 746.24,
+   "start": 745.19,
    "dur": 9.79,
    "img": 1029
   },
@@ -1134,21 +1124,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Ahora vamos a completar la autorización del pago de {{PAYAMT}}.",
-     "s": 756.03,
+     "s": 754.98,
      "d": 5.15
     },
     {
      "x": "¿Va a utilizar una tarjeta de crédito, débito o una cuenta bancaria?",
-     "s": 761.18,
+     "s": 760.13,
      "d": 6.18
     },
     {
      "x": "También necesito que complete la verificación de su identificación.",
-     "s": 767.36,
+     "s": 766.31,
      "d": 4.63
     }
    ],
-   "start": 756.03,
+   "start": 754.98,
    "dur": 15.96,
    "img": 164
   },
@@ -1159,11 +1149,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Yo ya voy a enviar el acuerdo de servicio, y obviamente el contrato con la financiera, a nuestro departamento de administración, y se le asigna un case manager.",
-     "s": 771.99,
+     "s": 770.94,
      "d": 14.42
     }
    ],
-   "start": 771.99,
+   "start": 770.94,
    "dur": 14.42,
    "img": 1040
   },
@@ -1174,11 +1164,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Este case manager, como ya le expliqué, es la persona que va a estar haciendo la cancelación de principio a fin.",
-     "s": 786.41,
+     "s": 785.36,
      "d": 10.81
     }
    ],
-   "start": 786.41,
+   "start": 785.36,
    "dur": 10.81,
    "img": 1018
   },
@@ -1189,16 +1179,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Le va a llegar un email de bienvenida de su case manager, en el cual le va a pedir que escriba su experiencia.",
-     "s": 797.22,
+     "s": 796.17,
      "d": 11.85
     },
     {
      "x": "Nosotros le llamamos carta explicativa.",
-     "s": 809.07,
+     "s": 808.02,
      "d": 2.58
     }
    ],
-   "start": 797.22,
+   "start": 796.17,
    "dur": 14.43,
    "img": 1039
   },
@@ -1209,11 +1199,11 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Su case manager va a modificar su carta explicativa: si le falta algo, lo va a agregar, y si le sobra, eso lo va a quitar, y luego, cuando él la modifique, se la va a enviar de nuevo a usted.",
-     "s": 811.65,
+     "s": 810.6,
      "d": 21.12
     }
    ],
-   "start": 811.65,
+   "start": 810.6,
    "dur": 21.12,
    "img": 1036
   },
@@ -1224,16 +1214,16 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Y si usted dice, ok, visto bueno, de acuerdo con lo que se estuvo escribiendo, ya de ahí iniciamos el proceso.",
-     "s": 832.77,
+     "s": 831.72,
      "d": 10.81
     },
     {
      "x": "Lo puede escribir en el mismo email, o lo puede escribir en computadora.",
-     "s": 843.58,
+     "s": 842.53,
      "d": 6.7
     }
    ],
-   "start": 832.77,
+   "start": 831.72,
    "dur": 17.51,
    "img": 1041
   },
@@ -1244,21 +1234,21 @@ window.DECK_TEXT_ES_MTG_1P = {
    "sentences": [
     {
      "x": "Tendría dos puntos directos de comunicación: mi número de teléfono y mi correo, y el número de teléfono y el correo de su case manager.",
-     "s": 850.28,
+     "s": 849.23,
      "d": 12.88
     },
     {
      "x": "Si no tiene ninguna otra pregunta o duda, eso sería todo por hoy.",
-     "s": 863.16,
+     "s": 862.11,
      "d": 6.7
     },
     {
      "x": "Bienvenidos a Linx Legal.",
-     "s": 869.86,
+     "s": 868.81,
      "d": 2.06
     }
    ],
-   "start": 850.28,
+   "start": 849.23,
    "dur": 21.64,
    "img": 1044
   }
