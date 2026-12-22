@@ -1153,11 +1153,6 @@ window.DECK_TEXT_EN_MTG = {
    "panel": null,
    "sentences": [
     {
-     "x": "Normally, I do it this way with all my clients.",
-     "s": 706.44,
-     "d": 5.15
-    },
-    {
      "x": "Here you'll verify your names, address and timeshare information.",
      "s": 711.59,
      "d": 4.63
