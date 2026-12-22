@@ -1070,11 +1070,6 @@ window.DECK_TEXT_ES_DB_1P = {
      "d": 6.18
     },
     {
-     "x": "Normalmente lo hago así con todos mis clientes.",
-     "s": 717.38,
-     "d": 4.12
-    },
-    {
      "x": "Aquí va a verificar su nombre, su dirección y los datos de su tiempo compartido.",
      "s": 721.5,
      "d": 7.73
