@@ -1079,11 +1079,6 @@ window.DECK_TEXT_EN_DB = {
    "panel": null,
    "sentences": [
     {
-     "x": "Normally, I do it this way with all my clients.",
-     "s": 674.2,
-     "d": 5.15
-    },
-    {
      "x": "Here you'll verify your names, address and timeshare information.",
      "s": 679.35,
      "d": 4.63
