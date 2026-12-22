@@ -1312,7 +1312,11 @@ function slClients(){
       if (!c2 || !c2.id){ out.push(c2); return; }
       var prev = byId[c2.id];
       if (!prev){ byId[c2.id] = c2; out.push(c2); return; }
-      if ((+c2._upd || 0) > (+prev._upd || 0)){ dbPriceHeal(c2, prev); byId[c2.id] = c2; out[out.indexOf(prev)] = c2; }
+      // DATAGUARD_V1: el pliegue de duplicados tambien fusiona campo por campo (dgMergeCore es
+      // puro, sin efectos secundarios) — el diario local manda sobre copias sin reloj de campo.
+      var dgFold = null; try { if (typeof dgMergeCore === 'function') dgFold = dgMergeCore(prev, c2, (typeof dgJournal === 'function') ? dgJournal() : {}); } catch(e){ dgFold = null; }
+      if (dgFold && dgFold.rec){ dbPriceHeal(dgFold.rec, prev); dbPriceHeal(dgFold.rec, c2); byId[c2.id] = dgFold.rec; out[out.indexOf(prev)] = dgFold.rec; }
+      else if ((+c2._upd || 0) > (+prev._upd || 0)){ dbPriceHeal(c2, prev); byId[c2.id] = c2; out[out.indexOf(prev)] = c2; }
       else dbPriceHeal(prev, c2);
     });
     cs = out;
@@ -1568,6 +1572,7 @@ function qSetDtype(t){
   if (typeof cur !== 'undefined' && cur && qDtype !== (t === 'DB' ? 'DB' : 'MTG')) qAuditLog('Clasificación', qDtype, t === 'DB' ? 'DB' : 'MTG');
   qDtype = t === 'DB' ? 'DB' : 'MTG';
   if (cur && cur.id){
+    try { dgJournalDiff(cur.id, { dtype: cur.dtype }, { dtype: qDtype }); } catch(e){} // DATAGUARD_V1
     cur.dtype = qDtype;
     var cs = slClients();
     for (var i = 0; i < cs.length; i++) if (cs[i].id === cur.id) cs[i].dtype = qDtype;
@@ -2061,8 +2066,10 @@ function eodToday(){ var t = new Date(); return t.getFullYear() + '-' + String(t
   function eodSet(kind, tag){
     if (!cur) return;
     var today = eodToday();
+    var dgBeforeO = null; try { dgBeforeO = dgSnapKeys(cur, ['aptTag','aptDate','outTag','outDate']); } catch(e){} // DATAGUARD_V1
     if (kind === 'apt'){ cur.aptTag = (cur.aptTag === tag && cur.aptDate === today) ? '' : tag; cur.aptDate = today; }
     else { cur.outTag = (cur.outTag === tag && cur.outDate === today) ? '' : tag; cur.outDate = today; }
+    try { if (dgBeforeO) dgJournalDiff(cur.id, dgBeforeO, cur); } catch(e){} // DATAGUARD_V1
     bfHeal(cur); // BLANKFIX_V1: nunca guardar una copia vacia sobre un registro poblado
     cur._upd = Date.now();
     try { var cs = slClients(); for (var i = 0; i < cs.length; i++) if (cs[i].id === cur.id){ cs[i] = cur; break; } localStorage.setItem('sl_clients', JSON.stringify(cs)); } catch(e){}
@@ -2243,10 +2250,12 @@ function dispoLoad(){
        salia de este navegador. */
     try {
       if (cur && cur.id){
+        var dgBeforeD = null; try { dgBeforeD = dgSnapKeys(cur, ['manual','dispo','leadStatus','outcome','fuType','fuDate','fuTime','fuAmpm','tipo','setDate','setTime','showQuote','fico','dispoUpdated','pstatus']); } catch(e){} // DATAGUARD_V1
         cur.manual = d.manual; cur.dispo = d.dispo; cur.leadStatus = d.status; cur.outcome = d.outcome;
         cur.fuType = d.futype; cur.fuDate = d.fudate; cur.fuTime = d.futime; cur.fuAmpm = d.fuampm; cur.tipo = d.tipo; cur.setDate = d.setdate; cur.setTime = d.settime; cur.showQuote = d.showquote; cur.fico = d.fico ? +d.fico : null;
         cur.dispoUpdated = Date.parse(d.updated) || Date.now();
         if (d.outcome) cur.pstatus = d.outcome;
+        try { if (dgBeforeD) dgJournalDiff(cur.id, dgBeforeD, cur); } catch(e){} // DATAGUARD_V1: disposicion journaled — el push quiet ya no puede fallar en silencio
         bfHeal(cur); // BLANKFIX_V1: nunca guardar una copia vacia sobre un registro poblado
         var cs = slClients(), ix = -1;
         for (var i2 = 0; i2 < cs.length; i2++) if (cs[i2].id === cur.id){ ix = i2; break; }
@@ -2805,6 +2814,7 @@ function qResortSave(){
   var old1 = cur.resort || '', old2 = cur.resort2 || '';
   if (r1) cur.resort = r1.value.trim();
   if (r2) cur.resort2 = r2.value.trim();
+  try { dgJournalDiff(cur.id, { resort: old1, resort2: old2 }, cur); } catch(e){} // DATAGUARD_V1
   if (cur.resort !== old1) qAuditLog('Resort', old1, cur.resort);
   if (cur.resort2 !== old2) qAuditLog('Resort 2', old2, cur.resort2);
   cur._upd = Date.now();
@@ -2837,7 +2847,9 @@ function qEditInfoSave(){
   var nm = $('q_ei_name').value.trim();
   if (!nm){ alert('El nombre del cliente no puede quedar vacio.'); return; }
   var F = [['name', 'Nombre', nm], ['phone', 'Telefono 1', $('q_ei_phone').value.trim()], ['phone2', 'Telefono 2', $('q_ei_phone2').value.trim()], ['email', 'Email 1', $('q_ei_email').value.trim()], ['email2', 'Email 2', $('q_ei_email2').value.trim()], ['resort', 'Resort', $('q_ei_resort').value.trim()], ['resort2', 'Resort 2', $('q_ei_resort2').value.trim()], ['address', 'Direccion', $('q_ei_address').value.trim()], ['ca', 'CA', ($('q_ei_ca') ? $('q_ei_ca').value.trim() : (cur.ca || ''))]];
+  var dgBeforeE = null; try { dgBeforeE = dgSnapKeys(cur, ['name','phone','phone2','email','email2','resort','resort2','address','ca']); } catch(e){} // DATAGUARD_V1
   F.forEach(function(f){ var old = cur[f[0]] || ''; if (old !== f[2]){ qAuditLog(f[1], old, f[2]); cur[f[0]] = f[2]; } });
+  try { if (dgBeforeE) dgJournalDiff(cur.id, dgBeforeE, cur); } catch(e){} // DATAGUARD_V1: identidad journaled antes del push quiet
   cur._upd = Date.now();
   try { var cs = slClients(), ix = -1; for (var i = 0; i < cs.length; i++) if (cs[i].id === cur.id){ ix = i; break; } if (ix >= 0){ cs[ix] = cur; localStorage.setItem('sl_clients', JSON.stringify(cs)); } } catch(e){}
   try { syncPushRecord(cur, true); } catch(e){}
@@ -6434,7 +6446,7 @@ function qSubmitSave(){
     };
     if (c && syncDbOn()){
       var p = syncPushRecord(c, true);
-      if (p && p.then) p.then(function(){ done(true); }).catch(function(){ done(false); });
+      if (p && p.then) p.then(function(ok){ done(ok === true); }).catch(function(){ done(false); }); // DATAGUARD_V1: SAVED solo si la base confirmo (la promesa resuelve false en fallo)
       else done(true);
     } else done(true);
   }, 1100);
@@ -6451,6 +6463,7 @@ function qAutoSave(){
       for (var i = 0; i < cs.length; i++) if (cs[i].id === cid){ ix = i; break; }
       if (ix < 0) return;
       var c = cs[ix];
+      var dgBefore = null; try { dgBefore = dgSnapFields(c); } catch(e){} // DATAGUARD_V1: foto previa para journalar el diff de esta edicion
       var snapNow = qFinCapture();
       for (var fid in QFIN_LABELS){ if (qFinSnap[fid] !== undefined && snapNow[fid] !== undefined && qFinSnap[fid] !== snapNow[fid]) qAuditLog(QFIN_LABELS[fid], qFinSnap[fid], snapNow[fid]); }
       qFinSnap = snapNow;
@@ -6473,6 +6486,7 @@ function qAutoSave(){
       if (cs[ix].c3 && cs[ix].c3.poffVerified !== undefined) c.c3.poffVerified = cs[ix].c3.poffVerified;
       try{ if (typeof dpcCollect === 'function' && dpcClientId === cid){ var _dpc = dpcCollect(); if (_dpc) c.dpCalc = _dpc; } }catch(e){} // DPCALC_V1
       if (bfBlocked(c)) return; // BLANKFIX_V1: no sellar ni subir una copia vacia sobre un registro poblado
+      try { if (dgBefore) dgJournalDiff(cid, dgBefore, c); } catch(e){} // DATAGUARD_V1: la edicion queda en el diario local ANTES de intentar el push
       c._upd = Date.now();
       localStorage.setItem('sl_clients', JSON.stringify(cs));
       if (cur && cur.id === cid) cur = c;
@@ -6740,8 +6754,9 @@ function notesDraftSave(){
     if (v) localStorage.setItem(notesDraftKey(notesClientId()), JSON.stringify({ x: v, t: Date.now() }));
     else localStorage.removeItem(notesDraftKey(notesClientId()));
   } catch(e){}
+  try { if (typeof dgRenderUi === 'function') dgRenderUi(); } catch(e){} // DATAGUARD_V1: el borrador cuenta como cambio sin guardar
 }
-function notesDraftClear(cid){ try { localStorage.removeItem(notesDraftKey(cid || notesClientId())); } catch(e){} }
+function notesDraftClear(cid){ try { localStorage.removeItem(notesDraftKey(cid || notesClientId())); } catch(e){} try { if (typeof dgRenderUi === 'function') dgRenderUi(); } catch(e){} }
 function notesDraftRestore(){
   if (notesView !== 'client') return;
   var ta = $('notesArea'); if (!ta || ta.value) return;
@@ -6777,6 +6792,519 @@ function notesDbReq(path, opts){
     return r.status === 204 ? null : r.json();
   });
 }
+// ===== DATAGUARD_V1 (Sebastian, 2026-12-22) — PROTECCION PERMANENTE CONTRA PERDIDA SILENCIOSA DE DATOS =====
+// Nace del caso Zapata (2026-12-21): notas de aplicaciones de credito escritas en este navegador
+// desaparecieron porque (1) los guardados que fallaban (Supabase 402) se olvidaban sin diario ni
+// reintento, y (2) syncPullAll reemplazaba el registro ENTERO por la copia con _upd global mas
+// nuevo, pisando campos locales mas recientes. DATAGUARD pone cuatro capas:
+//  1) DIARIO LOCAL (localStorage sl_dg_journal): cada edicion queda journaled campo por campo
+//     (valor + reloj) ANTES del push; solo se borra del diario cuando la base CONFIRMA ese valor.
+//     Sobrevive refrescos y reinicios del navegador (localStorage, nunca sessionStorage).
+//  2) FUSION CAMPO POR CAMPO (dgMergeFields): al bajar datos, cada campo gana por SU reloj
+//     (registro._ft / sl_dg_ft); un campo local en el diario NUNCA pierde contra una copia remota
+//     sin reloj de campo mas nuevo — el escenario Zapata ya no puede borrarlo.
+//  3) ESTADO HONESTO (#dgStatus + barra #dgWarn): SAVED solo tras confirmacion remota real;
+//     PENDING mientras haya diario sin confirmar; FAILED si el ultimo push fue rechazado
+//     (402/red) — un fallo JAMAS se muestra como guardado, tampoco en guardados quiet=true.
+//  4) HISTORIAL DE RECUPERACION (#dgPanel, sl_dg_log) + EXPORTAR el diario local en un clic,
+//     para preservar lo no sincronizado ANTES de borrar cache.
+//  Las notas del panel NOTAS reciben la misma proteccion: las entradas locales (sl_notes_<id>)
+//  y los borradores (sl_draft_<id>) cuentan como cambios sin guardar, se ven aunque la base
+//  responda (dgNotesMergeLocal) y se re-sincronizan solas al volver la conexion.
+//  Seguridad del almacenamiento: el diario guarda SOLO los campos editados (diff), no copias
+//  completas; vive en localStorage como el resto de la ficha (sl_clients) — misma clase de
+//  exposicion, sin ampliarla. El archivo exportado es sensible: guardarlo en almacenamiento seguro.
+var DG_J = 'sl_dg_journal', DG_FT = 'sl_dg_ft', DG_CF = 'sl_dg_conf', DG_LOG = 'sl_dg_log';
+var dgState = 'saved';        // 'saved' | 'pending' | 'failed'
+var dgFailInfo = '';
+var dgLastOk = 0;
+var dgTouched = {};           // cid -> 1 si hubo edicion local esta sesion (acota conf/ft a registros bajo guardia)
+var dgUiSig = '';             // firma del ultimo render (evita repintar en cada tecla)
+function dgStr(v){
+  if (v === undefined) return ' dgU ';
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map(dgStr).join(',') + ']';
+  var ks = Object.keys(v).sort();
+  return '{' + ks.map(function(k){ return JSON.stringify(k) + ':' + dgStr(v[k]); }).join(',') + '}';
+}
+function dgEq(a, b){ if (a === b) return true; if (a === undefined || b === undefined) return false; return dgStr(a) === dgStr(b); }
+function dgClone(v){ if (v === undefined) return undefined; try { return JSON.parse(JSON.stringify(v)); } catch(e){ return v; } }
+function dgEqRec(a, b){ // igualdad de registros ignorando relojes (_upd/_ft)
+  if (!a || !b) return a === b;
+  var ka = {}, kb = {};
+  for (var x in a) if (x !== '_upd' && x !== '_ft') ka[x] = a[x];
+  for (var y in b) if (y !== '_upd' && y !== '_ft') kb[y] = b[y];
+  return dgEq(ka, kb);
+}
+function dgLoad(key, def){ try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return (v && typeof v === 'object') ? v : def; } catch(e){ return def; } }
+function dgStore(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+function dgJournal(){ return dgLoad(DG_J, {}); }
+function dgFt(){ return dgLoad(DG_FT, {}); }
+function dgConf(){ return dgLoad(DG_CF, {}); }
+function dgLogArr(){ var v = dgLoad(DG_LOG, []); return Array.isArray(v) ? v : []; }
+function dgNameFor(cid){
+  if (!cid) return '';
+  try { var cs = slClients(); for (var i = 0; i < cs.length; i++) if (cs[i].id === cid) return cs[i].name || cid; } catch(e){}
+  try { if (typeof notesNameFor === 'function') return notesNameFor(cid); } catch(e){}
+  return cid;
+}
+function dgEsc(s){ try { if (typeof escH === 'function') return escH(s); } catch(e){} return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function dgLog(ev, cid, detail){
+  try {
+    var log = dgLogArr();
+    log.push({ t: Date.now(), ev: ev, cid: cid || '', name: cid ? dgNameFor(cid) : '', detail: detail || '' });
+    while (log.length > 300) log.shift();
+    dgStore(DG_LOG, log);
+  } catch(e){}
+  try { dgRenderLog(); } catch(e){}
+}
+function dgStatePending(){ if (dgState === 'saved') dgState = 'pending'; }
+function dgSnapKeys(obj, keys){
+  var out = {}; if (!obj) return out;
+  for (var i = 0; i < keys.length; i++) out[keys[i]] = dgClone(obj[keys[i]]);
+  return out;
+}
+var DG_QFIN_FIELDS = ['mmo','mf','esc','ofees','pnight','pyr','term','payoff','cfin','fee','feepct','down','downt','paymethod','fapr','fmo','pmtmo','downdate','pmtdate','pmonth','nights','crmlink','pipelineUrl','sheetUrl','docusignUrl','folderPath','loanNote','sheetFee','dbCyc','padComm','disc','discMode','downMethod','depPlan','ncontracts','c2','c3','dpCalc'];
+function dgSnapFields(c){ return dgSnapKeys(c, DG_QFIN_FIELDS); }
+// Journala los campos de `before` cuyo valor en `after` cambio. Es EL camino de edicion:
+// qAutoSave, dispoSave, qEditInfoSave, qResortSave, eodSet y qSetDtype pasan por aqui.
+function dgJournalDiff(cid, before, after){
+  if (!cid || !before || !after) return;
+  dgTouched[cid] = 1;
+  var now = Date.now(), J = dgJournal(), j = J[cid] || {}, changed = false;
+  for (var k in before){
+    if (k === 'id' || k === '_upd' || k === '_ft') continue;
+    if (dgEq(before[k], after[k])) continue;
+    if (j[k] && dgEq(j[k].v, after[k])) continue;
+    j[k] = { v: dgClone(after[k]), t: now };
+    changed = true;
+    dgLog('edit-pending', cid, k);
+  }
+  if (changed){
+    J[cid] = j; dgStore(DG_J, J);
+    var FT = dgFt(); FT[cid] = FT[cid] || {};
+    for (var k2 in j) FT[cid][k2] = Math.max(FT[cid][k2] || 0, j[k2].t);
+    dgStore(DG_FT, FT);
+    dgStatePending(); dgRenderUi();
+  }
+}
+// Red de seguridad en el cuello de botella (syncPushRecord): si existe base confirmada (conf),
+// cualquier campo del registro que difiera de lo confirmado queda journaled antes de subir.
+function dgJournalRecord(c){
+  if (!c || !c.id) return;
+  var conf = dgConf()[c.id]; if (!conf) return;
+  var now = Date.now(), J = dgJournal(), j = J[c.id] || {}, changed = false;
+  for (var k in c){
+    if (k === 'id' || k === '_upd' || k === '_ft') continue;
+    if (dgEq(c[k], conf[k])){ if (j[k] && dgEq(j[k].v, c[k])){ delete j[k]; changed = true; } continue; }
+    if (j[k] && dgEq(j[k].v, c[k])) continue;
+    j[k] = { v: dgClone(c[k]), t: now };
+    changed = true;
+    dgLog('edit-pending', c.id, k);
+  }
+  if (changed){
+    if (Object.keys(j).length) J[c.id] = j; else delete J[c.id];
+    dgStore(DG_J, J); dgStatePending(); dgRenderUi();
+  }
+}
+// Ultimo recurso: el push de un registro tocado fallo y no habia base confirmada — se journala
+// la foto completa de lo que se intento guardar, para que ninguna edicion quede sin respaldo.
+function dgJournalSnapshot(c){
+  if (!c || !c.id) return;
+  var now = Date.now(), J = dgJournal(), j = J[c.id] || {}, changed = false;
+  for (var k in c){
+    if (k === 'id' || k === '_upd' || k === '_ft') continue;
+    if (j[k] && dgEq(j[k].v, c[k])) continue;
+    j[k] = { v: dgClone(c[k]), t: now };
+    changed = true;
+  }
+  if (changed){ J[c.id] = j; dgStore(DG_J, J); dgStatePending(); dgRenderUi(); }
+}
+function dgSnapshotRec(c){
+  var out = {}; if (!c) return out;
+  for (var k in c){ if (k === '_upd' || k === '_ft') continue; out[k] = dgClone(c[k]); }
+  return out;
+}
+function dgBeforePush(c){
+  if (!c || !c.id) return;
+  dgJournalRecord(c);
+  var ft = dgFt()[c.id] || {}, j = dgJournal()[c.id] || {}, out = {};
+  for (var a in ft) out[a] = ft[a];
+  if (c._ft) for (var b in c._ft) if (!out[b]) out[b] = c._ft[b];
+  for (var d in j) out[d] = Math.max(out[d] || 0, j[d].t);
+  if (Object.keys(out).length) c._ft = out;
+}
+function dgAfterChange(){
+  var n = dgPendingCounts().total;
+  if (n === 0){ dgState = 'saved'; dgFailInfo = ''; }
+  else if (dgState === 'saved') dgState = 'pending';
+  dgRenderUi();
+}
+function dgOnPushOk(c, quiet){
+  if (!c || !c.id) return;
+  var cid = c.id, cleared = 0;
+  var J = dgJournal(), j = J[cid];
+  if (j){
+    for (var k in j) if (dgEq(j[k].v, c[k])){ delete j[k]; cleared++; }
+    if (!Object.keys(j).length) delete J[cid];
+    dgStore(DG_J, J);
+  }
+  var CF = dgConf();
+  if (CF[cid] || cleared || dgTouched[cid]){ CF[cid] = dgSnapshotRec(c); dgStore(DG_CF, CF); }
+  if (cleared || !quiet) dgLog('save-confirmed', cid, cleared ? (cleared + ' campo(s) confirmados en la base') : 'registro sincronizado');
+  if (dgPendingCounts().total === 0) dgLastOk = Date.now();
+  dgAfterChange();
+}
+function dgOnPushFail(c, err, quiet){
+  var info = (err && err.message) ? String(err.message) : 'sin conexion';
+  if (c && c.id){
+    if (dgConf()[c.id]) dgJournalRecord(c);
+    else if (dgTouched[c.id] || (dgJournal()[c.id] && Object.keys(dgJournal()[c.id]).length)) dgJournalSnapshot(c);
+    dgLog('save-failed', c.id, info);
+  } else dgLog('save-failed', '', info);
+  dgState = 'failed'; dgFailInfo = info;
+  dgRenderUi();
+}
+// Tras una fusion, lo que quedo igual a la copia remota ES lo confirmado en la base.
+function dgConfFromRemote(cid, merged, remote){
+  if (!cid || !merged || !remote) return;
+  if (!dgConf()[cid] && !dgJournal()[cid] && !dgTouched[cid]) return; // solo registros bajo guardia
+  var CF = dgConf(), conf = CF[cid] || {}, changed = false;
+  for (var k in remote){
+    if (k === 'id' || k === '_upd' || k === '_ft') continue;
+    if (dgEq(merged[k], remote[k]) && !dgEq(conf[k], remote[k])){ conf[k] = dgClone(remote[k]); changed = true; }
+  }
+  if (changed){ CF[cid] = conf; dgStore(DG_CF, CF); }
+}
+// Nucleo PURO de la fusion campo por campo (sin efectos secundarios): lo usan syncPullAll
+// (via dgMergeFields) y el pliegue de duplicados de slClients.
+// Regla de oro: un campo en el DIARIO local (edicion nunca confirmada) solo pierde contra un
+// reloj DE CAMPO remoto (_ft) estrictamente mas nuevo; el _upd global remoto NO basta.
+function dgMergeCore(local, remote, journal){
+  if (!local) return { rec: remote, dropped: [] };
+  if (!remote) return { rec: local, dropped: [] };
+  var cid = local.id || remote.id;
+  var j = (journal && journal[cid]) || {};
+  var lft = local._ft || {}, rft = remote._ft || {};
+  var out = {}, outFt = {}, dropped = [], keys = {};
+  for (var a in local) keys[a] = 1;
+  for (var b in remote) keys[b] = 1;
+  for (var k in keys){
+    if (k === '_ft' || k === '_upd') continue;
+    var hasL = (k in local), hasR = (k in remote);
+    var lv = local[k], rv = remote[k];
+    var lt = hasL ? (lft[k] || local._upd || 0) : 0;
+    var rt = hasR ? (rft[k] || remote._upd || 0) : 0;
+    var je = j[k], win, wt;
+    if (je){
+      if (hasR && rft[k] && rft[k] > je.t){ win = rv; wt = rft[k]; dropped.push(k); }
+      else { win = je.v; wt = je.t; }
+    }
+    else if (!hasR){ win = lv; wt = lt; }
+    else if (!hasL){ win = rv; wt = rt; }
+    else if (dgEq(lv, rv)){ win = lv; wt = Math.max(lt, rt); }
+    else if (rt > lt){ win = rv; wt = rt; }
+    else { win = lv; wt = lt; }
+    out[k] = win;
+    if (wt) outFt[k] = wt;
+  }
+  out._upd = Math.max(local._upd || 0, remote._upd || 0);
+  out._ft = outFt;
+  return { rec: out, dropped: dropped };
+}
+function dgMergeFields(local, remote){
+  if (!local) return remote;
+  if (!remote) return local;
+  var cid = local.id || remote.id;
+  var m = dgMergeCore(local, remote, dgJournal());
+  if (m.dropped && m.dropped.length){
+    var J = dgJournal();
+    if (J[cid]){
+      m.dropped.forEach(function(k){ delete J[cid][k]; dgLog('merge-applied', cid, k + ': la edicion local fue reemplazada por una version remota con reloj de campo mas nuevo'); });
+      if (!Object.keys(J[cid]).length) delete J[cid];
+      dgStore(DG_J, J);
+    }
+  }
+  var FT = dgFt();
+  if (FT[cid] || dgConf()[cid] || dgJournal()[cid]){ FT[cid] = m.rec._ft || {}; dgStore(DG_FT, FT); }
+  if (!dgEqRec(m.rec, local)) dgLog('merge-applied', cid, 'fusion campo por campo con la copia de la base');
+  dgRenderUi();
+  return m.rec;
+}
+// Al abrir: lo que haya en el diario se RE-APLICA sobre la copia persistida (sl_clients),
+// para que ningun pull anterior haya podido borrarlo de la vista.
+function dgSurfacePending(){
+  var J = dgJournal(), cids = Object.keys(J);
+  if (!cids.length) return;
+  var raw = [];
+  try { raw = JSON.parse(localStorage.getItem('sl_clients') || '[]'); } catch(e){}
+  if (!Array.isArray(raw)) raw = [];
+  var wrote = false;
+  cids.forEach(function(cid){
+    var rec = null;
+    for (var i = 0; i < raw.length; i++) if (raw[i] && raw[i].id === cid){ rec = raw[i]; break; }
+    var fields = Object.keys(J[cid]);
+    if (rec){
+      rec._ft = rec._ft || {};
+      fields.forEach(function(k){
+        if (!dgEq(rec[k], J[cid][k].v)){ rec[k] = dgClone(J[cid][k].v); wrote = true; }
+        rec._ft[k] = Math.max(rec._ft[k] || 0, J[cid][k].t);
+      });
+    }
+    dgLog('restore-surfaced', cid, fields.length + ' campo(s) sin confirmar recuperados al abrir: ' + fields.join(', '));
+  });
+  if (wrote){ try { localStorage.setItem('sl_clients', JSON.stringify(raw)); } catch(e){} }
+}
+function dgNotesLocalEntries(){
+  // Entradas de NOTAS que viven SOLO en este navegador (sl_notes_<cid> sin dbid).
+  // Se deduplica por (cid + t + texto): la misma nota existe como objeto en memoria
+  // (notesLocalArrays) y serializada en localStorage — contarla dos veces inflaria el
+  // aviso y la reconciliacion la subiria duplicada. Manda el objeto EN MEMORIA, que es
+  // el que notesLocalArr devuelve y del que la reconciliacion puede borrar por identidad.
+  var out = [], seen = {};
+  var push = function(cid, n){
+    if (!n || !n.x || n.dbid) return;
+    var k = cid + '|' + (n.t || 0) + '|' + String(n.x);
+    if (seen[k]) return;
+    seen[k] = 1;
+    out.push({ cid: cid, n: n });
+  };
+  try { for (var c2 in notesLocalArrays) (notesLocalArrays[c2] || []).forEach(function(n){ push(c2, n); }); } catch(e){}
+  try {
+    for (var i = 0; i < localStorage.length; i++){
+      var key = localStorage.key(i); if (!key) continue;
+      if (key.indexOf('sl_notes_') === 0){
+        try { var arr = JSON.parse(localStorage.getItem(key) || '[]'); if (Array.isArray(arr)) arr.forEach(function(n){ push(key.slice(9), n); }); } catch(e){}
+      }
+    }
+  } catch(e){}
+  return out;
+}
+function dgPendingCounts(){
+  var J = dgJournal(), fields = 0;
+  for (var cid in J) fields += Object.keys(J[cid]).length;
+  var notes = dgNotesLocalEntries().length, drafts = 0;
+  try {
+    for (var i = 0; i < localStorage.length; i++){
+      var key = localStorage.key(i); if (!key) continue;
+      if (key.indexOf('sl_draft_') === 0){ try { var d = JSON.parse(localStorage.getItem(key) || 'null'); if (d && d.x && String(d.x).trim()) drafts++; } catch(e){} }
+    }
+  } catch(e){}
+  return { fields: fields, notes: notes, drafts: drafts, total: fields + notes + drafts };
+}
+function dgEnsureUi(){
+  try {
+    if (!document.getElementById('dgWarn') && document.body){
+      var w = document.createElement('div');
+      w.id = 'dgWarn';
+      w.style.cssText = 'display:none;position:sticky;top:0;z-index:99999;background:#b3261e;color:#fff;font-weight:800;font-size:14px;padding:9px 14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.35)';
+      document.body.insertBefore(w, document.body.firstChild);
+    }
+    var ss = document.getElementById('q_savestate');
+    if (ss && ss.parentNode && !document.getElementById('dgStatus')){
+      var d = document.createElement('div');
+      d.id = 'dgStatus';
+      d.style.cssText = 'font-weight:700;font-size:.85em;margin-bottom:4px';
+      ss.parentNode.insertBefore(d, ss.nextSibling);
+    }
+    var ah = document.getElementById('q_audithist');
+    if (ah && ah.parentNode && !document.getElementById('dgPanelWrap')){
+      var wrap = document.createElement('div');
+      wrap.id = 'dgPanelWrap';
+      wrap.style.cssText = 'margin-bottom:8px';
+      wrap.innerHTML = '<button type="button" id="dgToggleBtn" style="background:#7c2d12;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85em">\uD83D\uDEE1\uFE0F Protección de datos — historial de recuperación</button>'
+        + '<div id="dgPanel" style="display:none;margin-top:6px;border:1px solid #e7ddd2;border-radius:8px;padding:8px;background:#fffdf8">'
+        + '<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap"><button type="button" id="dgExportBtn" style="background:#14304d;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85em">\u2B07\uFE0F Exportar respaldo local (JSON)</button><span class="tmin">Diario de cambios sin sincronizar + notas locales + historial. Guarde el archivo en un lugar seguro ANTES de borrar caché o datos del sitio.</span></div>'
+        + '<div id="dgLogList"></div></div>';
+      ah.parentNode.insertBefore(wrap, ah.nextSibling);
+      var tb = document.getElementById('dgToggleBtn');
+      if (tb) tb.addEventListener('click', function(){ var p = document.getElementById('dgPanel'); if (p){ p.style.display = (p.style.display === 'none') ? '' : 'none'; dgRenderLog(); } });
+      var eb = document.getElementById('dgExportBtn');
+      if (eb) eb.addEventListener('click', function(){ dgExportJournal(); });
+    }
+  } catch(e){}
+}
+function dgRenderLog(){
+  var box = document.getElementById('dgLogList'); if (!box) return;
+  var log = dgLogArr();
+  if (!log.length){ box.innerHTML = '<div class="tmin">Sin eventos de protección registrados todavía.</div>'; return; }
+  var icons = { 'edit-pending': '\u270F\uFE0F', 'save-confirmed': '\u2705', 'save-failed': '\u274C', 'merge-applied': '\uD83D\uDD00', 'restore-surfaced': '\uD83C\uDD98', 'reconcile': '\uD83D\uDD04', 'journal-exported': '\u2B07\uFE0F', 'note-pending': '\uD83D\uDCDD', 'note-confirmed': '\u2705' };
+  box.innerHTML = log.slice(-60).reverse().map(function(e){
+    var when = ''; try { when = new Date(e.t).toLocaleString('es'); } catch(err){}
+    return '<div class="tmin" style="border-bottom:1px solid #eee;padding:2px 0">' + (icons[e.ev] || '\u2022') + ' ' + dgEsc(when) + ' · <b>' + dgEsc(e.ev) + '</b>' + (e.name ? ' · ' + dgEsc(e.name) : '') + (e.detail ? ' — ' + dgEsc(e.detail) : '') + '</div>';
+  }).join('');
+}
+function dgRenderUi(){
+  try { dgEnsureUi(); } catch(e){}
+  var counts = dgPendingCounts();
+  var sig = counts.total + '|' + dgState + '|' + dgFailInfo + '|' + dgLastOk + '|' + dgLogArr().length;
+  if (sig === dgUiSig) return;
+  dgUiSig = sig;
+  var w = document.getElementById('dgWarn');
+  if (w){
+    if (counts.total > 0){
+      w.style.display = '';
+      w.textContent = '\u26A0\uFE0F ' + counts.total + ' cambio(s) SIN GUARDAR en la base de datos — están SOLO en este navegador. No borre el caché ni los datos del sitio hasta que se sincronicen.' + (dgState === 'failed' ? (' Último intento de guardado: FALLÓ (' + dgFailInfo + ').') : '');
+    } else w.style.display = 'none';
+  }
+  var st = document.getElementById('dgStatus');
+  if (st){
+    if (dgState === 'failed'){
+      st.style.color = '#b3261e';
+      st.textContent = '\uD83D\uDEE1\uFE0F DATAGUARD · \u26A0\uFE0F El último guardado en la base FALLÓ (' + dgFailInfo + ') — los cambios están seguros SOLO en este navegador.';
+    } else if (counts.total > 0){
+      st.style.color = '#9a6a00';
+      st.textContent = '\uD83D\uDEE1\uFE0F DATAGUARD · \u23F3 ' + counts.total + ' cambio(s) pendiente(s) de confirmar en la base…';
+    } else if (dgLastOk){
+      st.style.color = '#1d7a3a';
+      st.textContent = '\uD83D\uDEE1\uFE0F DATAGUARD · \u2713 Guardado y sincronizado · ' + new Date(dgLastOk).toLocaleTimeString('es');
+    } else {
+      st.style.color = '#1d7a3a';
+      st.textContent = '\uD83D\uDEE1\uFE0F DATAGUARD · \u2713 Sin cambios pendientes';
+    }
+  }
+  try { dgRenderLog(); } catch(e){}
+}
+function dgAfterPull(){
+  dgRenderUi();
+  if (dgPendingCounts().total > 0){ try { dgReconcile(true); } catch(e){} }
+}
+// Reconciliacion automatica al volver la conexion: fusiona lo remoto campo por campo y
+// re-sube SOLO los registros con diario pendiente (ya fusionados: ningun campo remoto mas
+// nuevo se pisa), y re-sube las notas locales. Lo confirmado sale del diario; lo que falla, queda.
+var dgReconBusy = false;
+function dgReconcile(skipPull){
+  if (dgReconBusy) return Promise.resolve(false);
+  if (typeof syncDbOn !== 'function' || !syncDbOn()) return Promise.resolve(false);
+  if (!dgPendingCounts().total) return Promise.resolve(false);
+  dgReconBusy = true;
+  var finish = function(){
+    dgReconBusy = false;
+    dgLog('reconcile', '', dgPendingCounts().total === 0 ? 'reconciliación automática completa — todo confirmado' : 'reconciliación automática ejecutada — quedan cambios pendientes');
+    dgRenderUi();
+    return dgPendingCounts().total === 0;
+  };
+  var doPush = function(){
+    var cs = slClients(), J = dgJournal(), ps = [];
+    Object.keys(J).forEach(function(cid){
+      for (var i = 0; i < cs.length; i++) if (cs[i].id === cid){ ps.push(syncPushRecord(cs[i], true)); break; }
+    });
+    return Promise.all(ps).then(function(){ return dgNotesReconcile(); }).then(finish).catch(function(){ dgReconBusy = false; dgRenderUi(); return false; });
+  };
+  if (skipPull) return doPush();
+  return syncDbReq('?select=client_id,data,updated_at', { method: 'GET' }).then(function(rows){
+    if (Array.isArray(rows) && rows.length){
+      var cs = slClients(), changed = false;
+      rows.forEach(function(row){
+        var rec = row && row.data; if (!rec || !rec.id) return;
+        var ix = -1;
+        for (var i = 0; i < cs.length; i++) if (cs[i].id === rec.id){ ix = i; break; }
+        if (ix < 0){ cs.push(rec); changed = true; try { dgConfFromRemote(rec.id, rec, rec); } catch(e){} }
+        else {
+          var m = dgMergeFields(cs[ix], rec);
+          dbPriceHeal(m, cs[ix]); dbPriceHeal(m, rec);
+          if (!dgEqRec(m, cs[ix])) changed = true;
+          cs[ix] = m;
+          try { dgConfFromRemote(rec.id, m, rec); } catch(e){}
+        }
+      });
+      if (changed){ try { localStorage.setItem('sl_clients', JSON.stringify(cs)); } catch(e){} try { refreshClientSel(); } catch(e){} }
+    }
+    return doPush();
+  }).catch(function(){ dgReconBusy = false; dgRenderUi(); return false; });
+}
+// Notas locales: al cargar la vista, las entradas que viven solo en este navegador se
+// MEZCLAN con las de la base (antes una carga exitosa de la base las volvia invisibles).
+function dgNotesMergeLocal(){
+  if (typeof notesLocalView !== 'function') return;
+  var loc = notesLocalView(), seen = {}, added = 0;
+  notesCache.forEach(function(n){ seen[(n.cid || '') + '|' + String(n.x || '')] = 1; seen[(n.cid || '') + '|' + (n.t || 0) + '|' + String(n.x || '')] = 1; });
+  loc.forEach(function(n){
+    var k1 = (n.cid || '') + '|' + String(n.x || ''), k2 = (n.cid || '') + '|' + (n.t || 0) + '|' + String(n.x || '');
+    if (!seen[k1] && !seen[k2]){ notesCache.push(n); added++; }
+  });
+  if (added){
+    notesCache = notesSortDesc(notesCache);
+    dgLog('restore-surfaced', notesClientId(), added + ' nota(s) locales sin sincronizar visibles en el panel');
+  }
+}
+// Re-sube las notas locales pendientes (una por una); la que la base acepta sale del
+// arreglo local, la que no, queda — nunca desaparece en silencio.
+var dgNotesBusy = false;
+function dgNotesReconcile(){
+  if (dgNotesBusy || typeof notesDbOn !== 'function' || !notesDbOn()) return Promise.resolve(false);
+  var entries = dgNotesLocalEntries();
+  if (!entries.length) return Promise.resolve(true);
+  dgNotesBusy = true;
+  var chain = Promise.resolve(), anyOk = false;
+  entries.forEach(function(en){
+    chain = chain.then(function(){
+      return notesDbReq('', { method: 'POST', headers: { 'Prefer': 'return=representation' },
+        body: JSON.stringify({ client_id: en.cid, client_name: en.n.cname || notesNameFor(en.cid), body: en.n.x, created_at: new Date(en.n.t || Date.now()).toISOString() }) })
+      .then(function(){
+        var arr = notesLocalArr(en.cid), ix = arr.indexOf(en.n);
+        if (ix < 0) for (var q = 0; q < arr.length; q++) if (arr[q] && !arr[q].dbid && (arr[q].t || 0) === (en.n.t || 0) && String(arr[q].x) === String(en.n.x)){ ix = q; break; }
+        if (ix >= 0) arr.splice(ix, 1);
+        notesLocalSave(en.cid);
+        anyOk = true;
+        dgLog('note-confirmed', en.cid, 'nota local sincronizada a la base');
+      })
+      .catch(function(){});
+    });
+  });
+  return chain.then(function(){
+    dgNotesBusy = false;
+    if (anyOk){ try { notesLoad(); } catch(e){} }
+    dgRenderUi();
+    return anyOk;
+  });
+}
+// Una EDICION de nota cuya subida fallo no se pierde: queda como entrada local pendiente.
+function dgNotesPreserveEdit(n, txt, prev){
+  if (!n) return;
+  try {
+    var arr = notesLocalArr(n.cid);
+    arr.push({ dbid: '', cid: n.cid, cname: n.cname || '', t: Date.now(), et: 0, x: txt, edits: (n.edits || []).concat([prev]) });
+    notesLocalSave(n.cid);
+    dgLog('note-pending', n.cid, 'edición de nota guardada SOLO localmente — sin conexión con la base');
+    dgState = 'failed'; dgFailInfo = 'edición de nota no sincronizada';
+    dgRenderUi();
+  } catch(e){}
+}
+function dgExportData(){
+  var notes = {}, drafts = {};
+  try {
+    for (var i = 0; i < localStorage.length; i++){
+      var key = localStorage.key(i); if (!key) continue;
+      if (key.indexOf('sl_notes_') === 0){ try { notes[key.slice(9)] = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e){} }
+      else if (key.indexOf('sl_draft_') === 0){ try { drafts[key.slice(9)] = JSON.parse(localStorage.getItem(key) || 'null'); } catch(e){} }
+    }
+  } catch(e){}
+  return { exported_at: new Date().toISOString(), journal: dgJournal(), ft: dgFt(), conf: dgConf(), log: dgLogArr(), notes_local: notes, drafts: drafts };
+}
+function dgExportJournal(){
+  try {
+    var blob = new Blob([JSON.stringify(dgExportData(), null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'dataguard-respaldo-' + new Date().toISOString().replace(/[:.]/g, '-') + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ try { URL.revokeObjectURL(a.href); a.remove(); } catch(e){} }, 500);
+    dgLog('journal-exported', '', 'respaldo local exportado (diario + notas locales + historial)');
+    dgRenderUi();
+  } catch(e){}
+}
+function dgInit(){
+  dgEnsureUi();
+  dgSurfacePending();
+  if (dgPendingCounts().total > 0) dgState = 'pending';
+  dgRenderUi();
+}
+try { dgInit(); } catch(e){}
+try { window.addEventListener('online', function(){ try { dgReconcile(false); } catch(e){} }); } catch(e){}
+try { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ try { dgEnsureUi(); dgRenderUi(); } catch(e){} }); } catch(e){}
+// ===== FIN DATAGUARD_V1 =====
 // ===== SINCRONIZACION DE REGISTROS (script_clients) — misma base que las notas =====
 // Cada guardado local sube el registro a la base; al abrir la pagina se descargan
 // los registros y manda el _upd mas nuevo por cliente. Asi la pantalla de
@@ -6793,12 +7321,13 @@ function syncDbReq(path, opts){
   });
 }
 function syncPushRecord(c, quiet){
-  if (!syncDbOn() || !c || !c.id) return;
-  if (bfBlocked(c)) return Promise.resolve(); // BLANKFIX_V1: una copia vacia nunca sube sobre un registro poblado
+  if (!syncDbOn() || !c || !c.id) return Promise.resolve(false);
+  if (bfBlocked(c)) return Promise.resolve(false); // BLANKFIX_V1: una copia vacia nunca sube sobre un registro poblado
+  try { dgBeforePush(c); } catch(e){} // DATAGUARD_V1: journala lo no confirmado e incrusta los relojes de campo (_ft) ANTES de subir
   var body = [{ client_id: c.id, data: c, updated_at: new Date(c._upd || Date.now()).toISOString() }]; // NOTESFIX_V1 (2026-12-04): SOLO el registro que se guarda — un segundo elemento fijo (De Los Reyes) hacia que Supabase rechazara TODO el upsert y ningun guardado llegara a la nube.
   return syncDbReq('?on_conflict=client_id', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(body) })
-    .then(function(){ if (!quiet){ try { qSaveState('\u2601\uFE0F Sincronizado \u00B7 ' + new Date().toLocaleTimeString('es')); } catch(e){} } })
-    .catch(function(){ if (!quiet){ try { qSaveState('\uD83D\uDCBE Guardado local \u00B7 ' + new Date().toLocaleTimeString('es') + ' \u2014 sin conexion con la base; se sincroniza al abrir de nuevo.'); } catch(e){} } });
+    .then(function(){ try { dgOnPushOk(c, quiet); } catch(e){} if (!quiet){ try { qSaveState('\u2601\uFE0F Sincronizado \u00B7 ' + new Date().toLocaleTimeString('es')); } catch(e){} } return true; }) // DATAGUARD_V1: resuelve true SOLO si la base confirmo
+    .catch(function(err){ try { dgOnPushFail(c, err, quiet); } catch(e){} if (!quiet){ try { qSaveState('\uD83D\uDCBE Guardado local \u00B7 ' + new Date().toLocaleTimeString('es') + ' \u2014 sin conexion con la base; se sincroniza al abrir de nuevo.'); } catch(e){} } return false; }); // DATAGUARD_V1: un fallo resuelve false — jamas se disfraza de guardado
 }
 var syncPulled = false;
 var syncLastPull = 0; // BLANKFIX_V1
@@ -6815,9 +7344,16 @@ function syncPullAll(){
       var rec = row && row.data; if (!rec || !rec.id) return;
       var ix = -1;
       for (var i = 0; i < cs.length; i++) if (cs[i].id === rec.id){ ix = i; break; }
-      if (ix < 0){ cs.push(rec); changed = true; }
-      else if ((rec._upd || 0) > (cs[ix]._upd || 0)){ dbPriceHeal(rec, cs[ix]); cs[ix] = rec; changed = true; } // DBPRICE_HEAL_V1
-      else if (dbPriceHeal(cs[ix], rec)) changed = true; // DBPRICE_HEAL_V1: la nube llena rescata la lista aunque el resto de la copia local sea mas nuevo
+      if (ix < 0){ cs.push(rec); changed = true; try { dgConfFromRemote(rec.id, rec, rec); } catch(e){} }
+      else {
+        // DATAGUARD_V1: fusion CAMPO POR CAMPO — una copia remota con el _upd global mas nuevo
+        // ya NO reemplaza el registro entero; cada campo gana por su propio reloj y lo que esta
+        // en el diario local sin confirmar nunca pierde contra una copia sin reloj de campo.
+        var dgM = null; try { dgM = dgMergeFields(cs[ix], rec); } catch(e){ dgM = null; }
+        if (dgM){ dbPriceHeal(dgM, cs[ix]); dbPriceHeal(dgM, rec); if (!dgEqRec(dgM, cs[ix])) changed = true; cs[ix] = dgM; try { dgConfFromRemote(rec.id, dgM, rec); } catch(e){} }
+        else if ((rec._upd || 0) > (cs[ix]._upd || 0)){ dbPriceHeal(rec, cs[ix]); cs[ix] = rec; changed = true; } // DBPRICE_HEAL_V1 (respaldo si DATAGUARD no esta)
+        else if (dbPriceHeal(cs[ix], rec)) changed = true; // DBPRICE_HEAL_V1: la nube llena rescata la lista aunque el resto de la copia local sea mas nuevo
+      }
     });
     if (changed){
       try { localStorage.setItem('sl_clients', JSON.stringify(cs)); } catch(e){}
@@ -6835,6 +7371,7 @@ function syncPullAll(){
         if (f2){ var sel2 = document.getElementById('clientSel'); if (sel2) sel2.value = dcid2; pickClient(dcid2); }
       }
     } catch(e){}
+    try { dgAfterPull(); } catch(e){} // DATAGUARD_V1: la base respondio — reconciliar el diario pendiente
   }).catch(function(){});
 }
 // BLANKFIX_V1 (2026-11-10): re-descargar al volver a la pestaña, para que un re-pin del
@@ -6866,7 +7403,9 @@ function notesLoad(){
     : '?deleted=eq.false&order=created_at.desc&select=*&limit=500';
   notesDbReq(path).then(function(rows){
     notesCache = (rows || []).map(notesNormDb);
+    try { dgNotesMergeLocal(); } catch(e){} // DATAGUARD_V1: las notas que viven solo en este navegador SIGUEN visibles tras una carga exitosa de la base
     notesAfterLoad();
+    try { dgNotesReconcile(); } catch(e){} // DATAGUARD_V1: la base respondio — re-subir las notas locales pendientes
   }).catch(function(e){
     notesDbError = 'No se pudo conectar con la base de datos (' + e.message + '). Mostrando las notas locales de este navegador.';
     notesCache = notesLocalView();
@@ -6914,6 +7453,7 @@ function notesAdd(){
       notesCache.unshift(n);
       notesCurHas = true; notesRender(); notesBadge();
       if (notesDbError){ notesDbError = ''; notesFoot(); } // NOTESFIX_V1: un guardado bueno limpia el error
+      try { dgLog('note-confirmed', notesClientId(), 'nota guardada en la base'); dgRenderUi(); } catch(e){} // DATAGUARD_V1
     })
     .catch(function(e){
       notesDbError = 'No se pudo guardar en la base de datos (' + e.message + '). La nota quedo guardada localmente en este navegador.';
@@ -6921,6 +7461,7 @@ function notesAdd(){
       notesLocalSave(notesClientId());
       notesCache = notesLocalView(); notesCurHas = true;
       notesRender(); notesBadge(); notesFoot();
+      try { dgLog('note-pending', notesClientId(), 'nota guardada SOLO localmente — la base la rechazó'); dgState = 'failed'; dgFailInfo = 'nota sin sincronizar'; dgRenderUi(); } catch(e2){} // DATAGUARD_V1: el fallo se ve en el estado global y queda en el diario de notas locales
     });
     return true;
   }
@@ -6928,6 +7469,7 @@ function notesAdd(){
   notesLocalSave(notesClientId());
   notesCache = notesLocalView(); notesCurHas = true;
   notesRender(); notesBadge();
+  try { dgLog('note-pending', notesClientId(), 'nota guardada SOLO localmente (modo local)'); dgRenderUi(); } catch(e){} // DATAGUARD_V1
   return true;
 }
 // NOTECOLOR_V1 (Sebastian, 2026-11-23): la nota mientras se escribe es un sticky TAN
@@ -6955,7 +7497,7 @@ function notesEditSave(){
     notesDbReq('?id=eq.' + encodeURIComponent(n.dbid), { method: 'PATCH', headers: { 'Prefer': 'return=representation' },
       body: JSON.stringify({ body: txt, edited_at: new Date(nowMs).toISOString(), revisions: revs }) })
     .then(function(){ n.edits.push(prev); n.x = txt; n.et = nowMs; notesEditing = null; if (notesDbError){ notesDbError = ''; notesFoot(); } notesRender(); }) // NOTESFIX_V1
-    .catch(function(e){ notesDbError = 'No se pudo guardar la edicion en la base de datos (' + e.message + ').'; notesFoot(); });
+    .catch(function(e){ notesDbError = 'No se pudo guardar la edicion en la base de datos (' + e.message + '). La edición quedó guardada localmente (DATAGUARD).'; try { dgNotesPreserveEdit(n, txt, prev); } catch(e2){} notesFoot(); }); // DATAGUARD_V1: la edicion no se pierde
     return;
   }
   n.edits.push(prev); n.x = txt; n.et = nowMs;
