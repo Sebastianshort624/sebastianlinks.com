@@ -1164,11 +1164,6 @@ window.DECK_TEXT_ES_MTG_1P = {
      "d": 6.18
     },
     {
-     "x": "Normalmente lo hago así con todos mis clientes.",
-     "s": 754.28,
-     "d": 4.12
-    },
-    {
      "x": "Aquí va a verificar su nombre, su dirección y los datos de su tiempo compartido.",
      "s": 758.4,
      "d": 7.73
