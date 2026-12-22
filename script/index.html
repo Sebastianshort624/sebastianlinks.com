@@ -2641,11 +2641,27 @@ function dispoLoad(){
 function cfCurId(){ if (typeof cur !== 'undefined' && cur && cur.id) return cur.id; try { return new URLSearchParams(location.search).get('c') || ''; } catch(e){ return ''; } }
 function cfApGo(ap){ var id = cfCurId(); window.open('/app/?ap=' + ap + (id ? '&c=' + encodeURIComponent(id) : ''), '_blank'); }
 function cfDsGo(){ var id = cfCurId(); window.open('/docusign/' + (id ? '?c=' + encodeURIComponent(id) : ''), '_blank'); }
+// URLFIX_V1 (Sebastian, 2026-12-22): el case file SIEMPRE lleva el id del cliente seleccionado en la URL.
+// Antes pickClient() jamas escribia ?c= en la barra de direcciones: la pagina LEIA ?c= al cargar
+// (DEEPLINK_V2/V3) pero nunca lo escribia, asi que al elegir un cliente desde /script/ pelado la URL
+// quedaba en /script/ sin identidad — al refrescar o copiar el enlace se perdia el cliente. Ahora toda
+// seleccion (dropdown, quickpick, buscador, riel de citas, ?c= inicial, re-pick del sync) pasa por
+// pickClient y sincroniza la URL con replaceState, sin recargar y sin tocar otros parametros.
+function cfUrlSync(id){
+  try {
+    if (id == null || id === '') return;
+    var u = new URL(location.href);
+    if (u.searchParams.get('c') === String(id)) return;
+    u.searchParams.set('c', id);
+    history.replaceState(null, '', u.toString());
+  } catch(e){}
+}
 function pickClient(id){
   var cs = slClients(), c = null;
   for (var i = 0; i < cs.length; i++) if (cs[i].id === id || (cs[i].id == null && cs[i].name === id)) c = cs[i];
   cur = c;
   try { var _sel = document.getElementById('clientSel'); if (_sel && c) _sel.value = (c.id != null ? c.id : c.name); } catch(e){} // DEEPLINK_V3: dropdown shows the picked client
+  try { if (c && c.id != null) cfUrlSync(c.id); } catch(e){} // URLFIX_V1: la URL siempre refleja el cliente seleccionado
   if (!c){ $('cbar').style.display = 'none'; var bsx = $('barStrip'); if (bsx) bsx.style.display = 'none'; resetFills(); qSync(null); notesBadge(); return; }
   dbPriceHealById(c); // DBPRICE_HEAL_V2: la lista llena llega a la copia que SÍ se muestra
   try{ qpRecentPush(c.id != null ? c.id : c.name); }catch(e){} // QUICKPICK_V1
