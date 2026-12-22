@@ -1080,11 +1080,6 @@ window.DECK_TEXT_EN_DB_1P = {
    "panel": null,
    "sentences": [
     {
-     "x": "Normally, I do it this way with all my clients.",
-     "s": 673.17,
-     "d": 5.15
-    },
-    {
      "x": "Here you'll verify your name, address and timeshare information.",
      "s": 678.32,
      "d": 4.63
