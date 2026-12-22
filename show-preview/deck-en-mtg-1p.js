@@ -2,8 +2,8 @@ window.DECK_TEXT_EN_MTG_1P = {
  "meta": {
   "lang": "en",
   "dtype": "MTG",
-  "version": "v2026-12-21-master",
-  "note": "MASTER REVISION 2026-12-21: built from Sebastian's consolidated client-facing script document (the master script per his Dec 21 ruling); parked legacy material dropped; NOT DEPLOYED — staged for his review.",
+  "version": "v2026-12-22-price",
+  "note": "MASTER REVISION 2026-12-21 + FINAL PRICE, PAYMENT OPTIONS & CLOSING section replaced 2026-12-22 with Sebastian's approved Slides 1-10 (verbatim); NOT DEPLOYED — staged for his review.",
   "owners": 1
  },
  "slides": [
@@ -564,13 +564,13 @@ window.DECK_TEXT_EN_MTG_1P = {
    "panel": null,
    "sentences": [
     {
-     "x": "Okay, the cost of the cancellation service from beginning to end would be {{PRICE}}.",
+     "x": "And the cost of our cancellation service, from beginning to end, so you can write it down… is {{PRICE}}.",
      "s": 354.64,
-     "d": 7.21
+     "d": 9.79
     }
    ],
    "start": 354.64,
-   "dur": 7.21,
+   "dur": 9.79,
    "img": 1036
   },
   {
@@ -578,7 +578,7 @@ window.DECK_TEXT_EN_MTG_1P = {
    "kind": "text",
    "panel": "price",
    "sentences": [],
-   "start": 361.85,
+   "start": 364.43,
    "dur": 6.0,
    "img": 1039
   },
@@ -587,20 +587,194 @@ window.DECK_TEXT_EN_MTG_1P = {
    "kind": "break",
    "panel": null,
    "sentences": [],
-   "start": 367.85,
+   "start": 370.43,
    "dur": 2.0,
    "img": 1041,
    "note": "STOP — SILENCE. Wait for the client.",
    "stop": true
   },
   {
+   "sec": "PAYMENT OPTIONS",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Okay, if you have no more questions and the process is clear, I can tell you how most people cover our fee.",
+     "s": 372.43,
+     "d": 11.33
+    }
+   ],
+   "start": 372.43,
+   "dur": 11.33,
+   "img": 1044
+  },
+  {
+   "sec": "PAYMENT OPTIONS",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Option number one — the most economical, simple and convenient — is to pay off our fee in less than six months, with no interest at all.",
+     "s": 383.76,
+     "d": 13.91
+    }
+   ],
+   "start": 383.76,
+   "dur": 13.91,
+   "img": 1050
+  },
+  {
+   "sec": "PAYMENT OPTIONS",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "In this economy, I don't know if that would be possible for you or if you require a little more financial assistance.",
+     "s": 397.67,
+     "d": 11.33
+    }
+   ],
+   "start": 397.67,
+   "dur": 11.33,
+   "img": 1060
+  },
+  {
+   "sec": "FUNDS AVAILABLE",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "In this economy I don't like to assume anything.",
+     "s": 409.0,
+     "d": 4.63
+    }
+   ],
+   "start": 409.0,
+   "dur": 4.63,
+   "img": 1054,
+   "opt": "funds"
+  },
+  {
+   "sec": "FUNDS AVAILABLE",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Between what you have available in a checking or savings account and what you could charge on a couple of credit cards, would you say you're short by a lot or short by a little?",
+     "s": 413.63,
+     "d": 18.03
+    },
+    {
+     "x": "Okay, so, about how much exactly are you short?",
+     "s": 431.66,
+     "d": 4.63
+    }
+   ],
+   "start": 413.63,
+   "dur": 22.66,
+   "img": 1015,
+   "opt": "funds"
+  },
+  {
+   "sec": "OPTION NUMBER TWO",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Most people need a little more help and choose our second option: with interest, but with much more comfortable payments, of approximately {{PMTFIN}} per month.",
+     "s": 436.29,
+     "d": 12.88
+    }
+   ],
+   "start": 436.29,
+   "dur": 12.88,
+   "img": 1047
+  },
+  {
+   "sec": "SILENCE",
+   "kind": "break",
+   "panel": null,
+   "sentences": [],
+   "start": 449.17,
+   "dur": 2.0,
+   "img": 1035,
+   "note": "STOP — SILENCE. Wait for the client.",
+   "stop": true
+  },
+  {
+   "sec": "FINANCIAL COMPARISON",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Now, with this comfortable and accessible way out, we're talking about a difference of {{DIFMO}} less per month.",
+     "s": 451.17,
+     "d": 9.27
+    }
+   ],
+   "start": 451.17,
+   "dur": 9.27,
+   "img": 1016,
+   "cond": "diffpos"
+  },
+  {
+   "sec": "FINANCIAL COMPARISON",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "And remember: over the next {{CMPYRS}} years, your commitment to {{RESORT}} amounts to {{CMPTOT}}.",
+     "s": 460.44,
+     "d": 7.21
+    }
+   ],
+   "start": 460.44,
+   "dur": 7.21,
+   "img": 1048
+  },
+  {
+   "sec": "REDIRECTING THE MONEY",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "In your case, it's cheaper to get out than to keep paying {{RESORT}}.",
+     "s": 467.65,
+     "d": 6.7
+    },
+    {
+     "x": "The idea is not to add another new payment.",
+     "s": 474.35,
+     "d": 4.63
+    }
+   ],
+   "start": 467.65,
+   "dur": 11.33,
+   "img": 1029
+  },
+  {
+   "sec": "REDIRECTING THE MONEY",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "And that's what many people tell us: why keep paying {{RESORT}} for another {{CMPYRS}} years to stay in, when with that same money we're already out of this nightmare?",
+     "s": 478.98,
+     "d": 14.94
+    }
+   ],
+   "start": 478.98,
+   "dur": 14.94,
+   "img": 164
+  },
+  {
    "sec": "CALLBACK",
    "kind": "text",
    "panel": "pricenote",
    "sentences": [],
-   "start": 369.85,
+   "start": 493.92,
    "dur": 6.0,
-   "img": 1044
+   "img": 1040
   },
   {
    "sec": "CALLBACK",
@@ -608,149 +782,159 @@ window.DECK_TEXT_EN_MTG_1P = {
    "panel": null,
    "sentences": [
     {
-     "x": "Okay, I've been able to reserve a case manager to assign to your case.",
-     "s": 375.85,
-     "d": 7.21
+     "x": "Okay, as I mentioned at the beginning of the call:",
+     "s": 499.92,
+     "d": 5.15
     },
     {
-     "x": "As I mentioned at the beginning, during this season we cannot assign a case manager to every owner who wants to get out of their timeshare.",
-     "s": 383.06,
-     "d": 13.39
-    }
-   ],
-   "start": 375.85,
-   "dur": 20.6,
-   "img": 1050
-  },
-  {
-   "sec": "CALLBACK",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "So, our process is clear to you.",
-     "s": 396.45,
+     "x": "Our process is now clear to you.",
+     "s": 505.07,
      "d": 3.6
     },
     {
-     "x": "We would be saving you a ridiculous amount of money: approximately {{SAVE10}} over the next ten years.",
-     "s": 400.05,
+     "x": "I'm offering you an affordable price that saves you a ridiculous amount of money.",
+     "s": 508.67,
+     "d": 7.21
+    }
+   ],
+   "start": 499.92,
+   "dur": 15.96,
+   "img": 1018
+  },
+  {
+   "sec": "CALLBACK",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "And we're going to show you our 100% guarantee in writing.",
+     "s": 515.88,
+     "d": 5.67
+    },
+    {
+     "x": "Other than that, is there any other reason not to move forward today?",
+     "s": 521.55,
+     "d": 6.7
+    }
+   ],
+   "start": 515.88,
+   "dur": 12.37,
+   "img": 1036
+  },
+  {
+   "sec": "STOP",
+   "kind": "break",
+   "panel": null,
+   "sentences": [],
+   "start": 528.25,
+   "dur": 2.0,
+   "img": 1039,
+   "note": "Wait for their answer.",
+   "stop": true
+  },
+  {
+   "sec": "FINANCING",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "We've been working for more than 15 years with a financing company called United Consumer Financial Services, or UCFS.",
+     "s": 530.25,
+     "d": 9.79
+    },
+    {
+     "x": "We complete an application, and if they approve it, the payments can extend up to 36 months.",
+     "s": 540.04,
      "d": 8.76
     },
     {
-     "x": "Now I'm going to show you in black and white how our cancellation guarantee works.",
-     "s": 408.81,
-     "d": 7.73
+     "x": "Do you have an idea of what your credit score is?",
+     "s": 548.8,
+     "d": 5.67
     }
    ],
-   "start": 396.45,
-   "dur": 20.09,
-   "img": 1060
+   "start": 530.25,
+   "dur": 24.22,
+   "img": 1041,
+   "cond": "ucfs"
   },
   {
-   "sec": "PAYMENT OPTIONS",
+   "sec": "FINANCING",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "We have clients who can pay the full service fee with a credit card, debit card or savings.",
-     "s": 416.54,
-     "d": 9.27
-    },
-    {
-     "x": "What position do you feel you're in?",
-     "s": 425.81,
-     "d": 3.6
-    }
-   ],
-   "start": 416.54,
-   "dur": 12.87,
-   "img": 1054
-  },
-  {
-   "sec": "PAYMENT OPTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Do you have a payment method that would allow you to pay this amount in full?",
-     "s": 429.41,
-     "d": 8.24
-    },
-    {
-     "x": "Some clients need a little more financial assistance.",
-     "s": 437.65,
+     "x": "We work with a financing company called {{LENDERNAME}}.",
+     "s": 554.47,
      "d": 4.12
     },
     {
-     "x": "We've been working for years with a financing company called UCFS.",
-     "s": 441.77,
-     "d": 5.67
-    }
-   ],
-   "start": 429.41,
-   "dur": 18.03,
-   "img": 1015
-  },
-  {
-   "sec": "PAYMENT OPTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "We complete an application, and if they approve it, monthly payments can extend up to 36 months.",
-     "s": 447.44,
+     "x": "We complete an application, and if they approve it, the payments can extend up to {{FINMAX}} months.",
+     "s": 558.59,
      "d": 8.76
     },
     {
-     "x": "For 36 months it would be {{PMT36}}.",
-     "s": 456.2,
-     "d": 3.6
-    },
-    {
-     "x": "What do you think?",
-     "s": 459.8,
-     "d": 2.06
-    }
-   ],
-   "start": 447.44,
-   "dur": 14.42,
-   "img": 1047
-  },
-  {
-   "sec": "PAYMENT OPTIONS",
-   "kind": "text",
-   "panel": null,
-   "sentences": [
-    {
-     "x": "Okay, you've been approved, but they're asking for a down payment.",
-     "s": 461.86,
+     "x": "Do you have an idea of what your credit score is?",
+     "s": 567.35,
      "d": 5.67
-    },
-    {
-     "x": "The most I can do is divide that down payment into different payments, so they are closer to what you can afford.",
-     "s": 467.53,
-     "d": 11.33
     }
    ],
-   "start": 461.86,
-   "dur": 17.0,
-   "img": 1035
+   "start": 554.47,
+   "dur": 18.55,
+   "img": 1044,
+   "cond": "altfin"
   },
   {
-   "sec": "PAYMENT OPTIONS",
+   "sec": "AUTHORIZATION AND INTAKE",
    "kind": "text",
    "panel": null,
    "sentences": [
     {
-     "x": "So, which of these options would you prefer to proceed with today?",
-     "s": 478.86,
-     "d": 6.18
+     "x": "Perfect.",
+     "s": 573.02,
+     "d": 1.03
+    },
+    {
+     "x": "So, let's see what financing terms you qualify for.",
+     "s": 574.05,
+     "d": 4.63
+    },
+    {
+     "x": "Do you authorize me to start the application?",
+     "s": 578.68,
+     "d": 4.12
     }
    ],
-   "start": 478.86,
-   "dur": 6.18,
-   "img": 1016
+   "start": 573.02,
+   "dur": 9.78,
+   "img": 1050,
+   "cond": "fin"
+  },
+  {
+   "sec": "AUTHORIZATION AND INTAKE",
+   "kind": "text",
+   "panel": null,
+   "sentences": [
+    {
+     "x": "Perfect.",
+     "s": 582.8,
+     "d": 1.03
+    },
+    {
+     "x": "To prepare the application and our service agreement, I need some information.",
+     "s": 583.83,
+     "d": 6.18
+    },
+    {
+     "x": "How does your full name appear on the deed?",
+     "s": 590.01,
+     "d": 4.63
+    }
+   ],
+   "start": 582.8,
+   "dur": 11.84,
+   "img": 1060,
+   "cond": "fin"
   },
   {
    "sec": "INTAKE",
@@ -759,23 +943,23 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "I'm going to send you an email where you can see all of this in black and white.",
-     "s": 485.04,
+     "s": 594.64,
      "d": 9.27
     },
     {
      "x": "You'll also see the exact details of our total fee.",
-     "s": 494.31,
+     "s": 603.91,
      "d": 5.15
     },
     {
      "x": "To prepare the agreement, I need some information.",
-     "s": 499.46,
+     "s": 609.06,
      "d": 4.12
     }
    ],
-   "start": 485.04,
+   "start": 594.64,
    "dur": 18.54,
-   "img": 1048
+   "img": 1054
   },
   {
    "sec": "INTAKE",
@@ -783,24 +967,24 @@ window.DECK_TEXT_EN_MTG_1P = {
    "panel": null,
    "sentences": [
     {
-     "x": "How does your full name appear on the deed?",
-     "s": 503.58,
-     "d": 4.63
-    },
-    {
      "x": "What is your current residential address?",
-     "s": 508.21,
+     "s": 613.18,
      "d": 3.09
     },
     {
      "x": "What is your phone number?",
-     "s": 511.3,
+     "s": 616.27,
+     "d": 2.58
+    },
+    {
+     "x": "What is your email address?",
+     "s": 618.85,
      "d": 2.58
     }
    ],
-   "start": 503.58,
-   "dur": 10.3,
-   "img": 1029
+   "start": 613.18,
+   "dur": 8.25,
+   "img": 1015
   },
   {
    "sec": "INTAKE",
@@ -808,19 +992,14 @@ window.DECK_TEXT_EN_MTG_1P = {
    "panel": null,
    "sentences": [
     {
-     "x": "What is your email address?",
-     "s": 513.88,
-     "d": 2.58
-    },
-    {
      "x": "Are there any other owners listed on the contract?",
-     "s": 516.46,
+     "s": 621.43,
      "d": 4.63
     }
    ],
-   "start": 513.88,
-   "dur": 7.21,
-   "img": 164
+   "start": 621.43,
+   "dur": 4.63,
+   "img": 1047
   },
   {
    "sec": "UCFS",
@@ -829,23 +1008,23 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "To determine the financing terms, I need to complete some additional information.",
-     "s": 521.09,
+     "s": 626.06,
      "d": 6.18
     },
     {
      "x": "How long have you lived at that address?",
-     "s": 527.27,
+     "s": 632.24,
      "d": 4.12
     },
     {
      "x": "Do you own or rent?",
-     "s": 531.39,
+     "s": 636.36,
      "d": 2.58
     }
    ],
-   "start": 521.09,
+   "start": 626.06,
    "dur": 12.88,
-   "img": 1040
+   "img": 1035
   },
   {
    "sec": "UCFS",
@@ -854,23 +1033,23 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "What is your monthly housing payment?",
-     "s": 533.97,
+     "s": 638.94,
      "d": 3.09
     },
     {
      "x": "Where do you currently work?",
-     "s": 537.06,
+     "s": 642.03,
      "d": 2.58
     },
     {
      "x": "What is the company name?",
-     "s": 539.64,
+     "s": 644.61,
      "d": 2.58
     }
    ],
-   "start": 533.97,
+   "start": 638.94,
    "dur": 8.25,
-   "img": 1018
+   "img": 1016
   },
   {
    "sec": "UCFS",
@@ -879,23 +1058,23 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "How long have you worked there?",
-     "s": 542.22,
+     "s": 647.19,
      "d": 3.09
     },
     {
      "x": "What is the company phone number?",
-     "s": 545.31,
+     "s": 650.28,
      "d": 3.09
     },
     {
      "x": "What is your monthly income?",
-     "s": 548.4,
+     "s": 653.37,
      "d": 2.58
     }
    ],
-   "start": 542.22,
+   "start": 647.19,
    "dur": 8.76,
-   "img": 1036
+   "img": 1048
   },
   {
    "sec": "UCFS",
@@ -904,23 +1083,23 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "Do you have any additional income you would like to include?",
-     "s": 550.98,
+     "s": 655.95,
      "d": 5.67
     },
     {
      "x": "Now we'll complete the identification information required by the financing company.",
-     "s": 556.65,
+     "s": 661.62,
      "d": 5.67
     },
     {
      "x": "Before proceeding, I'll explain the credit inquiry and obtain your authorization.",
-     "s": 562.32,
+     "s": 667.29,
      "d": 5.67
     }
    ],
-   "start": 550.98,
+   "start": 655.95,
    "dur": 17.01,
-   "img": 1039
+   "img": 1029
   },
   {
    "sec": "AGREEMENT WALKTHROUGH",
@@ -929,18 +1108,18 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "The next step is to send you the service agreement.",
-     "s": 567.99,
+     "s": 672.96,
      "d": 5.15
     },
     {
      "x": "It explains from beginning to end how the cancellation process works and the service we'll be providing.",
-     "s": 573.14,
+     "s": 678.11,
      "d": 8.76
     }
    ],
-   "start": 567.99,
+   "start": 672.96,
    "dur": 13.91,
-   "img": 1041,
+   "img": 164,
    "note": "Operator: MONTHLY map — from the actual English monthly template (DocuSign, v12.18.2025, 21 pages; verified Dec 21, 2026). Clause numbers run −2 vs. Full Down. Never skip clause 8.",
    "noteFd": "Operator: FULL DOWN map — VERIFIED against the actual English Full Down template (DocuSign, v12.18.2025; 19 document pages, footers count 'of 20'). The numbering DIFFERS from monthly — do not use the monthly map."
   },
@@ -951,23 +1130,23 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "When you open the email, you'll see a green button that says Review Document.",
-     "s": 581.9,
+     "s": 686.87,
      "d": 7.21
     },
     {
      "x": "Once you click Review Document, you'll be looking at the service agreement.",
-     "s": 589.11,
+     "s": 694.08,
      "d": 6.18
     },
     {
      "x": "Okay, I'm going to explain how we review the agreement.",
-     "s": 595.29,
+     "s": 700.26,
      "d": 5.15
     }
    ],
-   "start": 581.9,
+   "start": 686.87,
    "dur": 18.54,
-   "img": 1044
+   "img": 1040
   },
   {
    "sec": "AGREEMENT WALKTHROUGH",
@@ -976,23 +1155,23 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "Normally, I do it this way with all my clients.",
-     "s": 600.44,
+     "s": 705.41,
      "d": 5.15
     },
     {
      "x": "Here you'll verify your name, address and timeshare information.",
-     "s": 605.59,
+     "s": 710.56,
      "d": 4.63
     },
     {
      "x": "Here you'll see how I divided the payments, just as I explained earlier.",
-     "s": 610.22,
+     "s": 715.19,
      "d": 6.7
     }
    ],
-   "start": 600.44,
+   "start": 705.41,
    "dur": 16.48,
-   "img": 1050,
+   "img": 1018,
    "note": "English monthly template: the payment terms — service fee, $299 admin fee, total, down payment and installments — sit in the payment section before the Money-Back Policy (cl. 7, p. 6). The Financial Installment Agreement (pp. 19–21) carries the Truth-in-Lending terms: APR 19.99%, first payment 30 days after the contract date, no prepayment penalty.",
    "noteFd": "English Full Down: the full payment terms sit in the payment section before the Money-Back Policy (cl. 9, pp. 6–7). Clause 6 (p. 6): refunds are not guaranteed."
   },
@@ -1003,13 +1182,13 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "Here you have our money-back policy in writing, what constitutes a successful cancellation, and the conditions that apply to a refund.",
-     "s": 616.92,
+     "s": 721.89,
      "d": 10.81
     }
    ],
-   "start": 616.92,
+   "start": 721.89,
    "dur": 10.81,
-   "img": 1060,
+   "img": 1036,
    "note": "Money-Back Policy — English monthly cl. 7, p. 6 (VERIFIED, word-for-word identical to Full Down cl. 9): success = achieving ANY ONE of the listed outcomes (canceled / transferred back / removed / returned) = the case is 100% resolved; refund only after all reasonable efforts; a partial result earns a prorated refund.",
    "noteFd": "Money-Back Policy — English Full Down cl. 9, pp. 6–7 (VERIFIED): success = ANY ONE of canceled / transferred back / removed / returned = '100% resolved'; refund only after all reasonable efforts; partial debt elimination = prorated refund."
   },
@@ -1020,18 +1199,18 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "This section explains how long the process can take and the conditions that apply if you terminate the agreement before completion.",
-     "s": 627.73,
+     "s": 732.7,
      "d": 10.81
     },
     {
      "x": "Your case manager will contact you to explain the next steps and request the necessary documents.",
-     "s": 638.54,
+     "s": 743.51,
      "d": 8.24
     }
    ],
-   "start": 627.73,
+   "start": 732.7,
    "dur": 19.05,
-   "img": 1054,
+   "img": 1039,
    "note": "English monthly: cl. 8 (p. 7) = cancellation provision; cl. 9 (pp. 7–8) = alternative settlement (no refund + fee up to $7,000); cl. 27 (p. 13) = Timeline of the Process; cl. 29 (p. 13) = termination (only ground D — Company unable to cancel — triggers the Money-Back); cl. 30 (p. 13) = cancellation fee of no less than $7,000. DEFINITIVE (full-text search, Dec 21): the English monthly contains NO 200% provision anywhere — do not cite or explain one. Case manager: cl. 13, p. 8.",
    "noteFd": "English Full Down: cl. 10 (p. 7) = timeline (a few months or several years); cl. 11 (p. 8) = direct settlement (no refund + fee up to $7,000) AND the 200% provision (unnumbered paragraph at the end of cl. 11): if the Company issues a refund and later discovers the client was in fact released from the timeshare, the client repays 200% of the refunded amount. Case manager: cl. 15, p. 9. Communication Policy: cl. 23, p. 10."
   },
@@ -1042,18 +1221,18 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "Once you've reviewed the document, if everything is correct and you have no further questions, you can place your initials and signature where indicated.",
-     "s": 646.78,
+     "s": 751.75,
      "d": 12.36
     },
     {
      "x": "Once you click Finish, I'll receive the document and sign it.",
-     "s": 659.14,
+     "s": 764.11,
      "d": 5.67
     }
    ],
-   "start": 646.78,
+   "start": 751.75,
    "dur": 18.03,
-   "img": 1015,
+   "img": 1041,
    "note": "Verified routing (English monthly, 21 pp., full text read Dec 21): money-back cl. 7 p. 6 · cancellation provision cl. 8 p. 7 · alternative settlement cl. 9 pp. 7–8 · services cl. 10 p. 8 · case manager cl. 13 p. 8 · Communication Policy cl. 21 p. 10 · client responsibility (10-day response) cl. 22 p. 11 · timeline cl. 27 p. 13 · termination cl. 29 p. 13 · signatures p. 17 · Financial Installment Agreement pp. 19–21.",
    "noteFd": "Verified routing (English Full Down, 19 pp.): complete cancellation cl. 7 p. 6 · money-back cl. 9 pp. 6–7 · timeline cl. 10 p. 7 · settlement + 200% cl. 11 p. 8 · case manager cl. 15 p. 9 · communication policy cl. 23 p. 10 · signatures p. 17."
   },
@@ -1064,13 +1243,13 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "Once both parties have signed, you'll receive a copy of the completed agreement.",
-     "s": 664.81,
+     "s": 769.78,
      "d": 6.7
     }
    ],
-   "start": 664.81,
+   "start": 769.78,
    "dur": 6.7,
-   "img": 1047
+   "img": 1044
   },
   {
    "sec": "PAYMENT",
@@ -1079,23 +1258,23 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "Now we're going to complete the payment authorization for {{PAYAMT}}.",
-     "s": 671.51,
+     "s": 776.48,
      "d": 5.15
     },
     {
      "x": "Will you be using a credit card, debit card or bank account?",
-     "s": 676.66,
+     "s": 781.63,
      "d": 6.18
     },
     {
      "x": "I also need you to complete the verification of your identification.",
-     "s": 682.84,
+     "s": 787.81,
      "d": 5.67
     }
    ],
-   "start": 671.51,
+   "start": 776.48,
    "dur": 17.0,
-   "img": 1035
+   "img": 1050
   },
   {
    "sec": "HANDOFF AND WELCOME",
@@ -1104,11 +1283,11 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "I will now send the service agreement and, of course, the financing agreement to our administration department, and a case manager will be assigned.",
-     "s": 688.51,
+     "s": 793.48,
      "d": 12.36
     }
    ],
-   "start": 688.51,
+   "start": 793.48,
    "dur": 12.36,
    "img": 1016
   },
@@ -1119,16 +1298,16 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "Your case manager is the person who will be working on the cancellation from beginning to end.",
-     "s": 700.87,
+     "s": 805.84,
      "d": 8.76
     },
     {
      "x": "You'll receive a welcome email from your case manager asking you to write about your experience.",
-     "s": 709.63,
+     "s": 814.6,
      "d": 8.24
     }
    ],
-   "start": 700.87,
+   "start": 805.84,
    "dur": 17.0,
    "img": 1048
   },
@@ -1139,21 +1318,21 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "We call it an explanation letter.",
-     "s": 717.87,
+     "s": 822.84,
      "d": 3.09
     },
     {
      "x": "Your case manager will revise your explanation letter: if something is missing, they'll add it; if there is something extra, they'll remove it.",
-     "s": 720.96,
+     "s": 825.93,
      "d": 11.85
     },
     {
      "x": "Then they'll send it back to you.",
-     "s": 732.81,
+     "s": 837.78,
      "d": 3.6
     }
    ],
-   "start": 717.87,
+   "start": 822.84,
    "dur": 18.54,
    "img": 1029
   },
@@ -1164,16 +1343,16 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "Once you approve what was written, we'll begin the process.",
-     "s": 736.41,
+     "s": 841.38,
      "d": 5.15
     },
     {
      "x": "You can write it directly in the email or on a computer.",
-     "s": 741.56,
+     "s": 846.53,
      "d": 6.18
     }
    ],
-   "start": 736.41,
+   "start": 841.38,
    "dur": 11.33,
    "img": 164
   },
@@ -1184,21 +1363,21 @@ window.DECK_TEXT_EN_MTG_1P = {
    "sentences": [
     {
      "x": "You'll have two direct points of communication: my phone number and email, and your case manager's phone number and email.",
-     "s": 747.74,
+     "s": 852.71,
      "d": 10.3
     },
     {
      "x": "If you have no other questions, that is all for today.",
-     "s": 758.04,
+     "s": 863.01,
      "d": 5.67
     },
     {
      "x": "Welcome to Linx Legal.",
-     "s": 763.71,
+     "s": 868.68,
      "d": 2.06
     }
    ],
-   "start": 747.74,
+   "start": 852.71,
    "dur": 18.03,
    "img": 1040
   }
