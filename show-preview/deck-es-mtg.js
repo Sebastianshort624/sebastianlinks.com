@@ -1163,11 +1163,6 @@ window.DECK_TEXT_ES_MTG = {
      "d": 6.7
     },
     {
-     "x": "Normalmente lo hago así con todos mis clientes.",
-     "s": 760.99,
-     "d": 4.12
-    },
-    {
      "x": "Aquí van a verificar sus nombres, su dirección y los datos de su tiempo compartido.",
      "s": 765.11,
      "d": 7.73
