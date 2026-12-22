@@ -109,7 +109,8 @@
 
   <div class="blk">Mortgage: paid in full — no balance.</div>
 
-    <div class="blk" id="q_sec" style="display:none;border-left:5px solid #C9A227;">
+    <div class="blk pend" id="cp_pend" style="display:none"></div>
+  <div class="blk" id="q_sec" style="display:none;border-left:5px solid #C9A227;">
     <h3 style="color:#0D547A;letter-spacing:1px;margin-bottom:8px;">YOUR QUOTE</h3>
     <table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:15px;">
       <tr><td style="padding:4px 0;">Total program price</td><td style="text-align:right;font-weight:bold;" id="q_fee">—</td></tr>
@@ -256,5 +257,155 @@
   calc();
 })();
 </script>
+
+<script>
+/* CLIENTPAGE_LIVE_V1 — live case-file population + wired mortgage recalculation.
+   On load, pull BUILTIN_CLIENTS from the case-file page (/script), find this page's
+   record, fill any mortgage/case fields the static page lacks or that differ, then
+   recalculate. Every manual edit to a mortgage input recalculates instantly.
+   Missing mortgage data = PENDIENTE (flagged, excluded from totals) — never $0.
+   CP_PAIDOFF records (verified deed-back / paid in full) legitimately compute $0. */
+(function(){
+  var CP_CID = 'c-grage-1208';
+  var CP_PAIDOFF = true;
+  var EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  function el(id){ return document.getElementById(id); }
+  function raw(id){ var e = el(id); return e ? e.value : ''; }
+  function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+  function money(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 0}); }
+  function money2(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function setT(id, txt){ var e = el(id); if(e) e.textContent = txt; }
+  var MARKS = { 1: 'p_1', 12: 'p_12', 36: 'p_36', 60: 'p_60', 120: 'p_120', 240: 'p_240', 360: 'p_360' };
+
+  function cpCalc(){
+    var mf = num(raw('f_mf')), mfMo = mf / 12;
+    var pagoRaw = raw('f_mmo'), pago = num(pagoRaw);
+    var pagoKnown = CP_PAIDOFF || (pagoRaw !== '' && pago > 0);
+    var pend = el('cp_pend');
+    var nch = num(raw('f_noches')), cpn = el('f_cpn');
+    if(!pagoKnown){
+      setT('t_hipano', 'PENDIENTE'); setT('t_hipmes', 'PENDIENTE');
+      setT('t_mfano', money(mf)); setT('t_mfano2', money(mf));
+      setT('t_mfmes', money(mfMo));
+      setT('t_totano', money(mf)); setT('t_totmes', money(mfMo));
+      setT('c_mes', money(mfMo)); setT('c_left', '\u2014'); setT('c_bal', '\u2014');
+      var cum0 = 0;
+      for(var m0 = 1; m0 <= 360; m0++){
+        cum0 += mfMo * Math.pow(1.08, Math.floor((m0 - 1) / 12));
+        if(MARKS[m0]) setT(MARKS[m0], money(cum0));
+      }
+      if(cpn && nch > 0) cpn.value = (mf / nch).toFixed(2);
+      if(pend){
+        pend.style.display = '';
+        pend.textContent = EN
+          ? 'PENDING \u2014 mortgage information is missing: monthly obligations and projections exclude the mortgage until the balance and monthly payment are confirmed. The mortgage is NOT $0.'
+          : 'PENDIENTE \u2014 falta la informaci\u00f3n de la hipoteca: las obligaciones mensuales y las proyecciones excluyen la hipoteca hasta confirmar el saldo y el pago mensual. La hipoteca NO es $0.';
+      }
+      return;
+    }
+    if(pend) pend.style.display = 'none';
+    var pyr = num(raw('f_pyr')), pmo = num(raw('f_pmonth'));
+    var apr = num(raw('f_apr')), term = num(raw('f_term'));
+    var month = pmo >= 1 && pmo <= 12 ? pmo : 7;
+    var elapsed = 0;
+    if(pyr > 0){
+      var now = new Date();
+      elapsed = (now.getFullYear() - pyr) * 12 + (now.getMonth() + 1 - month);
+      if(elapsed < 0) elapsed = 0;
+      if(term > 0 && elapsed > term) elapsed = term;
+    }
+    var left = term > 0 ? (term - elapsed) : Infinity;
+    setT('t_hipano', money(pago * 12)); setT('t_mfano', money(mf));
+    setT('t_totano', money(pago * 12 + mf)); setT('t_hipmes', money(pago));
+    setT('t_mfano2', money(mf)); setT('t_mfmes', money(mfMo));
+    setT('t_totmes', money(pago + mfMo)); setT('c_mes', money(pago + mfMo));
+    var cum = 0;
+    for(var m = 1; m <= 360; m++){
+      cum += (m <= left ? pago : 0) + mfMo * Math.pow(1.08, Math.floor((m - 1) / 12));
+      if(MARKS[m]) setT(MARKS[m], money(cum));
+    }
+    if(cpn && nch > 0) cpn.value = ((pago * 12 + mf) / nch).toFixed(2);
+    if(apr > 0 && term > 0 && pyr > 0){
+      var r = apr / 100 / 12, loan, bal;
+      if(r > 0){
+        loan = pago * (1 - Math.pow(1 + r, -term)) / r;
+        bal = loan * Math.pow(1 + r, elapsed) - pago * ((Math.pow(1 + r, elapsed) - 1) / r);
+      } else { loan = pago * term; bal = loan - pago * elapsed; }
+      if(bal < 0) bal = 0;
+      setT('c_left', (term - elapsed) + (EN ? ' months' : ' meses'));
+      setT('c_bal', money2(bal));
+    } else { setT('c_left', '\u2014'); setT('c_bal', '\u2014'); }
+  }
+
+  function cpExtractBuiltins(html){
+    var re = /BUILTIN_CLIENTS\s*=/g, m;
+    while((m = re.exec(html))){
+      var start = html.indexOf('[', m.index + m[0].length);
+      if(start < 0) continue;
+      var depth = 0, instr = false, esc = false, j = start;
+      for(; j < html.length; j++){
+        var ch = html[j];
+        if(instr){ if(esc) esc = false; else if(ch === '\\') esc = true; else if(ch === '"') instr = false; }
+        else if(ch === '"') instr = true;
+        else if(ch === '[') depth++;
+        else if(ch === ']'){ depth--; if(!depth) break; }
+      }
+      if(j >= html.length) continue;
+      try{ var arr = JSON.parse(html.slice(start, j + 1)); if(Array.isArray(arr) && arr.length) return arr; }catch(e){}
+    }
+    return null;
+  }
+
+  var CP_REC = null;
+  var CP_FIELDS = { pyr: 'f_pyr', pmonth: 'f_pmonth', mmo: 'f_mmo', mf: 'f_mf', apr: 'f_apr', term: 'f_term', payoff: 'f_payoff' };
+  function cpApply(){
+    if(!CP_REC) { cpCalc(); return; }
+    var changed = false;
+    Object.keys(CP_FIELDS).forEach(function(k){
+      var e = el(CP_FIELDS[k]);
+      if(!e || document.activeElement === e) return;
+      var v = CP_REC[k];
+      if(v === undefined || v === null || v === '') return;
+      var n = num(v);
+      if((k === 'apr' || k === 'term') && n <= 0) return; /* unknown in record: never erase page data */
+      var target = String(v);
+      if(k === 'pmonth' && n === 0) target = '';
+      if((k === 'mmo' || k === 'payoff') && n === 0 && !CP_PAIDOFF) target = ''; /* unknown, not $0 */
+      if(e.value !== target){ e.value = target; changed = true; }
+    });
+    cpCalc();
+    if(changed){
+      var anchor = el('f_mmo');
+      if(anchor) anchor.dispatchEvent(new Event('input', { bubbles: true }));
+      cpCalc();
+    }
+  }
+
+  ['f_pyr','f_pmonth','f_mmo','f_mf','f_apr','f_noches','f_term','f_payoff'].forEach(function(id){
+    var e = el(id);
+    if(e) e.addEventListener('input', cpCalc);
+  });
+
+  cpCalc();
+  fetch('https://sebastianlinks.com/script/', { cache: 'no-store' })
+    .then(function(r){ return r.ok ? r.text() : null; })
+    .then(function(html){
+      if(!html) return;
+      var recs = cpExtractBuiltins(html);
+      if(!recs) return;
+      for(var i = 0; i < recs.length; i++){
+        if(recs[i] && recs[i].id === CP_CID){ CP_REC = recs[i]; break; }
+      }
+      if(CP_REC){
+        cpApply();
+        setTimeout(cpApply, 1500);
+        setTimeout(cpApply, 4000);
+        setTimeout(cpApply, 9000);
+      }
+    })
+    .catch(function(){});
+})();
+</script>
+
 </body>
 </html>
