@@ -404,6 +404,7 @@
   #stage { padding-top: 88px; }
   #leftcol { top: 84px; }
   #rail { top: 82px; }
+.dflt{color:#38b6ff !important;font-weight:700}
 </style>
 </head>
 <body>
@@ -1764,7 +1765,7 @@ function renderRail(){
   var isMTG = client.dtype === 'MTG';
   function row(label, val, field){
     var isOvr = field && overrides[clientId] && overrides[clientId][field] != null;
-    var cls = 'rval' + (field ? ' ed' : '') + (field && railWarn === field ? ' warn' : '') + (isOvr ? ' ovr' : '');
+    var cls = 'rval' + (field ? ' ed' : '') + (field && railWarn === field ? ' warn' : '') + (isOvr ? ' ovr' : '') + ((field === 'mmo' && client.mmoDefault) ? ' dflt' : '');
     if (isOvr) val += ' ●'; /* SEC.23: a panel override is visibly distinguished from the saved record value */
     return '<div class="rrow"><div class="rlab2">' + label + '</div>' +
       '<div class="' + cls + '"' + (field ? ' data-f="' + field + '" title="' + t.rEdit + '"' : '') + '>' + val + '</div></div>';
@@ -2121,7 +2122,7 @@ function renderFinPanels(){
   /* CURRENT OBLIGATIONS / COMPROMISO CONTRACTUAL ACTUAL */
   h = '';
   h += row(es ? 'Saldo hipoteca' : 'Mortgage balance', +c.payoff > 0 ? fmtC(+c.payoff) : null);
-  h += row(es ? 'Pago mensual' : 'Monthly payment', +c.mmo > 0 ? fmtC(+c.mmo) : null);
+  h += row(es ? 'Pago mensual' : 'Monthly payment', +c.mmo > 0 ? fmtC(+c.mmo) : null, c.mmoDefault ? 'dflt' : null);
   h += row(es ? 'Mantenimiento' : 'Maintenance', +c.mf > 0 ? fmtC(+c.mf) + (es ? ' /año' : ' /yr') : null);
   var mrem = (derived && derived.mrem) ? derived.mrem : null;
   h += row(es ? 'Plazo restante' : 'Remaining term',
