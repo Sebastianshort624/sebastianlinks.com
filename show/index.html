@@ -40,7 +40,7 @@
   @keyframes slidein { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   .sec { font-size: 16px; font-weight: 700; letter-spacing: 3px; color: #ffd968; text-transform: uppercase; margin-bottom: 6px; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
   .ref { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 1.5px; margin-bottom: 14px; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
-  .txt { font-size: clamp(24px, 3.1vw, 36px); line-height: 1.38; font-weight: 500; color: #FFFF00;
+  .txt { font-size: clamp(24px, 3.1vw, 36px); line-height: 1.38; font-weight: 400; color: #FFFFFF;
     text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
   /* HIGHLIGHT RULE (Sebastian, 2026-11-23): every word of the slide is in the
      DOM from the moment the slide appears and NEVER changes — the highlight
@@ -56,21 +56,30 @@
      HIGHLIGHT COLOR (Sebastian, 2026-11-24): FLUORESCENT GREEN — the
      lit half is #39FF14 text on a translucent rgba(57,255,20,.20)
      wash, bold, same restyle behavior. */
-  .txt .w { transition: background .3s, color .3s; border-radius: 6px; padding: 0 2px; color: rgba(255,255,0,.55); }
-  .txt .w.cur { color: #39FF14; background: rgba(57,255,20,.20); font-weight: 600; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
-  .txt .w.done { color: rgba(255,255,0,.95); }
-  .qtxt { font-size: clamp(25px, 3.2vw, 38px); line-height: 1.35; font-weight: 600; color: #FFFF00;
+  .txt .w { transition: background .3s, color .3s; border-radius: 6px; padding: 0 2px; color: #FFFFFF; font-weight: 400; }
+  .txt .w.cur { color: #FFFFFF; background: rgba(255,255,255,.22); font-weight: 400; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
+  .txt .w.done { color: #FFFFFF; }
+  .qtxt { font-size: clamp(25px, 3.2vw, 38px); line-height: 1.35; font-weight: 400; color: #FFFFFF;
     text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
-  .noans { margin-top: 20px; font-size: clamp(20px, 2.6vw, 30px); color: rgba(255,255,0,.88); font-style: italic; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
-  .perf { margin-top: 6px; font-size: clamp(20px, 2.6vw, 30px); color: #FFFF00; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .noans { margin-top: 20px; font-size: clamp(20px, 2.6vw, 30px); color: #FFFFFF; font-style: italic; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .perf { margin-top: 6px; font-size: clamp(20px, 2.6vw, 30px); color: #FFFFFF; font-weight: 400; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  /* SPOKEN TEXT FLATTENING (Sebastian, 2026-12-22 — supersedes the
+     2026-11-24 fluorescent-green highlight rule): ALL spoken-script text
+     renders pure white #FFFFFF at font-weight 400 — no bold, no yellow,
+     no colored emphasis — including bold/italic markup and dynamically
+     populated token values inside the spoken containers. */
+  .txt b, .txt strong, .txt em, .txt i, .txt .dflt,
+  .qtxt b, .qtxt strong, .qtxt em, .qtxt i,
+  .perf b, .perf strong, .perf em, .perf i,
+  .noans b, .noans strong { color: #FFFFFF !important; font-weight: 400 !important; }
   body.auto .noans, body.auto .perf { opacity: .62; }
-  .noans.cur, .perf.cur { opacity: 1; background: rgba(57,255,20,.20); color: #39FF14; text-shadow: 0 1px 8px rgba(0,0,0,.65); border-radius: 6px; }
-  .qtxt.cur { background: rgba(57,255,20,.20); color: #39FF14; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); border-radius: 6px; }
+  .noans.cur, .perf.cur { opacity: 1; background: rgba(255,255,255,.22); color: #FFFFFF; font-weight: 400; text-shadow: 0 1px 8px rgba(0,0,0,.65); border-radius: 6px; }
+  .qtxt.cur { background: rgba(255,255,255,.22); color: #FFFFFF; font-weight: 400; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); border-radius: 6px; }
   /* NO HIGHLIGHT FOR ENGLISH (Sebastian, 2026-11-25 — "lets try english
      without the highlight as you go"): with body.nohl every word sits at
      full white from the start; the chunk classes still toggle underneath
      but restyle nothing. Spanish keeps the fluorescent-green highlight. */
-  body.nohl .txt .w, body.nohl .txt .w.cur, body.nohl .txt .w.done { color: #FFFF00; background: none; font-weight: inherit; }
+  body.nohl .txt .w, body.nohl .txt .w.cur, body.nohl .txt .w.done { color: #FFFFFF; background: none; font-weight: inherit; }
   body.nohl .qtxt.cur, body.nohl .noans.cur, body.nohl .perf.cur { background: none; color: inherit; }
   /* ---------- BIG MANUAL CONTROLS (Sebastian, 2026-11-23): clients
      interject and expound, so the pitch runs MANUAL — a big play/pause
@@ -370,7 +379,17 @@
     border-radius: 7px; font: inherit; font-size: 12px; font-weight: 700; text-align: left; }
   .amortbtn:hover { background: rgba(66,133,244,.45); }
   .amortbtn[disabled] { opacity: .4; cursor: default; }
+  /* SAI buttons get their OWN class — never .amortbtn, whose rail click
+     handler would read a missing data-amort and open Calculator.net */
+  .rsel { width: 100%; background: rgba(255,255,255,.08); color: inherit; border: 1px solid rgba(255,255,255,.25); border-radius: 4px; font-size: 12px; padding: 2px 3px; }
+  .saibtn { display: block; width: 100%; margin: 6px 0 0; padding: 7px 8px; cursor: pointer;
+    background: rgba(52,168,83,.25); color: #fff; border: 1px solid rgba(123,228,149,.5);
+    border-radius: 7px; font: inherit; font-size: 12px; font-weight: 700; text-align: left; }
+  .saibtn:hover { background: rgba(52,168,83,.45); }
   .rval.ovr { color: #ffd54a; }
+  .saistat { font-size: 11px; line-height: 1.4; margin-top: 6px; color: var(--hatch-widget-muted, #b9b3a8); overflow-wrap: anywhere; }
+  .saistat.ok { color: #7be495; }
+  .saistat.bad { color: #ffb27a; }
   @media (max-width: 900px){ #leftcol { width: 168px; } .cpval { font-size: 11px; } }
 
   /* ===== PHASE 2 (2026-12-21): opnote / sync badge / FU brief ===== */
@@ -420,6 +439,7 @@
   <button class="langbtn act" id="btnMtg">MTG</button>
   <button class="langbtn" id="btnDb">DB</button>
   <button class="langbtn" id="btnFu">FU</button>
+  <button class="langbtn" id="btnFunds">FONDOS</button>
   <button class="langbtn" id="btnRefresh" title="Actualizar datos del caso / Refresh case data">↻</button><span id="syncbadge" class="snap">● COPIA / SNAPSHOT</span>
 </header>
 <div id="topstrip"></div>
@@ -521,12 +541,14 @@ function fmtD(v){ return '$' + Math.round(v).toLocaleString('en-US'); }
 function deriveClient(c){
   if (!c || c.dtype !== 'MTG') return null;
   var mmo = +c.mmo || 0, mf = +c.mf || 0, payoff = +c.payoff || 0,
-      apr = +c.apr || 0, term = +c.term || 120, esc = (+c.esc || 8) / 100,
+      apr = +c.apr || 0, term = +c.term || 120, esc = (c.esc == null || c.esc === '' ? 8 : +c.esc) / 100,
       fee = +c.fee || 0;
   if (mmo <= 0 || payoff <= 0 || apr <= 0) return null;
   var r = apr / 100 / 12;
   if (mmo <= payoff * r) return null;
-  var mrem = Math.ceil(-Math.log(1 - payoff * r / mmo) / Math.log(1 + r));
+  /* SAI (2026-12-21): an operator-confirmed remaining term on the record
+     (c.mrem, set from the right panel) wins over the computed one */
+  var mrem = (+c.mrem > 0) ? Math.round(+c.mrem) : Math.ceil(-Math.log(1 - payoff * r / mmo) / Math.log(1 + r));
   function win(y){ return Math.round((mmo * Math.min(y * 12, mrem) + mfTot(mf, esc, y)) * 100) / 100; }
   var t1 = win(1), t3 = win(3), t5 = win(5), t10 = win(10), t20 = win(20);
   var loan = mmo * (1 - Math.pow(1 + r, -term)) / r;
@@ -560,7 +582,7 @@ function deriveClient(c){
    meaningful on the DB decks. {{LISTA}} = the record's sheetFee. */
 function deriveDb(c){
   if (!c || c.dtype !== 'DB') return null;
-  var mf = +c.mf || 0, esc = (+c.esc || 8) / 100;
+  var mf = +c.mf || 0, esc = (c.esc == null || c.esc === '' ? 8 : +c.esc) / 100;
   var lista = +c.sheetFee || 0, fee = +c.fee || 0;
   var price = fee > 0 ? fee : (lista > 0 ? lista + 299 + 200 : 0);
   if (mf <= 0 && price <= 0) return null;
@@ -587,7 +609,7 @@ function deriveDb(c){
    tokens always resolve — a raw {{MF5}} must never reach the screen. */
 function mfFigures(c){
   if (!c) return null;
-  var mf = +c.mf || 0, esc = (+c.esc || 8) / 100;
+  var mf = +c.mf || 0, esc = (c.esc == null || c.esc === '' ? 8 : +c.esc) / 100;
   if (mf <= 0) return null;
   return { mf3: fmtC(mfCum(mf, esc, 3)), mf5: fmtC(mfCum(mf, esc, 5)), mf10: fmtC(mfCum(mf, esc, 10)),
            mf20: fmtC(mfCum(mf, esc, 20)), mf30: fmtC(mfCum(mf, esc, 30)),
@@ -671,10 +693,19 @@ var L = {
         inv: 'Inversión total', save: 'Ahorro a 20 años', stay: 'Costo de quedarse · 20 años',
         rInv: 'Inversión total', rDown: 'Pago inicial', rFin: 'Cantidad financiada',
         rReset: '↺ Restaurar', rEdit: 'Clic para corregir',
+        aprL: 'Tasa de interés', mremL: 'Plazo restante', escL: 'Aumento anual MF', nightsL: 'Noches de uso/año', cpnL: 'Costo por noche',
+        rSave: '💾 GUARDAR EN EL EXPEDIENTE', rRestore: '↺ RESTAURAR DEL EXPEDIENTE',
+        saveBusy: 'Guardando en el expediente…', saveOk: '✓ Guardado en el expediente',
+        saveFail: '⚠ No se pudo guardar en el expediente — la base no respondió; los cambios quedan solo en esta pantalla (marcados ●)',
+        restoreBusy: 'Restaurando del expediente…', restoreOk: '✓ Valores restaurados del expediente',
+        restoreFail: '⚠ La base no respondió — se restauró la última copia conocida en esta pantalla',
         noteInv: 'Inversión total: ', noteSave: ' · Ahorro a 20 años: ',
         ladT: 'Costo de quedarse', ladYrs: ['1 año', '3 años', '5 años', '10 años', '20 años'],
         rfT: 'REEMBOLSO MÁXIMO POSIBLE', rfPaid: 'Reembolso máximo posible', rfStay: 'El costo verdadero de quedarse',
-        ptT: 'TOTAL PAGADO', ptTot: 'Total pagado', ptMo: 'Pagos de la hipoteca', ptMf: 'Mantenimiento pagado' },
+        ptT: 'TOTAL PAGADO', ptTot: 'Total pagado', ptMo: 'Pagos de la hipoteca', ptMf: 'Mantenimiento pagado',
+        finT: 'FINANCIAMIENTO', provL: 'Financiera', termL: 'Plazo financiamiento', faprL: 'Tasa financiamiento',
+        fpmtL: 'Pago mensual financ.', adminL: 'Admin', depNL: 'Down en # pagos', perL: 'Periodo comparación',
+        flagRev: '⚠ REVISAR COMPARACIÓN' },
   en: { pres: 'Presentation', prepFor: 'Prepared for ', titleSub: 'The complete and legitimate cancellation of your timeshare',
         cont: 'Continuing', qref: 'QUESTION · ', caDef: 'our case analyst', resortDef: 'your resort',
         confirmT: 'Your numbers — confirmed', pyr: 'Purchase year', payoff: 'Payoff', mmo: 'Mortgage payment/mo',
@@ -685,11 +716,93 @@ var L = {
         inv: 'TOTAL INVESTMENT', save: 'TOTAL SAVINGS', stay: 'Cost of staying · 20 years',
         rInv: 'Total investment', rDown: 'Down payment', rFin: 'Amount financed',
         rReset: '↺ Reset', rEdit: 'Click to correct',
+        aprL: 'Interest rate', mremL: 'Remaining term', escL: 'MF increase/yr', nightsL: 'Nights of use/yr', cpnL: 'Cost per night',
+        rSave: '💾 SAVE TO CASE FILE', rRestore: '↺ RESTORE FROM CASE FILE',
+        saveBusy: 'Saving to the case file…', saveOk: '✓ Saved to the case file',
+        saveFail: '⚠ Could not save to the case file — the database did not respond; changes stay on this screen only (marked ●)',
+        restoreBusy: 'Restoring from the case file…', restoreOk: '✓ Values restored from the case file',
+        restoreFail: '⚠ The database did not respond — restored the last known copy on this screen',
         noteInv: 'Total investment: ', noteSave: ' · Total savings: ',
         ladT: 'Cost of staying', ladYrs: ['1 year', '3 years', '5 years', '10 years', '20 years'],
         rfT: 'MAXIMUM POSSIBLE REFUND', rfPaid: 'Maximum possible refund', rfStay: 'The true cost of staying',
-        ptT: 'TOTAL PAID', ptTot: 'Total paid', ptMo: 'Mortgage payments', ptMf: 'Maintenance paid' }
+        ptT: 'TOTAL PAID', ptTot: 'Total paid', ptMo: 'Mortgage payments', ptMf: 'Maintenance paid',
+        finT: 'FINANCING', provL: 'Provider', termL: 'Financing term', faprL: 'Financing rate',
+        fpmtL: 'Financing payment/mo', adminL: 'Admin fee', depNL: 'Down in # payments', perL: 'Comparison period',
+        flagRev: '⚠ REVIEW COMPARISON' }
 };
+/* FINAL PRICE SECTION (Sebastian, Dec 22, 2026): the approved Slides
+   1-10 variables. Every figure comes from the selected client's
+   effective record (live case-file row, or the snapshot, plus rail
+   overrides) — never invented, never fee/36 when a real financing
+   payment exists. */
+function sesOvr(k){ var ov = overrides[clientId] || {}; return ov[k] != null ? ov[k] : null; }
+function finProvider(){ return String((client && client.paymethod) || '').toLowerCase(); }
+function pmtFinVal(){
+  var c = client; if (!c) return null;
+  if (+c.pmtmo > 0) return Math.round(+c.pmtmo * 100) / 100; /* a recorded financing payment governs — never recalculated */
+  var price = derived ? derived.price : null;
+  if (price == null) return null;
+  var bal = price - (railDown() || 0), fmo = +c.fmo || 0;
+  if (!(bal > 0) || !(fmo > 0)) return null;
+  var r = (+c.fapr || 0) / 100 / 12;
+  var p = r > 0 ? bal * r / (1 - Math.pow(1 + r, -fmo)) : bal / fmo;
+  return Math.round(p * 100) / 100;
+}
+function totMoVal(){
+  if (derived && derived.totmo != null) return derived.totmo;
+  if (!client) return null;
+  return (+client.mmo || 0) + Math.floor((+client.mf || 0) / 12);
+}
+function difMoVal(){
+  var p = pmtFinVal(), t = totMoVal();
+  if (p == null || t == null) return null;
+  return Math.round((t - p) * 100) / 100;
+}
+function obligationAt(y){
+  if (derived && derived['t' + y] != null) return derived['t' + y];
+  if (!client) return null;
+  if (client.dtype === 'DB'){
+    var mf = +client.mf || 0; if (mf <= 0) return null;
+    var esc = (client.esc == null || client.esc === '' ? 8 : +client.esc) / 100;
+    return Math.round(mfCum(mf, esc, y) * 100) / 100;
+  }
+  if (derived && derived.f && derived.f['t' + y]){
+    var v = parseFloat(String(derived.f['t' + y]).replace(/[$,]/g, ''));
+    if (!isNaN(v)) return v;
+  }
+  return null;
+}
+/* Comparison period (his rule, Dec 22, 2026): 3-year obligation >= our
+   fee -> 3 years; 3-year below the fee -> 5 years; 5-year still below
+   the fee -> flag for operator review. Never invent a favorable
+   comparison. The operator may force 3 or 5 (rail select). */
+function cmpPeriod(){
+  var ov = sesOvr('cmpYrs');
+  if (ov === 3 || ov === 5) return { yrs: ov, flag: false, auto: false };
+  var price = derived ? derived.price : null, t3 = obligationAt(3);
+  if (price == null || t3 == null) return { yrs: 3, flag: false, auto: true };
+  if (t3 >= price) return { yrs: 3, flag: false, auto: true };
+  var t5 = obligationAt(5);
+  if (t5 != null && t5 >= price) return { yrs: 5, flag: false, auto: true };
+  return { yrs: 5, flag: true, auto: true };
+}
+function saveNetVal(){
+  var tot = obligationAt(cmpPeriod().yrs);
+  if (tot == null || !derived || derived.price == null) return null;
+  var cost = derived.price, p = pmtFinVal(), c = client || {};
+  if (p != null && +c.fmo > 0) cost = (railDown() || 0) + p * (+c.fmo); /* down + every financing payment = service + financing cost */
+  return Math.round((tot - cost) * 100) / 100;
+}
+function financingApplies(){
+  var at = agreementType();
+  return !(at.t === 'fulldown' && at.certain);
+}
+function adminVal(){
+  var ov = sesOvr('admin');
+  if (ov != null) return +ov;
+  var price = derived ? derived.price : null;
+  return price != null ? (price < 10399 ? 299 : 399) : null;
+}
 function tokens(){
   var d = derived, f = d ? d.f : null;
   var miss = '________'; /* MASTER REVISION 2026-12-21 (sec. 23): a missing figure renders as a blank — never $X, never zero */
@@ -725,7 +838,15 @@ function tokens(){
     '{{FUPMT}}': fuParam('fu_pmt'), '{{FUTERM}}': fuParam('fu_term'), '{{FUDOWN}}': fuParam('fu_down'),
     '{{FUREQ}}': fuParam('fu_req'), '{{FUTOTAL}}': fuParam('fu_total'),
     '{{PMT36}}': d && d.price ? fmtC(Math.round(d.price / 36 * 100) / 100) : miss, /* the derived price over 36 months, formatted like the other money values */
-    '{{LISTA}}': f && f.lista ? f.lista : miss
+    '{{LISTA}}': f && f.lista ? f.lista : miss,
+    '{{PMTFIN}}': (function(){ var p = pmtFinVal(); return p != null ? fmtC(p) : miss; })(),
+    '{{DIFMO}}': (function(){ var v = difMoVal(); return v != null && v > 0 ? fmtC(v) : miss; })(),
+    '{{CMPTOT}}': (function(){ var v = obligationAt(cmpPeriod().yrs); return v != null ? fmtC(v) : miss; })(),
+    '{{CMPYRS}}': String(cmpPeriod().yrs),
+    '{{SAVENET}}': (function(){ var v = saveNetVal(); return v != null ? fmtC(v) : miss; })(),
+    '{{DOWN}}': (function(){ var dn = railDown(); return dn != null && dn > 0 ? fmtC(dn) : miss; })(),
+    '{{LENDERNAME}}': providerName(finProvider()) || miss,
+    '{{FINMAX}}': (client && +client.fmo > 0) ? String(+client.fmo) : '36'
   };
 }
 function resortName(){
@@ -1166,6 +1287,7 @@ function audSetupSlide(){
   audChainCur = ch; audChainCur.dir = audDir; audOff = off;
   audSeg = ch.entry.dur * slides[idx].dur / sum;
   audMode = true;
+  if (saiEditRender && same) return; /* SAI: a figure edit re-rendered this slide — the voice keeps playing exactly where it was: no seek, no reload, no restart */
   if (!same){
     narr.src = audDir + '/' + ch.entry.file;
     narr._seekOnLoad = off > 0.05 ? off : null;
@@ -1469,10 +1591,35 @@ document.addEventListener('keydown', function(e){
    switches: the deck for (lang, dtype); the slide index is kept when
    it exists in the new deck (else clamped to the last slide); play
    state is preserved (render + startTimer resume the show). */
+var showFunds = false; /* Slide 4 (funds) is operator opt-in — skipped unless he wants to explore available funds */
+function keepSlide(sl){
+  if (!sl) return false;
+  if (sl.opt === 'funds' && !showFunds) return false;
+  var pm = finProvider();
+  if (sl.cond === 'fin') return financingApplies();
+  if (sl.cond === 'ucfs') return financingApplies() && (pm === '' || pm === 'ucfs');
+  if (sl.cond === 'altfin') return financingApplies() && pm !== '' && pm !== 'ucfs';
+  if (sl.cond === 'diffpos'){ var v = difMoVal(); return v != null && v > 0; }
+  return true;
+}
+function refreshDeckKeepPlace(){
+  var cur = slides[idx];
+  saiEditRender = true; /* a filter change re-renders figures — the voice never restarts */
+  loadDeck();
+  if (cur){ var ni = slides.indexOf(cur); if (ni >= 0) idx = ni; }
+  render();
+  saiEditRender = false;
+}
+function syncFundsBtn(){
+  var b = $('btnFunds');
+  if (b){ b.classList.toggle('act', showFunds); b.textContent = (lang === 'es' ? 'FONDOS' : 'FUNDS'); }
+}
+function toggleFunds(){ showFunds = !showFunds; syncFundsBtn(); refreshDeckKeepPlace(); }
 function loadDeck(){
   DECK = deckFor(lang, dtype, recTypeOverride || (client && client.dtype));
-  slides = DECK ? DECK.slides : [];
+  slides = DECK ? DECK.slides.filter(keepSlide) : [];
   idx = Math.max(0, Math.min(slides.length - 1, idx));
+  syncFundsBtn(); /* FONDOS/FUNDS label + state follow the deck */
   buildRuler(); /* chapter ruler follows the loaded deck */
   render(); startTimer();
   renderFuBrief(); /* PHASE 2: FU brief follows the deck */
@@ -1520,6 +1667,7 @@ function setType(nt){
 $('btnMtg').addEventListener('click', function(){ setType('MTG'); });
 $('btnDb').addEventListener('click', function(){ setType('DB'); });
 $('btnFu').addEventListener('click', function(){ setType('FU'); });
+$('btnFunds').addEventListener('click', function(){ toggleFunds(); });
 
 /* ================= OBJECTIONS (Sebastian, 2026-11-23) =================
    Constant 🛡️ button in the controls. Level 1 = categories, level 2 =
@@ -1728,12 +1876,14 @@ var baseClient = null;      /* the untouched record from clients.js */
 var derivedStale = false;   /* last edit made deriveClient() return null; previous derived kept */
 var railWarn = null;        /* field whose cell shows the warning color while stale */
 var railEditing = false;    /* an input is open in the rail — renders must not clobber it */
+var saiEditRender = false;  /* SAI: a render caused by a panel edit/save/restore — narration must not seek, reload or restart for it */
+var saiMsg = '', saiMsgOk = null; /* SAI: last SAVE/RESTORE status line, kept across rail re-renders */
 function saveOverrides(){ try { localStorage.setItem(OV_KEY, JSON.stringify(overrides)); } catch(e){} }
 function effClient(){
   var c = {};
   for (var k in baseClient) c[k] = baseClient[k];
   var ov = overrides[clientId] || {};
-  ['pyr','payoff','mmo','mf','fee','down'].forEach(function(f){ if (ov[f] != null) c[f] = ov[f]; });
+  ['pyr','payoff','mmo','mf','fee','down','apr','esc','nights','mrem','paymethod','fmo','fapr','pmtmo'].forEach(function(f){ if (ov[f] != null) c[f] = ov[f]; });
   return c;
 }
 function recompute(lastField){
@@ -1758,6 +1908,7 @@ function renderRail(){
   var names = client.firstNames || client.name || '';
   if (lang === 'en' && names) names = names.replace(/ y /g, ' and ');
   var mf = +client.mf || 0, mmo = +client.mmo || 0;
+  var escPct = (client.esc == null || client.esc === '' ? 8 : +client.esc);
   var mfmo = Math.floor(mf / 12);
   var down = railDown();
   var price = derived ? derived.price : null;
@@ -1765,7 +1916,7 @@ function renderRail(){
   var isMTG = client.dtype === 'MTG';
   function row(label, val, field){
     var isOvr = field && overrides[clientId] && overrides[clientId][field] != null;
-    var cls = 'rval' + (field ? ' ed' : '') + (field && railWarn === field ? ' warn' : '') + (isOvr ? ' ovr' : '') + ((field === 'mmo' && client.mmoDefault) ? ' dflt' : '');
+    var cls = 'rval' + (field ? ' ed' : '') + (field && railWarn === field ? ' warn' : '') + (isOvr ? ' ovr' : '') + ((field === 'mmo' && client.mmoDefault && !isOvr) ? ' dflt' : ''); /* SAI: an operator edit of the pago clears the bright-blue default styling — the value is now operator-confirmed */
     if (isOvr) val += ' ●'; /* SEC.23: a panel override is visibly distinguished from the saved record value */
     return '<div class="rrow"><div class="rlab2">' + label + '</div>' +
       '<div class="' + cls + '"' + (field ? ' data-f="' + field + '" title="' + t.rEdit + '"' : '') + '>' + val + '</div></div>';
@@ -1780,10 +1931,18 @@ function renderRail(){
        derivation is stale */
     h += row(t.payoff, fmtC(+client.payoff || 0), 'payoff');
     h += row(t.mmo, fmtC(mmo), 'mmo');
+    h += row(t.aprL, (+client.apr > 0) ? (+client.apr) + '%' : '—', 'apr');
+    h += row(t.mremL, (derived && derived.mrem) ? derived.mrem + (lang === 'es' ? ' meses' : ' months') : '—', 'mrem');
     h += row(t.mf, fmtD(mfmo) + ' · ' + fmtC(mf), 'mf');
+    h += row(t.escL, escPct + '%', 'esc');
     h += row(t.total, fmtC(mmo + mfmo) + ' · ' + fmtC(mmo * 12 + mf), null);
+    h += row(t.nightsL, (+client.nights > 0) ? String(+client.nights) : '—', 'nights');
+    h += row(t.cpnL, cpnVal(), null);
   } else if (mf > 0){
     h += row(t.mf, fmtD(mfmo) + ' · ' + fmtC(mf), 'mf');
+    h += row(t.escL, escPct + '%', 'esc');
+    h += row(t.nightsL, (+client.nights > 0) ? String(+client.nights) : '—', 'nights');
+    h += row(t.cpnL, cpnVal(), null);
   }
   var lad = null;
   if (derived && derived.f){
@@ -1797,6 +1956,26 @@ function renderRail(){
   h += row(t.rInv, price != null ? fmtD(price) : '—', 'fee');
   h += row(t.rDown, down != null ? fmtC(down) : '—', 'down');
   h += row(t.rFin, fin != null ? fmtC(fin) : '—', null);
+  /* FINAL PRICE SECTION (Dec 22, 2026): financing + comparison
+     controls. Provider / term / period are selects; APR, monthly
+     financing payment, admin fee and the down-installment count use
+     the click-to-edit machinery. paymethod/fmo/fapr/pmtmo are real
+     case-file fields; admin/depN/cmpYrs are session-only. */
+  function selRow(label, field, opts, val){
+    var o = '';
+    for (var oi = 0; oi < opts.length; oi++)
+      o += '<option value="' + opts[oi][0] + '"' + (String(opts[oi][0]) === String(val) ? ' selected' : '') + '>' + opts[oi][1] + '</option>';
+    return '<div class="rrow"><div class="rlab2">' + label + '</div><div><select class="rsel" data-sel="' + field + '">' + o + '</select></div></div>';
+  }
+  h += '<div class="rsec">' + t.finT + '</div>';
+  h += selRow(t.provL, 'paymethod', [['', '—'], ['ucfs', 'UCFS'], ['uga', 'UGA'], ['hfd', 'HFD'], ['esf', 'ESF'], ['inhouse', lang === 'es' ? 'Interno' : 'In-house']], finProvider());
+  h += selRow(t.termL, 'fmo', [['', '—'], ['12', '12'], ['24', '24'], ['36', '36'], ['48', '48'], ['60', '60']], +client.fmo > 0 ? String(+client.fmo) : '');
+  h += row(t.faprL, +client.fapr > 0 ? (+client.fapr) + '%' : '—', 'fapr');
+  h += row(t.fpmtL, +client.pmtmo > 0 ? fmtC(+client.pmtmo) : '—', 'pmtmo');
+  h += row(t.adminL, adminVal() != null ? fmtC(adminVal()) : '—', 'admin');
+  h += row(t.depNL, sesOvr('depN') != null ? String(sesOvr('depN')) : '—', 'depN');
+  h += selRow(t.perL, 'cmpYrs', [['auto', 'Auto'], ['3', '3'], ['5', '5']], sesOvr('cmpYrs') != null ? String(sesOvr('cmpYrs')) : 'auto');
+  if (cmpPeriod().flag) h += '<div class="rrow"><div class="rlab2"></div><div class="rval warn">' + t.flagRev + '</div></div>';
   if (isMTG){
     /* SEC.28 (master revision): two permanent amortization buttons —
        ORIGINAL MORTGAGE and REMAINING MORTGAGE — prepopulated from the
@@ -1814,6 +1993,14 @@ function renderRail(){
     });
   }
   h += '<div class="rreset" id="rreset">' + t.rReset + '</div>';
+  /* SAI (Sebastian, 2026-12-21): SAVE TO CASE FILE / RESTORE FROM CASE
+     FILE — the panel edits above live as marked overrides until SAVE
+     writes them into the case file's own store (Supabase script_clients,
+     the exact upsert the case file itself uses); RESTORE pulls the
+     latest saved row back. Neither reloads the page. */
+  h += '<button class="saibtn" id="saisave">' + t.rSave + '</button>';
+  h += '<button class="saibtn" id="sairestore">' + t.rRestore + '</button>';
+  h += '<div class="saistat' + (saiMsgOk === true ? ' ok' : (saiMsgOk === false ? ' bad' : '')) + '" id="saistat">' + esc(saiMsg) + '</div>';
   body.innerHTML = h;
   var rs = $('rreset');
   if (rs) rs.addEventListener('click', function(){
@@ -1823,6 +2010,8 @@ function renderRail(){
     renderRail();
     render(); /* record values restored everywhere */
   });
+  var sv = $('saisave'); if (sv) sv.addEventListener('click', function(){ saiSave(); });
+  var rt = $('sairestore'); if (rt) rt.addEventListener('click', function(){ saiRestore(); });
 }
 function amortUrl(mode, ct){
   var c = ct || client;
@@ -1849,20 +2038,31 @@ function railRaw(field){
   if (field === 'payoff') return client.payoff || '';
   if (field === 'mmo') return client.mmo || '';
   if (field === 'mf') return client.mf || '';
+  if (field === 'apr') return client.apr || '';
+  if (field === 'esc') return (client.esc == null || client.esc === '' ? 8 : client.esc);
+  if (field === 'nights') return client.nights || '';
+  if (field === 'mrem'){ var ov = overrides[clientId] || {}; if (ov.mrem != null) return ov.mrem; if (+client.mrem > 0) return client.mrem; return derived && derived.mrem ? derived.mrem : ''; }
   if (field === 'fee') return derived ? derived.price : '';
+  if (field === 'fapr') return client.fapr || '';
+  if (field === 'pmtmo') return client.pmtmo || '';
+  if (field === 'admin'){ var av = adminVal(); return av != null ? av : ''; }
+  if (field === 'depN'){ var dn2 = sesOvr('depN'); return dn2 != null ? dn2 : ''; }
   if (field === 'down'){ var d = railDown(); return d != null ? d : ''; }
   return '';
 }
 function commitRailEdit(field, raw){
-  var v = parseFloat(String(raw).replace(/[$,\s]/g, ''));
+  var v = parseFloat(String(raw).replace(/[$,%\s]/g, ''));
   if (isNaN(v)){ renderRail(); return; } /* not a number: revert the display, keep the prior value */
-  if (field === 'pyr') v = Math.round(v);
+  if (field === 'pyr' || field === 'nights' || field === 'mrem' || field === 'depN') v = Math.round(v);
   if (!overrides[clientId]) overrides[clientId] = {};
   overrides[clientId][field] = v;
   saveOverrides();
   recompute(field);
+  saiEditRender = true; /* narration keeps playing untouched — only the figures change */
   renderRail();
   render(); /* same slide, new numbers — panels, tokens, price, ladder and objections follow */
+  saiEditRender = false;
+  if (['fapr', 'pmtmo', 'fee', 'down'].indexOf(field) >= 0) refreshDeckKeepPlace(); /* financing figures can change which closing slides apply */
 }
 function openRailEdit(span){
   var field = span.getAttribute('data-f');
@@ -1888,6 +2088,18 @@ function openRailEdit(span){
   inp.addEventListener('blur', function(){ finish(true); });
   inp.addEventListener('click', function(e){ e.stopPropagation(); });
 }
+$('railbody').addEventListener('change', function(e){
+  var sel = e.target.closest ? e.target.closest('select[data-sel]') : null;
+  if (!sel) return;
+  var field = sel.getAttribute('data-sel');
+  if (!overrides[clientId]) overrides[clientId] = {};
+  if (sel.value === '' || sel.value === 'auto') delete overrides[clientId][field];
+  else overrides[clientId][field] = (field === 'paymethod') ? sel.value : +sel.value;
+  saveOverrides();
+  recompute(field);
+  saiEditRender = true; renderRail(); render(); saiEditRender = false;
+  if (field === 'paymethod' || field === 'fmo' || field === 'cmpYrs') refreshDeckKeepPlace();
+});
 $('railbody').addEventListener('click', function(e){
   var ab = e.target.closest ? e.target.closest('.amortbtn') : null;
   if (ab && !ab.disabled){
@@ -1900,6 +2112,82 @@ $('railbody').addEventListener('click', function(e){
   if (span) openRailEdit(span);
 });
 $('railtoggle').addEventListener('click', function(){ $('rail').classList.toggle('open'); syncLayoutVars(); });
+
+/* ================= SAI — SAVE TO CASE FILE / RESTORE FROM CASE FILE
+   (Sebastian, 2026-12-21) =================
+   SAVE writes the effective record (saved record + the panel overrides)
+   into the SAME Supabase script_clients store the case file itself
+   writes, with the case file's exact upsert shape (POST
+   ?on_conflict=client_id, body [{client_id, data, updated_at}], _upd
+   stamped fresh). On success the overrides clear — the values are now
+   the saved record. On ANY failure (offline, or the store refusing —
+   e.g. HTTP 402) nothing is silently faked: the overrides stay in
+   place, visibly marked ●, and the rail status line says plainly that
+   the changes are NOT in the case file yet.
+   RESTORE drops the overrides and re-fetches the latest saved row
+   through the same read the live sync uses; if the store cannot be
+   reached it restores the last known saved copy and says so.
+   Neither action reloads the page, moves the slide, or touches the
+   narration track (saiEditRender guards the audio path). */
+function saiStatus(msg, ok){
+  saiMsg = msg; saiMsgOk = ok;
+  var el = $('saistat');
+  if (el){ el.textContent = msg; el.className = 'saistat' + (ok === true ? ' ok' : (ok === false ? ' bad' : '')); }
+}
+function saiSave(){
+  if (!baseClient || !clientId) return;
+  var t = L[lang];
+  var rec = {};
+  Object.keys(baseClient).forEach(function(k){ rec[k] = baseClient[k]; });
+  var ov = overrides[clientId] || {};
+  Object.keys(ov).forEach(function(k){ rec[k] = ov[k]; });
+  ['admin', 'depN', 'cmpYrs'].forEach(function(k){ delete rec[k]; }); /* session-only controls never land in the case file */
+  if (ov.mmo != null) rec.mmoDefault = false; /* an operator-confirmed pago is no longer a default-derived figure */
+  rec._upd = Date.now();
+  var d = deriveClient(rec) || deriveDb(rec);
+  if (d) rec.derived = d; else delete rec.derived; /* the stored block always matches the saved inputs */
+  saiStatus(t.saveBusy, null);
+  var url = SB_URL.split('?')[0] + '?on_conflict=client_id';
+  fetch(url, { method: 'POST',
+    headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json',
+               Prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify([{ client_id: clientId, data: rec, updated_at: new Date(rec._upd).toISOString() }])
+  }).then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    baseClient = rec; CLIENTS[clientId] = rec;
+    delete overrides[clientId]; saveOverrides();
+    SYNC.state = 'live'; SYNC.upd = rec._upd; syncBadge();
+    recompute(null);
+    saiEditRender = true; renderRail(); render(); saiEditRender = false;
+    saiStatus(t.saveOk + ' · ' + new Date(rec._upd).toLocaleTimeString(), true);
+    toast(t.saveOk);
+  }).catch(function(e){
+    saiStatus(t.saveFail + ' (' + ((e && e.message) || 'sin conexión') + ')', false);
+    renderRail(); /* overrides stay, marked ● — nothing was written to the case file */
+  });
+}
+function saiRestore(){
+  var t = L[lang];
+  delete overrides[clientId]; saveOverrides();
+  recompute(null);
+  saiEditRender = true; renderRail(); render(); saiEditRender = false;
+  saiStatus(t.restoreBusy, null);
+  if (!window.fetch){ saiStatus(t.restoreFail, false); return; }
+  fetch(SB_URL + encodeURIComponent(clientId), {
+    headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
+  }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(rows){
+    var rec = rows && rows[0] && rows[0].data;
+    if (rec && rec.data && typeof rec.data === 'object') rec = rec.data;
+    if (rec && typeof rec === 'object'){
+      saiEditRender = true;
+      applyLiveRow(rec); /* recomputes + re-renders rail, panels and deck at the same slide */
+      saiEditRender = false;
+      saiStatus(t.restoreOk, true);
+    } else {
+      saiStatus(t.restoreFail, false);
+    }
+  }).catch(function(){ saiStatus(t.restoreFail, false); syncBadge(); });
+}
 
 /* SEC.21 CLIENT INFO PANEL (master revision): compact, collapsible,
    operator-only — it lives in the page chrome, never in the client-
@@ -2074,7 +2362,7 @@ function renderFinPanels(){
      total, $399 at or over); service fee = total - admin, the split
      the case file itself uses (e.g. $3,701 + $299 = $4,000). */
   var h = '';
-  var admin = (price != null) ? (price < 10399 ? 299 : 399) : null;
+  var admin = (price != null) ? (sesOvr('admin') != null ? +sesOvr('admin') : (price < 10399 ? 299 : 399)) : null;
   h += row(es ? 'Servicio' : 'Service fee', price != null ? fmtC(price - admin) : null);
   h += row(es ? 'Admin' : 'Admin fee', admin != null ? fmtC(admin) : null);
   h += row('Total', price != null ? fmtC(price) : null);
@@ -2103,6 +2391,10 @@ function renderFinPanels(){
     var uniform = amts.length > 0 && amts.every(function(a){ return a === amts[0]; });
     dpTxt = (uniform && amts[0] > 0) ? (amts.length + ' × ' + fmtC(amts[0]))
                                      : (amts.length + (es ? ' pagos · ' : ' payments · ') + fmtC(sum));
+  }
+  if (dpTxt == null && sesOvr('depN') != null && down > 0){
+    var dnN = +sesOvr('depN');
+    if (dnN > 0) dpTxt = dnN + ' × ' + fmtC(Math.round(down / dnN * 100) / 100);
   }
   h += row(es ? 'Down en pagos' : 'Down installments', dpTxt);
   var finBal = (price != null && (+c.fmo > 0 || st.lender) && (price - down) > 0) ? (price - down) : null;
