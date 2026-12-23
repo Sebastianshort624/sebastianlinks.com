@@ -2,8 +2,8 @@ window.DECK_TEXT_EN_FU = {
  "meta": {
   "lang": "en",
   "dtype": "FU",
-  "version": "v2026-12-21-master",
-  "note": "MASTER REVISION 2026-12-21: built from Sebastian's consolidated client-facing script document (the master script per his Dec 21 ruling); parked legacy material dropped; NOT DEPLOYED — staged for his review.",
+  "version": "v2026-12-22-walkthrough",
+  "note": "MASTER REVISION 2026-12-21 + FINAL PRICE, PAYMENT OPTIONS & CLOSING (Slides 1-8) 2026-12-22 + REPASO DEL ACUERDO rebuilt 2026-12-22 in actual agreement page order (Sebastian's correction: closing question jumps straight to the walkthrough; Slides 9-10, intake and UCFS are out of the active path); staged for his review.",
   "fu": true
  },
  "slides": [
