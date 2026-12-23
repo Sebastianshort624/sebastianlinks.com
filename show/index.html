@@ -400,6 +400,7 @@
     padding: 3px 8px; border-radius: 20px; margin-left: 6px; white-space: nowrap; }
   #syncbadge.live { background: rgba(52,199,89,.25); color: #7deea0;
     border: 1px solid rgba(52,199,89,.6); }
+  #misswarn { display: none; position: relative; z-index: 60; background: #b00020; color: #fff; font-size: 15px; font-weight: 700; line-height: 1.35; padding: 8px 14px; letter-spacing: .01em; }
   #syncbadge.snap { background: rgba(255,179,0,.18); color: #ffd54a;
     border: 1px solid rgba(255,179,0,.55); }
   #fupanel .frow { display: flex; gap: 6px; margin: 3px 0; font-size: 12.5px; line-height: 1.45; }
@@ -442,6 +443,7 @@
   <button class="langbtn" id="btnFunds">FONDOS</button>
   <button class="langbtn" id="btnRefresh" title="Actualizar datos del caso / Refresh case data">↻</button><span id="syncbadge" class="snap">● COPIA / SNAPSHOT</span>
 </header>
+<div id="misswarn" role="alert"></div>
 <div id="topstrip"></div>
 
 
@@ -554,24 +556,22 @@ function deriveClient(c){
   var loan = mmo * (1 - Math.pow(1 + r, -term)) / r;
   var sched = mmo * term;
   var intpct = (sched - loan) / loan * 100;
-  var price;
-  if (fee > 0) price = fee;
-  else { var s47 = Math.max(payoff * 0.47, 3500); price = s47 + (s47 < 10000 ? 299 : 399); }
+  var price = fee > 0 ? Math.round(fee * 100) / 100 : null; /* BINDING REPAIR 2026-12-22: the service price is the APPROVED case-file price (record fee / panel fee) only — a formula estimate is never presented as the price. No approved price => the price figure is unavailable (operator warning), never invented. */
   var mfmo = Math.floor(mf / 12);
   var mf3 = mfCum(mf, esc, 3), mf5 = mfCum(mf, esc, 5), mf10 = mfCum(mf, esc, 10), mf20 = mfCum(mf, esc, 20),
       mf30 = mfCum(mf, esc, 30), mf40 = mfCum(mf, esc, 40);
   var mfy10 = Math.round(mf * Math.pow(1 + esc, 9) * 100) / 100;
   return { mrem: mrem, t1: t1, t3: t3, t5: t5, t10: t10, t20: t20,
     loan: Math.round(loan * 100) / 100, sched: Math.round(sched * 100) / 100,
-    intpct: Math.round(intpct * 10) / 10, price: Math.round(price * 100) / 100,
-    save20: Math.round((t20 - price) * 100) / 100, save10: Math.round((t10 - price) * 100) / 100, mfmo: mfmo,
+    intpct: Math.round(intpct * 10) / 10, price: price,
+    save20: price != null ? Math.round((t20 - price) * 100) / 100 : null, save10: price != null ? Math.round((t10 - price) * 100) / 100 : null, mfmo: mfmo,
     mf3: mf3, mf5: mf5, mf10: mf10, mf20: mf20, mf30: mf30, mf40: mf40, mfy10: mfy10,
     totmo: Math.round((mmo + mfmo) * 100) / 100, totyr: Math.round((mmo * 12 + mf) * 100) / 100,
     f: { payoff: fmtC(payoff), mmo: fmtC(mmo), mfyr: fmtC(mf), mfmo: fmtD(mfmo),
          mf3: fmtC(mf3), mf5: fmtC(mf5), mf10: fmtC(mf10), mf20: fmtC(mf20), mf30: fmtC(mf30), mf40: fmtC(mf40), mfy10: fmtC(mfy10),
          totmo: fmtC(mmo + mfmo), totyr: fmtC(mmo * 12 + mf), t1: fmtC(t1), t3: fmtC(t3), t5: fmtC(t5),
          t10: fmtC(t10), t20: fmtC(t20), loan: fmtC(loan), sched: fmtC(sched),
-         price: fmtD(price), save20: fmtC(t20 - price), save10: fmtC(t10 - price) } };
+         price: price != null ? fmtD(price) : '', save20: price != null ? fmtC(t20 - price) : '', save10: price != null ? fmtC(t10 - price) : '' } };
 }
 /* MATH-PORT-END */
 
@@ -584,17 +584,17 @@ function deriveDb(c){
   if (!c || c.dtype !== 'DB') return null;
   var mf = +c.mf || 0, esc = (c.esc == null || c.esc === '' ? 8 : +c.esc) / 100;
   var lista = +c.sheetFee || 0, fee = +c.fee || 0;
-  var price = fee > 0 ? fee : (lista > 0 ? lista + 299 + 200 : 0);
-  if (mf <= 0 && price <= 0) return null;
+  var price = fee > 0 ? Math.round(fee * 100) / 100 : null; /* BINDING REPAIR 2026-12-22: deed-back price is the approved fee only; lista + admin + pad is a minimum worksheet, never the presented price */
+  if (mf <= 0 && price == null && lista <= 0) return null;
   var mfmo = Math.floor(mf / 12);
   var mf20 = mfCum(mf, esc, 20);
-  var save20 = Math.round((mf20 - price) * 100) / 100;
-  var save10 = Math.round((mfCum(mf, esc, 10) - price) * 100) / 100;
-  var miss = '________'; /* MASTER REVISION 2026-12-21: missing renders as a blank, never as $X and never as zero */
-  return { price: price > 0 ? Math.round(price * 100) / 100 : null,
+  var save20 = price != null ? Math.round((mf20 - price) * 100) / 100 : null;
+  var save10 = price != null ? Math.round((mfCum(mf, esc, 10) - price) * 100) / 100 : null;
+  var miss = ''; /* BINDING REPAIR 2026-12-22: missing renders EMPTY in spoken text (never underscores, never zero) and is named in the operator-only #misswarn banner */
+  return { price: price,
     save20: save20, save10: save10, lista: lista,
-    f: { lista: fmtC(lista), price: price > 0 ? fmtD(price) : miss,
-         save20: price > 0 ? fmtC(save20) : miss, save10: price > 0 ? fmtC(save10) : miss, t1: fmtC(mfCum(mf, esc, 1)), t20: fmtC(mf20),
+    f: { lista: fmtC(lista), price: price != null ? fmtD(price) : miss,
+         save20: price != null ? fmtC(save20) : miss, save10: price != null ? fmtC(save10) : miss, t1: fmtC(mfCum(mf, esc, 1)), t20: fmtC(mf20),
          mfyr: fmtC(mf), mfmo: fmtD(mfmo),
          mf3: fmtC(mfCum(mf, esc, 3)), mf5: fmtC(mfCum(mf, esc, 5)), mf10: fmtC(mfCum(mf, esc, 10)),
          mf20: fmtC(mf20), mf30: fmtC(mfCum(mf, esc, 30)),
@@ -621,17 +621,14 @@ function derivePartialMtg(c){
       fee = +c.fee || 0, term = +c.term || 120,
       esc = (c.esc == null || c.esc === '' ? 8 : +c.esc) / 100;
   if (mmo <= 0 || payoff <= 0) return null;
-  var miss = '________';
+  var miss = ''; /* BINDING REPAIR 2026-12-22: empty, never underscores */
   function win(y){ return Math.round((mmo * Math.min(y * 12, term) + mfTot(mf, esc, y)) * 100) / 100; }
   var t1 = win(1), t3 = win(3), t5 = win(5), t10 = win(10), t20 = win(20);
-  var price;
-  if (fee > 0) price = fee;
-  else { var s47 = Math.max(payoff * 0.47, 3500); price = s47 + (s47 < 10000 ? 299 : 399); }
-  price = Math.round(price * 100) / 100;
+  var price = fee > 0 ? Math.round(fee * 100) / 100 : null; /* approved price only — no formula price */
   var mfmo = Math.floor(mf / 12);
   return { mrem: null, t1: t1, t3: t3, t5: t5, t10: t10, t20: t20,
     loan: null, sched: null, intpct: null, price: price,
-    save20: Math.round((t20 - price) * 100) / 100, save10: Math.round((t10 - price) * 100) / 100,
+    save20: price != null ? Math.round((t20 - price) * 100) / 100 : null, save10: price != null ? Math.round((t10 - price) * 100) / 100 : null,
     mfmo: mfmo, mf3: mfCum(mf, esc, 3), mf5: mfCum(mf, esc, 5), mf10: mfCum(mf, esc, 10),
     mf20: mfCum(mf, esc, 20), mf30: mfCum(mf, esc, 30), mf40: mfCum(mf, esc, 40),
     mfy10: Math.round(mf * Math.pow(1 + esc, 9) * 100) / 100,
@@ -642,7 +639,7 @@ function derivePartialMtg(c){
          mfy10: fmtC(Math.round(mf * Math.pow(1 + esc, 9) * 100) / 100),
          totmo: fmtC(mmo + mfmo), totyr: fmtC(mmo * 12 + mf), t1: fmtC(t1), t3: fmtC(t3), t5: fmtC(t5),
          t10: fmtC(t10), t20: fmtC(t20), loan: miss, sched: miss,
-         price: fmtD(price), save20: fmtC(t20 - price), save10: fmtC(t10 - price) } };
+         price: price != null ? fmtD(price) : miss, save20: price != null ? fmtC(t20 - price) : miss, save10: price != null ? fmtC(t10 - price) : miss } };
 }
 
 /* Maintenance-only figures for clients whose clients.js record carries a
@@ -673,7 +670,7 @@ function ensureMf(){
 function ensureNewFigs(){
   if (!derived || !client || !derived.f) return;
   if (derived.f.t1 != null && derived.f.lista != null) return;
-  var d = deriveClient(client) || deriveDb(client);
+  var d = deriveClient(client) || deriveDb(client) || derivePartialMtg(client);
   if (!d || !d.f) return;
   if (derived.f.t1 == null && d.f.t1 != null){ derived.f.t1 = d.f.t1; if (derived.t1 == null && d.t1 != null) derived.t1 = d.t1; }
   if (derived.f.lista == null && d.f.lista != null) derived.f.lista = d.f.lista;
@@ -787,7 +784,8 @@ function pmtFinVal(){
   var bal = price - (railDown() || 0), fmo = +c.fmo || 0;
   if (!(bal > 0) || !(fmo > 0)) return null;
   var r = (+c.fapr || 0) / 100 / 12;
-  var p = r > 0 ? bal * r / (1 - Math.pow(1 + r, -fmo)) : bal / fmo;
+  if (!(r > 0)) return null; /* BINDING REPAIR 2026-12-22 (SAI): an unknown financing rate NEVER implies 0% interest — no verified/entered payment and no known rate => the financing payment is unavailable (operator warning), never a fabricated bal/term figure */
+  var p = bal * r / (1 - Math.pow(1 + r, -fmo));
   return Math.round(p * 100) / 100;
 }
 function totMoVal(){
@@ -845,9 +843,45 @@ function adminVal(){
   var price = derived ? derived.price : null;
   return price != null ? (price < 10399 ? 299 : 399) : null;
 }
+var MISSING = {}; /* BINDING REPAIR 2026-12-22: tokens whose figure is genuinely unavailable on the current slide render — named here for the operator-only warning */
+var MISS_LABELS = {
+  '{{PRICE}}': 'precio del servicio / service price (fee)', '{{PAYOFF}}': 'saldo de la hipoteca / mortgage balance (payoff)',
+  '{{MMO}}': 'pago mensual de la hipoteca / monthly mortgage payment', '{{MFYR}}': 'cuotas de mantenimiento anuales / annual maintenance fees',
+  '{{TOTMO}}': 'obligación mensual actual / current monthly obligation', '{{TOTYR}}': 'obligación anual / annual obligation',
+  '{{T1}}': 'obligación a 1 año / 1-year obligation', '{{T3}}': 'obligación a 3 años / 3-year obligation', '{{T5}}': 'obligación a 5 años / 5-year obligation',
+  '{{T10}}': 'obligación a 10 años / 10-year obligation', '{{T20}}': 'obligación a 20 años / 20-year obligation',
+  '{{LOAN}}': 'préstamo original / original loan (needs mortgage APR)', '{{SCHED}}': 'total programado / scheduled total (needs mortgage APR)',
+  '{{INTPCT}}': '% de interés / interest % (needs mortgage APR)', '{{MREM}}': 'plazo restante de la hipoteca / remaining mortgage term (needs mortgage APR)',
+  '{{CPN}}': 'costo por noche / cost per night (needs vacation nights)', '{{CASH}}': 'costo por noche / cost per night (needs vacation nights)',
+  '{{PMTFIN}}': 'cuota mensual de financiamiento / monthly financing payment (needs verified payment or financing rate + term)',
+  '{{DIFMO}}': 'ahorro mensual / monthly savings (needs financing payment)', '{{SAVENET}}': 'ahorro neto / net savings',
+  '{{CMPTOT}}': 'total del período de comparación / comparison-period total', '{{DOWN}}': 'down payment',
+  '{{PAYAMT}}': 'monto del pago / payment amount', '{{LISTA}}': 'precio lista (deed-back) / deed-back list price',
+  '{{LENDERNAME}}': 'financiera / lender (paymethod)', '{{SAVE10}}': 'ahorro a 10 años / 10-year savings', '{{SAVE20}}': 'ahorro a 20 años / 20-year savings',
+  '{{MFMO}}': 'mantenimiento mensual / monthly maintenance', '{{MF3}}': 'mantenimiento a 3 años', '{{MF5}}': 'mantenimiento a 5 años',
+  '{{MF10}}': 'mantenimiento a 10 años', '{{MF20}}': 'mantenimiento a 20 años', '{{MF30}}': 'mantenimiento a 30 años', '{{MF40}}': 'mantenimiento a 40 años',
+  '{{MFY10}}': 'mantenimiento anual en 10 años', '{{PMT36}}': 'precio ÷ 36 / price over 36',
+  '{{FUFECHA}}': 'fecha del FU / FU date (fu_fecha)', '{{FUCOMP}}': 'compromiso del FU / FU commitment (fu_comp)', '{{FUOBJ}}': 'objetivo del FU / FU objective (fu_obj)',
+  '{{FUMONTO}}': 'monto del FU / FU amount', '{{FUPLAZO}}': 'plazo del FU / FU term', '{{FUPRECIO}}': 'precio del FU / FU price',
+  '{{FUPMT}}': 'pago mensual del FU / FU monthly payment', '{{FUTERM}}': 'término del FU / FU financing term', '{{FUDOWN}}': 'down del FU / FU down payment',
+  '{{FUREQ}}': 'requisito del FU / FU requirement (fu_req)', '{{FUTOTAL}}': 'total del FU / FU total'
+};
+function noteMissing(map){
+  for (var k in map){
+    if (map[k] === '' && MISS_LABELS[k]) MISSING[k] = 1;
+  }
+}
+function updateMissWarn(){
+  var el = document.getElementById('misswarn');
+  if (!el) return;
+  var keys = Object.keys(MISSING);
+  if (!keys.length){ el.style.display = 'none'; el.textContent = ''; return; }
+  el.style.display = 'block';
+  el.textContent = '⚠ OPERADOR — DATOS FALTANTES / MISSING DATA: ' + keys.map(function(k){ return MISS_LABELS[k] || k; }).join(' · ');
+}
 function tokens(){
   var d = derived, f = d ? d.f : null;
-  var miss = '________'; /* MASTER REVISION 2026-12-21 (sec. 23): a missing figure renders as a blank — never $X, never zero */
+  var miss = ''; /* BINDING REPAIR 2026-12-22: a missing figure renders EMPTY in the spoken text — never underscores, never $X, never zero — and is named in the operator-only #misswarn banner */
   var names = client.firstNames || client.name;
   if (lang === 'en' && names) names = names.replace(/ y /g, ' and ');
   return {
@@ -906,19 +940,19 @@ function resortName(){
 }
 function cpnVal(){
   var nights = +(client && client.nights) || 0;
-  if (!(nights > 0)) return '________';
+  if (!(nights > 0)){ MISSING['{{CPN}}'] = 1; return ''; }
   var annual = 0;
   if (client && client.dtype === 'DB') annual = +client.mf || 0;
   else if (derived && derived.totyr) annual = derived.totyr;
   else annual = (+(client && client.mmo) || 0) * 12 + (+(client && client.mf) || 0);
-  if (!(annual > 0)) return '________';
+  if (!(annual > 0)) return '';
   return fmtD(annual / nights);
 }
 function payAmt(){
   var dn = (typeof railDown === 'function') ? railDown() : null;
   if (dn != null && dn > 0) return fmtC(dn);
   if (derived && derived.price) return fmtD(derived.price);
-  return '________';
+  return '';
 }
 
 /* PHASE 2: FU opening tokens fall back to the selected client's record
@@ -939,11 +973,17 @@ function fuRecVal(name){
 }
 function fuParam(name){
   var v = params.get(name);
-  return v ? v : (fuRecVal(name) || '________');
+  return v ? v : (fuRecVal(name) || '');
 }
 function fill(text){
   var map = tokens();
-  return String(text).replace(/\{\{[A-Z0-9]+\}\}/g, function(t){ return map[t] != null ? map[t] : '________'; });
+  /* missing is recorded per-token in the replace callback below, ONLY for
+     tokens actually present in this text — never for the whole map */
+  return String(text).replace(/\{\{[A-Z0-9]+\}\}/g, function(t){
+    if (map[t] != null && map[t] !== '') return map[t];
+    if (MISS_LABELS[t]) MISSING[t] = 1;
+    return ''; /* BINDING REPAIR 2026-12-22: unresolved/missing => empty + operator warning, NEVER underscores in spoken text */
+  });
 }
 function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
@@ -1054,6 +1094,7 @@ var BIGCTL = '<div id="bigctl">' +
   '<button class="bbtn" id="bignext" title="Pantalla siguiente">⏭</button></div>';
 
 function render(){
+  MISSING = {};
   var sl = slides[idx];
   var stage = $('stage');
   var html = '';
@@ -1113,6 +1154,7 @@ function render(){
   renderFinPanels(); /* PHASE 2B: PRICE / PAYMENT / OBLIGATIONS panels follow the record */
   try { sessionStorage.setItem('showPosV1', clientId + '|' + lang + '|' + dtype + '|' + idx); } catch(e){} /* SEC.23: position survives a data refresh */
   audSetupSlide(); /* narration companion track follows the slide */
+  updateMissWarn(); /* BINDING REPAIR 2026-12-22: banner reflects THIS slide's missing figures */
 }
 /* ---- highlight halves: 2 steps per slide — the first half of the
    slide's text, then the second half (Sebastian, 2026-11-24) ---- */
@@ -2052,6 +2094,7 @@ function renderRail(){
     renderRail();
     render(); /* record values restored everywhere */
   });
+  updateMissWarn();
   var sv = $('saisave'); if (sv) sv.addEventListener('click', function(){ saiSave(); });
   var rt = $('sairestore'); if (rt) rt.addEventListener('click', function(){ saiRestore(); });
 }
@@ -2186,7 +2229,7 @@ function saiSave(){
   ['admin', 'depN', 'cmpYrs'].forEach(function(k){ delete rec[k]; }); /* session-only controls never land in the case file */
   if (ov.mmo != null) rec.mmoDefault = false; /* an operator-confirmed pago is no longer a default-derived figure */
   rec._upd = Date.now();
-  var d = deriveClient(rec) || deriveDb(rec);
+  var d = deriveClient(rec) || deriveDb(rec) || derivePartialMtg(rec);
   if (d) rec.derived = d; else delete rec.derived; /* the stored block always matches the saved inputs */
   saiStatus(t.saveBusy, null);
   var url = SB_URL.split('?')[0] + '?on_conflict=client_id';
@@ -2594,7 +2637,10 @@ var SB_URL = 'https://onyrfjftvtvuwtxozgcc.supabase.co/rest/v1/script_clients?se
 var SB_KEY = 'sb_publishable_0Rl80iGMOWJHINvcCYKU_w_9aTg89Jz';
 function syncBadge(){
   var el = $('syncbadge'); if (!el) return;
-  if (SYNC.state === 'live'){
+  if (SYNC.state === 'local'){
+    el.className = 'live'; el.id = 'syncbadge';
+    el.textContent = '● ' + (lang === 'es' ? 'DATOS LOCALES SIN SINCRONIZAR' : 'LOCAL DATA (UNSYNCED)');
+  } else if (SYNC.state === 'live'){
     el.className = 'live'; el.id = 'syncbadge';
     el.textContent = '● ' + (lang === 'es' ? 'EN VIVO' : 'LIVE') +
       (SYNC.upd ? ' · ' + new Date(+SYNC.upd).toLocaleDateString() : '');
@@ -2602,6 +2648,42 @@ function syncBadge(){
     el.className = 'snap'; el.id = 'syncbadge';
     el.textContent = '● ' + (lang === 'es' ? 'COPIA / SIN CONEXIÓN' : 'SNAPSHOT / OFFLINE');
   }
+}
+/* BINDING REPAIR 2026-12-22 (SAI source priority #1): Sebastian's LOCAL,
+   UNSYNCHRONIZED case-file data on this same origin outranks every other
+   source — his pending edits live in the case file's localStorage
+   (sl_clients, the full local record array) and in the DATAGUARD journal
+   (sl_dg_journal: {cid: {field: {v, t}}} — the newest unconfirmed edits).
+   The player READS those stores only; it never writes them, never
+   changes their schema. A database row arriving later merges UNDER this
+   overlay, field by field — an older snapshot can never overwrite his
+   newer local entries. */
+var localOverlay = null;
+function readLocalOverlay(){
+  var out = null;
+  try {
+    var raw = JSON.parse(localStorage.getItem('sl_clients') || '[]');
+    if (Array.isArray(raw)) for (var i = 0; i < raw.length; i++)
+      if (raw[i] && raw[i].id === clientId){ out = {}; for (var k0 in raw[i]) out[k0] = raw[i][k0]; break; }
+  } catch(e){}
+  try {
+    var J = JSON.parse(localStorage.getItem('sl_dg_journal') || '{}');
+    var j = J && J[clientId];
+    if (j){ if (!out) out = {}; for (var k in j) if (j[k] && ('v' in j[k])) out[k] = j[k].v; }
+  } catch(e){}
+  if (out){ delete out.derived; delete out.data; }
+  return out;
+}
+function applyOverlay(rec){
+  if (!localOverlay) return rec;
+  var m = {}; for (var a in rec) m[a] = rec[a];
+  for (var k in localOverlay){
+    var v = localOverlay[k];
+    if (v !== null && v !== undefined && v !== '') m[k] = v;
+  }
+  if (localOverlay.ca) m.caFirst = String(localOverlay.ca).split(' ')[0];
+  delete m.derived;
+  return m;
 }
 function applyLiveRow(rec){
   var merged = {};
@@ -2615,8 +2697,9 @@ function applyLiveRow(rec){
   });
   if (rec.ca) merged.caFirst = String(rec.ca).split(' ')[0];
   delete merged.derived; /* figures always recompute from the live inputs */
+  merged = applyOverlay(merged); /* local unsynchronized edits merge OVER the database row — never under it */
   baseClient = merged; CLIENTS[clientId] = merged;
-  SYNC.state = 'live'; SYNC.upd = rec._upd || null;
+  SYNC.state = localOverlay ? 'local' : 'live'; SYNC.upd = rec._upd || null;
   recompute(null);
   renderRail(); renderClientPanel(); loadDeck(); renderFuBrief();
   syncBadge();
@@ -2634,6 +2717,8 @@ function fetchLive(){
 }
 /* boot */
 baseClient = CLIENTS[clientId];
+localOverlay = readLocalOverlay();
+if (localOverlay){ baseClient = applyOverlay(baseClient); CLIENTS[clientId] = baseClient; SYNC.state = 'local'; }
 (function(){
   var ov = overrides[clientId];
   var hasOv = !!(ov && Object.keys(ov).length > 0);
@@ -2642,7 +2727,7 @@ baseClient = CLIENTS[clientId];
     derived = deriveClient(client) || deriveDb(client) || derivePartialMtg(client);
     if (!derived){ derived = baseClient.derived || null; derivedStale = !!derived; }
   } else {
-    derived = baseClient.derived || deriveClient(client) || deriveDb(client) || derivePartialMtg(client);
+    derived = deriveClient(client) || deriveDb(client) || derivePartialMtg(client) || baseClient.derived || null; /* BINDING REPAIR 2026-12-22: fresh derivation from the record's own inputs ALWAYS wins — the stored derived block is a snapshot-time fallback only (it went stale whenever the record changed after the snapshot was built) */
   }
   ensureMf(); /* stored derived blocks predate the MF figures — merge them in */
   ensureNewFigs(); /* ...and predate {{T1}} / {{LISTA}} — merge those too */
