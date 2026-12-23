@@ -56,16 +56,25 @@
      HIGHLIGHT COLOR (Sebastian, 2026-11-24): FLUORESCENT GREEN — the
      lit half is #39FF14 text on a translucent rgba(57,255,20,.20)
      wash, bold, same restyle behavior. */
-  .txt .w { transition: background .3s, color .3s; border-radius: 6px; padding: 0 2px; color: rgba(255,255,255,.55); }
-  .txt .w.cur { color: #39FF14; background: rgba(57,255,20,.20); font-weight: 500; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
-  .txt .w.done { color: rgba(255,255,255,.95); }
-  .qtxt { font-size: clamp(25px, 3.2vw, 38px); line-height: 1.35; font-weight: 500; color: #FFFFFF;
+  .txt .w { transition: background .3s, color .3s; border-radius: 6px; padding: 0 2px; color: #FFFFFF; font-weight: 400; }
+  .txt .w.cur { color: #FFFFFF; background: rgba(255,255,255,.22); font-weight: 400; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
+  .txt .w.done { color: #FFFFFF; }
+  .qtxt { font-size: clamp(25px, 3.2vw, 38px); line-height: 1.35; font-weight: 400; color: #FFFFFF;
     text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
-  .noans { margin-top: 20px; font-size: clamp(20px, 2.6vw, 30px); color: rgba(255,255,255,.88); font-style: italic; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
-  .perf { margin-top: 6px; font-size: clamp(20px, 2.6vw, 30px); color: #FFFFFF; font-weight: 500; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .noans { margin-top: 20px; font-size: clamp(20px, 2.6vw, 30px); color: #FFFFFF; font-style: italic; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  .perf { margin-top: 6px; font-size: clamp(20px, 2.6vw, 30px); color: #FFFFFF; font-weight: 400; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+  /* SPOKEN TEXT FLATTENING (Sebastian, 2026-12-22 — supersedes the
+     2026-11-24 fluorescent-green highlight rule): ALL spoken-script text
+     renders pure white #FFFFFF at font-weight 400 — no bold, no yellow,
+     no colored emphasis — including bold/italic markup and dynamically
+     populated token values inside the spoken containers. */
+  .txt b, .txt strong, .txt em, .txt i, .txt .dflt,
+  .qtxt b, .qtxt strong, .qtxt em, .qtxt i,
+  .perf b, .perf strong, .perf em, .perf i,
+  .noans b, .noans strong { color: #FFFFFF !important; font-weight: 400 !important; }
   body.auto .noans, body.auto .perf { opacity: .62; }
-  .noans.cur, .perf.cur { opacity: 1; background: rgba(57,255,20,.20); color: #39FF14; text-shadow: 0 1px 8px rgba(0,0,0,.65); border-radius: 6px; }
-  .qtxt.cur { background: rgba(57,255,20,.20); color: #39FF14; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); border-radius: 6px; }
+  .noans.cur, .perf.cur { opacity: 1; background: rgba(255,255,255,.22); color: #FFFFFF; font-weight: 400; text-shadow: 0 1px 8px rgba(0,0,0,.65); border-radius: 6px; }
+  .qtxt.cur { background: rgba(255,255,255,.22); color: #FFFFFF; font-weight: 400; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); border-radius: 6px; }
   /* NO HIGHLIGHT FOR ENGLISH (Sebastian, 2026-11-25 — "lets try english
      without the highlight as you go"): with body.nohl every word sits at
      full white from the start; the chunk classes still toggle underneath
@@ -594,6 +603,48 @@ function deriveDb(c){
          totmo: fmtC(mfmo), totyr: fmtC(mf) } };
 }
 
+/* PARTIAL MTG DERIVATION (live-call fix, 2026-12-22): an MTG record whose
+   mortgage APR is genuinely unknown (apr 0) made deriveClient() return
+   null, so derived stayed null and EVERY price-section figure — PRICE,
+   PMTFIN, the comparison totals, TOTMO — froze on the blank and ignored
+   panel edits (price, provider, term, rate) until an APR was typed.
+   This fallback derives everything that does NOT need the loan rate —
+   price (fee, else the same 47% rule), monthly/annual totals, the MF
+   ladder, and the stay-cost windows (monthly payment x months, capped
+   at the contract term, + escalating MF — the total-paid convention).
+   Loan-only figures (original loan, scheduled total, interest %,
+   remaining term) stay blank: unknown is never shown as zero. The full
+   deriveClient() takes over the moment an APR exists. */
+function derivePartialMtg(c){
+  if (!c || c.dtype !== 'MTG') return null;
+  var mmo = +c.mmo || 0, mf = +c.mf || 0, payoff = +c.payoff || 0,
+      fee = +c.fee || 0, term = +c.term || 120,
+      esc = (c.esc == null || c.esc === '' ? 8 : +c.esc) / 100;
+  if (mmo <= 0 || payoff <= 0) return null;
+  var miss = '________';
+  function win(y){ return Math.round((mmo * Math.min(y * 12, term) + mfTot(mf, esc, y)) * 100) / 100; }
+  var t1 = win(1), t3 = win(3), t5 = win(5), t10 = win(10), t20 = win(20);
+  var price;
+  if (fee > 0) price = fee;
+  else { var s47 = Math.max(payoff * 0.47, 3500); price = s47 + (s47 < 10000 ? 299 : 399); }
+  price = Math.round(price * 100) / 100;
+  var mfmo = Math.floor(mf / 12);
+  return { mrem: null, t1: t1, t3: t3, t5: t5, t10: t10, t20: t20,
+    loan: null, sched: null, intpct: null, price: price,
+    save20: Math.round((t20 - price) * 100) / 100, save10: Math.round((t10 - price) * 100) / 100,
+    mfmo: mfmo, mf3: mfCum(mf, esc, 3), mf5: mfCum(mf, esc, 5), mf10: mfCum(mf, esc, 10),
+    mf20: mfCum(mf, esc, 20), mf30: mfCum(mf, esc, 30), mf40: mfCum(mf, esc, 40),
+    mfy10: Math.round(mf * Math.pow(1 + esc, 9) * 100) / 100,
+    totmo: Math.round((mmo + mfmo) * 100) / 100, totyr: Math.round((mmo * 12 + mf) * 100) / 100,
+    f: { payoff: fmtC(payoff), mmo: fmtC(mmo), mfyr: fmtC(mf), mfmo: fmtD(mfmo),
+         mf3: fmtC(mfCum(mf, esc, 3)), mf5: fmtC(mfCum(mf, esc, 5)), mf10: fmtC(mfCum(mf, esc, 10)),
+         mf20: fmtC(mfCum(mf, esc, 20)), mf30: fmtC(mfCum(mf, esc, 30)), mf40: fmtC(mfCum(mf, esc, 40)),
+         mfy10: fmtC(Math.round(mf * Math.pow(1 + esc, 9) * 100) / 100),
+         totmo: fmtC(mmo + mfmo), totyr: fmtC(mmo * 12 + mf), t1: fmtC(t1), t3: fmtC(t3), t5: fmtC(t5),
+         t10: fmtC(t10), t20: fmtC(t20), loan: miss, sched: miss,
+         price: fmtD(price), save20: fmtC(t20 - price), save10: fmtC(t10 - price) } };
+}
+
 /* Maintenance-only figures for clients whose clients.js record carries a
    PRECOMPUTED derived block (those blocks predate MF5/MF10/MF20/MF30/MF40/MFY10):
    merge the values into derived.f from the record's own mf/esc so the
@@ -818,7 +869,7 @@ function tokens(){
     '{{T3}}': f ? f.t3 : miss, '{{T5}}': f ? f.t5 : miss,
     '{{T10}}': f ? f.t10 : miss, '{{T20}}': f ? f.t20 : miss,
     '{{LOAN}}': f ? f.loan : miss, '{{SCHED}}': f ? f.sched : miss,
-    '{{INTPCT}}': d ? Math.floor(d.intpct) : '100',
+    '{{INTPCT}}': (d && d.intpct != null) ? Math.floor(d.intpct) : miss, /* APR unknown (partial derivation): blank, never 0/NaN */
     '{{PRICE}}': f ? f.price : miss, '{{SAVE20}}': f ? f.save20 : miss,
     '{{CASH}}': cpnVal(), '{{CPN}}': cpnVal(), /* MASTER REVISION 2026-12-21 (sec. 5D): cost per night is COMPUTED from the record's annual cost and its actual nights entitlement — blank only when the entitlement is not on the record, never an assumed 7 nights */
     '{{MREM}}': d && d.mrem ? d.mrem + (lang === 'es' ? ' meses' : ' months') : miss, /* remaining term from the amortization, never the original term */
@@ -1879,7 +1930,7 @@ function effClient(){
 }
 function recompute(lastField){
   client = effClient();
-  var d = deriveClient(client) || deriveDb(client);
+  var d = deriveClient(client) || deriveDb(client) || derivePartialMtg(client);
   if (d){ derived = d; derivedStale = false; railWarn = null; }
   else { derivedStale = true; railWarn = lastField || null; } /* keep previous derived — never crash */
   ensureMf();
@@ -2588,10 +2639,10 @@ baseClient = CLIENTS[clientId];
   var hasOv = !!(ov && Object.keys(ov).length > 0);
   client = effClient();
   if (hasOv){
-    derived = deriveClient(client) || deriveDb(client);
+    derived = deriveClient(client) || deriveDb(client) || derivePartialMtg(client);
     if (!derived){ derived = baseClient.derived || null; derivedStale = !!derived; }
   } else {
-    derived = baseClient.derived || deriveClient(client) || deriveDb(client);
+    derived = baseClient.derived || deriveClient(client) || deriveDb(client) || derivePartialMtg(client);
   }
   ensureMf(); /* stored derived blocks predate the MF figures — merge them in */
   ensureNewFigs(); /* ...and predate {{T1}} / {{LISTA}} — merge those too */
