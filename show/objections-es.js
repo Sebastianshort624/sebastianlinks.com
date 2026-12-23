@@ -217,7 +217,7 @@ window.OBJECTIONS_ES = [
      },
      {
       "o": "Quiero leer el contrato con calma",
-      "r": "Ok, chicos, yo les voy a explicar cómo hacemos la revisión del contrato. Normalmente lo hago así con todos mis clientes. Ellos me preguntan en qué área del documento pueden encontrar X o Y cosa que yo estuve mencionado. Entonces, si tienen alguna pregunta en donde encontrar algo, me dicen. Yo les voy a decir lo que yo quiero que ustedes sepan al 100 por ciento. Y obviamente si ven algo más por el camino que no entienden, los puedo ayudar a entender."
+      "r": "Ok, chicos, yo les voy a explicar cómo hacemos la revisión del contrato. Ellos me preguntan en qué área del documento pueden encontrar X o Y cosa que yo estuve mencionado. Entonces, si tienen alguna pregunta en donde encontrar algo, me dicen. Yo les voy a decir lo que yo quiero que ustedes sepan al 100 por ciento. Y obviamente si ven algo más por el camino que no entienden, los puedo ayudar a entender."
      }
     ]
    },
