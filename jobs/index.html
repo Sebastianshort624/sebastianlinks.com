@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Career CRM — SebastianLinks</title>
@@ -867,8 +866,99 @@ const STAGE_COLOR={
   'Offer':{bg:'#DCFCE7',fg:'#14532D'},'Accepted':{bg:'#D1FAE5',fg:'#065F46'},'Rejected':{bg:'#FFEDE9',fg:'#B8422F'}
 };
 
+
+/* ── BUILTIN JOBS (Dec 28, 2026) ── the 12 verified postings from Sebastian's
+   nationwide timeshare-exit job search (Indeed / LinkedIn / Glassdoor /
+   SalesJobs / Gusto). seedData() returns fresh copies of these, and
+   mergeBuiltinJobs() below additively merges any that are missing into
+   existing saved state — existing entries are never overwritten or removed. */
+const BUILTIN_JOBS=[
+  {name:'Newton Group Transfers',role:'Consumer Advisor - Timeshare Exit',industry:'Timeshare Exit',logo:'',stage:'Applied',dream:false,
+    recruiter:{name:'',email:'',phone:''},comp:{base:'$1-$250,000/yr',bonus:''},
+    link:'https://www.indeed.com/cmp/Newton-Group-Transfers',
+    timeline:[{date:'2026-12-28',text:'Found in nationwide search Dec 28, 2026 via Indeed'}],
+    notes:[{date:'2026-12-28',text:'Source: Indeed (company page shows exactly 1 open job). Remote. ALREADY APPLIED via Indeed Dec 27, 2026 - follow-up scheduled Wed Dec 30, 10:00 AM. Verified top-50 company #2. Pay floor discrepancy flagged: listing showed $1-$250,000/yr on Dec 28 vs $10,000-$250,000/yr in an earlier crawl. Bilingual/Spanish not mentioned in the listing. Title variant indicates ~2 yrs experience.'}],
+    documents:[],interviews:[],tasks:[]},
+  {name:'The Stonegate Firm',role:'Remote Sales',industry:'Timeshare Exit',logo:'',stage:'Researching',dream:true,
+    recruiter:{name:'',email:'',phone:''},comp:{base:'',bonus:''},
+    link:'https://www.linkedin.com/jobs/view/remote-sales-at-the-stonegate-firm-4498918121',
+    timeline:[{date:'2026-12-28',text:'Found in nationwide search Dec 28, 2026 via LinkedIn'}],
+    notes:[{date:'2026-12-28',text:'Source: LinkedIn. Fully remote (listed Boca Raton, FL, but the description states a full-time remote sales role - virtual consultations, no state restriction stated). Posted ~23 days before Dec 28 per search index; no published date on the page. Pay not listed. Bilingual/Spanish: No. Verified top-50 company #12. Entry level; proven consultative sales / lead conversion; timeshare, financial services, real estate or consumer advocacy experience a plus; no license required. The only fully remote closer/consultant role verified live with no geographic blocker.'}],
+    documents:[],interviews:[],tasks:[]},
+  {name:'Velerique Strategies',role:'High-Ticket Sales Closer (timeshare exit & resolution)',industry:'Timeshare Exit',logo:'',stage:'Researching',dream:true,
+    recruiter:{name:'',email:'',phone:''},comp:{base:'$5,200-$17,300/month',bonus:''},
+    link:'https://www.indeed.com/q-timeshare-sales-l-remote-jobs.html',
+    timeline:[{date:'2026-12-28',text:'Found in nationwide search Dec 28, 2026 via Indeed'}],
+    notes:[{date:'2026-12-28',text:'Source: Indeed search index only - no direct posting URL retrievable, NOT direct-URL verified (link is the Indeed search page where it was indexed). Remote, 1099 independent contractor. Posted per Indeed crawl Dec 1, 2026 - not re-verified Dec 28. Bilingual/Spanish not mentioned. High-ticket sales 1 yr required; closing services $3,000+ preferred; timeshare exit / debt relief / financial services experience highly desirable; weekend availability asked. Not on the verified top-50 list (also styled Velerique Gemini in the posting body). Treat as UNCONFIRMED until a live check pulls the direct posting.'}],
+    documents:[],interviews:[],tasks:[]},
+  {name:'Wesley Financial Group',role:'VP of Sales Closer - REMOTE',industry:'Timeshare Exit',logo:'',stage:'Researching',dream:true,
+    recruiter:{name:'',email:'',phone:''},comp:{base:'$259,209-$286,060/yr',bonus:''},
+    link:'https://nflpa.nexxt.com/jobs/vp-of-sales-closer-remote-franklin-tn-3557216106-job.html',
+    timeline:[{date:'2026-12-28',text:'Found in nationwide search Dec 28, 2026 via Indeed'}],
+    notes:[{date:'2026-12-28',text:'Source: Indeed, verified via mirrors (Nexxt link above; also Remotive, published 2026-11-01; reposted 2026-12-25). BLOCKER: fully remote ONLY for residents of AL, CO, FL, GA, KS, KY, LA, MO, NC, PA or TX - SOUTH CAROLINA EXCLUDED as posted. Pay: base + uncapped commission + monthly bonuses, paid weekly; $259,209-$286,060/yr range listed. Bilingual/Spanish: No. Verified top-50 company #1. 2-3 yrs sales (timeshare or phone sales preferred); closing-only, preset appointments; Fri-Mon 9am-7pm.'}],
+    documents:[],interviews:[],tasks:[]},
+  {name:'Wesley Financial Group',role:'Timeshare Exit Closer | Preset Appts | $259-286k+',industry:'Timeshare Exit',logo:'',stage:'Researching',dream:false,
+    recruiter:{name:'',email:'',phone:''},comp:{base:'Base + uncapped commission; top 20% $259,209-$286,060',bonus:''},
+    link:'https://hosted-apply.jobtarget.com/jobs/Anti-Timeshare-Closer--Hybrid--250k-Franklin-TN-665b319ae1ccd00102f94328',
+    timeline:[{date:'2026-12-28',text:'Found in nationwide search Dec 28, 2026 via Indeed'}],
+    notes:[{date:'2026-12-28',text:'Source: Indeed - same posting also on LinkedIn, ZipRecruiter and SimplyHired (deduped). Franklin, TN hybrid (Fri-Sun remote, Mon in office); an earlier version required living within 60 miles of the Franklin office. Posted 2026-10-30. Pay: base + uncapped commission paid weekly + monthly bonuses; top 20% $259,209-$286,060 (2024), average rep $232,192; 401k match, health. Bilingual/Spanish: No. Verified top-50 company #1. 2-3 yrs sales (timeshare/phone preferred); preset pre-qualified appointments only, no cold calling; Mon-Thu or Fri-Mon 9am-7pm. LinkedIn: linkedin.com/jobs/view/4484862671.'}],
+    documents:[],interviews:[],tasks:[]},
+  {name:'Wesley Financial Group',role:'Sales Closers | Top Earners $259,209-$286,060',industry:'Timeshare Exit',logo:'',stage:'Researching',dream:false,
+    recruiter:{name:'',email:'',phone:''},comp:{base:'Base + uncapped commission; top earners $259,209-$286,060',bonus:''},
+    link:'https://www.linkedin.com/jobs/view/sales-closers-top-earners-%24259-209-%E2%80%93-%24286-060-at-wesley-financial-group-4484871497',
+    timeline:[{date:'2026-12-28',text:'Found in nationwide search Dec 28, 2026 via LinkedIn'}],
+    notes:[{date:'2026-12-28',text:'Source: LinkedIn - same role family also on ZipRecruiter and SimplyHired (deduped). Las Vegas, NV - on-site in office, Fri-Mon 9am-7pm. Posted 2026-10-30. Pay: base + uncapped commission paid weekly + monthly bonuses; top earners $259,209-$286,060. Bilingual/Spanish: No. Verified top-50 company #1. 2-3 yrs sales (timeshare/phone preferred); preset appointments. SimplyHired: simplyhired.com/job/9q4w3O7qllQpKoGd4FvTNgRkGeVDFnUcZMt5wO6Ux0H1DM57gRH3MA.'}],
+    documents:[],interviews:[],tasks:[]},
+  {name:'Wesley Financial Group',role:'Sales | Set Appointments and Earn Up To $120K-$160K',industry:'Timeshare Exit',logo:'',stage:'Researching',dream:false,
+    recruiter:{name:'',email:'',phone:''},comp:{base:'Base + uncapped commission; top 10% $120K-$160K',bonus:''},
+    link:'https://www.linkedin.com/jobs/view/4484554000/',
+    timeline:[{date:'2026-12-28',text:'Found in nationwide search Dec 28, 2026 via LinkedIn'}],
+    notes:[{date:'2026-12-28',text:'Source: LinkedIn. Las Vegas, NV - in office, Thu-Sun 9am-7pm; 2 weeks paid training. Posted 2026-10-29. SETTER/qualifier role - NOT a closer (calls inbound timeshare-help requests, pre-qualifies, sets appointments). Pay: base + uncapped commission weekly + monthly bonuses; top 10% $120K-$160K (2025). Bilingual/Spanish: No. Verified top-50 company #1. 2-3 yrs proven sales (telesales preferred).'}],
+    documents:[],interviews:[],tasks:[]},
+  {name:'Timeshare Legal',role:'Part-Time Remote Appointment Setter',industry:'Timeshare Exit',logo:'',stage:'Researching',dream:false,
+    recruiter:{name:'',email:'',phone:''},comp:{base:'$200-$600/day',bonus:''},
+    link:'https://www.glassdoor.com/Job/remote-work-from-home-jobs-jobs-SRCH_IL.0,6_IS11047_KO7,26.htm?jl=1010314799822&smart-apply-action=POST_APPLY',
+    timeline:[{date:'2026-12-28',text:'Found in nationwide search Dec 28, 2026 via Glassdoor'}],
+    notes:[{date:'2026-12-28',text:'Source: Glassdoor (verified via Glassdoor search page; no standalone posting page retrievable - link is the search result). Remote, part-time only: Sat 11am-5pm, optional Mon/Fri 12pm-5pm. Posted date not shown (mirrors show 2026-10-14). Pay: $200-$600/day; weekly commissions and bonuses; paid training. Bilingual/Spanish: No. SETTER role - not a closer (a step down from closer level). Verified top-50 company #23. Prior timeshare sales, timeshare exit sales, or appointment-setting experience required; own laptop/desktop, internet, headset.'}],
+    documents:[],interviews:[],tasks:[]},
+  {name:'Orlando employer (unnamed) — Phone Sales Pro',role:'Phone Sales Pro (timeshare cancellation closing)',industry:'Timeshare Exit',logo:'',stage:'Researching',dream:false,
+    recruiter:{name:'',email:'',phone:''},comp:{base:'$67,000-$155,000/yr + commission',bonus:''},
+    link:'https://www.indeed.com/viewjob?jk=8aaae14c955528f8',
+    timeline:[{date:'2026-12-28',text:'Found in nationwide search Dec 28, 2026 via Indeed'}],
+    notes:[{date:'2026-12-28',text:'Source: Indeed - verified live Dec 28. Employer NOT named on the posting, so it cannot be cross-checked against the top-50 list. Orlando, FL 32835 - in person (the posting also lists a work-from-home benefit, which is contradictory). Posted date not shown. Pay: $67,000-$155,000/yr + commission, bonuses, signing bonus. Bilingual: Yes - Spanish Preferred. Sales 1 yr and telemarketing 1 yr required; closing/negotiation; HubSpot or similar CRM.'}],
+    documents:[],interviews:[],tasks:[]},
+  {name:'Las Vegas employer (unnamed) — Call Center Representative',role:'Call Center Representative - Timeshare Exit',industry:'Timeshare Exit',logo:'',stage:'Researching',dream:false,
+    recruiter:{name:'',email:'',phone:''},comp:{base:'100% commission; projected $50,000-$100,000/yr',bonus:''},
+    link:'https://www.indeed.com/viewjob?jk=32ba07f3d0342475',
+    timeline:[{date:'2026-12-28',text:'Found in nationwide search Dec 28, 2026 via Indeed'}],
+    notes:[{date:'2026-12-28',text:'Source: Indeed - verified live Dec 28. Employer NOT named on the posting, so it cannot be cross-checked against the top-50 list. Las Vegas, NV 89119 - in person, explicitly not a work-from-home position. Posted date not shown. Pay: 100% commission; projected $50,000-$100,000/yr. Bilingual/Spanish: No (requires professional English). SETTER/opener level - NOT a closer (passes calls to a T/O manager / Senior Rep). Previous sales experience; Mon-Fri 9:00 AM-4:00 PM.'}],
+    documents:[],interviews:[],tasks:[]},
+  {name:'Lemon Lion Consulting',role:'Timeshare Cancellation Expert / Top Sales Pro-Closer',industry:'Timeshare Exit',logo:'',stage:'Researching',dream:false,
+    recruiter:{name:'',email:'',phone:''},comp:{base:'$17.00/hr base + weekly commission',bonus:''},
+    link:'https://jobs.gusto.com/postings/lemon-lion-consulting-top-sales-pro-closer-0512a620-4a2c-4609-9248-c12b50edd779',
+    timeline:[{date:'2026-12-28',text:'Found in nationwide search Dec 28, 2026 via Indeed / Gusto'}],
+    notes:[{date:'2026-12-28',text:'Source: Indeed search index (stale - crawl 155 days old) plus a Gusto cross-post crawled 9 days before Dec 28 (link above). Downtown Orlando, FL 32801 - in person; must commute/relocate to Orlando. Pay: $17.00/hr base + weekly sales commission (W-2); Gusto advertises $2,500 to $5,000+ a week potential. Bilingual/Spanish not mentioned. Not on the verified top-50 list. Timeshare or sales experience required; contact-center experience a plus; Mon-Fri 10 AM-6 PM.'}],
+    documents:[],interviews:[],tasks:[]},
+  {name:'Republic Financial Services (DBA Timeshare Help Center)',role:'Bilingual (English/Spanish) TimeShare Relief Consultant',industry:'Timeshare Exit',logo:'',stage:'Researching',dream:false,
+    recruiter:{name:'',email:'',phone:''},comp:{base:'$75,000-$125,000/yr (SalesJobs); $75,000-$350,000/yr (Indeed)',bonus:''},
+    link:'https://www.salesjobs.com/sales-job/51098537',
+    timeline:[{date:'2026-12-28',text:'Found in nationwide search Dec 28, 2026 via SalesJobs (cross-posted from Indeed)'}],
+    notes:[{date:'2026-12-28',text:'Source: SalesJobs cross-post with full text (published 2026-08-16); the Indeed crawl was 147 days old. Phoenix, AZ 85003 - in person. Bilingual: Yes - Spanish REQUIRED (the only Spanish-Required posting in the entire search). Verified top-50 company #21 (Timeshare Help Center). Timeshare Exit 1 yr required; Timeshare Sales 1 yr (SalesJobs) / 2 yrs (Indeed). WARNING: this role is ABSENT from Republic Financial current Indeed company page - likely no longer live on Indeed; confirm before pursuing.'}],
+    documents:[],interviews:[],tasks:[]}
+];
 let state=StorageService.load(SK);
 if(!state||!state.companies){state={companies:seedData()};}
+/* Additive merge: any BUILTIN_JOBS posting missing from saved state is added
+   as a fresh copy (new cid()). Matched on name+role (case-insensitive).
+   Existing entries are never overwritten or removed. */
+(function mergeBuiltinJobs(){
+  let added=0;
+  BUILTIN_JOBS.forEach(b=>{
+    const dup=state.companies.some(c=>(c.name||'').toLowerCase()===(b.name||'').toLowerCase()&&(c.role||'').toLowerCase()===(b.role||'').toLowerCase());
+    if(!dup){const rec=JSON.parse(JSON.stringify(b));rec.id=cid();state.companies.push(rec);added++;}
+  });
+  if(added)saveState();
+})();
 if(!state.documents)state.documents=seedDocs();
 if(!state.profiles)state.profiles=seedProfiles();
 if(!state.drafts)state.drafts=[];
@@ -940,22 +1030,9 @@ function migrateReputationToReviews(){
 migrateReputationToReviews();
 
 function seedData(){
-  const today=new Date();
-  const iso=(d)=>d.toISOString().slice(0,10);
-  const plus=(n)=>{const d=new Date(today);d.setDate(d.getDate()+n);return iso(d);};
-  return [
-    {id:cid(),name:'Stripe',role:'Enterprise Account Exec',industry:'Fintech',logo:'',stage:'Interview',dream:true,
-      recruiter:{name:'Jamie Lin',email:'jamie@stripe.com',phone:''},comp:{base:'$140k',bonus:'20% + equity'},link:'',
-      timeline:[{date:iso(today),text:'Recruiter screen scheduled'}],notes:[],documents:[],
-      interviews:[{date:plus(3),type:'Hiring manager call'}],tasks:[{date:iso(today),text:'Send thank-you note',done:false}]},
-    {id:cid(),name:'Ramp',role:'Account Specialist',industry:'Fintech',logo:'',stage:'Applied',dream:false,
-      recruiter:{name:'',email:'',phone:''},comp:{base:'',bonus:''},link:'',
-      timeline:[{date:plus(-2),text:'Application submitted'}],notes:[],documents:[],
-      interviews:[],tasks:[{date:plus(-1),text:'Follow up on application',done:false}]},
-    {id:cid(),name:'Mercury',role:'Sales Consultant',industry:'Banking',logo:'',stage:'Researching',dream:true,
-      recruiter:{name:'',email:'',phone:''},comp:{base:'',bonus:''},link:'',
-      timeline:[],notes:[],documents:[],interviews:[],tasks:[]}
-  ];
+  /* Fresh browsers start from the real Dec 28, 2026 nationwide-search postings
+     (fresh copies, new ids) - no demo companies. */
+  return BUILTIN_JOBS.map(b=>{const rec=JSON.parse(JSON.stringify(b));rec.id=cid();return rec;});
 }
 function seedDocs(){
   const now=todayISO();
