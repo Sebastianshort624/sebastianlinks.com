@@ -18,7 +18,7 @@
 <section><h2>Training order</h2>
 <div class="progress-header"><strong id="training-count">0 of 11 completed</strong><span id="training-percent">0%</span></div>
 <progress id="training-progress" max="11" value="0" aria-label="Training progress"></progress>
-<p class="note" id="save-info" role="status">Check a lesson to record today's date, or choose your own completion date. Progress saves in this browser.</p>
+<p class="note" id="save-info" role="status">Check a lesson to record today's date, or choose your own completion date. Progress saves here and syncs to your other browsers.</p>
 <h3>Primary steps</h3><ol class="training-list"><li class="training-item" data-id="ff-basics"><div class="lesson-top"><input type="checkbox" class="complete-check" id="ff-basics-check"><div class="lesson-info"><label class="lesson-title" for="ff-basics-check">1. Review Kishan’s guide and Life Insurance Basics</label><a class="lesson-link" href="https://docs.google.com/document/d/1YzRQ8VNrI439clfdLqAt7QUp-kfqOksViqxLcqmdu7s/mobilebasic" target="_blank" rel="noopener noreferrer">Open guide ↗</a></div></div><label class="completion-date" for="ff-basics-date"><span>Completion date</span><input type="date" id="ff-basics-date" class="completed-on" aria-label="Completion date for 1. Review Kishan’s guide and Life Insurance Basics"></label></li>
 <li class="training-item" data-id="ff-book"><div class="lesson-top"><input type="checkbox" class="complete-check" id="ff-book-check"><div class="lesson-info"><label class="lesson-title" for="ff-book-check">2. Schedule SC Life-only exam</label><a class="lesson-link" href="https://www.pearsonvue.com/us/en/sc/insurance.html" target="_blank" rel="noopener noreferrer">Pearson VUE ↗</a></div></div><label class="completion-date" for="ff-book-date"><span>Completion date</span><input type="date" id="ff-book-date" class="completed-on" aria-label="Completion date for 2. Schedule SC Life-only exam"></label></li>
 <li class="training-item" data-id="ff-request"><div class="lesson-top"><input type="checkbox" class="complete-check" id="ff-request-check"><div class="lesson-info"><label class="lesson-title" for="ff-request-check">3. Email exam registration screenshot</label><a class="lesson-link" href="https://docs.google.com/document/d/1YzRQ8VNrI439clfdLqAt7QUp-kfqOksViqxLcqmdu7s/mobilebasic" target="_blank" rel="noopener noreferrer">See email instructions in guide ↗</a></div></div><label class="completion-date" for="ff-request-date"><span>Completion date</span><input type="date" id="ff-request-date" class="completed-on" aria-label="Completion date for 3. Email exam registration screenshot"></label></li>
@@ -63,23 +63,84 @@
 <script>
 (function(){
   const key='sebastianlinks-exam-sc-training-v1';
+  const clocksKey=key+'-clocks';
   const items=Array.from(document.querySelectorAll('.training-item'));
   const info=document.getElementById('save-info');
   let saved={};
+  let clocks={};
   try { const raw=localStorage.getItem(key); if(raw){const parsed=JSON.parse(raw); if(parsed && typeof parsed==='object' && !Array.isArray(parsed)) saved=parsed;} } catch(e){info.textContent='Browser storage is unavailable. Progress may not be saved after closing this page.';}
+  try { const rawc=localStorage.getItem(clocksKey); if(rawc){const pc=JSON.parse(rawc); if(pc && typeof pc==='object' && !Array.isArray(pc)) clocks=pc;} } catch(e){}
   function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
   function render(){const count=items.filter(row=>row.querySelector('.complete-check').checked).length;document.getElementById('training-count').textContent=count+' of '+items.length+' completed';document.getElementById('training-percent').textContent=Math.round(count/items.length*100)+'%';document.getElementById('training-progress').value=count;}
-  function persist(){try{localStorage.setItem(key,JSON.stringify(saved));info.textContent='Progress saved in this browser. You can change completion dates at any time.';}catch(e){info.textContent='Progress could not be saved. Browser storage is unavailable.';}}
+  function persistLocal(){try{localStorage.setItem(key,JSON.stringify(saved));localStorage.setItem(clocksKey,JSON.stringify(clocks));}catch(e){info.textContent='Progress could not be saved. Browser storage is unavailable.';}}
+  function persist(){persistLocal();info.textContent='Progress saved in this browser. Syncing…';schedulePush();}
+  function applyState(){for(const row of items){const id=row.dataset.id;const box=row.querySelector('.complete-check');const date=row.querySelector('.completed-on');date.value=(typeof saved[id]==='string')?saved[id]:'';box.checked=Boolean(date.value);row.classList.toggle('is-complete',box.checked);}render();}
   for(const row of items){
     const id=row.dataset.id;const box=row.querySelector('.complete-check');const date=row.querySelector('.completed-on');
     if(typeof saved[id]==='string') date.value=saved[id];
     box.checked=Boolean(date.value);row.classList.toggle('is-complete',box.checked);
-    function update(){box.checked=Boolean(date.value);row.classList.toggle('is-complete',box.checked);if(box.checked)saved[id]=date.value;else delete saved[id];persist();render();}
+    function update(){box.checked=Boolean(date.value);row.classList.toggle('is-complete',box.checked);if(box.checked)saved[id]=date.value;else delete saved[id];clocks[id]=Date.now();persist();render();}
     box.addEventListener('change',()=>{date.value=box.checked?(date.value||today()):'';update();});
     date.addEventListener('change',update);
     date.addEventListener('input',update);
   }
   render();
+  /* CHECKLIST_CLOUD_SYNC_V1 — progress also lives in Supabase (same project the
+     case file uses) so it follows Sebastian to any browser. One row in
+     script_clients with client_id 'exam-sc-checklist'; its data deliberately
+     has NO client "id" field, so /script's syncPullAll skips it (it only folds
+     rows whose data.id exists). Merge is FIELD BY FIELD: every item carries
+     its own clock and the newer value wins, so a stale browser can never wipe
+     a newer field, and a failed push is reported as failed — never as saved. */
+  const SB_URL='https://onyrfjftvtvuwtxozgcc.supabase.co';
+  const SB_KEY='sb_publishable_0Rl80iGMOWJHINvcCYKU_w_9aTg89Jz';
+  const SB_ROW='exam-sc-checklist';
+  let pushTimer=null,pushing=false,pushAgain=false;
+  function sbHeaders(){return {'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'};}
+  function localFields(){const f={};for(const id in clocks){f[id]={v:(typeof saved[id]==='string')?saved[id]:'',ts:clocks[id]||0};}for(const id in saved){if(!(id in f))f[id]={v:saved[id],ts:0};}return f;}
+  function mergeFields(remote){
+    let changed=false;
+    const ids=new Set([...Object.keys(remote||{}),...Object.keys(clocks),...Object.keys(saved)]);
+    for(const id of ids){
+      const r=remote?remote[id]:null;
+      const lts=clocks[id]||0;
+      const hasLocal=(id in clocks)||(id in saved);
+      if(r&&(!hasLocal||(r.ts||0)>lts)){
+        if(r.v){if(saved[id]!==r.v){saved[id]=r.v;changed=true;}}
+        else if(id in saved){delete saved[id];changed=true;}
+        if(clocks[id]!==(r.ts||0)){clocks[id]=r.ts||0;changed=true;}
+      }
+    }
+    return changed;
+  }
+  function fetchRemote(){
+    return fetch(SB_URL+'/rest/v1/script_clients?client_id=eq.'+encodeURIComponent(SB_ROW)+'&select=data',{headers:sbHeaders()})
+      .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+      .then(rows=>(rows&&rows.length&&rows[0].data&&rows[0].data.fields)?rows[0].data.fields:{});
+  }
+  function pushNow(){
+    if(pushing){pushAgain=true;return;}
+    pushing=true;
+    fetchRemote().then(remote=>{
+      mergeFields(remote);
+      persistLocal();applyState();
+      const body=[{client_id:SB_ROW,data:{kind:'exam-sc-checklist',fields:localFields()},updated_at:new Date().toISOString()}];
+      return fetch(SB_URL+'/rest/v1/script_clients?on_conflict=client_id',{method:'POST',headers:Object.assign(sbHeaders(),{'Prefer':'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify(body)});
+    }).then(r=>{
+      if(r&&!r.ok)throw new Error('HTTP '+r.status);
+      info.textContent='Progress saved and synced — it shows on any browser you open this page with.';
+    }).catch(()=>{
+      info.textContent='Progress saved in this browser only — cloud sync failed. It retries when you reopen or reconnect; nothing is lost on this device.';
+    }).then(()=>{pushing=false;if(pushAgain){pushAgain=false;schedulePush();}});
+  }
+  function schedulePush(){if(pushTimer)clearTimeout(pushTimer);pushTimer=setTimeout(pushNow,700);}
+  fetchRemote().then(remote=>{
+    const hadRemote=remote&&Object.keys(remote).length>0;
+    if(mergeFields(remote)){persistLocal();applyState();}
+    if(hadRemote){info.textContent='Progress loaded and synced — it shows on any browser you open this page with.';}
+    else{schedulePush();}
+  }).catch(()=>{info.textContent='Progress saved in this browser. Cloud sync is unreachable right now — your checks still save here.';});
+  try{window.addEventListener('online',schedulePush);}catch(e){}
 })();
 </script>
 </body>
